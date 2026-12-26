@@ -6403,6 +6403,8 @@
       const _homeLvlEl = document.getElementById('home-level-badge');
       _homeLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
       _homeLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
+      _homeLvlEl.style.cursor = 'pointer';
+      _homeLvlEl.onclick = () => { state.activeReport = 'level'; switchView('laporan'); };
       const liqEl = document.getElementById('home-liquid-breakdown');
       if (liqEl) {
         const cashOnly = state.accounts.filter(a => a.jenis === 'Tunai').reduce((s, a) => s + toIntRp(ws.balances[a.nama]), 0);
@@ -9721,24 +9723,17 @@
         box.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl border space-y-3" style="background:var(--surface-soft); border-color:var(--border-soft);">
-              <div class="font-display font-black text-base">Identitas &amp; Koneksi Database</div>
+              <div class="font-display font-black text-base">Identitas &amp; Sinkronisasi Akun</div>
               <div>
                 <label class="text-xs font-bold block mb-1" style="color:var(--text-muted);">Nama Panggilan</label>
                 <input id="cfg-username" type="text" value="${esc(state.config.userName)}" class="duiku-input" />
               </div>
-              <div>
-                <label class="text-xs font-bold block mb-1" style="color:var(--text-muted);">Supabase Project URL</label>
-                <input id="cfg-supabase-url" type="text" value="${esc(getSupabaseCreds().url || '')}" placeholder="https://xxxx.supabase.co" class="duiku-input text-xs" />
-              </div>
-              <div>
-                <label class="text-xs font-bold block mb-1" style="color:var(--text-muted);">Supabase Anon Public Key</label>
-                <input id="cfg-supabase-anon" type="password" value="${esc(getSupabaseCreds().anonKey || '')}" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="duiku-input text-xs" />
-              </div>
+
               <div id="cfg-supabase-status" class="text-[11px] font-bold px-3 py-2 rounded-xl border" style="background:var(--surface-solid); border-color:var(--border-soft); color:var(--text-secondary);">
                 ${esc(getSupabaseStatusText())}
               </div>
               <div class="flex flex-wrap gap-2">
-                <button id="save-cfg-btn" type="button" class="btn-primary text-xs">Simpan &amp; Uji Koneksi</button>
+                <button id="save-cfg-btn" type="button" class="btn-primary text-xs">Simpan Pengaturan</button>
                 <button id="sync-cloud-now-btn" type="button" class="btn-soft text-xs inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkron Cloud</button>
                 <button type="button" data-profil-tab="schema" class="btn-soft text-xs inline-flex items-center gap-1">Lihat Skema DB</button>
                 ${duikuAuthUser ? `<button id="duiku-logout-btn" type="button" class="btn-danger text-xs inline-flex items-center gap-1"><i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar Akun</button>` : ''}
@@ -10392,7 +10387,7 @@
         initSupabaseClient(true);
         const creds = getSupabaseCreds();
         if (creds.url && creds.anonKey) {
-          showToast('Kredensial Supabase disimpan — memeriksa sesi...', 'success');
+          showToast('Pengaturan disimpan & sinkronisasi diperbarui', 'success');
           checkSupabaseAuthAndBoot(true);
         } else {
           showToast('Pengaturan berhasil disimpan', 'success');
