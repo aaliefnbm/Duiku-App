@@ -8,6 +8,77 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DUIKU’" />
   <title>DUIKU’ — Plan Better. Live Better.</title>
+
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('duiku_core_state_v4') || localStorage.getItem('duiku_mvp_state_v3') || '';
+        var match = raw.match(/"theme"\s*:\s*"(light|dark|pro)"/);
+        if (match) document.documentElement.setAttribute('data-theme', match[1]);
+      } catch (e) {}
+      document.documentElement.classList.add('duiku-booting');
+    })();
+  </script>
+  <style id="duiku-boot-critical">
+    html.duiku-booting body { overflow: hidden; }
+    html.duiku-booting body > div[class*="max-w-"] { opacity: 0; transform: translateY(10px); }
+    body.duiku-boot-revealed > div[class*="max-w-"] { opacity: 1; transform: translateY(0); transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+    #duiku-boot-splash {
+      --boot-bg: #EAEEF3; --boot-text: #223247; --boot-muted: #4E6278; --boot-brand: #35669B; --boot-green: #3D7339;
+      position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      color: var(--boot-text); opacity: 1; visibility: visible;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(248,214,109,.42), transparent 30%),
+        radial-gradient(circle at 86% 82%, rgba(107,184,105,.28), transparent 34%),
+        radial-gradient(circle at 82% 16%, rgba(91,147,204,.24), transparent 30%),
+        linear-gradient(160deg, #F7F3E8 0%, var(--boot-bg) 52%, #E4EFE2 100%);
+      transition: opacity .55s ease, visibility .55s ease;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    html[data-theme="dark"] #duiku-boot-splash {
+      --boot-bg: #0E1726; --boot-text: #E7EEF7; --boot-muted: #9FB1C8; --boot-brand: #5B93CC; --boot-green: #83BC7E;
+      background: radial-gradient(circle at 18% 12%, rgba(248,214,109,.16), transparent 30%), radial-gradient(circle at 86% 82%, rgba(61,115,57,.28), transparent 34%), linear-gradient(160deg, #101D31, var(--boot-bg) 58%, #0D2018);
+    }
+    html[data-theme="pro"] #duiku-boot-splash {
+      --boot-bg: #070B1E; --boot-text: #F4F7FF; --boot-muted: #A9B6D8; --boot-brand: #7DD3FC; --boot-green: #D4F53C;
+      background: radial-gradient(circle at 18% 12%, rgba(212,245,60,.14), transparent 30%), radial-gradient(circle at 86% 82%, rgba(56,189,248,.20), transparent 34%), linear-gradient(160deg, #0B1230, var(--boot-bg) 58%, #071A12);
+    }
+    #duiku-boot-splash.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .duiku-boot-card { width: min(380px, 100%); text-align: center; transform: translateY(0) scale(1); transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease; }
+    #duiku-boot-splash.is-leaving .duiku-boot-card { opacity: 0; transform: translateY(-14px) scale(.965); }
+    .duiku-boot-icon-wrap { position: relative; width: 150px; height: 150px; margin: 0 auto 22px; display: grid; place-items: center; }
+    .duiku-boot-ring { position: absolute; inset: 8px; border: 2px solid color-mix(in srgb, var(--boot-brand) 34%, transparent); border-radius: 42px; animation: duikuBootRing 2.4s ease-out infinite; }
+    .duiku-boot-ring:nth-child(2) { animation-delay: .8s; border-color: color-mix(in srgb, var(--boot-green) 34%, transparent); }
+    .duiku-boot-ring:nth-child(3) { animation-delay: 1.6s; }
+    .duiku-boot-orbit { position: absolute; inset: 0; animation: duikuBootSpin 8s linear infinite; }
+    .duiku-boot-orbit i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #E2C269; box-shadow: 0 4px 12px rgba(0,0,0,.16); }
+    .duiku-boot-orbit i:nth-child(1) { top: 2px; left: 70px; }
+    .duiku-boot-orbit i:nth-child(2) { right: 4px; bottom: 28px; width: 8px; height: 8px; background: var(--boot-green); }
+    .duiku-boot-orbit i:nth-child(3) { left: 2px; bottom: 34px; width: 7px; height: 7px; background: var(--boot-brand); }
+    .duiku-boot-icon { position: relative; width: 116px; height: 116px; border-radius: 32px; object-fit: cover; box-shadow: 0 24px 48px rgba(24,49,83,.24), 0 4px 14px rgba(24,49,83,.14); animation: duikuBootFloat 2.4s ease-in-out infinite; }
+    .duiku-boot-coin { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(145deg,#FFE29A,#E2B84B); color: #6B4E00; font-size: 11px; font-weight: 900; box-shadow: 0 10px 20px rgba(107,78,0,.20); animation: duikuBootCoin 2.4s ease-in-out infinite; }
+    .duiku-boot-coin.one { right: 2px; top: 18px; }
+    .duiku-boot-coin.two { left: 0; bottom: 18px; width: 28px; height: 28px; animation-delay: .45s; }
+    .duiku-boot-eyebrow { color: var(--boot-brand); font-size: 11px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 6px; }
+    .duiku-boot-title { margin: 0; font-family: Nunito, "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(34px, 9vw, 46px); line-height: 1; font-weight: 900; letter-spacing: -.035em; }
+    .duiku-boot-greeting { min-height: 22px; margin-top: 10px; color: var(--boot-text); font-size: 15px; font-weight: 800; }
+    .duiku-boot-tagline { margin-top: 3px; color: var(--boot-muted); font-size: 13px; font-weight: 700; }
+    .duiku-boot-progress { width: min(240px, 72vw); height: 6px; margin: 26px auto 12px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--boot-brand) 16%, transparent); }
+    .duiku-boot-progress span { display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--boot-green), var(--boot-brand), #E2C269); animation: duikuBootProgress 1.25s ease-in-out infinite; }
+    .duiku-boot-status { min-height: 20px; color: var(--boot-muted); font-size: 12.5px; font-weight: 800; }
+    .duiku-boot-skip { display: none; margin: 18px auto 0; border: 0; border-radius: 999px; padding: 10px 16px; background: var(--boot-brand); color: #fff; font: inherit; font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px rgba(53,102,155,.28); }
+    #duiku-boot-splash.is-slow .duiku-boot-skip { display: inline-flex; }
+    @keyframes duikuBootFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.025); } }
+    @keyframes duikuBootRing { 0% { opacity: .75; transform: scale(.82) rotate(0deg); } 100% { opacity: 0; transform: scale(1.18) rotate(8deg); } }
+    @keyframes duikuBootSpin { to { transform: rotate(360deg); } }
+    @keyframes duikuBootCoin { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-9px) rotate(7deg); } }
+    @keyframes duikuBootProgress { 0% { transform: translateX(-110%); } 55% { transform: translateX(95%); } 100% { transform: translateX(245%); } }
+    @media (prefers-reduced-motion: reduce) {
+      #duiku-boot-splash *, #duiku-boot-splash { animation: none !important; transition-duration: .01ms !important; }
+      .duiku-boot-progress span { width: 68%; transform: none; }
+    }
+  </style>
   <!-- DUIKU SEO & Social Preview Meta -->
   <meta name="description" content="Aplikasi keuangan pribadi untuk mencatat transaksi, mengatur anggaran, tujuan keuangan, dan memantau kekayaan bersih." />
   <link rel="shortcut icon" href="./favicon.ico" />
@@ -3568,6 +3639,63 @@
   <script src="./supabase-config.js"></script>
 </head>
 <body class="antialiased">
+
+  <div id="duiku-boot-splash" role="status" aria-live="polite" aria-label="DUIKU’ sedang dimuat">
+    <div class="duiku-boot-card">
+      <div class="duiku-boot-icon-wrap" aria-hidden="true">
+        <span class="duiku-boot-ring"></span><span class="duiku-boot-ring"></span><span class="duiku-boot-ring"></span>
+        <span class="duiku-boot-orbit"><i></i><i></i><i></i></span>
+        <img class="duiku-boot-icon" src="./icon-192.png" alt="" width="116" height="116" fetchpriority="high" />
+        <span class="duiku-boot-coin one">Rp</span><span class="duiku-boot-coin two">Rp</span>
+      </div>
+      <div class="duiku-boot-eyebrow">Plan Better • Live Better</div>
+      <h1 class="duiku-boot-title">DUIKU’</h1>
+      <div class="duiku-boot-greeting" id="duiku-boot-greeting">Selamat datang kembali</div>
+      <div class="duiku-boot-tagline">Menyiapkan ruang keuanganmu</div>
+      <div class="duiku-boot-progress" aria-hidden="true"><span></span></div>
+      <div class="duiku-boot-status" id="duiku-boot-status">Memuat aplikasi…</div>
+      <button class="duiku-boot-skip" id="duiku-boot-skip" type="button">Buka aplikasi sekarang</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var splash = document.getElementById('duiku-boot-splash');
+      var status = document.getElementById('duiku-boot-status');
+      var greeting = document.getElementById('duiku-boot-greeting');
+      var skip = document.getElementById('duiku-boot-skip');
+      var startedAt = performance.now();
+      var finished = false;
+      var slowTimer = setTimeout(function () {
+        if (finished || !splash) return;
+        splash.classList.add('is-slow');
+        if (status) status.textContent = 'Koneksi terasa lambat, data lokal tetap siap digunakan.';
+      }, 9000);
+      function setStatus(text) { if (status && text) status.textContent = text; }
+      function setGreeting(text) { if (greeting && text) greeting.textContent = text; }
+      function finish() {
+        if (finished) return Promise.resolve();
+        finished = true;
+        clearTimeout(slowTimer);
+        var wait = Math.max(0, 950 - (performance.now() - startedAt));
+        var fontsReady = (document.fonts && document.fonts.ready)
+          ? Promise.race([document.fonts.ready, new Promise(function (resolve) { setTimeout(resolve, 700); })])
+          : Promise.resolve();
+        return new Promise(function (resolve) { setTimeout(resolve, wait); })
+          .then(function () { return fontsReady; })
+          .then(function () { return new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); }); })
+          .then(function () {
+            document.body.classList.add('duiku-boot-revealed');
+            document.documentElement.classList.remove('duiku-booting');
+            if (splash) {
+              splash.classList.add('is-leaving');
+              setTimeout(function () { splash.remove(); }, 620);
+            }
+          });
+      }
+      if (skip) skip.addEventListener('click', finish);
+      window.DUIKU_BOOT = { setStatus: setStatus, setGreeting: setGreeting, finish: finish };
+    })();
+  </script>
   <div class="garden-backdrop"></div>
   <div class="garden-overlay"></div>
   <div class="ambient-stars"></div>
@@ -15981,50 +16109,17 @@
     applyTheme(state.theme);
     switchView(state.activeView || 'beranda');
     updateReminderBanner();
-    function showWelcomeSplash() {
-      if (document.getElementById('duiku-welcome-splash')) return;
+    (function prepareBootSplash() {
       const parts = getJakartaParts();
-      const hr = Number(parts.hour ?? parts.hr ?? 9);
+      const hr = Number(parts.hr ?? 9);
       const greet = hr < 11 ? 'Selamat pagi' : (hr < 15 ? 'Selamat siang' : (hr < 18 ? 'Selamat sore' : 'Selamat malam'));
-      const userName = (state.config && state.config.userName) ? String(state.config.userName).trim() : 'Teman';
-      const av = (typeof getSelectedAvatar === 'function') ? getSelectedAvatar() : { bg: 'linear-gradient(135deg,#35669B,#5B93CC)', svg: '' };
-      const overlay = document.createElement('div');
-      overlay.id = 'duiku-welcome-splash';
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-modal', 'true');
-      overlay.innerHTML = `
-        <div class="duiku-welcome-card">
-          <div class="mx-auto mb-3.5 w-16 h-16 rounded-full flex items-center justify-center shadow-lg border-2 border-white/80 overflow-hidden" style="background:${av.bg};">
-            ${av.svg}
-          </div>
-          <div class="text-[10.5px] font-black uppercase tracking-[0.18em] mb-1" style="color:var(--brand-primary);">DUIKU’</div>
-          <h2 class="font-display font-black text-xl leading-snug mb-1" style="color:var(--text-primary);">${esc(greet)}, ${esc(userName)}!</h2>
-          <p class="text-xs font-semibold mb-4" style="color:var(--text-secondary);">Plan Better. Live Better.</p>
-          <div class="duiku-splash-bar mb-2"><span></span></div>
-          <div class="text-[11px] font-bold mb-4" style="color:var(--text-muted);">Menyiapkan data lokal...</div>
-          <button type="button" id="duiku-welcome-skip" class="btn-primary text-xs px-5 py-2 w-full">Lanjut sekarang</button>
-        </div>
-      `;
-      document.body.appendChild(overlay);
-      const dismiss = () => {
-        if (!overlay || overlay.classList.contains('is-closing')) return;
-        overlay.classList.add('is-closing');
-        setTimeout(() => { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 400);
-      };
-      const timer = setTimeout(dismiss, 1150);
-      document.getElementById('duiku-welcome-skip')?.addEventListener('click', () => {
-        clearTimeout(timer);
-        dismiss();
-      });
-    }
+      const userName = (state.config && state.config.userName) ? String(state.config.userName).trim() : '';
+      if (window.DUIKU_BOOT) {
+        window.DUIKU_BOOT.setGreeting(userName ? `${greet}, ${userName}` : greet);
+        window.DUIKU_BOOT.setStatus(isSupabaseConfigured() ? 'Memeriksa sesi dan menyinkronkan data…' : 'Menyiapkan data lokal…');
+      }
+    })();
 
-    if (!state.onboardingCompleted) {
-      setTimeout(() => openOnboarding(0), 220);
-    } else {
-      showWelcomeSplash();
-    }
-
-  
     // ================== FASE 3: SUPABASE AUTH (WAJIB LOGIN) & CLOUD SYNC ==================
 
     function getSupabaseCreds() {
@@ -16563,24 +16658,29 @@
       const client = initSupabaseClient();
       if (!client) {
         updateSidebarDbLabel('Offline • SDK Belum Siap');
+        if (window.DUIKU_BOOT) window.DUIKU_BOOT.setStatus('Mode lokal siap digunakan');
         return;
       }
       try {
+        if (window.DUIKU_BOOT) window.DUIKU_BOOT.setStatus('Memeriksa sesi aman…');
         const { data, error } = await client.auth.getSession();
         if (error) throw error;
         if (data && data.session && data.session.user) {
           duikuAuthUser = data.session.user;
           closeAuthGate();
+          if (window.DUIKU_BOOT) window.DUIKU_BOOT.setStatus('Menyinkronkan data terbaru…');
           await pullStateFromCloud(data.session.user);
           startCloudRealtime(data.session.user);
         } else {
           duikuAuthUser = null;
           updateSidebarDbLabel('Belum Login');
+          if (window.DUIKU_BOOT) window.DUIKU_BOOT.setStatus('Siap masuk ke akunmu');
           openAuthGate('login');
         }
       } catch (e) {
         console.warn('checkSupabaseAuthAndBoot error:', e);
         updateSidebarDbLabel('Offline • Lokal');
+        if (window.DUIKU_BOOT) window.DUIKU_BOOT.setStatus('Offline — membuka data lokal…');
         if (forcePrompt) openAuthGate('login');
       }
       if (!duikuCloudBootDone) {
@@ -16601,8 +16701,17 @@
       });
     }
 
-    // Run Fase 3 Supabase Auth check on boot (strict login gate when configured)
-    checkSupabaseAuthAndBoot(false);
+    // Keep the animated boot splash visible until local UI, auth, and initial sync settle.
+    (async function finishDuikuBoot() {
+      try {
+        await checkSupabaseAuthAndBoot(false);
+      } finally {
+        if (window.DUIKU_BOOT) await window.DUIKU_BOOT.finish();
+        if (!state.onboardingCompleted && (!isSupabaseConfigured() || duikuAuthUser)) {
+          setTimeout(() => openOnboarding(0), 120);
+        }
+      }
+    })();
   
     // === Global Delegated Button Ripple (works on static & dynamic buttons) ===
     document.addEventListener('pointerdown', (ev) => {
