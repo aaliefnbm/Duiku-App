@@ -2,12 +2,15 @@
   "name": "DUIKU’ — Plan Better. Live Better.",
   "short_name": "DUIKU’",
   "description": "Aplikasi keuangan pribadi untuk mencatat transaksi, mengatur anggaran, tujuan keuangan, dan memantau kekayaan bersih.",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#EAEEF3",
   "theme_color": "#EAEEF3",
   "lang": "id",
+  "dir": "ltr",
+  "categories": ["finance", "productivity"],
   "orientation": "portrait-primary",
   "icons": [
     {

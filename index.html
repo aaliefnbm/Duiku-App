@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
@@ -6196,6 +6196,10 @@
       return { yr, mo, dy, hr, min, dow, iso: `${yr}-${String(mo).padStart(2,'0')}-${String(dy).padStart(2,'0')}` };
     }
 
+    function getJakartaTodayISO() {
+      return getJakartaParts().iso;
+    }
+
     function getGreetingText() {
       const { hr } = getJakartaParts();
       const name = (state.config && state.config.userName) || 'Alief';
@@ -7089,7 +7093,7 @@
 
       const ctxBar = document.getElementById('home-cashflow-chart');
       if (homeCashflowChart) { homeCashflowChart.destroy(); homeCashflowChart = null; }
-      if (ctxBar) homeCashflowChart = new Chart(ctxBar, {
+      if (ctxBar && typeof Chart !== 'undefined') homeCashflowChart = new Chart(ctxBar, {
         type: 'bar',
         data: {
           labels: months.map(m => formatMonthLabel(m, true)),
@@ -7135,7 +7139,8 @@
 
       const donutColors = ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4', '#4E8E8A', '#C27E63', '#A66F89', '#7BA870', '#69788C', '#B8845B'];
       const ctxDonut = document.getElementById('home-category-chart');
-      if (homeCategoryChart) homeCategoryChart.destroy();
+      if (homeCategoryChart) { homeCategoryChart.destroy(); homeCategoryChart = null; }
+      if (!ctxDonut || typeof Chart === 'undefined') return;
       homeCategoryChart = new Chart(ctxDonut, {
         type: 'doughnut',
         data: {
@@ -9460,7 +9465,7 @@
             const sumEl = document.getElementById('sim-summary-line');
             if (sumEl) sumEl.textContent = `Proyeksi ${simMonths} bulan: ${formatRp(endSim, true)} (${diff >= 0 ? '+' : ''}${formatRp(diff, true)} dari posisi aktual)`;
             const ctxSim = document.getElementById('level-sim-chart');
-            if (ctxSim) {
+            if (ctxSim && typeof Chart !== 'undefined') {
               if (window._levelSimChart) window._levelSimChart.destroy();
               window._levelSimChart = new Chart(ctxSim, {
                 type: 'line',
@@ -9513,6 +9518,7 @@
     }
 
     function renderReportCharts() {
+      if (typeof Chart === 'undefined') return;
       const pal = getChartPalette();
       const months = state.periodMode === 'yearly' ? Array.from({ length: 12 }, (_, i) => `${getActiveYear()}-${String(i + 1).padStart(2, '0')}`) : [-5, -4, -3, -2, -1, 0].map(d => shiftMonth(state.selectedMonth, d));
       const ctx1 = document.getElementById('report-trend-chart');
@@ -12537,6 +12543,9 @@
       showToast('Template Excel berhasil diunduh', 'success');
     }
 
+    const MAX_IMPORT_FILE_BYTES = 10 * 1024 * 1024;
+    const MAX_IMPORT_ROWS = 20000;
+
     function parseGoogleSheetUrl(url) {
       const s = String(url || '').trim();
       const idMatch = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
@@ -12556,9 +12565,19 @@
       if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.65'; }
       if (statusEl) statusEl.innerHTML = '<span style="color:var(--brand-primary);">Mengambil data CSV dari Google Sheets...</span>';
       try {
-        const res = await fetch(csvUrl, { method: 'GET' });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        let res;
+        try {
+          res = await fetch(csvUrl, { method: 'GET', signal: controller.signal });
+        } finally {
+          clearTimeout(timeoutId);
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        const declaredSize = Number(res.headers.get('content-length') || 0);
+        if (declaredSize > MAX_IMPORT_FILE_BYTES) throw new Error('File Google Sheets melebihi batas 10 MB.');
         const text = await res.text();
+        if (new Blob([text]).size > MAX_IMPORT_FILE_BYTES) throw new Error('File Google Sheets melebihi batas 10 MB.');
         if (/<!doctype html/i.test(text.slice(0, 120))) {
           throw new Error('Sheet bersifat privat atau memerlukan login Google.');
         }
@@ -12691,6 +12710,9 @@
 
     function handleExcelFile(file) {
       if (!window.XLSX) return showToast('Library pembaca Excel belum termuat', 'error');
+      if (!file) return;
+      if (file.size > MAX_IMPORT_FILE_BYTES) return showToast('File terlalu besar. Batas impor adalah 10 MB.', 'error');
+      if (!/\.(xlsx|xls|csv)$/i.test(file.name || '')) return showToast('Format file harus .xlsx, .xls, atau .csv.', 'error');
       const reader = new FileReader();
       reader.onload = ev => {
         try {
@@ -12712,6 +12734,7 @@
       // Scan first 12 rows to find real table header (handles title/blank rows on top)
       const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
       if (!aoa || !aoa.length) return { headers: [], rows: [], map: {} };
+      if (aoa.length > MAX_IMPORT_ROWS + 12) throw new Error(`Sheet melebihi batas ${MAX_IMPORT_ROWS.toLocaleString('id-ID')} baris.`);
       const kw = /tanggal|tgl|date|waktu|nominal|jumlah|amount|harga|total|nilai|rp|pengeluaran|pemasukan|masuk|keluar|kategori|category|pos|catatan|deskripsi|keterangan|uraian|note|rekening|akun|bank|dompet|wallet|tipe|jenis|type/;
       let bestIdx = 0;
       let bestScore = -1;
@@ -12761,6 +12784,7 @@
             usedSheets.push(sName);
           }
         });
+        if (mergedRows.length > MAX_IMPORT_ROWS) throw new Error(`Impor melebihi batas ${MAX_IMPORT_ROWS.toLocaleString('id-ID')} baris.`);
         if (mergedRows.length) {
           _xlsxState.sheetName = usedSheets.length > 1 ? `${usedSheets.length} sheet (${usedSheets[0]}..${usedSheets[usedSheets.length - 1]})` : usedSheets[0];
           _xlsxState.rows = mergedRows;
@@ -12774,6 +12798,7 @@
 
       const ws = wb.Sheets[sheetName];
       const ex = extractRowsWithAutoHeader(ws);
+      if (ex.rows.length > MAX_IMPORT_ROWS) throw new Error(`Impor melebihi batas ${MAX_IMPORT_ROWS.toLocaleString('id-ID')} baris.`);
       _xlsxState.sheetName = sheetName;
       _xlsxState.rows = ex.rows;
       _xlsxState.headers = ex.headers;
@@ -12839,7 +12864,7 @@
       if (window.lucide) lucide.createIcons({ nodes: [container] });
 
       const shSel = document.getElementById('xlsx-sheet-select');
-      if (shSel) shSel.addEventListener('change', () => loadExcelSheet(shSel.value));
+      if (shSel) shSel.addEventListener('change', () => { try { loadExcelSheet(shSel.value, false); } catch (err) { showToast(err.message || 'Gagal membaca sheet.', 'error'); } });
       container.querySelectorAll('[data-xlsx-map]').forEach(sel => {
         sel.addEventListener('change', () => { st.map[sel.dataset.xlsxMap] = sel.value; });
       });
@@ -13847,7 +13872,7 @@
           </div>`;
         if (fc.hasSchedule) {
           const ctxF = document.getElementById('smart-forecast-chart');
-          if (ctxF) {
+          if (ctxF && typeof Chart !== 'undefined') {
             if (window._smartForecastChart) window._smartForecastChart.destroy();
             window._smartForecastChart = new Chart(ctxF, {
               type: 'line',
@@ -16760,7 +16785,7 @@
         return;
       }
       if (action === 'import-excel') { if (typeof openExcelImportModal === 'function') openExcelImportModal(); return; }
-      if (action === 'dl-template') { if (typeof downloadDuikuExcelTemplate === 'function') downloadDuikuExcelTemplate(); else document.getElementById('download-xlsx-tpl-btn')?.click(); return; }
+      if (action === 'dl-template') { if (typeof downloadExcelTemplate === 'function') downloadExcelTemplate(); return; }
       if (action === 'export-csv') {
         const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
         state.transactions.forEach(t => rows.push([t.tx_id,t.tanggal,t.waktu,t.tipe,t.arah||'',t.kategori,t.rekening_asal,t.rekening_tujuan,toIntRp(t.nominal),toIntRp(t.biaya_admin),t.catatan]));
