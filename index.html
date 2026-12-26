@@ -15055,9 +15055,27 @@
     let duikuLastCloudUpdatedAt = '';
     let duikuLastPullCheckAt = 0;
     let duikuRealtimeChannel = null;
+    let duikuRealtimeTimer = null;
     let duikuIsPulling = false;
+    let duikuLastCloudSig = '';
+    const duikuClientId = 'dk_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+
+    function computeStateSig(obj) {
+      try {
+        const copy = Object.assign({}, obj);
+        delete copy.activeView;
+        delete copy._syncClientId;
+        delete copy.updated_at;
+        if (copy.config) {
+          copy.config = Object.assign({}, copy.config);
+          delete copy.config.supabaseAnonKey;
+        }
+        return JSON.stringify(copy);
+      } catch (e) { return ''; }
+    }
 
     function stopCloudRealtime() {
+      if (duikuRealtimeTimer) { clearTimeout(duikuRealtimeTimer); duikuRealtimeTimer = null; }
       if (duikuRealtimeChannel && duikuSupabaseClient) {
         try { duikuSupabaseClient.removeChannel(duikuRealtimeChannel); } catch (e) {}
       }
@@ -15076,10 +15094,18 @@
             schema: 'public',
             table,
             filter: 'user_id=eq.' + user.id
-          }, () => {
-            if (!duikuIsSyncing && !duikuHasPendingSync) {
-              pullStateFromCloud(user, { silent: true, onlyIfNewer: true });
-            }
+          }, (payload) => {
+            const newRow = payload && payload.new;
+            const sender = newRow && newRow.state_json && newRow.state_json._syncClientId;
+            if (sender && sender === duikuClientId) return; // Ignore own echo
+            const rtTs = newRow && newRow.updated_at;
+            if (rtTs && duikuLastCloudUpdatedAt && Date.parse(rtTs) <= Date.parse(duikuLastCloudUpdatedAt)) return;
+            if (duikuRealtimeTimer) clearTimeout(duikuRealtimeTimer);
+            duikuRealtimeTimer = setTimeout(() => {
+              if (!duikuIsSyncing && !duikuHasPendingSync && !duikuIsApplyingCloudState) {
+                pullStateFromCloud(user, { silent: true, onlyIfNewer: true });
+              }
+            }, 600);
           })
           .subscribe();
       } catch (e) {
@@ -15106,17 +15132,22 @@
         if (payload.config) {
           delete payload.config.supabaseAnonKey;
         }
+        payload._syncClientId = duikuClientId;
+        const pushSig = computeStateSig(payload);
         const pushIso = new Date().toISOString();
-        const { error } = await duikuSupabaseClient
+        const { data: upData, error } = await duikuSupabaseClient
           .from(table)
           .upsert({
             user_id: duikuAuthUser.id,
             state_json: payload,
             schema_version: 4,
             updated_at: pushIso
-          }, { onConflict: 'user_id' });
+          }, { onConflict: 'user_id' })
+          .select('updated_at')
+          .maybeSingle();
         if (error) throw error;
-        duikuLastCloudUpdatedAt = pushIso;
+        duikuLastCloudUpdatedAt = (upData && upData.updated_at) ? upData.updated_at : pushIso;
+        duikuLastCloudSig = pushSig;
         duikuHasPendingSync = false;
         try { localStorage.setItem(DUIKU_OWNER_KEY, duikuAuthUser.id); } catch (e) {}
         updateSidebarDbLabel('Tersinkron • Cloud');
@@ -15147,7 +15178,12 @@
         if (error) throw error;
         if (data && data.state_json && typeof data.state_json === 'object' && Object.keys(data.state_json).length > 0) {
           const remoteTs = data.updated_at || '';
+          const remoteSig = computeStateSig(data.state_json);
           if (onlyIfNewer && remoteTs && duikuLastCloudUpdatedAt && Date.parse(remoteTs) <= Date.parse(duikuLastCloudUpdatedAt)) {
+            return;
+          }
+          if (onlyIfNewer && remoteSig && duikuLastCloudSig && remoteSig === duikuLastCloudSig) {
+            duikuLastCloudUpdatedAt = remoteTs || duikuLastCloudUpdatedAt;
             return;
           }
           const keepView = state.activeView || 'beranda';
@@ -15156,24 +15192,29 @@
             supabaseAnonKey: state.config.supabaseAnonKey || ''
           };
           duikuIsApplyingCloudState = true;
-          const empty = createEmptyState();
-          const parsed = data.state_json;
-          state = normalizeLoadedState(parsed, empty);
-          state.config = { ...state.config, ...credsBackup };
-          if (silent) state.activeView = keepView;
-          if (parsed.theme && ['light', 'dark', 'pro'].includes(parsed.theme)) state.theme = parsed.theme;
-          duikuLastCloudUpdatedAt = remoteTs || new Date().toISOString();
           try {
-            if (typeof parsed.notifReadSig === 'string') localStorage.setItem('duiku_notif_read_sig', parsed.notifReadSig);
-            if (parsed.guideProgress && typeof parsed.guideProgress === 'object') localStorage.setItem('duiku_guide_progress_v1', JSON.stringify(parsed.guideProgress));
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            localStorage.setItem(DUIKU_OWNER_KEY, user.id);
-          } catch (e) {}
-          duikuHasPendingSync = false;
-          duikuIsApplyingCloudState = false;
-          applyTheme(state.theme);
-          buildNav();
-          switchView(state.activeView || 'beranda');
+            const empty = createEmptyState();
+            const parsed = data.state_json;
+            state = normalizeLoadedState(parsed, empty);
+            state.config = { ...state.config, ...credsBackup };
+            if (silent) state.activeView = keepView;
+            if (parsed.theme && ['light', 'dark', 'pro'].includes(parsed.theme)) state.theme = parsed.theme;
+            duikuLastCloudUpdatedAt = remoteTs || new Date().toISOString();
+            duikuLastCloudSig = remoteSig;
+            try {
+              if (typeof parsed.notifReadSig === 'string') localStorage.setItem('duiku_notif_read_sig', parsed.notifReadSig);
+              if (parsed.guideProgress && typeof parsed.guideProgress === 'object') localStorage.setItem('duiku_guide_progress_v1', JSON.stringify(parsed.guideProgress));
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              localStorage.setItem(DUIKU_OWNER_KEY, user.id);
+            } catch (e) {}
+            if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
+            duikuHasPendingSync = false;
+            applyTheme(state.theme);
+            buildNav();
+            switchView(state.activeView || 'beranda');
+          } finally {
+            duikuIsApplyingCloudState = false;
+          }
           updateSidebarDbLabel('Tersinkron • Cloud');
           showToast(silent ? 'Data terbaru disinkronkan dari perangkat lain' : ('Data cloud dimuat untuk ' + (user.email || 'akunmu')), 'success');
         } else {
