@@ -350,14 +350,41 @@
     .onb-card {
       width: 100%;
       max-width: 640px;
-      max-height: 92vh;
+      max-height: 88dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       background: var(--surface-solid);
       border: 1.5px solid var(--border-soft);
-      border-radius: 30px;
+      border-radius: 26px;
       box-shadow: 0 28px 64px -16px rgba(15, 38, 72, 0.35), 0 8px 24px -8px rgba(49, 133, 232, 0.16);
-      padding: 24px;
+      padding: 18px;
       position: relative;
+    }
+    @media (min-width: 640px) {
+      .onb-card {
+        border-radius: 30px;
+        padding: 24px;
+      }
+    }
+    .onb-mode-card {
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+    .onb-mode-card:active { transform: scale(0.98); }
+    .onb-mode-card.is-active {
+      border-color: var(--brand-primary);
+      background: rgba(53, 102, 155, 0.10);
+      box-shadow: 0 0 0 2px rgba(53, 102, 155, 0.14);
+    }
+    html[data-theme="pro"] .onb-mode-card.is-active {
+      border-color: #D4F53C;
+      background: rgba(47, 91, 255, 0.24);
+      box-shadow: 0 0 0 2px rgba(212, 245, 60, 0.18);
     }
     @keyframes onbStepIn {
       from { opacity: 0; transform: translateX(22px) scale(0.97); }
@@ -1320,6 +1347,68 @@
       25%, 75% { transform: translateX(-6px); }
       50% { transform: translateX(6px); }
     }
+    .duiku-input:focus,
+    .duiku-input:focus-visible {
+      outline: none !important;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(53, 102, 155, 0.16);
+    }
+    html[data-theme="pro"] .duiku-input:focus,
+    html[data-theme="pro"] .duiku-input:focus-visible {
+      outline: none !important;
+      border-color: #D4F53C !important;
+      box-shadow: 0 0 0 3px rgba(212, 245, 60, 0.22) !important;
+    }
+    .duiku-jenis-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .duiku-jenis-pills::-webkit-scrollbar { display: none; }
+    .duiku-jenis-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+    .duiku-jenis-pill:active { transform: scale(0.95); }
+    .duiku-jenis-pill.is-active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--brand-on-primary);
+    }
+    html[data-theme="pro"] .duiku-jenis-pill.is-active {
+      background: #2F5BFF;
+      border-color: #2F5BFF;
+      color: #FFFFFF;
+    }
+    .duiku-skin-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding: 6px;
+    }
+    .duiku-skin-strip > button {
+      scroll-snap-align: start;
+      flex: 0 0 88px;
+    }
     @media (max-width: 520px) {
       #duiku-modal-backdrop {
         align-items: flex-end !important;
@@ -1328,12 +1417,24 @@
       .duiku-modal-card {
         width: 100% !important;
         max-width: none !important;
-        max-height: calc(100dvh - 24px) !important;
-        border-radius: 24px 24px 0 0 !important;
+        max-height: 82dvh !important;
+        border-radius: 26px 26px 0 0 !important;
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       #modal-header {
-        padding: 16px 16px 12px;
+        position: relative;
+        padding: 20px 16px 10px;
+      }
+      #modal-header::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border-soft);
       }
       #modal-body {
         padding: 4px 16px 18px;
@@ -2874,6 +2975,128 @@
     @media (prefers-reduced-motion: reduce) {
       .duiku-swipe, .duiku-swipe::before, .duiku-swipe * { transition-duration: 0.01ms !important; animation: none !important; }
     }
+
+    /* === MOBILE UX POLISH & SLIDE-IN MENU DRAWER === */
+    html, body {
+      overflow-x: clip;
+    }
+    #mobile-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    #mobile-menu-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #mobile-menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 96;
+      width: min(86vw, 310px);
+      display: flex;
+      flex-direction: column;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-right: 1.5px solid var(--border-soft);
+      box-shadow: 18px 0 48px rgba(0, 0, 0, 0.28);
+      transform: translateX(-105%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-top: max(14px, env(safe-area-inset-top, 0px));
+      padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
+    #mobile-menu-drawer.is-open {
+      transform: translateX(0);
+    }
+    #mobile-menu-drawer .mob-drawer-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px 14px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    #mobile-menu-drawer .mob-drawer-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+    #mobile-menu-drawer .mob-drawer-btn:hover {
+      background: var(--surface-hover);
+      color: var(--primary);
+    }
+    #mobile-menu-drawer .mob-drawer-btn.active {
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      box-shadow: var(--shadow-pop);
+    }
+    #mobile-menu-drawer .mob-drawer-btn svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+    }
+    html[data-theme="pro"] #mobile-menu-drawer {
+      background: linear-gradient(180deg, rgba(11, 26, 92, 0.98) 0%, rgba(11, 15, 20, 0.99) 100%) !important;
+      border-right-color: rgba(47, 91, 255, 0.35) !important;
+    }
+    html[data-theme="pro"] #mobile-menu-drawer .mob-drawer-btn {
+      color: rgba(255, 255, 255, 0.82);
+    }
+    html[data-theme="pro"] #mobile-menu-drawer .mob-drawer-btn.active {
+      background: #2F5BFF !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="pro"] #mobile-menu-drawer .mob-drawer-btn.active svg {
+      color: #D4F53C !important;
+    }
+    @media (max-width: 767px) {
+      .duiku-header-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .duiku-search-wrap {
+        order: 3;
+        width: 100% !important;
+        flex: 0 0 100% !important;
+      }
+      #notif-popover {
+        position: fixed !important;
+        top: calc(64px + env(safe-area-inset-top, 0px)) !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        margin-top: 0 !important;
+        max-height: calc(100dvh - 150px);
+        overflow-y: auto;
+      }
+      .duiku-menu-panel {
+        max-width: calc(100vw - 24px) !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mobile-menu-backdrop,
+      #mobile-menu-drawer {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#2F5BFF" />
@@ -2897,7 +3120,7 @@
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- App Shell -->
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 pb-24 lg:pb-8 flex flex-col lg:flex-row gap-4 lg:gap-5 relative z-10">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 pb-28 lg:pb-8 flex flex-col lg:flex-row gap-4 lg:gap-5 relative z-10">
 
     <!-- Floating Left Sidebar (Desktop • Sticky & Collapsible) -->
     <aside id="desktop-sidebar" class="hidden lg:flex flex-col shrink-0 gap-4">
@@ -2948,15 +3171,18 @@
     <!-- Main Content Column -->
     <div class="flex-1 min-w-0 flex flex-col gap-4">
 
-      <!-- Top Utility Bar (clean & compact, no dead space) -->
-      <header class="flex items-center justify-between gap-3 px-1">
-        <div class="flex items-center gap-2.5 lg:hidden shrink-0">
+      <!-- Top Utility Bar (clean & responsive: zero clipping on mobile) -->
+      <header class="duiku-header-bar flex items-center justify-between gap-2 sm:gap-3 px-0.5 sm:px-1 min-w-0">
+        <div class="flex items-center gap-2 lg:hidden shrink-0">
+          <button id="mobile-menu-btn" type="button" class="w-10 h-10 rounded-2xl flex items-center justify-center border shadow-sm shrink-0 cursor-pointer active:scale-95 transition-transform" style="background: var(--surface); border-color: var(--border-soft); color: var(--text-main);" aria-label="Buka semua menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
           <img src="data:image/webp;base64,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" alt="DUIKU’" class="lg:hidden w-10 h-10 rounded-2xl shrink-0 shadow-md object-cover" />
         </div>
         <div class="flex-1 hidden lg:block"></div>
-        <div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
-          <!-- Global Search -->
-          <div class="relative flex-1 md:flex-none md:w-44 lg:w-56">
+        <div class="flex items-center gap-2 shrink-0 justify-end ml-auto">
+          <!-- Global Search (Desktop inline; Mobile full-width row 2) -->
+          <div class="relative hidden md:block md:w-48 lg:w-56">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
             <input id="global-search" type="search" placeholder="Cari transaksi..." class="duiku-input pl-9 pr-3 py-2 rounded-full text-xs shadow-sm w-full" style="background: var(--surface);" />
           </div>
@@ -2999,6 +3225,11 @@
               <li><button type="button" data-dm-action="auth-action" data-danger><i data-lucide="log-out" class="w-4 h-4"></i>Keluar / Koneksi Akun</button></li>
             </ul>
           </div>
+        </div>
+        <!-- Mobile Global Search Row (full width, comfy thumb target) -->
+        <div class="duiku-search-wrap relative md:hidden w-full">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
+          <input id="global-search-mobile" type="search" placeholder="Cari transaksi..." class="duiku-input pl-10 pr-3 py-2 rounded-full text-sm shadow-sm w-full" style="background: var(--surface);" />
         </div>
       </header>
 
@@ -4040,6 +4271,33 @@
     </div>
   </div>
 
+  <!-- Mobile Slide-In Navigation Drawer (All 15 menus from NAV_GROUPS) -->
+  <div id="mobile-menu-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-menu-drawer" aria-label="Menu navigasi lengkap" aria-hidden="true">
+    <div class="flex items-center justify-between gap-2 px-4 pb-3 border-b" style="border-color: var(--border-soft);">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-black text-white shrink-0" style="background: var(--brand-primary);">D</div>
+        <div class="min-w-0">
+          <div class="font-display font-black text-[18px] leading-none truncate" style="color: var(--text-main);">DUIKU’</div>
+          <div class="text-[10px] font-bold mt-0.5 truncate" style="color: var(--text-muted);">Plan Better. Live Better.</div>
+        </div>
+      </div>
+      <button id="mobile-menu-close" type="button" class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 hover:bg-blue-500/10" style="color: var(--text-secondary);" aria-label="Tutup menu">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="mob-drawer-scroll">
+      <nav id="mobile-drawer-nav" class="flex flex-col gap-1" aria-label="Semua menu DUIKU’"></nav>
+      <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
+        <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
+          <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
+          <span>Core Ledger v1.0</span>
+        </div>
+        <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
+      </div>
+    </div>
+  </aside>
+
   <!-- Mobile Bottom Navigation -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 mobile-dock z-40 px-2.5 pt-2 flex items-center" aria-label="Navigasi bawah">
     <button type="button" data-goto="beranda" class="mob-nav-btn" aria-label="Beranda">
@@ -4083,16 +4341,16 @@
       <!-- Top Header -->
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm text-white" style="background: linear-gradient(135deg,#3185E8 0%,#8BCB68 100%);">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm text-white" style="background: linear-gradient(135deg,#3185E8 0%,#8BCB68 100%);">
             <i data-lucide="sparkles" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0">
-            <div class="text-[11px] font-black uppercase tracking-wider" style="color: var(--primary);" id="onb-step-label">Tahap 1 dari 4</div>
-            <h2 id="onb-title" class="font-display font-black text-xl leading-tight truncate">Profil Kekayaan Awal</h2>
+            <div class="text-[10.5px] font-black uppercase tracking-wider" style="color: var(--primary);" id="onb-step-label">Tahap 1 dari 4</div>
+            <h2 id="onb-title" class="font-display font-black text-base sm:text-xl leading-snug">Profil Kekayaan Awal</h2>
           </div>
         </div>
-        <button id="onb-skip-btn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-full border cursor-pointer transition hover:bg-blue-500/10 shrink-0" style="color: var(--text-muted); border-color: var(--border-soft);">
-          Lewati dulu
+        <button id="onb-skip-btn" type="button" class="text-[11px] font-extrabold px-2.5 py-1.5 rounded-full border cursor-pointer transition hover:bg-blue-500/10 shrink-0 whitespace-nowrap" style="color: var(--text-muted); border-color: var(--border-soft);">
+          Lewati
         </button>
       </div>
 
@@ -4218,6 +4476,7 @@
         theme: 'light',
         privacyHidden: false,
         onboardingCompleted: false,
+        isDemoData: true,
         periodMode: 'monthly',
         selectedMonth: m0,
         activeView: 'beranda',
@@ -4506,8 +4765,53 @@
       return { ok: true, tx: updated };
     }
 
+    function createEmptyState() {
+      const m0 = currentMonthISO;
+      return {
+        theme: 'light',
+        privacyHidden: false,
+        onboardingCompleted: false,
+        isDemoData: false,
+        periodMode: 'monthly',
+        selectedMonth: m0,
+        activeView: 'beranda',
+        activeReport: 'laba-rugi',
+        activeProfilTab: 'info',
+        txFilter: 'all',
+        searchQuery: '',
+        categories: {
+          pengeluaran: ['Konsumsi', 'Transportasi', 'Utilitas', 'Split Bill', 'Belanja Rumah', 'Tagihan & Utilitas', 'Investasi', 'Hiburan', 'Kesehatan', 'Lainnya'],
+          pendapatan: ['Gaji', 'Proyek', 'Bonus', 'Dividen', 'Lainnya']
+        },
+        budgetPct: { konsumsi: 0.35, utang: 0.25, tabungan: 0.20, investasi: 0.20 },
+        budgetFilter: 'all',
+        monthlyBudgets: {},
+        config: {
+          userName: '',
+          tanggalLahir: '',
+          usiaPensiun: 60,
+          pemasukanAvg: 0,
+          pengeluaranAvg: 0,
+          avatarEmoji: '👤',
+          avatarBg: '#E0F2FE',
+          avatarUrl: '',
+          supabaseUrl: '',
+          supabaseAnonKey: ''
+        },
+        accounts: [],
+        assets: [],
+        goals: [],
+        goalActivities: [],
+        recurring: [],
+        bills: [],
+        journal: [],
+        debts: [],
+        transactions: []
+      };
+    }
+
     function normalizeLoadedState(parsed, seedInput = null) {
-      const seed = seedInput || createSeedState();
+      const seed = seedInput || createEmptyState();
       const srcObj = (parsed && typeof parsed === 'object') ? parsed : {};
       const merged = {
         ...seed,
@@ -4540,15 +4844,15 @@
     }
 
     function loadState() {
-      const seed = createSeedState();
+      const empty = createEmptyState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('duiku_mvp_state_v3');
         if (raw) {
           const parsed = JSON.parse(raw);
-          return normalizeLoadedState(parsed, seed);
+          return normalizeLoadedState(parsed, empty);
         }
       } catch (e) {}
-      return { ...seed, transactions: seed.transactions.map(normalizeTx) };
+      return empty;
     }
 
     function saveState() {
@@ -4849,51 +5153,88 @@
         .reduce((s, d) => s + Math.max(0, toIntRp(d.saldo_awal) - toIntRp(d.dibayar)), 0);
       const totalAset = totalKas + totalAsetInvestasi + totalAsetBarang + totalPiutang;
       const netWorth = totalAset - totalUtang;
-      const targetDarurat = Math.max(1, toIntRp(state.config?.pengeluaranAvg) || 12500000) * 6;
+      const _curSum = typeof getMonthSummary === 'function' ? getMonthSummary(state.selectedMonth) : { opExpense: 0 };
+      const _effMonthlyExp = _curSum.opExpense > 0 ? _curSum.opExpense : Math.max(0, toIntRp(state.config?.pengeluaranAvg) || 0);
+      const targetDarurat = _effMonthlyExp > 0 ? _effMonthlyExp * 6 : 0;
       return { totalKas, totalAsetInvestasi, totalAsetBarang, totalPiutang, totalUtang, totalAset, netWorth, targetDarurat, balances };
-    }
-
-    function getWealthLevel(netWorth) {
-      const ws = computeWealthSummary();
-      const monthlyExp = Math.max(1, toIntRp(state.config?.pengeluaranAvg) || 12500000);
-      const annualExp = monthlyExp * 12;
-      const emergencyMonths = ws.totalKas / monthlyExp;
-      const debtToAsset = ws.totalAset > 0 ? (ws.totalUtang / ws.totalAset) * 100 : (ws.totalUtang > 0 ? 100 : 0);
-
-      let idx = 3;
-      if (ws.totalAset < ws.totalUtang) idx = 0;
-      else if (ws.totalUtang > netWorth) idx = 1;
-      else if (ws.totalKas < ws.totalUtang) idx = 2;
-      else if (netWorth >= annualExp * 50) idx = 6;   // Legacy: 50x annual expense
-      else if (netWorth >= annualExp * 25) idx = 5;   // FI / 4% Rule: 25x annual expense
-      else if (emergencyMonths >= 6) idx = 4;         // Safe: >= 6 months liquid emergency fund
-      else idx = 3;                                   // Paycheck-to-paycheck
-
-      return { ...LEVEL_MATRIX[idx], num: idx, emergencyMonths, debtToAsset, monthlyExp, annualExp };
     }
 
     function getRealMonthlyCashflow() {
       const cur = getMonthSummary(state.selectedMonth);
-      const hasTx = cur.opIncome > 0 || cur.opExpense > 0;
-      const monthlyInc = hasTx ? cur.opIncome : Math.max(0, toIntRp(state.config?.pemasukanAvg) || 0);
-      const monthlyExp = hasTx ? cur.opExpense : Math.max(1, toIntRp(state.config?.pengeluaranAvg) || 12500000);
-      return { monthlyInc, monthlyExp, isLiveTx: hasTx };
+      const hasLiveInc = cur.opIncome > 0;
+      const hasLiveExp = cur.opExpense > 0;
+      const monthlyInc = hasLiveInc ? cur.opIncome : Math.max(0, toIntRp(state.config?.pemasukanAvg) || 0);
+      const monthlyExp = hasLiveExp ? cur.opExpense : Math.max(0, toIntRp(state.config?.pengeluaranAvg) || 0);
+      const expSource = hasLiveExp ? 'tx' : (monthlyExp > 0 ? 'config' : 'none');
+      return { monthlyInc, monthlyExp, isLiveTx: hasLiveInc || hasLiveExp, expSource };
+    }
+
+    function getWealthLevel(netWorth) {
+      const ws = computeWealthSummary();
+      const effectiveNetWorth = (typeof netWorth === 'number' && !isNaN(netWorth)) ? netWorth : ws.netWorth;
+      const { monthlyExp, expSource } = getRealMonthlyCashflow();
+      const annualExp = monthlyExp * 12;
+      const emergencyMonths = monthlyExp > 0 ? ws.totalKas / monthlyExp : 0;
+      const debtToAsset = ws.totalAset > 0 ? (ws.totalUtang / ws.totalAset) * 100 : (ws.totalUtang > 0 ? 100 : 0);
+
+      if (ws.totalAset === 0 && ws.totalUtang === 0) {
+        return {
+          num: -1,
+          level: 'Belum Dinilai',
+          label: 'Isi Data Awal',
+          desc: 'Tambahkan rekening, aset, atau utang terlebih dahulu agar level kekayaanmu dapat dihitung secara akurat.',
+          fokus: ['Isi saldo rekening, dompet, atau aset awal', 'Catat utang jika ada kewajiban aktif', 'Atur rata-rata pengeluaran bulanan di Profil / Pengaturan'],
+          budget: [],
+          emergencyMonths: 0,
+          debtToAsset: 0,
+          monthlyExp,
+          annualExp,
+          expSource,
+          isUnrated: true
+        };
+      }
+
+      let idx = -1;
+      if (ws.totalAset < ws.totalUtang) idx = 0;
+      else if (ws.totalUtang > effectiveNetWorth) idx = 1;
+      else if (ws.totalKas < ws.totalUtang) idx = 2;
+      else if (monthlyExp <= 0) {
+        return {
+          num: -1,
+          level: 'Belum Terukur',
+          label: 'Isi Pengeluaran/bln',
+          desc: 'Aset & utangmu sudah tercatat aman (Kas ≥ Utang). Masukkan rata-rata pengeluaran bulanan atau catat transaksi pengeluaran untuk menghitung Level 3–6.',
+          fokus: ['Isi rata-rata pengeluaran bulanan di Profil Keuangan', 'Atau catat transaksi pengeluaran bulan ini', 'DUIKU’ otomatis menghitung Dana Darurat & target Kebebasan Finansial'],
+          budget: [],
+          emergencyMonths: 0,
+          debtToAsset,
+          monthlyExp: 0,
+          annualExp: 0,
+          expSource: 'none',
+          isUnrated: true
+        };
+      } else if (effectiveNetWorth >= annualExp * 50) idx = 6;   // Legacy: 50x annual expense
+      else if (effectiveNetWorth >= annualExp * 25) idx = 5;   // FI / 4% Rule: 25x annual expense
+      else if (emergencyMonths >= 6) idx = 4;                  // Safe: >= 6 months liquid emergency fund
+      else idx = 3;                                            // Paycheck-to-paycheck
+
+      return { ...LEVEL_MATRIX[idx], num: idx, emergencyMonths, debtToAsset, monthlyExp, annualExp, expSource, isUnrated: false };
     }
 
     function computeFinancialHealthScore() {
       const ws = computeWealthSummary();
       const { monthlyInc, monthlyExp, isLiveTx } = getRealMonthlyCashflow();
       const debtToAsset = ws.totalAset > 0 ? (ws.totalUtang / ws.totalAset) * 100 : (ws.totalUtang > 0 ? 100 : 0);
-      const emMonths = ws.totalKas / Math.max(1, monthlyExp);
+      const emMonths = monthlyExp > 0 ? ws.totalKas / monthlyExp : 0;
       const savingRate = monthlyInc > 0 ? ((monthlyInc - monthlyExp) / monthlyInc) * 100 : 0;
       const expRatio = monthlyInc > 0 ? (monthlyExp / monthlyInc) * 100 : 100;
 
       // 4 equal pillars x 25 pts = 100 pts max (with "Data belum cukup" guard)
       const hasIncData = monthlyInc > 0;
-      const hasExpData = monthlyExp > 0 && (isLiveTx || toIntRp(state.config?.pengeluaranAvg) > 0);
+      const hasExpData = monthlyExp > 0;
       const sDebt = (ws.totalAset === 0 && ws.totalUtang === 0) ? null : (ws.totalUtang === 0 ? 25 : Math.max(0, Math.round(25 * (1 - Math.min(100, debtToAsset) / 100))));
       const sEm = !hasExpData ? null : Math.min(25, Math.round((emMonths / 6) * 25));
-      const sSave = !hasIncData ? null : (savingRate >= 20 ? 25 : (savingRate > 0 ? Math.round((savingRate / 20) * 25) : 0));
+      const sSave = (!hasIncData || !hasExpData) ? null : (savingRate >= 20 ? 25 : (savingRate > 0 ? Math.round((savingRate / 20) * 25) : 0));
       const sExp = (!hasIncData || !hasExpData) ? null : (expRatio <= 60 ? 25 : (expRatio < 100 ? Math.round(((100 - expRatio) / 40) * 25) : 0));
 
       const validScores = [sDebt, sEm, sSave, sExp].filter(v => v !== null);
@@ -4924,6 +5265,24 @@
       const lvl = getWealthLevel(ws.netWorth);
       const { monthlyInc, monthlyExp } = getRealMonthlyCashflow();
       const defaultSave = Math.max(500000, monthlyInc > monthlyExp ? (monthlyInc - monthlyExp) : Math.round(monthlyExp * 0.2));
+
+      if (lvl.num < 0) {
+        return {
+          curNum: -1,
+          nextNum: null,
+          nextLevel: null,
+          targetLabel: lvl.level === 'Belum Dinilai'
+            ? 'Tambahkan saldo rekening, aset, atau utang awal'
+            : 'Isi rata-rata pengeluaran bulanan atau catat transaksi pengeluaran',
+          targetVal: 0,
+          curVal: ws.netWorth,
+          gap: 0,
+          pct: 0,
+          defaultSave: 0,
+          isMax: false,
+          isUnrated: true
+        };
+      }
 
       const nextNum = Math.min(6, lvl.num + 1);
       const annualExp = monthlyExp * 12;
@@ -4999,7 +5358,7 @@
       if (!Array.isArray(state.levelHistory)) state.levelHistory = [];
       const lastH = state.levelHistory[state.levelHistory.length - 1];
       let leveledUp = false;
-      if (!lastH || lastH.num !== lvl.num) {
+      if (lvl.num >= 0 && (!lastH || lastH.num !== lvl.num)) {
         if (lastH && lvl.num > lastH.num) leveledUp = true;
         state.levelHistory.push({
           date: todayIso,
@@ -5015,12 +5374,12 @@
       if (!state.achievements || typeof state.achievements !== 'object') state.achievements = {};
       const defs = [
         { id: 'first_saving', name: 'First Saving', icon: 'piggy-bank', desc: 'Memiliki saldo kas/tabungan lebih dari Rp 0.', req: 'Kas likuid > Rp 0', ok: ws.totalKas > 0 },
-        { id: 'emergency_ready', name: 'Emergency Ready', icon: 'shield-check', desc: 'Dana darurat mencapai minimal 6 bulan pengeluaran.', req: 'Kas ≥ 6× pengeluaran bulanan', ok: ws.totalKas >= monthlyExp * 6 },
+        { id: 'emergency_ready', name: 'Emergency Ready', icon: 'shield-check', desc: 'Dana darurat mencapai minimal 6 bulan pengeluaran.', req: 'Kas ≥ 6× pengeluaran bulanan', ok: monthlyExp > 0 && ws.totalKas >= monthlyExp * 6 },
         { id: 'asset_builder', name: 'Asset Builder', icon: 'building-2', desc: 'Total aset keseluruhan mencapai minimal Rp 100 juta.', req: 'Total Aset ≥ Rp 100.000.000', ok: ws.totalAset >= 100000000 },
-        { id: 'debt_free', name: 'Debt Free', icon: 'check-circle-2', desc: 'Tidak memiliki sisa utang atau kewajiban.', req: 'Total Utang = Rp 0', ok: ws.totalUtang === 0 },
+        { id: 'debt_free', name: 'Debt Free', icon: 'check-circle-2', desc: 'Tidak memiliki sisa utang atau kewajiban.', req: 'Total Utang = Rp 0', ok: (ws.totalAset > 0 || (state.debts || []).length > 0) && ws.totalUtang === 0 },
         { id: 'investment_starter', name: 'Investment Starter', icon: 'trending-up', desc: 'Mulai membangun portofolio aset investasi.', req: 'Nilai Investasi > Rp 0', ok: ws.totalAsetInvestasi > 0 },
-        { id: 'financial_discipline', name: 'Financial Discipline', icon: 'award', desc: 'Menyisihkan minimal 20% dari pemasukan.', req: 'Saving Rate ≥ 20%', ok: monthlyInc > 0 && ((monthlyInc - monthlyExp) / monthlyInc) >= 0.2 },
-        { id: 'financial_freedom', name: 'Financial Freedom', icon: 'crown', desc: 'Kekayaan bersih ≥ 25× pengeluaran tahunan.', req: 'Net Worth ≥ 25× exp/tahun', ok: ws.netWorth >= monthlyExp * 12 * 25 }
+        { id: 'financial_discipline', name: 'Financial Discipline', icon: 'award', desc: 'Menyisihkan minimal 20% dari pemasukan.', req: 'Saving Rate ≥ 20%', ok: monthlyInc > 0 && monthlyExp > 0 && ((monthlyInc - monthlyExp) / monthlyInc) >= 0.2 },
+        { id: 'financial_freedom', name: 'Financial Freedom', icon: 'crown', desc: 'Kekayaan bersih ≥ 25× pengeluaran tahunan.', req: 'Net Worth ≥ 25× exp/tahun', ok: monthlyExp > 0 && ws.netWorth >= monthlyExp * 12 * 25 }
       ];
       let newlyUnlocked = false;
       const list = defs.map(d => {
@@ -5484,8 +5843,79 @@
             </button>`;
         }).join('')}
       `).join('');
+      const mobNav = document.getElementById('mobile-drawer-nav');
+      if (mobNav) {
+        mobNav.innerHTML = NAV_GROUPS.map(grp => `
+          <div class="nav-group-label mt-2.5 first:mt-1 px-2">${grp.label}</div>
+          ${grp.items.map(item => {
+            const targetView = item.goto || item.id;
+            const isAct = item.reportTab
+              ? (state.activeView === 'laporan' && state.activeReport === item.reportTab)
+              : (state.activeView === targetView && !(targetView === 'laporan' && state.activeReport === 'level'));
+            const extraAttr = item.reportTab ? `data-nav-report="${item.reportTab}"` : '';
+            return `
+              <button type="button" data-goto="${targetView}" ${extraAttr} class="mob-drawer-btn ${isAct ? 'active' : ''}" aria-label="${item.label}">
+                <i data-lucide="${item.icon}" class="w-[18px] h-[18px] shrink-0"></i>
+                <span class="truncate">${item.label}</span>
+              </button>`;
+          }).join('')}
+        `).join('');
+      }
       if (window.lucide) lucide.createIcons();
       requestAnimationFrame(syncDesktopNavPill);
+    }
+
+    function openMobileDrawer() {
+      const dr = document.getElementById('mobile-menu-drawer');
+      const bd = document.getElementById('mobile-menu-backdrop');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!dr || !bd) return;
+      // Mirror DB label text if available
+      const deskDb = document.getElementById('sidebar-db-label');
+      const mobDb = document.getElementById('mobile-drawer-db-label');
+      if (deskDb && mobDb) mobDb.textContent = deskDb.textContent;
+      dr.classList.add('is-open');
+      bd.classList.add('is-open');
+      dr.setAttribute('aria-hidden', 'false');
+      bd.setAttribute('aria-hidden', 'false');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileDrawer() {
+      const dr = document.getElementById('mobile-menu-drawer');
+      const bd = document.getElementById('mobile-menu-backdrop');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!dr || !bd) return;
+      dr.classList.remove('is-open');
+      bd.classList.remove('is-open');
+      dr.setAttribute('aria-hidden', 'true');
+      bd.setAttribute('aria-hidden', 'true');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    if (!window.__duikuMobileDrawerBound) {
+      window.__duikuMobileDrawerBound = true;
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', openMobileDrawer);
+      document.getElementById('mobile-menu-close')?.addEventListener('click', closeMobileDrawer);
+      document.getElementById('mobile-menu-backdrop')?.addEventListener('click', closeMobileDrawer);
+      document.getElementById('mobile-drawer-nav')?.addEventListener('click', e => {
+        if (e.target.closest('button[data-goto]')) closeMobileDrawer();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeMobileDrawer();
+      });
+      // Sync mobile search bar with main global-search input
+      const mobSearch = document.getElementById('global-search-mobile');
+      const deskSearch = document.getElementById('global-search');
+      if (mobSearch && deskSearch) {
+        mobSearch.addEventListener('input', () => {
+          deskSearch.value = mobSearch.value;
+          deskSearch.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        deskSearch.addEventListener('input', () => {
+          if (mobSearch.value !== deskSearch.value) mobSearch.value = deskSearch.value;
+        });
+      }
     }
 
     function syncDesktopNavPill() {
@@ -5537,7 +5967,7 @@
           el.classList.add('view-enter');
         }
       });
-      document.querySelectorAll('#desktop-nav .nav-btn').forEach(b => {
+      document.querySelectorAll('#desktop-nav .nav-btn, #mobile-drawer-nav .mob-drawer-btn').forEach(b => {
         const navRep = b.dataset.navReport || '';
         const isAct = navRep
           ? (valid === 'laporan' && state.activeReport === navRep)
@@ -5719,7 +6149,9 @@
       document.getElementById('nw-kpi-inv').textContent = formatRp(ws.totalAsetInvestasi, true);
       document.getElementById('nw-kpi-cash').textContent = formatRp(ws.totalKas, true);
       document.getElementById('nw-kpi-debt').textContent = formatRp(ws.totalUtang, true);
-      document.getElementById('nw-level-badge').innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
+      const _nwLvlEl = document.getElementById('nw-level-badge');
+      _nwLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
+      _nwLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
       document.getElementById('nw-debt-ratio').textContent = `Rasio utang terhadap aset: ${lvl.debtToAsset.toFixed(1).replace('.', ',')}%`;
 
       const assetRows = [
@@ -5803,6 +6235,26 @@
       `;
     }
 
+    const DUIKU_SFX_CACHE = {};
+    function playDuikuSfx(kind) {
+      if (state.sfxEnabled === false) return;
+      const src = kind === 'tear' ? './sfx-tear.mp3' : './sfx-print.mp3';
+      const vol = kind === 'tear' ? 0.55 : 0.72;
+      try {
+        let a = DUIKU_SFX_CACHE[kind];
+        if (!a) {
+          a = new Audio(src);
+          a.preload = 'auto';
+          DUIKU_SFX_CACHE[kind] = a;
+        }
+        a.pause();
+        a.currentTime = 0;
+        a.volume = vol;
+        const p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
+    }
+
     function wireThermalReceipt(rootEl, copyText, autoPlay = true) {
       if (!rootEl) return;
       const receipt = rootEl.querySelector('[data-duiku-receipt]');
@@ -5820,6 +6272,7 @@
           try {
             if (withTear) {
               slot.classList.add('is-free');
+              playDuikuSfx('tear');
               await paper.animate([
                 { transform: 'none', opacity: 1 },
                 { transform: 'translateY(10px) rotate(2deg)', offset: 0.3, opacity: 1 },
@@ -5828,6 +6281,7 @@
               slot.classList.remove('is-free');
             }
             receipt.classList.add('is-printing');
+            playDuikuSfx('print');
             const lines = 9;
             const frames = Array.from({ length: lines + 1 }, (_, i) => ({
               transform: `translateY(${-100 + (i / lines) * 100}%)`,
@@ -5947,7 +6401,9 @@
       document.getElementById('home-expense').textContent = formatRp(cur.expense, true);
       document.getElementById('home-income-label').textContent = isYr ? 'Pemasukan Tahun Ini' : 'Pemasukan Bulan Ini';
       document.getElementById('home-expense-label').textContent = isYr ? 'Pengeluaran Tahun Ini' : 'Pengeluaran Bulan Ini';
-      document.getElementById('home-level-badge').innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
+      const _homeLvlEl = document.getElementById('home-level-badge');
+      _homeLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
+      _homeLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
       const liqEl = document.getElementById('home-liquid-breakdown');
       if (liqEl) {
         const cashOnly = state.accounts.filter(a => a.jenis === 'Tunai').reduce((s, a) => s + toIntRp(ws.balances[a.nama]), 0);
@@ -5967,9 +6423,14 @@
       }
 
       const deltaBadge = document.getElementById('home-delta-badge');
-      const pos = deltaPct >= 0;
-      deltaBadge.textContent = `${pos ? '↗ +' : '↘ '}${deltaPct.toFixed(1).replace('.', ',')}% dari ${isYr ? 'tahun' : 'bulan'} lalu`;
-      deltaBadge.style.color = pos ? '#2D7A22' : '#C63D39';
+      if (prev.income <= 0 && cur.income <= 0 && cur.expense <= 0) {
+        deltaBadge.textContent = `Belum ada transaksi ${isYr ? 'tahun' : 'bulan'} ini`;
+        deltaBadge.style.color = '#4E6278';
+      } else {
+        const pos = deltaPct >= 0;
+        deltaBadge.textContent = `${pos ? '↗ +' : '↘ '}${deltaPct.toFixed(1).replace('.', ',')}% dari ${isYr ? 'tahun' : 'bulan'} lalu`;
+        deltaBadge.style.color = pos ? '#2D7A22' : '#C63D39';
+      }
 
       document.getElementById('privacy-icon').setAttribute('data-lucide', state.privacyHidden ? 'eye-off' : 'eye');
 
@@ -8021,7 +8482,7 @@
         const fiPct = fiTarget > 0 ? Math.min(100, Math.round((Math.max(0, ws.netWorth) / fiTarget) * 100)) : 0;
         const passiveEstMonthly = Math.round((ws.totalAsetInvestasi * 0.04) / 12);
         const passiveCoverPct = hs.monthlyExp > 0 ? Math.min(100, Math.round((passiveEstMonthly / hs.monthlyExp) * 100)) : 0;
-        const liquidMonths = ws.totalKas / Math.max(1, hs.monthlyExp);
+        const liquidMonths = hs.monthlyExp > 0 ? ws.totalKas / hs.monthlyExp : 0;
         const isFiReached = ws.netWorth >= fiTarget && fiTarget > 0;
         const simMonths = state.levelSimMonths || 12;
 
@@ -8029,6 +8490,7 @@
 
         const topStatusHtml = `
           ${leveledUp ? `<div class="mb-3 p-3 rounded-2xl border flex items-center gap-2.5 text-xs font-extrabold animate-pulse" style="background:rgba(61,115,57,0.12); border-color:rgba(61,115,57,0.35); color:var(--semantic-success);"><i data-lucide="sparkles" class="w-4 h-4"></i> Selamat! Kamu baru saja naik ke ${lvl.level} — ${esc(lvl.label)}!</div>` : ''}
+          ${lvl.isUnrated ? `<div class="mb-3 p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style="background:rgba(53,102,155,0.08); border-color:rgba(53,102,155,0.22); color:var(--text-secondary);"><span><i data-lucide="info" class="w-3.5 h-3.5 inline mr-1"></i>${esc(lvl.desc)}</span><button type="button" onclick="openOnboardingModal()" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold text-white cursor-pointer" style="background:var(--brand-primary);">Atur Profil Keuangan</button></div>` : ''}
           <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
             <div class="col-span-2 lg:col-span-1 p-3.5 rounded-2xl text-white flex flex-col justify-between" style="background: linear-gradient(135deg, #2B598C 0%, #3F76AD 100%);">
               <div class="text-[10px] font-bold uppercase tracking-wider text-blue-100">Level Saat Ini</div>
@@ -8095,9 +8557,9 @@
             <div class="space-y-2.5">
               ${[6,5,4,3,2,1,0].map(i => {
                 const m = LEVEL_MATRIX[i];
-                const isCur = i === lvl.num;
-                const isDone = i < lvl.num;
-                const isNext = i === lvl.num + 1;
+                const isCur = lvl.num >= 0 && i === lvl.num;
+                const isDone = lvl.num >= 0 && i < lvl.num;
+                const isNext = lvl.num >= 0 && i === lvl.num + 1;
                 const statusBadge = isCur
                   ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black text-white" style="background:var(--brand-primary);">AKTIF</span>`
                   : isDone
@@ -8144,7 +8606,7 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="text-[10px] font-black uppercase tracking-wider" style="color:var(--semantic-success);">Next Challenge</div>
-                    <div class="font-display font-black text-lg mt-0.5">${ch.isMax ? 'Pertahankan Level 6' : `Menuju ${ch.nextLevel.level} — ${esc(ch.nextLevel.label)}`}</div>
+                    <div class="font-display font-black text-lg mt-0.5">${ch.isMax ? 'Pertahankan Level 6' : ch.isUnrated ? `${lvl.level} — ${esc(lvl.label)}` : `Menuju ${ch.nextLevel.level} — ${esc(ch.nextLevel.label)}`}</div>
                     <div class="text-xs font-semibold" style="color:var(--text-muted);">${esc(ch.targetLabel)}</div>
                   </div>
                   <span class="font-display font-black text-lg tabular-nums" style="color:var(--semantic-success);">${ch.pct}%</span>
@@ -8154,7 +8616,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                   <div class="p-2.5 rounded-xl" style="background:var(--surface-solid);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Kekurangan Nominal</div><div class="font-extrabold tabular-nums mt-0.5">${formatRp(ch.gap, true)}</div></div>
-                  <div class="p-2.5 rounded-xl" style="background:var(--surface-solid);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Estimasi Tercapai</div><div id="challenge-est-label" class="font-extrabold tabular-nums mt-0.5" style="color:var(--brand-primary);">${ch.isMax ? 'Sudah Tercapai' : `${estMonths} bulan`}</div></div>
+                  <div class="p-2.5 rounded-xl" style="background:var(--surface-solid);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Estimasi Tercapai</div><div id="challenge-est-label" class="font-extrabold tabular-nums mt-0.5" style="color:var(--brand-primary);">${ch.isMax ? 'Sudah Tercapai' : ch.isUnrated ? 'Menunggu data' : `${estMonths} bulan`}</div></div>
                 </div>
                 <div>
                   <label class="text-[11px] font-extrabold block mb-1">Kalkulator Tabungan Bulanan (Rp)</label>
@@ -8436,24 +8898,27 @@
 
     function buildCardSkinPickerHtml(inputId, selectedKey = '') {
       const sel = String(selectedKey || '');
+      const selOpt = CARD_SKIN_OPTIONS.find(o => o.key === sel) || CARD_SKIN_OPTIONS[0];
       return `
         <div>
-          <label class="text-xs font-bold block mb-1.5" style="color:var(--text-primary);">Pilih Desain Kartu</label>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label class="text-xs font-bold" style="color:var(--text-primary);">Desain Kartu</label>
+            <span data-skin-label="${inputId}" class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--surface-soft); color:var(--brand-primary);">${esc(selOpt ? selOpt.label : 'Otomatis')}</span>
+          </div>
           <input id="${inputId}" type="hidden" value="${esc(sel)}" />
-          <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[210px] overflow-y-auto p-1.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
+          <div class="duiku-skin-strip rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
             ${CARD_SKIN_OPTIONS.map(opt => {
               const isActive = opt.key === sel;
               const preview = opt.key && CARD_ART_MAP[opt.key]
                 ? `<div class="duiku-card-art w-full"><img src="${CARD_ART_MAP[opt.key]}" alt="${esc(opt.label)}" loading="lazy" /></div>`
                 : `<div class="duiku-card-art w-full flex flex-col items-center justify-center gap-0.5 text-[9px] font-extrabold" style="background:linear-gradient(135deg,#35669B 0%,#5B93CC 100%); color:#fff;"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Auto</span></div>`;
               return `
-                <button type="button" data-skin-pick="${opt.key}" data-skin-target="${inputId}" class="p-1.5 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col gap-1" style="background:var(--surface-card); border-color:${isActive ? 'var(--brand-primary)' : 'transparent'}; box-shadow:${isActive ? '0 0 0 2px rgba(53,102,155,0.22)' : 'none'};">
+                <button type="button" data-skin-pick="${opt.key}" data-skin-label-text="${esc(opt.label)}" data-skin-target="${inputId}" class="p-1.5 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col gap-1" style="background:var(--surface-card); border-color:${isActive ? 'var(--brand-primary)' : 'transparent'}; box-shadow:${isActive ? '0 0 0 2px rgba(53,102,155,0.22)' : 'none'};">
                   ${preview}
                   <span class="text-[9.5px] font-extrabold leading-tight truncate px-0.5" style="color:${isActive ? 'var(--brand-primary)' : 'var(--text-secondary)'};">${esc(opt.label)}</span>
                 </button>`;
             }).join('')}
           </div>
-          <p class="text-[10px] font-semibold mt-1" style="color:var(--text-muted);">Pilih <b>Otomatis</b> untuk menyesuaikan desain berdasarkan nama bank/e-wallet.</p>
         </div>
       `;
     }
@@ -8467,6 +8932,8 @@
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-skin-pick') || '';
           hidden.value = val;
+          const badge = formEl.querySelector(`[data-skin-label="${inputId}"]`);
+          if (badge) badge.textContent = btn.getAttribute('data-skin-label-text') || 'Otomatis';
           btns.forEach(b => {
             const active = (b.getAttribute('data-skin-pick') || '') === val;
             b.style.borderColor = active ? 'var(--brand-primary)' : 'transparent';
@@ -9293,6 +9760,10 @@
                 <span>Tampilan Mode Gelap</span>
                 <button id="settings-theme-btn" type="button" class="btn-soft text-xs">${state.theme === 'pro' ? '💼 Profesional → Terang' : (state.theme === 'dark' ? '🌙 Gelap → Profesional' : '☀️ Terang → Gelap')}</button>
               </div>
+              <div class="pt-2 border-t text-xs font-bold flex items-center justify-between" style="border-color:var(--border-soft);">
+                <span>Suara Struk</span>
+                <button id="settings-sfx-btn" type="button" class="btn-soft text-xs">${state.sfxEnabled !== false ? '🔊 Aktif → Bisu' : '🔇 Bisu → Aktif'}</button>
+              </div>
             </div>
           </div>
         `;
@@ -9930,6 +10401,7 @@
         return;
       }
       if (e.target.id === 'settings-theme-btn') { applyTheme(nextThemeMode(state.theme), true); renderPengaturan(); return; }
+      if (e.target.id === 'settings-sfx-btn') { state.sfxEnabled = state.sfxEnabled === false; saveState(); renderPengaturan(); if (state.sfxEnabled) playDuikuSfx('print'); showToast(state.sfxEnabled ? 'Suara struk diaktifkan' : 'Suara struk dibisukan', 'success'); return; }
       if (e.target.id === 'export-csv-btn') {
         const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
         state.transactions.forEach(t => rows.push([t.tx_id,t.tanggal,t.waktu,t.tipe,t.arah||'',t.kategori,t.rekening_asal,t.rekening_tujuan,toIntRp(t.nominal),toIntRp(t.biaya_admin),t.catatan]));
@@ -10304,19 +10776,38 @@
 
     document.getElementById('add-account-btn').addEventListener('click', () => {
       openModal('Tambah Rekening / Kantong', `
-        <form id="acc-form" class="space-y-3">
+        <form id="acc-form" class="space-y-2.5">
           <div>
-            <label class="text-xs font-bold block mb-1">Bank Induk / Institusi</label>
-            <input id="a-inst" type="text" placeholder="Contoh: Bank Jago, BCA, SeaBank" class="duiku-input" required />
+            <label class="text-xs font-bold block mb-1.5">Kategori Akun</label>
+            <div class="duiku-jenis-pills" data-jenis-pills="a-jenis">
+              <button type="button" class="duiku-jenis-pill is-active" data-jenis-val="Bank">🏦 Bank</button>
+              <button type="button" class="duiku-jenis-pill" data-jenis-val="E-Wallet">📱 E-Wallet</button>
+              <button type="button" class="duiku-jenis-pill" data-jenis-val="Tunai">💵 Tunai</button>
+              <button type="button" class="duiku-jenis-pill" data-jenis-val="Tabungan Target">🎯 Tabungan</button>
+              <button type="button" class="duiku-jenis-pill" data-jenis-val="Kartu Kredit">💳 Kredit</button>
+            </div>
+            <select id="a-jenis" class="hidden" aria-hidden="true">
+              <option value="Bank" selected>Bank</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="Tunai">Tunai</option>
+              <option value="Tabungan Target">Tabungan Target</option>
+              <option value="Kartu Kredit">Kartu Kredit</option>
+            </select>
           </div>
-          <div>
-            <label class="text-xs font-bold block mb-1">Nama Rekening / Kantong</label>
-            <input id="a-nama" type="text" placeholder="Contoh: Jago - Liburan" class="duiku-input" required />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs font-bold block mb-1">Penyedia / Bank</label>
+              <input id="a-inst" type="text" placeholder="BCA, Jago, SeaBank" class="duiku-input text-sm" required />
+            </div>
+            <div>
+              <label class="text-xs font-bold block mb-1">Nama Rekening</label>
+              <input id="a-nama" type="text" placeholder="Contoh: Jago Utama" class="duiku-input text-sm" required />
+            </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-xs font-bold block mb-1">No. Rekening (Opsional)</label>
-              <input id="a-num" type="text" placeholder="1002xxxx" class="duiku-input text-xs" />
+              <label class="text-xs font-bold block mb-1">Saldo Awal (Rp)</label>
+              <input id="a-awal" type="number" min="0" value="0" class="duiku-input text-sm tabular-nums" />
             </div>
             <div>
               <label class="text-xs font-bold block mb-1">Fungsi Kantong</label>
@@ -10329,25 +10820,79 @@
               </select>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-xs font-bold block mb-1">Saldo Awal (Rp)</label>
-              <input id="a-awal" type="number" min="0" value="0" class="duiku-input" />
-            </div>
-            <div>
-              <label class="text-xs font-bold block mb-1">Target Saldo (Rp)</label>
-              <input id="a-target" type="number" min="0" value="10000000" class="duiku-input" />
-            </div>
-          </div>
           ${buildCardSkinPickerHtml('a-skin', '')}
-          <button type="submit" class="btn-primary w-full">Simpan Rekening / Kantong</button>
+          <details class="rounded-xl border px-3 py-2 text-xs" style="background:var(--surface-soft); border-color:var(--border-soft);">
+            <summary class="font-extrabold cursor-pointer select-none" style="color:var(--text-secondary);">Opsi lanjutan (No. Rekening &amp; Target Saldo)</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
+              <div>
+                <label class="text-[11px] font-bold block mb-1" style="color:var(--text-secondary);">No. Rek / No. HP E-Wallet</label>
+                <input id="a-num" type="text" placeholder="1002xxxx / 0812xxxx" class="duiku-input text-xs" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold block mb-1" style="color:var(--text-secondary);">Target Saldo (Rp)</label>
+                <input id="a-target" type="number" min="0" value="10000000" class="duiku-input text-xs tabular-nums" />
+              </div>
+            </div>
+          </details>
+          <button type="submit" class="btn-primary w-full mt-1">Simpan Rekening / Kantong</button>
         </form>
       `);
       bindCardSkinPicker(document.getElementById('acc-form'), 'a-skin');
+      const aJenisEl = document.getElementById('a-jenis');
+      const aPurpEl = document.getElementById('a-purpose');
+      const aInstEl = document.getElementById('a-inst');
+      const aNamaEl = document.getElementById('a-nama');
+      const aPillWrap = document.querySelector('[data-jenis-pills="a-jenis"]');
+      const syncAccJenisUI = (val) => {
+        if (aJenisEl) aJenisEl.value = val;
+        if (aPillWrap) {
+          aPillWrap.querySelectorAll('.duiku-jenis-pill').forEach(p => {
+            p.classList.toggle('is-active', p.getAttribute('data-jenis-val') === val);
+          });
+        }
+        if (aInstEl) {
+          const map = {
+            'Bank': 'BCA, Jago, SeaBank',
+            'E-Wallet': 'GoPay, OVO, DANA',
+            'Tunai': 'Dompet Tunai',
+            'Tabungan Target': 'Bank Jago, Mandiri',
+            'Kartu Kredit': 'BCA, Mandiri, Tokopedia'
+          };
+          aInstEl.placeholder = map[val] || 'BCA, Jago, GoPay';
+        }
+        if (aNamaEl) {
+          const nm = {
+            'Bank': 'Contoh: Jago Utama',
+            'E-Wallet': 'Contoh: GoPay Harian',
+            'Tunai': 'Contoh: Uang Dompet',
+            'Tabungan Target': 'Contoh: Dana Darurat',
+            'Kartu Kredit': 'Contoh: CC Utama'
+          };
+          aNamaEl.placeholder = nm[val] || 'Contoh: Jago Utama';
+        }
+        if (aPurpEl) {
+          if (val === 'Kartu Kredit') aPurpEl.value = 'kredit';
+          else if (val === 'Tabungan Target' && aPurpEl.value !== 'dana_darurat') aPurpEl.value = 'tujuan';
+          else if (aPurpEl.value === 'kredit') aPurpEl.value = 'operasional';
+        }
+      };
+      if (aPillWrap) {
+        aPillWrap.querySelectorAll('.duiku-jenis-pill').forEach(p => {
+          p.addEventListener('click', () => syncAccJenisUI(p.getAttribute('data-jenis-val') || 'Bank'));
+        });
+      }
+      if (aJenisEl && aPurpEl) {
+        aJenisEl.addEventListener('change', () => syncAccJenisUI(aJenisEl.value));
+        aPurpEl.addEventListener('change', () => {
+          if (aPurpEl.value === 'kredit') syncAccJenisUI('Kartu Kredit');
+          else if ((aPurpEl.value === 'dana_darurat' || aPurpEl.value === 'tujuan') && aJenisEl.value === 'Bank') syncAccJenisUI('Tabungan Target');
+          else if (aJenisEl.value === 'Kartu Kredit') syncAccJenisUI('Bank');
+        });
+      }
       document.getElementById('acc-form').addEventListener('submit', ev => {
         ev.preventDefault();
         const purpose = document.getElementById('a-purpose').value;
-        const jenis = purpose === 'kredit' ? 'Kartu Kredit' : ((purpose === 'dana_darurat' || purpose === 'tujuan') ? 'Tabungan Target' : 'Bank');
+        const jenis = document.getElementById('a-jenis')?.value || 'Bank';
         state.accounts.push({
           id: 'rek-' + Date.now(),
           institution: document.getElementById('a-inst').value.trim(),
@@ -10359,7 +10904,7 @@
           target_saldo: toIntRp(document.getElementById('a-target').value),
           card_skin: (document.getElementById('a-skin')?.value || '')
         });
-        saveState(); closeModal(); renderRekening(); showToast('Rekening / kantong berhasil ditambahkan', 'success');
+        saveState(); closeModal(); renderCurrentView(); showToast('Rekening / kantong berhasil ditambahkan', 'success');
       });
     });
 
@@ -10457,11 +11002,11 @@
 
     function createOnbDraft() {
       return {
-        userName: state.config.userName || 'Alief',
-        tanggalLahir: state.config.tanggalLahir || '1997-04-01',
+        userName: state.config.userName || '',
+        tanggalLahir: state.config.tanggalLahir || '',
         usiaPensiun: Number(state.config.usiaPensiun) || 60,
-        pemasukanAvg: toIntRp(state.config.pemasukanAvg || 25000000),
-        pengeluaranAvg: toIntRp(state.config.pengeluaranAvg || 12500000),
+        pemasukanAvg: toIntRp(state.config.pemasukanAvg || 0),
+        pengeluaranAvg: toIntRp(state.config.pengeluaranAvg || 0),
         accounts: state.accounts.map(a => ({ ...a })),
         assets: state.assets.map(a => ({ ...a })),
         debts: state.debts.map(d => ({ ...d }))
@@ -10480,10 +11025,17 @@
       }
     });
 
+    let onbUseDemo = false;
+    let onbShowAddAccForm = false;
+    let onbShowAddAstForm = false;
+
     function openOnboarding(startStep = 0) {
       onbDraft = createOnbDraft();
       onbStep = startStep;
       onbDirection = 'forward';
+      onbUseDemo = false;
+      onbShowAddAccForm = false;
+      onbShowAddAstForm = false;
       document.getElementById('onboarding-overlay').classList.remove('hidden');
       renderOnbStep();
     }
@@ -10494,10 +11046,27 @@
       showToast('Dilewati sementara — diingatkan lagi saat halaman dimuat ulang', 'warning');
     }
 
+    function applyDemoModeFromOnboarding() {
+      const seed = createSeedState();
+      seed.theme = state.theme || 'light';
+      seed.onboardingCompleted = true;
+      seed.profile = seed.profile || {};
+      if (onbDraft && onbDraft.userName && onbDraft.userName.trim()) {
+        seed.profile.userName = onbDraft.userName.trim();
+        seed.userName = onbDraft.userName.trim();
+      }
+      state = normalizeLoadedState(seed, createSeedState());
+      saveState();
+      document.getElementById('onboarding-overlay').classList.add('hidden');
+      updateReminderBanner();
+      renderCurrentView();
+      showToast('Data demo berhasil diterapkan! Bisa dihapus kapan saja di Pengaturan.', 'success');
+    }
+
     function renderOnbStep() {
       const titles = [
-        'Profil & Kebiasaan Arus Kas',
-        'Rekening Kas, Bank & Target',
+        'Profil & Mulai Data',
+        'Rekening, Bank & E-Wallet',
         'Aset & Investasi Awal',
         'Utang, Piutang & Ringkasan'
       ];
@@ -10512,9 +11081,13 @@
       const prevBtn = document.getElementById('onb-prev-btn');
       const nextBtn = document.getElementById('onb-next-btn');
       prevBtn.classList.toggle('invisible', onbStep === 0);
-      nextBtn.innerHTML = onbStep === 3
-        ? `Simpan & Mulai <i data-lucide="check" class="w-4 h-4"></i>`
-        : `Lanjut <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      if (onbStep === 0 && onbUseDemo) {
+        nextBtn.innerHTML = `Pakai Demo &amp; Mulai <i data-lucide="sparkles" class="w-4 h-4"></i>`;
+      } else if (onbStep === 3) {
+        nextBtn.innerHTML = `Simpan &amp; Mulai <i data-lucide="check" class="w-4 h-4"></i>`;
+      } else {
+        nextBtn.innerHTML = `Lanjut <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      }
 
       const body = document.getElementById('onb-body');
       const animClass = onbDirection === 'back' ? 'onb-step-back' : 'onb-step-enter';
@@ -10522,66 +11095,154 @@
       if (onbStep === 0) {
         const savingCap = onbDraft.pemasukanAvg - onbDraft.pengeluaranAvg;
         body.innerHTML = `
-          <div class="${animClass} space-y-3.5">
-            <p class="text-xs font-semibold" style="color:var(--text-muted);">Bantu <b>DUIKU’</b> mengenal kondisi awal keuanganmu agar rekomendasi anggaran dan <b>Level Kekayaan</b> langsung akurat.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="${animClass} space-y-3">
+            <div>
+              <div class="text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">Pilih cara memulai DUIKU’</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-onb-mode="clean" class="onb-mode-card ${!onbUseDemo ? 'is-active' : ''}">
+                  <div class="text-xs font-black" style="color:var(--text-main);">✨ Mulai Data Sendiri</div>
+                  <div class="text-[11px] font-semibold mt-0.5 leading-snug" style="color:var(--text-muted);">Isi saldo rekening, aset, &amp; utang aslimu.</div>
+                </button>
+                <button type="button" data-onb-mode="demo" class="onb-mode-card ${onbUseDemo ? 'is-active' : ''}">
+                  <div class="text-xs font-black" style="color:var(--text-main);">🧪 Pakai Data Demo Dulu</div>
+                  <div class="text-[11px] font-semibold mt-0.5 leading-snug" style="color:var(--text-muted);">Coba semua grafik &amp; laporan, bisa dihapus nanti.</div>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="text-xs font-bold block mb-1">Nama Panggilan</label>
-                <input id="onb-name" type="text" value="${esc(onbDraft.userName)}" class="duiku-input" />
+                <input id="onb-name" type="text" value="${esc(onbDraft.userName)}" placeholder="Nama kamu" class="duiku-input text-sm" />
               </div>
               <div>
                 <label class="text-xs font-bold block mb-1">Tanggal Lahir</label>
-                <input id="onb-dob" type="date" value="${esc(onbDraft.tanggalLahir)}" class="duiku-input" />
+                <input id="onb-dob" type="date" value="${esc(onbDraft.tanggalLahir)}" class="duiku-input text-sm" />
+              </div>
+              ${!onbUseDemo ? `
+              <div>
+                <label class="text-xs font-bold block mb-1">Pemasukan / bln (Rp)</label>
+                <div class="rp-field"><span class="rp-prefix">Rp</span><input id="onb-inc" type="text" inputmode="numeric" value="${formatInputRp(onbDraft.pemasukanAvg)}" class="duiku-input tabular-nums text-right text-sm" /></div>
               </div>
               <div>
-                <label class="text-xs font-bold block mb-1">Rata-rata Pemasukan / bln (Rp)</label>
-                <div class="rp-field"><span class="rp-prefix">Rp</span><input id="onb-inc" type="text" inputmode="numeric" value="${formatInputRp(onbDraft.pemasukanAvg)}" class="duiku-input tabular-nums text-right" /></div>
-              </div>
-              <div>
-                <label class="text-xs font-bold block mb-1">Rata-rata Pengeluaran / bln (Rp)</label>
-                <div class="rp-field"><span class="rp-prefix">Rp</span><input id="onb-exp" type="text" inputmode="numeric" value="${formatInputRp(onbDraft.pengeluaranAvg)}" class="duiku-input tabular-nums text-right" /></div>
-              </div>
+                <label class="text-xs font-bold block mb-1">Pengeluaran / bln (Rp)</label>
+                <div class="rp-field"><span class="rp-prefix">Rp</span><input id="onb-exp" type="text" inputmode="numeric" value="${formatInputRp(onbDraft.pengeluaranAvg)}" class="duiku-input tabular-nums text-right text-sm" /></div>
+              </div>` : ''}
             </div>
-            <div class="p-3.5 rounded-2xl flex items-center justify-between" style="background: rgba(139,203,104,0.16); border: 1.5px solid rgba(139,203,104,0.35);">
-              <span class="text-xs font-extrabold" style="color:var(--success-dark);">Estimasi Kemampuan Menabung</span>
-              <span id="onb-saving-cap" class="font-display font-black text-base tabular-nums" style="color:var(--success-dark);">${formatRp(savingCap)} / bln</span>
-            </div>
+            ${!onbUseDemo ? `
+            <div class="p-3 rounded-2xl flex items-center justify-between gap-2 flex-wrap" style="background: rgba(139,203,104,0.16); border: 1.5px solid rgba(139,203,104,0.35);">
+              <span class="text-xs font-extrabold" style="color:var(--success-dark);">Estimasi Tabungan</span>
+              <span id="onb-saving-cap" class="font-display font-black text-sm sm:text-base tabular-nums whitespace-nowrap" style="color:var(--success-dark);">${formatRp(savingCap)} / bln</span>
+            </div>` : `
+            <div class="p-3 rounded-2xl text-[11.5px] font-semibold leading-relaxed" style="background: rgba(47,91,255,0.10); border: 1.5px solid rgba(47,91,255,0.25); color:var(--text-main);">
+              Klik <b>Pakai Demo &amp; Mulai</b> di bawah untuk langsung membuka dashboard dengan contoh transaksi, anggaran, dan rekening siap pakai. Kamu bisa menghapusnya kapan saja di menu <b>Pengaturan → Kosongkan Data Demo</b>.
+            </div>`}
           </div>
         `;
-        const updCap = e => {
-          if (e && e.target) {
-            const parsed = parseInputRp(e.target.value);
-            e.target.value = formatInputRp(parsed);
-          }
-          onbDraft.pemasukanAvg = parseInputRp(document.getElementById('onb-inc').value);
-          onbDraft.pengeluaranAvg = parseInputRp(document.getElementById('onb-exp').value);
-          const cap = onbDraft.pemasukanAvg - onbDraft.pengeluaranAvg;
-          document.getElementById('onb-saving-cap').textContent = `${formatRp(cap)} / bln`;
-        };
+        body.querySelectorAll('[data-onb-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            onbUseDemo = btn.dataset.onbMode === 'demo';
+            renderOnbStep();
+          });
+        });
         document.getElementById('onb-name').addEventListener('input', e => onbDraft.userName = e.target.value);
         document.getElementById('onb-dob').addEventListener('change', e => onbDraft.tanggalLahir = e.target.value);
-        document.getElementById('onb-inc').addEventListener('input', updCap);
-        document.getElementById('onb-exp').addEventListener('input', updCap);
+        const incEl = document.getElementById('onb-inc');
+        const expEl = document.getElementById('onb-exp');
+        if (incEl && expEl) {
+          const updCap = e => {
+            if (e && e.target) {
+              const parsed = parseInputRp(e.target.value);
+              e.target.value = formatInputRp(parsed);
+            }
+            onbDraft.pemasukanAvg = parseInputRp(incEl.value);
+            onbDraft.pengeluaranAvg = parseInputRp(expEl.value);
+            const cap = onbDraft.pemasukanAvg - onbDraft.pengeluaranAvg;
+            const capEl = document.getElementById('onb-saving-cap');
+            if (capEl) capEl.textContent = `${formatRp(cap)} / bln`;
+          };
+          incEl.addEventListener('input', updCap);
+          expEl.addEventListener('input', updCap);
+        }
       } else if (onbStep === 1) {
         const totalLiquid = onbDraft.accounts.filter(a => a.jenis !== 'Kartu Kredit').reduce((s, a) => s + toIntRp(a.saldo_awal), 0);
         body.innerHTML = `
           <div class="${animClass} space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs font-semibold" style="color:var(--text-muted);">Sesuaikan saldo awal rekening &amp; tabungan targetmu:</p>
-              <span class="text-xs font-black px-2.5 py-1 rounded-full bg-blue-500/10" style="color:var(--primary);" id="onb-liquid-total">Kas: ${formatRp(totalLiquid)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-semibold" style="color:var(--text-muted);">Atur rekening, e-wallet &amp; saldo awal:</p>
+              <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-blue-500/10 whitespace-nowrap shrink-0 tabular-nums" style="color:var(--primary);" id="onb-liquid-total">Kas: ${formatRp(totalLiquid)}</span>
             </div>
-            <div class="space-y-2 max-h-[240px] overflow-y-auto pr-1">
-              ${onbDraft.accounts.map((a, idx) => `
-                <div class="flex items-center gap-2 p-2.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
-                  <div class="min-w-0 flex-1">
-                    <div class="text-xs font-extrabold truncate">${esc(a.nama)}</div>
-                    <div class="text-[10px] font-semibold" style="color:var(--text-muted);">${esc(a.jenis)}</div>
+            <div class="space-y-2 max-h-[210px] overflow-y-auto pr-0.5">
+              ${onbDraft.accounts.length === 0 ? `<div class="text-xs font-semibold text-center py-4 rounded-2xl border border-dashed" style="color:var(--text-muted); border-color:var(--border-soft);">Belum ada rekening. Tambahkan di bawah.</div>` : onbDraft.accounts.map((a, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
+                  <div class="flex items-center justify-between gap-2 min-w-0 flex-1">
+                    <div class="min-w-0 flex-1">
+                      <input type="text" value="${esc(a.nama)}" data-onb-acc-name="${idx}" class="w-full bg-transparent text-xs font-extrabold outline-none border-b border-transparent focus:border-blue-400" style="color:var(--text-main);" placeholder="Nama rekening" />
+                      <div class="text-[10px] font-semibold mt-0.5" style="color:var(--text-muted);">${esc(a.jenis || 'Bank')}${a.institution && a.institution !== a.nama ? ' • ' + esc(a.institution) : ''}</div>
+                    </div>
+                    <button type="button" data-onb-acc-del="${idx}" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 hover:bg-red-500/15 text-xs cursor-pointer" style="color:var(--semantic-danger);" aria-label="Hapus rekening"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
                   </div>
-                  <div class="rp-field w-40 shrink-0"><span class="rp-prefix">Rp</span><input type="text" inputmode="numeric" value="${formatInputRp(a.saldo_awal)}" data-onb-acc="${idx}" class="duiku-input py-1.5 text-xs text-right tabular-nums" /></div>
+                  <div class="rp-field w-full sm:w-40 shrink-0"><span class="rp-prefix">Rp</span><input type="text" inputmode="numeric" value="${formatInputRp(a.saldo_awal)}" data-onb-acc="${idx}" class="duiku-input py-1.5 text-xs text-right tabular-nums" /></div>
                 </div>
               `).join('')}
             </div>
-            <button id="onb-add-acc-btn" type="button" class="btn-soft text-xs w-full">+ Tambah Rekening / Tabungan Baru</button>
+
+            ${!onbShowAddAccForm ? `
+              <button id="onb-toggle-add-acc" type="button" class="btn-soft text-xs w-full">+ Tambah Rekening / E-Wallet / Tunai</button>
+            ` : `
+              <div class="p-3 rounded-2xl border space-y-2.5" style="background:var(--surface-soft); border-color:var(--border-soft);">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black" style="color:var(--text-main);">Tambah Rekening Baru</span>
+                  <button type="button" id="onb-cancel-add-acc" class="text-[11px] font-bold px-2 py-0.5 rounded-full cursor-pointer" style="color:var(--text-muted);">Tutup</button>
+                </div>
+                <div class="duiku-jenis-pills" data-jenis-pills="onb-a-jenis">
+                  <button type="button" class="duiku-jenis-pill is-active" data-jenis-val="Bank">🏦 Bank</button>
+                  <button type="button" class="duiku-jenis-pill" data-jenis-val="E-Wallet">📱 E-Wallet</button>
+                  <button type="button" class="duiku-jenis-pill" data-jenis-val="Tunai">💵 Tunai</button>
+                  <button type="button" class="duiku-jenis-pill" data-jenis-val="Tabungan Target">🎯 Tabungan</button>
+                  <button type="button" class="duiku-jenis-pill" data-jenis-val="Kartu Kredit">💳 Kredit</button>
+                </div>
+                <select id="onb-a-jenis" class="hidden" aria-hidden="true">
+                  <option value="Bank" selected>Bank</option>
+                  <option value="E-Wallet">E-Wallet</option>
+                  <option value="Tunai">Tunai</option>
+                  <option value="Tabungan Target">Tabungan Target</option>
+                  <option value="Kartu Kredit">Kartu Kredit</option>
+                </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-[11px] font-bold block mb-1">Penyedia / Bank</label>
+                    <input id="onb-a-inst" type="text" placeholder="BCA, Jago, SeaBank" class="duiku-input text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold block mb-1">Nama Rekening</label>
+                    <input id="onb-a-nama" type="text" placeholder="Contoh: Jago Utama" class="duiku-input text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold block mb-1">Saldo Awal (Rp)</label>
+                    <div class="rp-field"><span class="rp-prefix">Rp</span><input id="onb-a-awal" type="text" inputmode="numeric" value="0" class="duiku-input text-xs text-right tabular-nums" /></div>
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold block mb-1">Fungsi Kantong</label>
+                    <select id="onb-a-purpose" class="duiku-input text-xs">
+                      <option value="operasional">Operasional</option>
+                      <option value="tagihan">Tagihan</option>
+                      <option value="dana_darurat">Dana Darurat</option>
+                      <option value="tujuan">Tabungan Tujuan</option>
+                      <option value="kredit">Kartu Kredit</option>
+                    </select>
+                  </div>
+                </div>
+                ${buildCardSkinPickerHtml('onb-a-skin', '')}
+                <details class="rounded-xl border px-2.5 py-1.5 text-[11px]" style="border-color:var(--border-soft);">
+                  <summary class="font-extrabold cursor-pointer select-none" style="color:var(--text-secondary);">Opsi lanjutan (No. Rek &amp; Target Saldo)</summary>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                    <input id="onb-a-num" type="text" placeholder="No. Rek / No. HP E-Wallet" class="duiku-input text-xs" />
+                    <input id="onb-a-target" type="number" min="0" value="10000000" placeholder="Target Saldo (Rp)" class="duiku-input text-xs tabular-nums" />
+                  </div>
+                </details>
+                <button type="button" id="onb-save-add-acc" class="btn-primary text-xs w-full">Simpan ke Daftar Rekening</button>
+              </div>
+            `}
           </div>
         `;
         body.querySelectorAll('[data-onb-acc]').forEach(inp => {
@@ -10591,41 +11252,145 @@
             document.getElementById('onb-liquid-total').textContent = `Kas: ${formatRp(tot)}`;
           });
         });
-        document.getElementById('onb-add-acc-btn').addEventListener('click', () => {
-          onbDraft.accounts.push({ id: 'rek-' + Date.now(), nama: 'Rekening Baru ' + (onbDraft.accounts.length + 1), jenis: 'Bank', saldo_awal: 0, target_saldo: 10000000 });
-          renderOnbStep();
+        body.querySelectorAll('[data-onb-acc-name]').forEach(inp => {
+          inp.addEventListener('input', e => { onbDraft.accounts[Number(e.target.dataset.onbAccName)].nama = e.target.value; });
         });
+        body.querySelectorAll('[data-onb-acc-del]').forEach(btn => {
+          btn.addEventListener('click', () => { onbDraft.accounts.splice(Number(btn.dataset.onbAccDel), 1); renderOnbStep(); });
+        });
+        document.getElementById('onb-toggle-add-acc')?.addEventListener('click', () => { onbShowAddAccForm = true; renderOnbStep(); });
+        document.getElementById('onb-cancel-add-acc')?.addEventListener('click', () => { onbShowAddAccForm = false; renderOnbStep(); });
+        if (onbShowAddAccForm) {
+          bindCardSkinPicker(body, 'onb-a-skin');
+          const jEl = document.getElementById('onb-a-jenis');
+          const pEl = document.getElementById('onb-a-purpose');
+          const iEl = document.getElementById('onb-a-inst');
+          const nEl = document.getElementById('onb-a-nama');
+          const awalEl = document.getElementById('onb-a-awal');
+          const pw = body.querySelector('[data-jenis-pills="onb-a-jenis"]');
+          const syncOnbJenis = (val) => {
+            if (jEl) jEl.value = val;
+            if (pw) pw.querySelectorAll('.duiku-jenis-pill').forEach(p => p.classList.toggle('is-active', p.dataset.jenisVal === val));
+            if (iEl) iEl.placeholder = ({ 'Bank':'BCA, Jago, SeaBank', 'E-Wallet':'GoPay, OVO, DANA', 'Tunai':'Dompet Tunai', 'Tabungan Target':'Bank Jago, Mandiri', 'Kartu Kredit':'BCA, Mandiri' })[val] || 'BCA, Jago, GoPay';
+            if (nEl) nEl.placeholder = ({ 'Bank':'Contoh: Jago Utama', 'E-Wallet':'Contoh: GoPay Harian', 'Tunai':'Contoh: Uang Dompet', 'Tabungan Target':'Contoh: Dana Darurat', 'Kartu Kredit':'Contoh: CC Utama' })[val] || 'Nama rekening';
+            if (pEl) {
+              if (val === 'Kartu Kredit') pEl.value = 'kredit';
+              else if (val === 'Tabungan Target' && pEl.value !== 'dana_darurat') pEl.value = 'tujuan';
+              else if (pEl.value === 'kredit') pEl.value = 'operasional';
+            }
+          };
+          if (pw) pw.querySelectorAll('.duiku-jenis-pill').forEach(p => p.addEventListener('click', () => syncOnbJenis(p.dataset.jenisVal || 'Bank')));
+          if (pEl) pEl.addEventListener('change', () => {
+            if (pEl.value === 'kredit') syncOnbJenis('Kartu Kredit');
+            else if ((pEl.value === 'dana_darurat' || pEl.value === 'tujuan') && jEl.value === 'Bank') syncOnbJenis('Tabungan Target');
+            else if (jEl.value === 'Kartu Kredit') syncOnbJenis('Bank');
+          });
+          if (awalEl) awalEl.addEventListener('input', e => { e.target.value = formatInputRp(parseInputRp(e.target.value)); });
+          document.getElementById('onb-save-add-acc')?.addEventListener('click', () => {
+            const inst = (iEl?.value || '').trim();
+            const nama = (nEl?.value || '').trim() || inst;
+            if (!nama) return showToast('Isi nama rekening terlebih dahulu', 'warning');
+            onbDraft.accounts.push({
+              id: 'rek-' + Date.now(),
+              institution: inst || nama,
+              nama,
+              account_number: (document.getElementById('onb-a-num')?.value || '').trim(),
+              jenis: jEl?.value || 'Bank',
+              purpose: pEl?.value || 'operasional',
+              saldo_awal: parseInputRp(awalEl?.value || '0'),
+              target_saldo: toIntRp(document.getElementById('onb-a-target')?.value || 10000000),
+              card_skin: (document.getElementById('onb-a-skin')?.value || '')
+            });
+            onbShowAddAccForm = false;
+            renderOnbStep();
+          });
+        }
       } else if (onbStep === 2) {
         const totalAst = onbDraft.assets.reduce((s, a) => s + Math.round(toIntRp(a.harga_beli) * (Number(a.jumlah) || 0)), 0);
         body.innerHTML = `
           <div class="${animClass} space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs font-semibold" style="color:var(--text-muted);">Daftar aset investasi &amp; barang berharga saat ini:</p>
-              <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-500/15" style="color:var(--success-dark);" id="onb-ast-total">Aset: ${formatRp(totalAst)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-semibold" style="color:var(--text-muted);">Aset investasi &amp; barang berharga:</p>
+              <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 whitespace-nowrap shrink-0 tabular-nums" style="color:var(--success-dark);" id="onb-ast-total">Aset: ${formatRp(totalAst)}</span>
             </div>
-            <div class="space-y-2 max-h-[220px] overflow-y-auto pr-1">
-              ${onbDraft.assets.map((a, idx) => `
-                <div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
-                  <input type="text" value="${esc(a.nama)}" data-onb-ast-name="${idx}" class="duiku-input col-span-4 py-1.5 text-xs" />
-                  <div class="rp-field col-span-5"><span class="rp-prefix">Rp</span><input type="text" inputmode="numeric" value="${formatInputRp(a.harga_beli)}" data-onb-ast-price="${idx}" class="duiku-input py-1.5 text-xs text-right tabular-nums" /></div>
-                  <input type="number" min="0" step="0.1" value="${a.jumlah}" data-onb-ast-qty="${idx}" class="duiku-input col-span-3 py-1.5 text-xs text-center tabular-nums" />
+            <div class="space-y-2 max-h-[200px] overflow-y-auto pr-0.5">
+              ${onbDraft.assets.length === 0 ? `<div class="text-xs font-semibold text-center py-4 rounded-2xl border border-dashed" style="color:var(--text-muted); border-color:var(--border-soft);">Belum ada aset. Tambahkan di bawah atau lanjut.</div>` : onbDraft.assets.map((a, idx) => `
+                <div class="p-2.5 rounded-2xl border space-y-2" style="background:var(--surface-soft); border-color:var(--border-soft);">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-extrabold truncate">${esc(a.nama)}</div>
+                      <div class="text-[10px] font-semibold" style="color:var(--text-muted);">${esc(a.kelompok || 'Aset Setara Kas')}</div>
+                    </div>
+                    <button type="button" data-onb-ast-del="${idx}" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 hover:bg-red-500/15 cursor-pointer" style="color:var(--semantic-danger);" aria-label="Hapus aset"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                  <div class="grid grid-cols-12 gap-2 items-center">
+                    <div class="rp-field col-span-8"><span class="rp-prefix">Rp</span><input type="text" inputmode="numeric" value="${formatInputRp(a.harga_beli)}" data-onb-ast-price="${idx}" class="duiku-input py-1.5 text-xs text-right tabular-nums" /></div>
+                    <input type="number" min="0" step="0.01" value="${a.jumlah}" data-onb-ast-qty="${idx}" class="duiku-input col-span-4 py-1.5 text-xs text-center tabular-nums" placeholder="Qty" />
+                  </div>
                 </div>
               `).join('')}
             </div>
-            <button id="onb-add-ast-btn" type="button" class="btn-soft text-xs w-full">+ Tambah Aset Baru</button>
+
+            ${!onbShowAddAstForm ? `
+              <button id="onb-toggle-add-ast" type="button" class="btn-soft text-xs w-full">+ Tambah Aset Baru</button>
+            ` : `
+              <div class="p-3 rounded-2xl border space-y-2.5" style="background:var(--surface-soft); border-color:var(--border-soft);">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black" style="color:var(--text-main);">Tambah Aset Baru</span>
+                  <button type="button" id="onb-cancel-add-ast" class="text-[11px] font-bold px-2 py-0.5 rounded-full cursor-pointer" style="color:var(--text-muted);">Tutup</button>
+                </div>
+                <input id="onb-ast-nama" type="text" placeholder="Nama aset (mis. EMAS, Reksadana, BBCA)" class="duiku-input text-xs" />
+                <select id="onb-ast-kel" class="duiku-input text-xs">
+                  <option value="Aset Setara Kas">Aset Setara Kas</option>
+                  <option value="Aset Tidak Lancar">Aset Tidak Lancar</option>
+                </select>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="rp-field"><span class="rp-prefix">Rp</span><input id="onb-ast-harga" type="text" inputmode="numeric" placeholder="Harga satuan" class="duiku-input text-xs text-right tabular-nums" /></div>
+                  <input id="onb-ast-jml" type="text" inputmode="decimal" value="1" placeholder="Jumlah (mis. 0,5)" class="duiku-input text-xs text-center tabular-nums" />
+                </div>
+                <div id="onb-ast-calc-preview" class="text-[11px] font-bold px-3 py-1.5 rounded-xl" style="background:var(--surface-solid); color:var(--text-secondary);">Total nilai: Rp 0</div>
+                <button type="button" id="onb-save-add-ast" class="btn-primary text-xs w-full">Simpan ke Daftar Aset</button>
+              </div>
+            `}
           </div>
         `;
         const recalcAst = () => {
           const t = onbDraft.assets.reduce((s, a) => s + Math.round(toIntRp(a.harga_beli) * (Number(a.jumlah) || 0)), 0);
           document.getElementById('onb-ast-total').textContent = `Aset: ${formatRp(t)}`;
         };
-        body.querySelectorAll('[data-onb-ast-name]').forEach(el => el.addEventListener('input', e => onbDraft.assets[Number(e.target.dataset.onbAstName)].nama = e.target.value));
         body.querySelectorAll('[data-onb-ast-price]').forEach(el => el.addEventListener('input', e => { const v = parseInputRp(e.target.value); e.target.value = formatInputRp(v); onbDraft.assets[Number(e.target.dataset.onbAstPrice)].harga_beli = v; recalcAst(); }));
         body.querySelectorAll('[data-onb-ast-qty]').forEach(el => el.addEventListener('input', e => { onbDraft.assets[Number(e.target.dataset.onbAstQty)].jumlah = Number(e.target.value) || 0; recalcAst(); }));
-        document.getElementById('onb-add-ast-btn').addEventListener('click', () => {
-          onbDraft.assets.push({ id: 'ast-' + Date.now(), kelompok: 'Aset Setara Kas', nama: 'Aset Baru', harga_beli: 0, jumlah: 1 });
-          renderOnbStep();
-        });
+        body.querySelectorAll('[data-onb-ast-del]').forEach(btn => btn.addEventListener('click', () => { onbDraft.assets.splice(Number(btn.dataset.onbAstDel), 1); renderOnbStep(); }));
+        document.getElementById('onb-toggle-add-ast')?.addEventListener('click', () => { onbShowAddAstForm = true; renderOnbStep(); });
+        document.getElementById('onb-cancel-add-ast')?.addEventListener('click', () => { onbShowAddAstForm = false; renderOnbStep(); });
+        if (onbShowAddAstForm) {
+          const hEl = document.getElementById('onb-ast-harga');
+          const jEl = document.getElementById('onb-ast-jml');
+          const prevEl = document.getElementById('onb-ast-calc-preview');
+          const updPrev = () => {
+            const h = parseInputRp(hEl?.value || '0');
+            if (hEl) hEl.value = formatInputRp(h);
+            const q = Number(String(jEl?.value || '0').replace(',', '.')) || 0;
+            if (prevEl) prevEl.textContent = `Total nilai: ${formatRp(Math.round(h * q))}`;
+          };
+          hEl?.addEventListener('input', updPrev);
+          jEl?.addEventListener('input', updPrev);
+          document.getElementById('onb-save-add-ast')?.addEventListener('click', () => {
+            const nm = (document.getElementById('onb-ast-nama')?.value || '').trim();
+            if (!nm) return showToast('Isi nama aset terlebih dahulu', 'warning');
+            const harga = parseInputRp(hEl?.value || '0');
+            const jml = Number(String(jEl?.value || '1').replace(',', '.')) || 1;
+            onbDraft.assets.push({
+              id: 'ast-' + Date.now(),
+              kelompok: document.getElementById('onb-ast-kel')?.value || 'Aset Setara Kas',
+              nama: nm,
+              harga_beli: harga,
+              jumlah: jml
+            });
+            onbShowAddAstForm = false;
+            renderOnbStep();
+          });
+        }
       } else {
         const kas = onbDraft.accounts.filter(a => a.jenis !== 'Kartu Kredit').reduce((s, a) => s + toIntRp(a.saldo_awal), 0);
         const ast = onbDraft.assets.reduce((s, a) => s + Math.round(toIntRp(a.harga_beli) * (Number(a.jumlah) || 0)), 0);
@@ -10634,18 +11399,18 @@
         const nw = (kas + ast + piutang) - utang;
         body.innerHTML = `
           <div class="${animClass} space-y-3">
-            <div class="space-y-2 max-h-[150px] overflow-y-auto pr-1">
-              ${onbDraft.debts.map((d, idx) => `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
+            <div class="space-y-2 max-h-[160px] overflow-y-auto pr-0.5">
+              ${onbDraft.debts.length === 0 ? `<div class="text-xs font-semibold text-center py-3 rounded-2xl border border-dashed" style="color:var(--text-muted); border-color:var(--border-soft);">Tidak ada utang/piutang awal.</div>` : onbDraft.debts.map((d, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                   <div class="min-w-0 flex-1">
                     <div class="text-xs font-extrabold truncate">${esc(d.pihak)}</div>
                     <div class="text-[10px] font-semibold" style="color:var(--text-muted);">${esc(d.jenis)}</div>
                   </div>
-                  <div class="rp-field w-40 shrink-0"><span class="rp-prefix">Rp</span><input type="text" inputmode="numeric" value="${formatInputRp(d.saldo_awal)}" data-onb-debt="${idx}" class="duiku-input py-1.5 text-xs text-right tabular-nums" /></div>
+                  <div class="rp-field w-full sm:w-40 shrink-0"><span class="rp-prefix">Rp</span><input type="text" inputmode="numeric" value="${formatInputRp(d.saldo_awal)}" data-onb-debt="${idx}" class="duiku-input py-1.5 text-xs text-right tabular-nums" /></div>
                 </div>
               `).join('')}
             </div>
-            <div class="p-4 rounded-2xl text-white grid grid-cols-2 sm:grid-cols-4 gap-3" style="background: var(--hero-gradient);">
+            <div class="p-3.5 sm:p-4 rounded-2xl text-white grid grid-cols-2 sm:grid-cols-4 gap-3" style="background: var(--hero-gradient);">
               <div><div class="text-[10px] opacity-85 font-bold">Kas Awal</div><div class="font-display font-black text-sm tabular-nums">${formatShortRp(kas)}</div></div>
               <div><div class="text-[10px] opacity-85 font-bold">Aset + Piutang</div><div class="font-display font-black text-sm tabular-nums">${formatShortRp(ast + piutang)}</div></div>
               <div><div class="text-[10px] opacity-85 font-bold">Utang</div><div class="font-display font-black text-sm tabular-nums">${formatShortRp(utang)}</div></div>
@@ -10671,11 +11436,26 @@
       if (onbStep > 0) { onbDirection = 'back'; onbStep--; renderOnbStep(); }
     });
     document.getElementById('onb-next-btn').addEventListener('click', () => {
+      if (onbStep === 0 && onbUseDemo) {
+        applyDemoModeFromOnboarding();
+        return;
+      }
       if (onbStep < 3) {
         onbDirection = 'forward'; onbStep++; renderOnbStep();
       } else {
-        state.config.userName = (onbDraft.userName || 'Alief').trim();
-        state.config.tanggalLahir = onbDraft.tanggalLahir;
+        // Guarantee ZERO leftover demo data if user completes clean onboarding
+        if (state.isDemoData || !state.onboardingCompleted) {
+          state.transactions = [];
+          state.monthlyBudgets = {};
+          state.goals = [];
+          state.goalActivities = [];
+          state.recurring = [];
+          state.bills = [];
+          state.journal = [];
+        }
+        state.isDemoData = false;
+        state.config.userName = (onbDraft.userName || '').trim();
+        state.config.tanggalLahir = onbDraft.tanggalLahir || '';
         state.config.pemasukanAvg = toIntRp(onbDraft.pemasukanAvg);
         state.config.pengeluaranAvg = toIntRp(onbDraft.pengeluaranAvg);
         state.accounts = onbDraft.accounts.map(a => ({ ...a, saldo_awal: toIntRp(a.saldo_awal) }));
@@ -11427,11 +12207,29 @@
       openModal(`Edit Rekening — ${oldName}`, `
         <form id="edit-acc-form" class="flex flex-col gap-3">
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-extrabold">Bank Induk</label><input id="eacc-inst" type="text" class="duiku-input mt-1 text-xs" value="${esc(a.institution || a.nama)}" required /></div>
+            <div><label class="text-xs font-extrabold">Bank / Penyedia</label><input id="eacc-inst" type="text" class="duiku-input mt-1 text-xs" value="${esc(a.institution || a.nama)}" required /></div>
             <div><label class="text-xs font-extrabold">Nama Kantong / Akun</label><input id="eacc-nama" type="text" class="duiku-input mt-1 text-xs" value="${esc(a.nama)}" required /></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-extrabold">Nomor Rekening</label><input id="eacc-num" type="text" class="duiku-input mt-1 text-xs" value="${esc(a.account_number || '')}" /></div>
+            <div>
+              <label class="text-xs font-extrabold">Kategori / Jenis Akun</label>
+              <select id="eacc-jenis" class="duiku-input mt-1 text-xs font-bold">
+                ${['Bank', 'E-Wallet', 'Tunai', 'Tabungan Target', 'Kartu Kredit'].map(t => `<option value="${t}" ${(a.jenis || 'Bank') === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-extrabold">Fungsi Kantong</label>
+              <select id="eacc-purpose" class="duiku-input mt-1 text-xs">
+                <option value="operasional" ${(a.purpose || 'operasional') === 'operasional' ? 'selected' : ''}>Operasional</option>
+                <option value="tagihan" ${a.purpose === 'tagihan' ? 'selected' : ''}>Tagihan</option>
+                <option value="dana_darurat" ${a.purpose === 'dana_darurat' ? 'selected' : ''}>Dana Darurat</option>
+                <option value="tujuan" ${a.purpose === 'tujuan' ? 'selected' : ''}>Tabungan Tujuan</option>
+                <option value="kredit" ${a.purpose === 'kredit' ? 'selected' : ''}>Kartu Kredit</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="text-xs font-extrabold">No. Rekening / E-Wallet</label><input id="eacc-num" type="text" class="duiku-input mt-1 text-xs" value="${esc(a.account_number || '')}" /></div>
             <div><label class="text-xs font-extrabold">Saldo Awal (Rp)</label><input id="eacc-awal" type="number" class="duiku-input mt-1 text-xs" value="${toIntRp(a.saldo_awal)}" /></div>
           </div>
           <div><label class="text-xs font-extrabold">Target Saldo (Rp)</label><input id="eacc-target" type="number" class="duiku-input mt-1 text-xs" value="${toIntRp(a.target_saldo)}" /></div>
@@ -11443,6 +12241,20 @@
         </form>
       `);
       bindCardSkinPicker(document.getElementById('edit-acc-form'), 'eacc-skin');
+      const eJenisEl = document.getElementById('eacc-jenis');
+      const ePurpEl = document.getElementById('eacc-purpose');
+      if (eJenisEl && ePurpEl) {
+        eJenisEl.addEventListener('change', () => {
+          if (eJenisEl.value === 'Kartu Kredit') ePurpEl.value = 'kredit';
+          else if (eJenisEl.value === 'Tabungan Target' && ePurpEl.value !== 'dana_darurat') ePurpEl.value = 'tujuan';
+          else if (ePurpEl.value === 'kredit') ePurpEl.value = 'operasional';
+        });
+        ePurpEl.addEventListener('change', () => {
+          if (ePurpEl.value === 'kredit') eJenisEl.value = 'Kartu Kredit';
+          else if ((ePurpEl.value === 'dana_darurat' || ePurpEl.value === 'tujuan') && eJenisEl.value === 'Bank') eJenisEl.value = 'Tabungan Target';
+          else if (eJenisEl.value === 'Kartu Kredit') eJenisEl.value = 'Bank';
+        });
+      }
       document.getElementById('eacc-cancel').addEventListener('click', closeModal);
       document.getElementById('edit-acc-form').addEventListener('submit', ev => {
         ev.preventDefault();
@@ -11453,6 +12265,8 @@
         }
         a.institution = document.getElementById('eacc-inst').value.trim() || newName;
         a.nama = newName;
+        a.jenis = document.getElementById('eacc-jenis')?.value || a.jenis || 'Bank';
+        a.purpose = document.getElementById('eacc-purpose')?.value || a.purpose || 'operasional';
         a.account_number = document.getElementById('eacc-num').value.trim();
         a.saldo_awal = toIntRp(document.getElementById('eacc-awal').value);
         a.target_saldo = toIntRp(document.getElementById('eacc-target').value);
@@ -14289,9 +15103,9 @@
             supabaseAnonKey: state.config.supabaseAnonKey || ''
           };
           duikuIsApplyingCloudState = true;
-          const seed = createSeedState();
+          const empty = createEmptyState();
           const parsed = data.state_json;
-          state = normalizeLoadedState(parsed, seed);
+          state = normalizeLoadedState(parsed, empty);
           state.config = { ...state.config, ...credsBackup };
           if (parsed.theme && ['light', 'dark', 'pro'].includes(parsed.theme)) state.theme = parsed.theme;
           try {
@@ -14317,7 +15131,7 @@
             };
             const keepTheme = state.theme;
             duikuIsApplyingCloudState = true;
-            state = createSeedState();
+            state = createEmptyState();
             state.config = { ...state.config, ...credsBackup };
             state.theme = keepTheme;
             try {
@@ -14541,7 +15355,7 @@
       duikuAuthUser = null;
       duikuHasPendingSync = false;
       duikuIsApplyingCloudState = true;
-      state = createSeedState();
+      state = createEmptyState();
       state.config = { ...state.config, ...credsBackup };
       state.theme = keepTheme;
       try {
