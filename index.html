@@ -12121,14 +12121,32 @@
         if (document.getElementById('clr-cats').checked) {
           state.categories = { pengeluaran: [], pendapatan: [] };
         }
+        if (document.getElementById('clr-tx').checked && document.getElementById('clr-assets-debts').checked) {
+          state.goals = [];
+          state.goalActivities = [];
+          state.recurring = [];
+          state.bills = [];
+          state.journal = [];
+          state.levelHistory = [];
+          state.achievements = {};
+          if (state.config) {
+            state.config.pemasukanAvg = 0;
+            state.config.pengeluaranAvg = 0;
+          }
+          state.isDemoData = false;
+        }
         if (document.getElementById('clr-onb').checked) {
           state.onboardingCompleted = false;
         }
         saveState();
+        if (duikuAuthUser && duikuSupabaseClient && typeof pushStateToCloudNow === 'function') {
+          if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
+          pushStateToCloudNow(true);
+        }
         closeModal();
         updateReminderBanner();
         renderCurrentView();
-        showToast('Data demo berhasil dikosongkan', 'success');
+        showToast('Data berhasil dikosongkan & disinkronkan', 'success');
         if (!state.onboardingCompleted) {
           setTimeout(() => openOnboarding(0), 260);
         }
