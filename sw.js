@@ -1,5 +1,5 @@
 // DUIKU’ — Lightweight Service Worker for GitHub Pages PWA
-const CACHE_NAME = 'duiku-pwa-v17';
+const CACHE_NAME = 'duiku-pwa-v18';
 const CORE_ASSETS = [
   './',
   './index.html',

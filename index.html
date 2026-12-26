@@ -121,6 +121,7 @@
       background-color: var(--bg-cloud);
       overflow-x: clip;
       min-height: 100vh;
+      min-height: 100dvh;
     }
 
     h1, h2, h3, .font-display {
@@ -439,6 +440,7 @@
       top: 16px;
       align-self: flex-start;
       max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       transition: width 460ms var(--duiku-spring, cubic-bezier(0.22, 1, 0.36, 1));
       z-index: 30;
     }
@@ -453,6 +455,7 @@
       border-radius: 28px;
       box-shadow: var(--shadow-card);
       max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       overflow-y: auto;
       overflow-x: hidden;
       scrollbar-width: thin;
@@ -3099,8 +3102,8 @@
     }
   </style>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#2F5BFF" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="theme-color" content="#35669B" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
   <script src="./supabase-config.js"></script>
 </head>
 <body class="antialiased">
@@ -4851,16 +4854,48 @@
           const parsed = JSON.parse(raw);
           return normalizeLoadedState(parsed, empty);
         }
-      } catch (e) {}
+      } catch (e) {
+        // Simpan salinan data rusak agar tidak tertimpa
+        try { localStorage.setItem('duiku_corrupt_backup', localStorage.getItem(STORAGE_KEY) || ''); } catch (_) {}
+        setTimeout(() => alert('Data DUIKU’ tidak bisa dibaca. Salinannya disimpan (duiku_corrupt_backup). Pulihkan dari file backup di Pengaturan.'), 500);
+      }
       return empty;
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { setTimeout(() => showToast('Gagal menyimpan: penyimpanan penuh atau diblokir. Segera unduh Backup JSON.', 'error'), 50); }
+      duikuMarkDirty();
       if (typeof scheduleSupabaseSync === 'function') scheduleSupabaseSync();
     }
 
     let state = loadState();
+    let duikuLocalSig = computeStateSig(state);
+    let duikuEditSeq = 0;
+    function duikuMarkDirty() {
+      const sig = computeStateSig(state);
+      if (sig === duikuLocalSig) return;
+      duikuLocalSig = sig;
+      duikuEditSeq++;
+      try {
+        const owner = localStorage.getItem('duiku_owner_uid_v1');
+        if (owner && !duikuIsApplyingCloudState) localStorage.setItem('duiku_dirty', owner);
+      } catch (e) {}
+    }
+    function duikuMarkSynced(ts) {
+      try { localStorage.removeItem('duiku_dirty'); localStorage.setItem('duiku_synced_at', ts || ''); } catch (e) {}
+    }
+    // Tab lain menyimpan data: muat ulang agar tab ini tidak menimpanya
+    window.addEventListener('storage', ev => {
+      if (ev.key !== STORAGE_KEY || !ev.newValue) return;
+      try {
+        const view = state.activeView;
+        state = normalizeLoadedState(JSON.parse(ev.newValue), createEmptyState());
+        state.activeView = view;
+        duikuLocalSig = computeStateSig(state);
+        renderCurrentView();
+      } catch (e) {}
+    });
     // Fase 3 Supabase state flags (declared before saveState/applyTheme to avoid TDZ ReferenceError)
     let duikuSupabaseClient = null;
     let duikuAuthUser = null;
@@ -7518,10 +7553,11 @@
         const active = state.goals.filter(g => g.status === 'active');
         const defaultSimGoal = active[0] || null;
         box.innerHTML = `
-          <section class="garden-card p-5 overflow-x-auto">
+          <section class="garden-card p-5">
             <h3 class="font-display font-black text-base mb-1">Perencanaan Setoran Berkala</h3>
             <p class="text-xs font-semibold mb-4" style="color:var(--text-muted);">Rumus otomatis: <b>Setoran berkala = Sisa target ÷ Jumlah periode tersisa</b>. Realisasi bulan ini tidak dihitung sebagai pengeluaran konsumsi.</p>
-            <table class="w-full text-xs text-left min-w-[680px]">
+            <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-xs text-left min-w-[620px]">
               <thead>
                 <tr class="border-b" style="border-color:var(--border-soft); color:var(--text-muted);">
                   <th class="py-2 pr-3">Tujuan</th>
@@ -7548,6 +7584,7 @@
                 }).join('') : `<tr><td colspan="7" class="py-6 text-center" style="color:var(--text-muted);">Belum ada tujuan aktif untuk direncanakan.</td></tr>`}
               </tbody>
             </table>
+            </div>
           </section>
 
           <section class="garden-card p-5 flex flex-col gap-3">
@@ -9749,6 +9786,10 @@
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 dm-chev"></i>
                   </button>
                   <ul class="dm-source">
+                    <li><button type="button" data-dm-action="backup-json"><i data-lucide="save" class="w-4 h-4"></i>Unduh Backup (JSON)</button></li>
+                    <li><button type="button" data-dm-action="set-pin"><i data-lucide="lock" class="w-4 h-4"></i>Atur Kunci PIN</button></li>
+                    <li><button type="button" data-dm-action="restore-json"><i data-lucide="folder-up" class="w-4 h-4"></i>Pulihkan dari Backup</button></li>
+                    <li><hr></li>
                     <li><button type="button" data-dm-action="import-excel"><i data-lucide="upload" class="w-4 h-4"></i>Impor Excel / CSV</button></li>
                     <li><button type="button" data-dm-action="dl-template"><i data-lucide="file-down" class="w-4 h-4"></i>Template Excel</button></li>
                     <li><button type="button" data-dm-action="export-csv"><i data-lucide="download" class="w-4 h-4"></i>Ekspor CSV</button></li>
@@ -10420,6 +10461,7 @@
         showToast('CSV berhasil diunduh'); return;
       }
       if (e.target.id === 'reset-demo-btn') {
+        if (!confirm('SEMUA datamu akan diganti data demo (termasuk di cloud bila login). Sudah unduh Backup JSON?\n\nLanjutkan?')) return;
         state = createSeedState(); saveState(); showToast('Data awal dipulihkan'); applyTheme('light'); switchView('beranda'); return;
       }
     });
@@ -12312,6 +12354,7 @@
       openModal('Hapus Rekening', `
         <div class="flex flex-col gap-3">
           <p class="text-xs font-semibold">Yakin ingin menghapus rekening/kantong <b>${esc(accName)}</b>? Transaksi lama yang menyebut nama ini tetap aman tersimpan.</p>
+          ${computeAccountBalances()[accName] ? `<p class="text-xs font-extrabold" style="color:var(--semantic-danger);">Saldo masih ${formatRp(computeAccountBalances()[accName])}. Menghapusnya akan mengubah total kekayaan.</p>` : ''}
           <div class="flex justify-between gap-2 pt-2 border-t" style="border-color:var(--border-soft);">
             <button type="button" id="dacc-cancel" class="btn-soft text-xs">Batal</button>
             <button type="button" id="dacc-ok" class="text-xs font-extrabold px-4 py-2 rounded-xl text-white cursor-pointer" style="background:var(--semantic-danger);">Hapus</button>
@@ -14640,7 +14683,7 @@
       { id: 'step-tx', title: '2. Catat transaksi pertamamu', desc: 'Mulai dari yang simpel aja. Hari ini beli kopi Rp25.000? Catat sebagai Pengeluaran. Baru gajian? Catat sebagai Pendapatan. Nggak perlu sempurna dari hari pertama, yang penting kebiasaan dulu.', target: 'transaksi', btn: 'Coba Catat Transaksi' },
       { id: 'step-budget', title: '3. Pasang batas wajar di Anggaran', desc: 'Bukan buat nyiksa diri kok, cuma biar kamu tahu "oh, jatah jajan bulan ini masih aman nih" atau "wah, udah mepet, tahan dulu ya." Atur sesuai gaya hidupmu sendiri.', target: 'anggaran', btn: 'Atur Anggaran' },
       { id: 'step-goal', title: '4. Bikin satu Tujuan Keuangan yang bikin semangat', desc: 'Entah itu Dana Darurat, beli HP baru, liburan, atau ibadah. Kalau ada target yang kelihatan jelas progresnya, nabung jadi jauh lebih ringan karena kamu tahu lagi berjuang buat apa.', target: 'tujuan', btn: 'Buka Tujuan Keuangan' },
-      { id: 'step-backup', title: '5. Biasakan Backup data sesekali', desc: 'Karena DUIKU’ nyimpen datamu langsung di perangkatmu (lokal, tanpa login & tanpa kirim ke server luar), sempatkan ekspor backup JSON di Pengaturan biar aman kalau suatu saat ganti HP atau bersihin browser.', target: 'pengaturan', btn: 'Cek Backup di Pengaturan' }
+      { id: 'step-backup', title: '5. Biasakan Backup data sesekali', desc: 'Karena DUIKU’ nyimpen datamu langsung di perangkatmu (di browser, dan ikut ke cloud hanya bila kamu login Supabase), sempatkan ekspor backup JSON di Pengaturan biar aman kalau suatu saat ganti HP atau bersihin browser.', target: 'pengaturan', btn: 'Cek Backup di Pengaturan' }
     ];
 
     const GUIDE_FEATURES = [
@@ -14661,7 +14704,7 @@
     ];
 
     const GUIDE_FAQS = [
-      { q: 'Dataku tersimpan di mana? Aman nggak?', a: 'Aman banget di perangkatmu sendiri! DUIKU’ saat ini menyimpan semua data secara lokal di browser (localStorage) — tanpa login, tanpa akun, dan tanpa ngirim catatan keuanganmu ke server luar. Karena sifatnya lokal, pastikan kamu rajin backup JSON di menu Pengaturan ya.' },
+      { q: 'Dataku tersimpan di mana? Aman nggak?', a: 'Aman banget di perangkatmu sendiri! DUIKU’ menyimpan data di browser perangkatmu. Bila kamu login Supabase, salinannya juga dikirim ke proyek Supabase tersebut. Apa pun pilihanmu, pastikan kamu rajin backup JSON di menu Pengaturan ya.' },
       { q: 'Bedanya Pindah Kas sama Pengeluaran apa sih?', a: 'Gampangnya gini: kalau kamu beli makan siang, uangmu benar-benar berkurang → itu Pengeluaran. Kalau kamu transfer dari Bank BCA ke GoPay atau narik tunai di ATM, uangmu masih milikmu cuma pindah tempat → itu Pindah Kas. Jadi nggak akan bikin laporan pengeluaranmu kelihatan bengkak.' },
       { q: 'Kok Alokasi di Tujuan Keuangan nggak ngurangin saldo rekeningku?', a: 'Memang sengaja begitu, biar nggak dobel hitung! Bayangkan kamu punya Rp10 juta di rekening, lalu Rp2 juta kamu tempelin stiker "Dana Darurat". Uang di rekening tetap Rp10 juta, cuma yang bebas dipakai sekarang jadi Rp8 juta. Kekayaan bersihmu tetap akurat 100%.' },
       { q: 'Aduh, aku salah catat transaksi. Harus gimana?', a: 'Santai aja! Buka menu Transaksi, klik tombol edit atau hapus pada catatan yang salah. DUIKU’ otomatis mengembalikan saldo rekening, utang/piutang, maupun alokasi tujuan yang terhubung.' },
@@ -14838,6 +14881,31 @@
     });
 
     // ================== UX ENHANCEMENTS: BACKUP NUDGE, GUIDE STRIP, CTRL+K ==================
+    function duikuRestoreBackupJson() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json,application/json';
+      input.onchange = async () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (!data || !Array.isArray(data.accounts) || !Array.isArray(data.transactions)) throw new Error('format');
+          if (!confirm(`Ganti data sekarang dengan isi backup?\n${data.accounts.length} rekening, ${data.transactions.length} transaksi.`)) return;
+          try { localStorage.setItem('duiku_pre_restore_backup', JSON.stringify(state)); } catch (e) {}
+          const { supabaseUrl = '', supabaseAnonKey = '' } = state.config || {};
+          const next = normalizeLoadedState(data, createEmptyState());
+          next.config = { ...next.config, supabaseUrl, supabaseAnonKey };
+          state = next;
+          saveState(); applyTheme(state.theme || 'light'); buildNav(); switchView('beranda');
+          showToast('Data berhasil dipulihkan dari backup', 'success');
+        } catch (e) {
+          showToast('File backup tidak valid. Data lama tidak diubah.', 'error');
+        }
+      };
+      input.click();
+    }
+
     function duikuExportBackupJson() {
       try {
         state.lastBackupAt = new Date().toISOString();
@@ -15141,6 +15209,7 @@
       }
       if (duikuIsSyncing) return;
       duikuIsSyncing = true;
+      const seqAtStart = duikuEditSeq;
       updateSidebarDbLabel('Menyinkronkan...');
       try {
         const { table } = getSupabaseCreds();
@@ -15170,6 +15239,8 @@
         duikuLastCloudUpdatedAt = (upData && upData.updated_at) ? upData.updated_at : pushIso;
         duikuLastCloudSig = pushSig;
         duikuHasPendingSync = false;
+        if (seqAtStart === duikuEditSeq) duikuMarkSynced(duikuLastCloudUpdatedAt);
+        else scheduleSupabaseSync();
         try { localStorage.setItem(DUIKU_OWNER_KEY, duikuAuthUser.id); } catch (e) {}
         updateSidebarDbLabel('Tersinkron • Cloud');
         if (!silent) showToast('Data berhasil disinkronkan ke Supabase', 'success');
@@ -15207,6 +15278,14 @@
             duikuLastCloudUpdatedAt = remoteTs || duikuLastCloudUpdatedAt;
             return;
           }
+          let dirty = false, syncedAt = '';
+          try { dirty = localStorage.getItem('duiku_dirty') === user.id; syncedAt = localStorage.getItem('duiku_synced_at') || ''; } catch (e) {}
+          if (dirty) {
+            const cloudUnchanged = syncedAt && Date.parse(remoteTs) <= Date.parse(syncedAt);
+            const keepLocal = cloudUnchanged || confirm('Ada perubahan di perangkat ini yang belum terunggah, dan data cloud juga berbeda.\n\nOK = pakai data PERANGKAT INI\nBatal = pakai data CLOUD');
+            try { localStorage.setItem('duiku_conflict_backup', JSON.stringify(keepLocal ? data.state_json : state)); } catch (e) {}
+            if (keepLocal) { await pushStateToCloudNow(true); return; }
+          }
           const keepView = state.activeView || 'beranda';
           const credsBackup = {
             supabaseUrl: state.config.supabaseUrl || '',
@@ -15228,6 +15307,8 @@
               localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
               localStorage.setItem(DUIKU_OWNER_KEY, user.id);
             } catch (e) {}
+            duikuLocalSig = computeStateSig(state);
+            duikuMarkSynced(remoteTs);
             if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
             duikuHasPendingSync = false;
             applyTheme(state.theme);
@@ -15463,8 +15544,11 @@
 
     async function signOutSupabase() {
       if (duikuHasPendingSync && duikuAuthUser && duikuSupabaseClient) {
-        try { await pushStateToCloudNow(true); } catch (e) {}
+        await pushStateToCloudNow(true);
       }
+      let unsynced = duikuHasPendingSync;
+      try { unsynced = unsynced || !!localStorage.getItem('duiku_dirty'); } catch (e) {}
+      if (unsynced && !confirm('Perubahan terakhir BELUM tersimpan di cloud. Jika keluar sekarang, perubahan itu hilang.\n\nTetap keluar?')) return;
       const credsBackup = {
         supabaseUrl: (state && state.config && state.config.supabaseUrl) || '',
         supabaseAnonKey: (state && state.config && state.config.supabaseAnonKey) || ''
@@ -15485,6 +15569,8 @@
       try {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem('duiku_owner_uid_v1');
+        localStorage.removeItem('duiku_dirty');
+        localStorage.removeItem('duiku_synced_at');
         localStorage.removeItem('duiku_guide_progress_v1');
         localStorage.removeItem('duiku_notif_read_sig');
       } catch (e) {}
@@ -15760,7 +15846,11 @@
         showToast('CSV berhasil diunduh', 'success');
         return;
       }
+      if (action === 'set-pin') { duikuSetPin(); return; }
+      if (action === 'backup-json') { duikuExportBackupJson(); return; }
+      if (action === 'restore-json') { duikuRestoreBackupJson(); return; }
       if (action === 'reset-demo') {
+        if (!confirm('SEMUA datamu akan diganti data demo (termasuk di cloud bila login). Sudah unduh Backup JSON?\n\nLanjutkan?')) return;
         state = createSeedState(); saveState(); showToast('Data awal dipulihkan', 'info'); applyTheme(state.theme || 'light'); switchView('beranda');
         return;
       }
@@ -15883,5 +15973,100 @@
       });
     }
   </script>
+<style>
+.text-\[8px\],.text-\[8\.5px\],.text-\[9px\],.text-\[9\.5px\],.text-\[10px\],.text-\[10\.5px\]{font-size:11px!important}
+@media (pointer:coarse){button{min-height:40px;min-width:40px}}
+#duiku-lock{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1f3a5c;color:#fff;padding:24px;text-align:center}
+#duiku-lock input{font-size:22px;text-align:center;width:200px;padding:10px;border-radius:12px;color:#111;background:#fff}
+</style>
+<script>
+// Label terhubung ke input (pembaca layar)
+(() => { let n = 0; const link = () => document.querySelectorAll('label:not([for])').forEach(l => {
+  if (l.querySelector('input,select,textarea')) return;
+  const box = l.nextElementSibling; if (!box) return;
+  const f = box.matches('input,select,textarea') ? box : box.querySelector('input:not([type=hidden]),select,textarea');
+  if (f) { if (!f.id) f.id = 'duiku-f' + (++n); l.htmlFor = f.id; }
+});
+new MutationObserver(link).observe(document.body, { childList: true, subtree: true }); link(); })();
+
+// Nominal cepat & ulangi transaksi terakhir
+const duikuOpenTx = openTxModal;
+openTxModal = function (...args) {
+  duikuOpenTx.apply(this, args);
+  const nom = document.getElementById('tx-nominal'); if (!nom) return;
+  const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+  const bar = document.createElement('div'); bar.className = 'flex flex-wrap gap-2 mt-2';
+  const add = (text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-soft text-xs'; b.textContent = text; b.onclick = fn; bar.appendChild(b); };
+  [10000, 50000, 100000].forEach(v => add('+' + v / 1000 + 'rb', () => set(nom, formatInputRp(parseInputRp(nom.value) + v))));
+  const last = state.transactions.map(normalizeTx).filter(t => t.tipe === document.getElementById('tx-tipe')?.value && !t.linked_goal_id && !t.linked_debt_id)
+    .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)))[0];
+  if (last) add('Ulangi: ' + (last.catatan || last.kategori) + ' · ' + formatRp(last.nominal), () => {
+    const tipe = document.getElementById('tx-tipe'), kat = document.getElementById('tx-kategori'), note = document.getElementById('tx-catatan');
+    if (tipe && [...tipe.options].some(o => o.value === last.tipe)) { tipe.value = last.tipe; tipe.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (kat && [...kat.options].some(o => o.value === last.kategori)) kat.value = last.kategori;
+    if (note) note.value = last.catatan || '';
+    set(nom, formatInputRp(last.nominal));
+  });
+  (nom.closest('.grid') || nom.parentElement).after(bar);
+};
+
+// Pengingat backup (lebih dari 30 hari)
+const duikuStrip = renderBerandaUxStrip;
+renderBerandaUxStrip = function () {
+  duikuStrip();
+  const strip = document.getElementById('duiku-beranda-ux-strip');
+  const old = !state.lastBackupAt || Date.now() - Date.parse(state.lastBackupAt) > 30 * 864e5;
+  if (!strip || !old || !state.transactions.length || document.getElementById('duiku-backup-nudge') || sessionStorage.getItem('duiku_hide_backup')) return;
+  const d = document.createElement('div'); d.id = 'duiku-backup-nudge'; d.className = 'garden-card px-4 py-3 flex flex-wrap items-center gap-2 text-xs font-bold';
+  d.innerHTML = '<span class="flex-1">Sudah waktunya mencadangkan data.</span><button type="button" class="btn-primary text-xs">Unduh Backup</button><button type="button" class="btn-soft text-xs">Nanti</button>';
+  const [ok, later] = d.querySelectorAll('button');
+  ok.onclick = () => { duikuExportBackupJson(); d.remove(); };
+  later.onclick = () => { sessionStorage.setItem('duiku_hide_backup', '1'); d.remove(); };
+  strip.classList.remove('hidden'); strip.appendChild(d);
+};
+
+// Kunci PIN (privasi layar, bukan enkripsi)
+const PIN_KEY = 'duiku_pin_hash';
+async function duikuHashPin(p) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('duiku:' + p));
+  return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function duikuLock() {
+  if (!localStorage.getItem(PIN_KEY) || document.getElementById('duiku-lock')) return;
+  const o = document.createElement('div'); o.id = 'duiku-lock';
+  o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+  o.innerHTML = '<b>Masukkan PIN DUIKU’</b><input type="password" inputmode="numeric" maxlength="6" aria-label="PIN"><p role="alert"></p><button type="button" class="underline text-sm">Lupa PIN</button>';
+  const rest = [...document.body.children]; rest.forEach(el => el.inert = true);
+  document.body.appendChild(o);
+  const input = o.querySelector('input');
+  input.oninput = async () => {
+    if (input.value.length < 4) return;
+    if (await duikuHashPin(input.value) === localStorage.getItem(PIN_KEY)) { rest.forEach(el => el.inert = false); o.remove(); }
+    else if (input.value.length === 6) { input.value = ''; o.querySelector('p').textContent = 'PIN salah'; }
+  };
+  o.querySelector('button').onclick = () => {
+    if (!confirm('Reset PIN akan MENGHAPUS data di perangkat ini dan mengeluarkan akun. Data yang belum ada di cloud atau file backup akan hilang. Lanjutkan?')) return;
+    Object.keys(localStorage).filter(k => /^(duiku|sb-)/.test(k)).forEach(k => localStorage.removeItem(k));
+    localStorage.removeItem(STORAGE_KEY); location.reload();
+  };
+  input.focus();
+}
+async function duikuSetPin() {
+  if (!window.crypto || !crypto.subtle) return showToast('PIN hanya tersedia lewat HTTPS', 'error');
+  const has = localStorage.getItem(PIN_KEY);
+  const p = prompt(has ? 'PIN baru (4–6 angka). Kosongkan untuk mematikan PIN.' : 'Buat PIN (4–6 angka)');
+  if (p === null) return;
+  if (!p && has) { localStorage.removeItem(PIN_KEY); return showToast('PIN dimatikan', 'info'); }
+  if (!/^\d{4,6}$/.test(p) || prompt('Ulangi PIN') !== p) return showToast('PIN harus 4–6 angka dan sama', 'error');
+  localStorage.setItem(PIN_KEY, await duikuHashPin(p)); showToast('PIN berhasil disimpan', 'success');
+}
+let duikuHiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) duikuHiddenAt = Date.now();
+  else if (duikuHiddenAt && Date.now() - duikuHiddenAt > 60000) duikuLock();
+});
+duikuLock(); renderBerandaUxStrip();
+
+</script>
 </body>
 </html>
