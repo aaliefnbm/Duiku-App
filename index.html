@@ -1049,6 +1049,22 @@
     #theme-toggle-btn:hover svg {
       transform: rotate(24deg) scale(1.12);
     }
+    #period-filter-btn:hover svg {
+      transform: scale(1.1);
+    }
+    #period-filter-btn.is-open {
+      box-shadow: 0 0 0 3px rgba(53, 102, 155, 0.16);
+      border-color: var(--brand-primary) !important;
+    }
+    #period-filter-popover .pf-chip {
+      transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+    }
+    #period-filter-popover .pf-chip:hover {
+      transform: translateY(-1px);
+    }
+    #period-filter-popover .pf-chip:active {
+      transform: scale(0.96);
+    }
     #toggle-privacy-btn:hover svg {
       transform: scale(1.14);
     }
@@ -3077,7 +3093,8 @@
         width: 100% !important;
         flex: 0 0 100% !important;
       }
-      #notif-popover {
+      #notif-popover,
+      #period-filter-popover {
         position: fixed !important;
         top: calc(64px + env(safe-area-inset-top, 0px)) !important;
         left: 12px !important;
@@ -3187,6 +3204,46 @@
             <input id="global-search" type="search" placeholder="Cari transaksi..." class="duiku-input pl-9 pr-3 py-2 rounded-full text-xs shadow-sm w-full" style="background: var(--surface);" />
           </div>
 
+          <!-- Period Filter (Compact Icon + Dropdown Bulan & Tahun) -->
+          <div class="relative">
+            <button id="period-filter-btn" type="button" class="relative w-10 h-10 rounded-full flex items-center justify-center border shadow-sm shrink-0 cursor-pointer transition-transform hover:scale-105" style="background: var(--surface); border-color: var(--border-soft);" title="Filter Periode: Desember 2026" aria-label="Filter Periode Bulan dan Tahun" aria-expanded="false" aria-controls="period-filter-popover">
+              <i data-lucide="calendar-range" class="w-[17px] h-[17px]" style="color: var(--text-main);"></i>
+              <span id="period-filter-dot" class="hidden w-2 h-2 rounded-full border-2 border-white absolute top-1 right-1" style="background: var(--brand-primary);"></span>
+            </button>
+            <div id="period-filter-popover" class="hidden absolute right-0 mt-2 w-72 garden-card p-3.5 z-50 shadow-xl" style="background: var(--surface-solid);">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="min-w-0">
+                  <div class="font-display font-black text-sm leading-tight" style="color: var(--text-main);">Filter Periode</div>
+                  <div class="inline-flex items-center gap-1.5 text-[10px] font-bold mt-0.5" style="color: var(--text-muted);">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--semantic-success);"></span>
+                    <span class="truncate">Ringkasan sesuai periode aktif</span>
+                  </div>
+                </div>
+                <button id="period-reset-btn" type="button" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-full shrink-0 cursor-pointer transition hover:opacity-85" style="background: var(--bg-surface-soft); color: var(--brand-primary);">Bulan Ini</button>
+              </div>
+
+              <!-- Mode Switch: Bulanan / Tahunan -->
+              <div class="grid grid-cols-2 gap-1 rounded-full p-1 mb-2.5" style="background: var(--surface-soft);">
+                <button id="mode-monthly-btn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition cursor-pointer" data-period-mode="monthly">Bulanan</button>
+                <button id="mode-yearly-btn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition cursor-pointer" data-period-mode="yearly">Tahunan</button>
+              </div>
+
+              <!-- Active Period Stepper -->
+              <div class="flex items-center justify-between gap-1 rounded-2xl px-1.5 py-1 mb-2.5 border" style="background: var(--surface); border-color: var(--border-soft);">
+                <button id="month-prev-btn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-blue-500/10 cursor-pointer transition" aria-label="Periode sebelumnya">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="header-month-label" class="text-xs font-extrabold px-1.5 whitespace-nowrap" style="color: var(--text-main);">Desember 2026</span>
+                <button id="month-next-btn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-blue-500/10 cursor-pointer transition" aria-label="Periode berikutnya">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Direct Picker Grid (Bulan 3x4 atau Tahun 3x3) -->
+              <div id="period-picker-grid" class="grid grid-cols-3 gap-1.5"></div>
+            </div>
+          </div>
+
           <!-- Theme Toggle -->
           <button id="theme-toggle-btn" type="button" class="w-10 h-10 rounded-full flex items-center justify-center border shadow-sm shrink-0 cursor-pointer transition-transform hover:scale-105" style="background: var(--surface); border-color: var(--border-soft);" title="Ganti Mode Terang / Gelap" aria-label="Ganti tema">
             <i id="theme-icon" data-lucide="moon" class="w-[17px] h-[17px]" style="color: var(--primary);"></i>
@@ -3233,8 +3290,8 @@
         </div>
       </header>
 
-      <!-- Greeting (no glass card) + Live Date/Clock above greeting + Period Filter right-aligned -->
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 px-1 mt-0.5">
+      <!-- Greeting (no glass card) + Live Date/Clock above greeting -->
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1 mt-0.5">
         <!-- Left: Live Date & WIB Clock right ABOVE medium Greeting (plain on sky, no glass box) -->
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -3275,29 +3332,7 @@
           <p id="daily-financial-msg" class="text-xs sm:text-[13px] lg:text-sm font-semibold mt-1 leading-snug" style="color: var(--text-secondary); min-height: 18px;"></p>
         </div>
 
-        <!-- Right: Caption directly above Period Filter Pill -->
-        <div class="flex flex-col items-start sm:items-end gap-1 shrink-0">
-          <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold sm:pr-1" style="color: var(--text-muted);">
-            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--semantic-success);"></span>
-            Ringkasan aktif sesuai periode yang dipilih
-          </div>
-          <div class="flex items-center gap-1.5 rounded-full p-1 border shadow-sm shrink-0" style="background: var(--surface); border-color: var(--border-soft);">
-          <div class="flex items-center rounded-full p-0.5" style="background: var(--surface-soft);">
-            <button id="mode-monthly-btn" type="button" class="px-3 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer" data-period-mode="monthly">Bulanan</button>
-            <button id="mode-yearly-btn" type="button" class="px-3 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer" data-period-mode="yearly">Tahunan</button>
-          </div>
-          <div class="flex items-center gap-0.5 pr-1">
-            <button id="month-prev-btn" type="button" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-blue-500/10 cursor-pointer" aria-label="Periode sebelumnya">
-              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
-            </button>
-            <span id="header-month-label" class="text-[11px] font-extrabold px-1.5 whitespace-nowrap">Desember 2026</span>
-            <button id="month-next-btn" type="button" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-blue-500/10 cursor-pointer" aria-label="Periode berikutnya">
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-      
-        </div>
+
       </div>
 
       <!-- ================= VIEW 1: BERANDA ================= -->
@@ -6024,13 +6059,16 @@
     function renderCurrentView() {
       updateSmartHeaderClock();
       const isYr = state.periodMode === 'yearly';
-      document.getElementById('header-month-label').textContent = isYr ? getActiveYear() : formatMonthLabel(state.selectedMonth);
-      document.getElementById('report-month-label').textContent = getActivePeriodLabel();
+      const headerMonthEl = document.getElementById('header-month-label');
+      if (headerMonthEl) headerMonthEl.textContent = isYr ? `Tahun ${getActiveYear()}` : formatMonthLabel(state.selectedMonth);
+      const reportMonthEl = document.getElementById('report-month-label');
+      if (reportMonthEl) reportMonthEl.textContent = getActivePeriodLabel();
       document.querySelectorAll('[data-period-mode]').forEach(btn => {
         const active = btn.dataset.periodMode === state.periodMode;
         btn.style.background = active ? 'var(--brand-primary)' : 'transparent';
         btn.style.color = active ? 'var(--brand-on-primary)' : 'var(--text-secondary)';
       });
+      if (typeof renderPeriodFilterPopover === 'function') renderPeriodFilterPopover();
       if (state.activeView === 'beranda') renderBeranda();
       else if (state.activeView === 'transaksi') renderTransaksi();
       else if (state.activeView === 'anggaran') renderAnggaran();
@@ -10697,9 +10735,115 @@
     document.getElementById('modal-close-btn').addEventListener('click', requestCloseModal);
     document.getElementById('duiku-modal-backdrop').addEventListener('click', e => { if (e.target.id === 'duiku-modal-backdrop') requestCloseModal(); });
 
+    function setPeriodPopoverOpen(isOpen) {
+      const pop = document.getElementById('period-filter-popover');
+      const btn = document.getElementById('period-filter-btn');
+      if (!pop || !btn) return;
+      pop.classList.toggle('hidden', !isOpen);
+      btn.classList.toggle('is-open', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) renderPeriodFilterPopover();
+    }
+
+    function renderPeriodFilterPopover() {
+      const isYr = state.periodMode === 'yearly';
+      const activeYear = Number(getActiveYear());
+      const activeMonthYm = state.selectedMonth || currentMonthISO;
+      const nowParts = getJakartaParts();
+      const nowYm = `${nowParts.yr}-${String(nowParts.mo).padStart(2, '0')}`;
+      const isDefaultNow = !isYr && activeMonthYm === nowYm;
+
+      const btn = document.getElementById('period-filter-btn');
+      const dot = document.getElementById('period-filter-dot');
+      if (btn) {
+        const labelText = isYr ? `Tahun ${activeYear}` : formatMonthLabel(activeMonthYm);
+        btn.title = `Filter Periode: ${labelText}`;
+        btn.setAttribute('aria-label', `Filter Periode: ${labelText}`);
+      }
+      if (dot) {
+        dot.classList.toggle('hidden', isDefaultNow);
+      }
+
+      const resetBtn = document.getElementById('period-reset-btn');
+      if (resetBtn) {
+        resetBtn.style.opacity = isDefaultNow ? '0.5' : '1';
+      }
+
+      const grid = document.getElementById('period-picker-grid');
+      if (!grid) return;
+
+      if (!isYr) {
+        const shortM = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+        grid.innerHTML = shortM.map((lbl, idx) => {
+          const mm = String(idx + 1).padStart(2, '0');
+          const ym = `${activeYear}-${mm}`;
+          const isActive = ym === activeMonthYm;
+          const isCurrent = ym === nowYm;
+          const styleStr = isActive
+            ? 'background: var(--brand-primary); color: var(--brand-on-primary); border-color: var(--brand-primary);'
+            : (isCurrent
+                ? 'background: var(--bg-surface-soft); color: var(--brand-primary); border-color: var(--brand-primary);'
+                : 'background: var(--surface); color: var(--text-main); border-color: var(--border-soft);');
+          return `<button type="button" data-pick-month="${ym}" class="pf-chip py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer" style="${styleStr}">${lbl}</button>`;
+        }).join('');
+      } else {
+        const startYear = activeYear - 4;
+        grid.innerHTML = Array.from({ length: 9 }, (_, i) => startYear + i).map(yr => {
+          const isActive = yr === activeYear;
+          const isCurrent = yr === nowParts.yr;
+          const styleStr = isActive
+            ? 'background: var(--brand-primary); color: var(--brand-on-primary); border-color: var(--brand-primary);'
+            : (isCurrent
+                ? 'background: var(--bg-surface-soft); color: var(--brand-primary); border-color: var(--brand-primary);'
+                : 'background: var(--surface); color: var(--text-main); border-color: var(--border-soft);');
+          return `<button type="button" data-pick-year="${yr}" class="pf-chip py-2 rounded-xl text-[11px] font-extrabold border cursor-pointer tabular-nums" style="${styleStr}">${yr}</button>`;
+        }).join('');
+      }
+    }
+
+    document.getElementById('period-filter-btn')?.addEventListener('click', e => {
+      e.stopPropagation();
+      document.getElementById('notif-popover')?.classList.add('hidden');
+      document.getElementById('mini-cal-popover')?.classList.add('hidden');
+      const pop = document.getElementById('period-filter-popover');
+      setPeriodPopoverOpen(pop?.classList.contains('hidden'));
+    });
+
+    document.getElementById('period-filter-popover')?.addEventListener('click', e => {
+      e.stopPropagation();
+      const pickM = e.target.closest('[data-pick-month]');
+      if (pickM) {
+        state.selectedMonth = pickM.dataset.pickMonth;
+        state.periodMode = 'monthly';
+        saveState();
+        renderCurrentView();
+        return;
+      }
+      const pickY = e.target.closest('[data-pick-year]');
+      if (pickY) {
+        const curM = (state.selectedMonth || currentMonthISO).slice(5, 7) || '01';
+        state.selectedMonth = `${pickY.dataset.pickYear}-${curM}`;
+        state.periodMode = 'yearly';
+        saveState();
+        renderCurrentView();
+        return;
+      }
+    });
+
+    document.getElementById('period-reset-btn')?.addEventListener('click', e => {
+      e.stopPropagation();
+      const p = getJakartaParts();
+      state.selectedMonth = `${p.yr}-${String(p.mo).padStart(2, '0')}`;
+      state.periodMode = 'monthly';
+      saveState();
+      renderCurrentView();
+      showToast('Kembali ke bulan ini', 'info');
+    });
+
     document.getElementById('notif-btn').addEventListener('click', e => {
       e.stopPropagation();
       document.getElementById('mini-cal-popover')?.classList.add('hidden');
+      setPeriodPopoverOpen(false);
       const pop = document.getElementById('notif-popover');
       pop.classList.toggle('hidden');
       if (!pop.classList.contains('hidden')) renderNotifications();
@@ -10713,6 +10857,7 @@
     document.getElementById('live-date-btn')?.addEventListener('click', e => {
       e.stopPropagation();
       document.getElementById('notif-popover')?.classList.add('hidden');
+      setPeriodPopoverOpen(false);
       const pop = document.getElementById('mini-cal-popover');
       pop.classList.toggle('hidden');
       if (!pop.classList.contains('hidden')) renderMiniCalendar();
@@ -10741,6 +10886,14 @@
       }
       if (!e.target.closest('#mini-cal-popover') && !e.target.closest('#live-date-btn')) {
         document.getElementById('mini-cal-popover')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#period-filter-popover') && !e.target.closest('#period-filter-btn')) {
+        setPeriodPopoverOpen(false);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        setPeriodPopoverOpen(false);
       }
     });
     scheduleSmartClock();
