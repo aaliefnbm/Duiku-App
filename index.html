@@ -1068,10 +1068,10 @@
     #toggle-privacy-btn:hover svg {
       transform: scale(1.14);
     }
-    #prev-month-btn:hover svg, [data-month-dir="-1"]:hover svg {
+    #month-prev-btn:hover svg, [data-month-dir="-1"]:hover svg {
       transform: translateX(-2.5px);
     }
-    #next-month-btn:hover svg, [data-month-dir="1"]:hover svg {
+    #month-next-btn:hover svg, [data-month-dir="1"]:hover svg {
       transform: translateX(2.5px);
     }
     #header-month-label {
@@ -3108,6 +3108,23 @@
         max-width: calc(100vw - 24px) !important;
       }
     }
+    @media (max-width: 380px) {
+      .duiku-header-bar {
+        gap: 6px !important;
+      }
+      .duiku-header-bar > div {
+        gap: 6px !important;
+      }
+      .duiku-header-bar #mobile-menu-btn,
+      .duiku-header-bar #period-filter-btn,
+      .duiku-header-bar #theme-toggle-btn,
+      .duiku-header-bar #notif-btn,
+      .duiku-header-bar #avatar-profile-btn,
+      .duiku-header-bar img[alt="DUIKU’"] {
+        width: 36px !important;
+        height: 36px !important;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       #mobile-menu-backdrop,
       #mobile-menu-drawer {
@@ -3208,7 +3225,7 @@
           <div class="relative">
             <button id="period-filter-btn" type="button" class="relative w-10 h-10 rounded-full flex items-center justify-center border shadow-sm shrink-0 cursor-pointer transition-transform hover:scale-105" style="background: var(--surface); border-color: var(--border-soft);" title="Filter Periode: Desember 2026" aria-label="Filter Periode Bulan dan Tahun" aria-expanded="false" aria-controls="period-filter-popover">
               <i data-lucide="calendar-range" class="w-[17px] h-[17px]" style="color: var(--text-main);"></i>
-              <span id="period-filter-dot" class="hidden w-2 h-2 rounded-full border-2 border-white absolute top-1 right-1" style="background: var(--brand-primary);"></span>
+              <span id="period-filter-dot" class="hidden w-2 h-2 rounded-full border-2 absolute top-1 right-1" style="background: var(--brand-primary); border-color: var(--surface);"></span>
             </button>
             <div id="period-filter-popover" class="hidden absolute right-0 mt-2 w-72 garden-card p-3.5 z-50 shadow-xl" style="background: var(--surface-solid);">
               <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -4084,27 +4101,52 @@
 
       <!-- ================= VIEW 7: KATEGORI ================= -->
       <main id="view-kategori" class="hidden view-enter flex flex-col gap-4">
-        <section class="garden-card p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
+        <section class="garden-card p-4 sm:p-6 overflow-hidden">
+          <div class="flex flex-col gap-3 mb-4">
+            <div class="min-w-0">
               <h2 class="font-display font-black text-xl">Kategori Transaksi 🏷️</h2>
-              <p class="text-xs font-semibold" style="color: var(--text-muted);">Kelola kategori pemasukan dan pengeluaran DUIKU’.</p>
+              <p class="text-xs font-semibold mt-0.5" style="color: var(--text-muted);">Sumber tunggal semua kategori pemasukan, pengeluaran, dan anggaran DUIKU’. Pilih emoticon/ikon sesuai gayamu.</p>
             </div>
-            <div class="flex gap-2">
-              <input id="new-cat-input" type="text" placeholder="Nama kategori baru..." class="duiku-input w-44 sm:w-56 text-xs" />
-              <select id="new-cat-type" class="duiku-input w-32 text-xs">
-                <option value="pengeluaran">Pengeluaran</option>
-                <option value="pendapatan">Pendapatan</option>
-              </select>
-              <button id="add-cat-btn" type="button" class="btn-primary text-xs">Tambah</button>
+            <!-- Responsive Add Category Form (HP / Tab / Desktop safe) -->
+            <div class="p-3 rounded-2xl border flex flex-col gap-2.5" style="background: var(--surface-soft); border-color: var(--border-soft);">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full">
+                <div class="flex items-center gap-2 flex-1 min-w-0">
+                  <button id="new-cat-emoji-btn" type="button" class="w-10 h-10 rounded-xl border flex items-center justify-center text-xl shrink-0 cursor-pointer transition hover:scale-105 active:scale-95" style="background: #EDF4FF; border-color: var(--border-soft);" title="Pilih emoticon/ikon kategori" aria-label="Pilih emoticon kategori" aria-expanded="false">🏷️</button>
+                  <input id="new-cat-input" type="text" placeholder="Nama kategori baru..." class="duiku-input flex-1 min-w-0 text-xs sm:text-sm font-semibold" />
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                  <select id="new-cat-type" class="duiku-input flex-1 sm:w-36 text-xs font-bold">
+                    <option value="pengeluaran">Pengeluaran</option>
+                    <option value="pendapatan">Pendapatan</option>
+                  </select>
+                  <button id="add-cat-btn" type="button" class="btn-primary text-xs px-4 py-2.5 shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
+                  </button>
+                </div>
+              </div>
+              <!-- Collapsible Emoji & Color Picker -->
+              <div id="new-cat-emoji-panel" class="hidden pt-2.5 border-t flex flex-col gap-2.5" style="border-color: var(--border-soft);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold" style="color: var(--text-secondary);">Pilih Emoticon / Ikon</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10.5px] font-bold" style="color: var(--text-muted);">Atau ketik sendiri:</span>
+                    <input id="new-cat-emoji-custom" type="text" maxlength="4" placeholder="😊" class="duiku-input w-14 text-center text-sm py-1 px-1.5" />
+                  </div>
+                </div>
+                <div id="new-cat-emoji-grid" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-1.5"></div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10.5px] font-bold" style="color: var(--text-muted);">Warna latar:</span>
+                  <div id="new-cat-bg-grid" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div>
+            <div class="min-w-0">
               <h3 class="font-display font-black text-sm mb-2.5" style="color: var(--danger-dark);">🛒 Pengeluaran</h3>
               <div id="cat-expense-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-2.5"></div>
             </div>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-display font-black text-sm mb-2.5" style="color: var(--success-dark);">💵 Pendapatan</h3>
               <div id="cat-income-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-2.5"></div>
             </div>
@@ -5493,7 +5535,27 @@
       return { income, expense, net: income - expense, opIncome, opExpense, savingRate, list };
     }
 
+    const DUIKU_CAT_EMOJIS = [
+      '🍚', '☕', '🍔', '🛒', '🛍️', '🚗', '⛽', '🚌', '🏠', '💡', '📱', '🌐',
+      '🧾', '💳', '🎬', '🎮', '🎵', '✈️', '💊', '🏥', '🏋️', '👕', '💄', '🎁',
+      '🎓', '📚', '🐾', '🤝', '🧰', '🔧', '💰', '💵', '🏦', '📈', '💼', '🎉'
+    ];
+    const DUIKU_CAT_BGS = [
+      '#EDF4FF', '#FEF3C7', '#DCFCE7', '#FCE7F3',
+      '#EDE9FE', '#FFEDD5', '#E0F2FE', '#F1F5F9'
+    ];
+
+    function ensureCategoryIconsStore() {
+      if (typeof state === 'object' && state && (!state.categoryIcons || typeof state.categoryIcons !== 'object')) {
+        state.categoryIcons = {};
+      }
+      return (typeof state === 'object' && state && state.categoryIcons) ? state.categoryIcons : {};
+    }
+
     function getCategoryIcon(cat) {
+      const custom = ensureCategoryIconsStore()[cat];
+      if (Array.isArray(custom) && custom[0]) return [custom[0], custom[1] || '#EDF4FF'];
+      if (typeof custom === 'string' && custom.trim()) return [custom.trim(), '#EDF4FF'];
       return CAT_ICONS[cat] || ['💸', '#EDF4FF'];
     }
 
@@ -7052,67 +7114,129 @@
       }
       const ym = state.selectedMonth;
       const bucket = ensureMonthBudgetBucket(ym);
-      const currentVal = existingCat ? toIntRp(bucket[existingCat]) : 0;
-      const allCats = Array.from(new Set([...(state.categories.pengeluaran || []), ...Object.keys(bucket)]));
-      const opts = allCats.map(c => `<option value="${esc(c)}" ${c === existingCat ? 'selected' : ''}>${esc(c)}</option>`).join('');
+      const allCats = [...(state.categories.pengeluaran || [])];
+      let selectedCat = existingCat || allCats.find(c => !toIntRp(bucket[c])) || allCats[0] || '';
+      const currentVal = selectedCat ? toIntRp(bucket[selectedCat]) : 0;
+
+      const buildCatCardHtml = (cat) => {
+        const [ic, bg] = getCategoryIcon(cat);
+        const curBudget = toIntRp(bucket[cat] || 0);
+        const isSel = cat === selectedCat;
+        const borderCol = isSel ? 'var(--brand-primary)' : 'var(--border-soft)';
+        const bgCard = isSel ? 'rgba(53,102,155,0.09)' : 'var(--surface)';
+        return `
+          <button type="button" data-b-pick-cat="${esc(cat)}" class="p-2.5 rounded-2xl border text-left flex items-center gap-2 transition cursor-pointer hover:scale-[1.01] active:scale-[0.98] min-w-0" style="background: ${bgCard}; border-color: ${borderCol}; ${isSel ? 'box-shadow: 0 0 0 2px rgba(53,102,155,0.18);' : ''}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-base shrink-0 duiku-cat-emoji-box" style="background: ${bg};">${ic}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs font-extrabold truncate" style="color: var(--text-main);" title="${esc(cat)}">${esc(cat)}</span>
+              <span class="block text-[10px] font-bold truncate" style="color: ${curBudget > 0 ? 'var(--brand-primary)' : 'var(--text-muted)'};">${curBudget > 0 ? `Diatur: ${formatRp(curBudget)}` : 'Belum diatur'}</span>
+            </span>
+          </button>`;
+      };
+
+      const pickerSection = existingCat
+        ? (() => {
+            const [ic, bg] = getCategoryIcon(existingCat);
+            return `
+              <div class="p-3 rounded-2xl border flex items-center gap-2.5" style="background: var(--surface-soft); border-color: var(--border-soft);">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 duiku-cat-emoji-box" style="background: ${bg};">${ic}</span>
+                <div class="min-w-0">
+                  <div class="text-[10.5px] font-bold" style="color: var(--text-muted);">Kategori Terpilih</div>
+                  <div class="font-display font-black text-sm truncate">${esc(existingCat)}</div>
+                </div>
+              </div>`;
+          })()
+        : (allCats.length
+            ? `<div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label class="text-xs font-extrabold">Pilih Kategori Pengeluaran</label>
+                  <button type="button" id="b-goto-kategori-btn" class="text-[10.5px] font-extrabold inline-flex items-center gap-1 cursor-pointer hover:underline" style="color: var(--brand-primary);">
+                    <i data-lucide="settings-2" class="w-3 h-3"></i> Kelola di Kategori
+                  </button>
+                </div>
+                <div id="b-cat-card-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+                  ${allCats.map(buildCatCardHtml).join('')}
+                </div>
+                <p class="text-[10.5px] font-semibold mt-1.5" style="color: var(--text-muted);">Bebas pilih hanya kategori yang ingin kamu anggarkan. Kategori baru selalu ditambahkan lewat menu Kategori.</p>
+              </div>`
+            : `<div class="p-3.5 rounded-2xl border border-dashed text-center flex flex-col items-center gap-2" style="border-color: var(--border-soft);">
+                <p class="text-xs font-semibold" style="color: var(--text-muted);">Belum ada kategori pengeluaran di menu Kategori.</p>
+                <button type="button" id="b-goto-kategori-btn" class="btn-primary text-xs px-3.5 py-2">Buka Menu Kategori</button>
+              </div>`);
 
       openModal(existingCat ? `Edit Budget — ${existingCat}` : `Tambah Budget (${formatMonthLabel(ym)})`, `
         <form id="budget-cat-form" class="flex flex-col gap-3">
           <div class="text-[11px] font-semibold px-3 py-2 rounded-xl" style="background: var(--surface-soft); color: var(--text-secondary);">
             Perubahan hanya berlaku untuk <b>${formatMonthLabel(ym)}</b> dan tidak mengubah bulan lain.
           </div>
-          <div>
-            <label class="text-xs font-extrabold">Kategori Pengeluaran</label>
-            <select id="b-cat-select" class="duiku-input mt-1" ${existingCat ? 'disabled' : ''}>
-              ${opts}
-              <option value="__custom__">+ Kategori baru lainnya...</option>
-            </select>
-          </div>
-          <div id="b-cat-custom-wrap" class="hidden">
-            <label class="text-xs font-extrabold">Nama Kategori Baru</label>
-            <input id="b-cat-custom" type="text" class="duiku-input mt-1" placeholder="Contoh: Kopi & Snack" />
-          </div>
+          ${pickerSection}
           <div>
             <label class="text-xs font-extrabold">Batas Anggaran (Rp)</label>
             <div class="rp-field mt-1">
               <span class="rp-prefix" style="color: var(--text-secondary);">Rp</span>
               <input id="b-cat-limit" type="text" inputmode="numeric" class="duiku-input tabular-nums font-bold" value="${currentVal > 0 ? currentVal.toLocaleString('id-ID') : ''}" placeholder="500.000" required />
             </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              ${[100000, 250000, 500000, 1000000].map(v => `<button type="button" data-b-quick="${v}" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border cursor-pointer transition hover:opacity-85" style="background: var(--surface-soft); border-color: var(--border-soft); color: var(--text-secondary);">+${v >= 1000000 ? (v / 1000000) + 'jt' : (v / 1000) + 'rb'}</button>`).join('')}
+            </div>
           </div>
-          <button type="submit" class="btn-primary w-full mt-1">Simpan ke ${formatMonthLabel(ym)}</button>
+          <button type="submit" class="btn-primary w-full mt-1" ${!selectedCat ? 'disabled' : ''}>Simpan ke ${formatMonthLabel(ym)}</button>
         </form>
       `);
 
-      const sel = document.getElementById('b-cat-select');
-      const customWrap = document.getElementById('b-cat-custom-wrap');
+      const mb = document.getElementById('duiku-modal-backdrop');
+      if (window.lucide && mb) lucide.createIcons({ nodes: [mb] });
+
       const limInput = document.getElementById('b-cat-limit');
-      if (sel) {
-        sel.addEventListener('change', () => {
-          customWrap.classList.toggle('hidden', sel.value !== '__custom__');
+      const gotoBtn = document.getElementById('b-goto-kategori-btn');
+      if (gotoBtn) {
+        gotoBtn.addEventListener('click', () => {
+          closeModal();
+          if (typeof switchView === 'function') switchView('kategori');
         });
       }
+
+      const cardGrid = document.getElementById('b-cat-card-grid');
+      if (cardGrid) {
+        cardGrid.addEventListener('click', e => {
+          const btn = e.target.closest('[data-b-pick-cat]');
+          if (!btn) return;
+          selectedCat = btn.dataset.bPickCat;
+          cardGrid.innerHTML = allCats.map(buildCatCardHtml).join('');
+          const prevAmt = toIntRp(bucket[selectedCat] || 0);
+          if (limInput) {
+            limInput.value = prevAmt > 0 ? prevAmt.toLocaleString('id-ID') : '';
+            limInput.focus();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-b-quick]').forEach(qBtn => {
+        qBtn.addEventListener('click', () => {
+          const add = Number(qBtn.dataset.bQuick || 0);
+          const cur = toIntRp(String(limInput?.value || '').replace(/[^0-9]/g, ''));
+          if (limInput) limInput.value = (cur + add).toLocaleString('id-ID');
+        });
+      });
+
       if (limInput) {
         limInput.addEventListener('input', () => {
           const digits = limInput.value.replace(/[^0-9]/g, '');
           limInput.value = digits ? Number(digits).toLocaleString('id-ID') : '';
         });
       }
+
       document.getElementById('budget-cat-form').addEventListener('submit', ev => {
         ev.preventDefault();
-        let cat = existingCat || sel.value;
-        if (cat === '__custom__') {
-          cat = document.getElementById('b-cat-custom').value.trim();
-          if (!cat) return showToast('Isi nama kategori dulu', 'error');
-          if (!state.categories.pengeluaran.includes(cat)) state.categories.pengeluaran.push(cat);
-        }
-        const amt = toIntRp(String(limInput.value || '').replace(/[^0-9]/g, ''));
+        if (!selectedCat) return showToast('Pilih kategori pengeluaran dulu', 'error');
+        const amt = toIntRp(String(limInput?.value || '').replace(/[^0-9]/g, ''));
         if (amt <= 0) return showToast('Nominal anggaran harus lebih dari 0', 'error');
         const target = ensureMonthBudgetBucket(ym);
-        target[cat] = amt;
+        target[selectedCat] = amt;
         saveState();
         closeModal();
         renderAnggaran();
-        showToast(`Budget "${cat}" disimpan untuk ${formatMonthLabel(ym)}`, 'success');
+        showToast(`Budget "${selectedCat}" disimpan untuk ${formatMonthLabel(ym)}`, 'success');
       });
     }
 
@@ -9693,14 +9817,32 @@
     function openEditCategoryModal(type, oldName) {
       const list = state.categories[type] || [];
       if (!list.includes(oldName)) return;
+      let [pickedEmoji, pickedBg] = getCategoryIcon(oldName);
+
       openModal(`Edit Kategori ${type === 'pendapatan' ? 'Pendapatan' : 'Pengeluaran'}`, `
         <form id="edit-cat-form" class="flex flex-col gap-3">
           <div class="text-[11px] font-semibold px-3 py-2 rounded-xl" style="background:var(--surface-soft); color:var(--text-secondary);">
-            Mengubah nama kategori akan otomatis memperbarui seluruh transaksi &amp; anggaran bulanan yang memakai <b>${esc(oldName)}</b>.
+            Perubahan nama dan emoticon akan otomatis tersinkron ke seluruh transaksi &amp; anggaran yang memakai <b>${esc(oldName)}</b>.
           </div>
-          <div>
-            <label class="text-xs font-extrabold block mb-1">Nama Kategori Baru</label>
-            <input id="edit-cat-input" type="text" class="duiku-input text-sm font-bold" value="${esc(oldName)}" required />
+          <div class="flex items-center gap-2.5">
+            <span id="edit-cat-emoji-preview" class="w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl shrink-0 duiku-cat-emoji-box" style="background:${pickedBg}; border-color:var(--border-soft);">${pickedEmoji}</span>
+            <div class="flex-1 min-w-0">
+              <label class="text-xs font-extrabold block mb-1">Nama Kategori Baru</label>
+              <input id="edit-cat-input" type="text" class="duiku-input text-sm font-bold" value="${esc(oldName)}" required />
+            </div>
+          </div>
+          <div class="p-2.5 rounded-2xl border flex flex-col gap-2" style="background:var(--surface-soft); border-color:var(--border-soft);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold" style="color:var(--text-secondary);">Emoticon / Ikon</span>
+              <input id="edit-cat-emoji-custom" type="text" maxlength="4" value="${esc(pickedEmoji)}" placeholder="😊" class="duiku-input w-14 text-center text-sm py-1 px-1.5" />
+            </div>
+            <div id="edit-cat-emoji-grid" class="grid grid-cols-6 sm:grid-cols-9 gap-1.5">
+              ${DUIKU_CAT_EMOJIS.map(em => `<button type="button" data-edit-em="${em}" class="h-8 rounded-lg border flex items-center justify-center text-base cursor-pointer transition hover:scale-105" style="background:${em === pickedEmoji ? 'rgba(53,102,155,0.16)' : 'var(--surface)'}; border-color:${em === pickedEmoji ? 'var(--brand-primary)' : 'var(--border-soft)'};">${em}</button>`).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <span class="text-[10.5px] font-bold mr-1" style="color:var(--text-muted);">Warna:</span>
+              ${DUIKU_CAT_BGS.map(c => `<button type="button" data-edit-bg="${c}" class="w-6 h-6 rounded-full border-2 cursor-pointer transition hover:scale-110" style="background:${c}; border-color:${c === pickedBg ? 'var(--brand-primary)' : 'rgba(148,163,184,0.35)'};"></button>`).join('')}
+            </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1">
             <button type="button" id="edit-cat-cancel" class="btn-soft text-xs">Batal</button>
@@ -9708,7 +9850,37 @@
           </div>
         </form>
       `);
+
       const input = document.getElementById('edit-cat-input');
+      const preview = document.getElementById('edit-cat-emoji-preview');
+      const customEm = document.getElementById('edit-cat-emoji-custom');
+      const syncPreview = () => {
+        if (preview) { preview.textContent = pickedEmoji; preview.style.background = pickedBg; }
+        document.querySelectorAll('[data-edit-em]').forEach(b => {
+          const active = b.dataset.editEm === pickedEmoji;
+          b.style.borderColor = active ? 'var(--brand-primary)' : 'var(--border-soft)';
+          b.style.background = active ? 'rgba(53,102,155,0.16)' : 'var(--surface)';
+        });
+        document.querySelectorAll('[data-edit-bg]').forEach(b => {
+          b.style.borderColor = b.dataset.editBg === pickedBg ? 'var(--brand-primary)' : 'rgba(148,163,184,0.35)';
+        });
+      };
+
+      document.getElementById('edit-cat-emoji-grid')?.addEventListener('click', e => {
+        const b = e.target.closest('[data-edit-em]');
+        if (!b) return;
+        pickedEmoji = b.dataset.editEm;
+        if (customEm) customEm.value = pickedEmoji;
+        syncPreview();
+      });
+      customEm?.addEventListener('input', () => {
+        const val = customEm.value.trim();
+        if (val) { pickedEmoji = val; syncPreview(); }
+      });
+      document.querySelectorAll('[data-edit-bg]').forEach(b => {
+        b.addEventListener('click', () => { pickedBg = b.dataset.editBg; syncPreview(); });
+      });
+
       if (input) { input.focus(); input.select(); }
       document.getElementById('edit-cat-cancel').addEventListener('click', closeModal);
       document.getElementById('edit-cat-form').addEventListener('submit', ev => {
@@ -9720,6 +9892,10 @@
         }
         const idx = list.indexOf(oldName);
         if (idx !== -1) list[idx] = newName;
+
+        const iconStore = ensureCategoryIconsStore();
+        iconStore[newName] = [pickedEmoji || '💸', pickedBg || '#EDF4FF'];
+        if (newName !== oldName) delete iconStore[oldName];
 
         // Cascade rename across transactions
         state.transactions.forEach(t => {
@@ -9739,7 +9915,8 @@
         saveState();
         closeModal();
         renderKategori();
-        showToast(`Kategori diubah menjadi "${newName}"`, 'success');
+        if (state.activeView === 'anggaran') renderAnggaran();
+        showToast(`Kategori diperbarui menjadi "${newName}"`, 'success');
       });
     }
 
@@ -9753,17 +9930,34 @@
       if (delBtn) {
         const type = delBtn.dataset.delCatType;
         const name = delBtn.dataset.delCatName;
-        const usedCount = state.transactions.filter(t => t.tipe === type && t.kategori === name).length;
+        const remaining = (state.categories[type] || []).filter(c => c !== name);
+        const usedTx = state.transactions.filter(t => t.tipe === type && t.kategori === name).length;
+        let usedBudgetMonths = 0;
+        if (type === 'pengeluaran' && state.monthlyBudgets) {
+          Object.values(state.monthlyBudgets).forEach(b => {
+            if (b && Object.prototype.hasOwnProperty.call(b, name)) usedBudgetMonths += 1;
+          });
+        }
+        const defaultTarget = remaining.includes('Lainnya') ? 'Lainnya' : (remaining[0] || '');
+        const migrateHtml = (usedTx > 0 || usedBudgetMonths > 0) && remaining.length > 0
+          ? `<div class="mt-2 p-2.5 rounded-xl border text-[11px] flex flex-col gap-2" style="background:var(--semantic-warning-bg); border-color:rgba(212,161,42,0.35); color:var(--semantic-warning-text);">
+              <div>Kategori ini dipakai pada <b>${usedTx} transaksi</b>${usedBudgetMonths > 0 ? ` dan <b>${usedBudgetMonths} bulan anggaran</b>` : ''}. Pindahkan seluruh datanya ke kategori pengganti agar tetap sinkron:</div>
+              <select id="del-cat-target" class="duiku-input text-xs font-bold" style="background:var(--surface); color:var(--text-main);">
+                ${remaining.map(c => `<option value="${esc(c)}" ${c === defaultTarget ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+              </select>
+            </div>`
+          : '';
+
         openModal('Hapus Kategori', `
           <div class="flex flex-col gap-3">
             <div class="text-xs font-semibold leading-relaxed" style="color:var(--text-primary);">
               Yakin ingin menghapus kategori <b>${esc(name)}</b> dari daftar <b>${type}</b>?
-              ${usedCount > 0 ? `<div class="mt-2 p-2.5 rounded-xl border text-[11px]" style="background:var(--semantic-warning-bg); border-color:rgba(212,161,42,0.35); color:var(--semantic-warning-text);">Kategori ini masih tercatat pada ${usedCount} transaksi. Data transaksi lama tetap aman tersimpan.</div>` : ''}
+              ${migrateHtml}
             </div>
             <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color:var(--border-soft);">
               <button type="button" id="del-cat-cancel" class="btn-soft text-xs">Batal</button>
               <button type="button" id="del-cat-confirm" class="text-xs font-extrabold px-4 py-2 rounded-xl text-white cursor-pointer inline-flex items-center gap-1.5" style="background:var(--semantic-danger);">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Kategori
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus &amp; Sinkronkan
               </button>
             </div>
           </div>
@@ -9772,11 +9966,31 @@
         if (window.lucide) lucide.createIcons({ nodes: [mb] });
         document.getElementById('del-cat-cancel').addEventListener('click', closeModal);
         document.getElementById('del-cat-confirm').addEventListener('click', () => {
-          state.categories[type] = (state.categories[type] || []).filter(c => c !== name);
+          const targetCat = document.getElementById('del-cat-target')?.value || '';
+          state.categories[type] = remaining;
+          if (targetCat) {
+            state.transactions.forEach(t => {
+              if (t.tipe === type && t.kategori === name) t.kategori = targetCat;
+            });
+            if (type === 'pengeluaran' && state.monthlyBudgets) {
+              Object.values(state.monthlyBudgets).forEach(b => {
+                if (b && Object.prototype.hasOwnProperty.call(b, name)) {
+                  b[targetCat] = (toIntRp(b[targetCat]) || 0) + toIntRp(b[name]);
+                  delete b[name];
+                }
+              });
+            }
+          } else if (type === 'pengeluaran' && state.monthlyBudgets) {
+            Object.values(state.monthlyBudgets).forEach(b => {
+              if (b && Object.prototype.hasOwnProperty.call(b, name)) delete b[name];
+            });
+          }
+          const iconStore = ensureCategoryIconsStore();
+          delete iconStore[name];
           saveState();
           closeModal();
           renderKategori();
-          showToast(`Kategori "${name}" dihapus`, 'info');
+          showToast(targetCat ? `Kategori "${name}" dihapus & dipindahkan ke "${targetCat}"` : `Kategori "${name}" dihapus`, 'info');
         });
       }
     });
@@ -11183,15 +11397,74 @@
 
     document.getElementById('add-debt-btn')?.addEventListener('click', () => openDebtFormModal('Utang'));
 
-    document.getElementById('add-cat-btn').addEventListener('click', () => {
-      const name = document.getElementById('new-cat-input').value.trim();
-      const type = document.getElementById('new-cat-type').value;
-      if (!name) return showToast('Isi nama kategori dulu', true);
-      if (!state.categories[type].includes(name)) {
-        state.categories[type].push(name);
-        saveState(); renderKategori(); document.getElementById('new-cat-input').value = '';
-        showToast(`Kategori "${name}" ditambahkan`);
+    let newCatEmoji = '🏷️';
+    let newCatBg = '#EDF4FF';
+    function renderNewCatEmojiPicker() {
+      const btn = document.getElementById('new-cat-emoji-btn');
+      const grid = document.getElementById('new-cat-emoji-grid');
+      const bgGrid = document.getElementById('new-cat-bg-grid');
+      if (btn) { btn.textContent = newCatEmoji; btn.style.background = newCatBg; }
+      if (grid) {
+        grid.innerHTML = DUIKU_CAT_EMOJIS.map(em => {
+          const active = em === newCatEmoji;
+          return `<button type="button" data-new-em="${em}" class="h-8 rounded-lg border flex items-center justify-center text-base cursor-pointer transition hover:scale-105" style="background:${active ? 'rgba(53,102,155,0.16)' : 'var(--surface)'}; border-color:${active ? 'var(--brand-primary)' : 'var(--border-soft)'};">${em}</button>`;
+        }).join('');
       }
+      if (bgGrid) {
+        bgGrid.innerHTML = DUIKU_CAT_BGS.map(c => `<button type="button" data-new-bg="${c}" class="w-6 h-6 rounded-full border-2 cursor-pointer transition hover:scale-110" style="background:${c}; border-color:${c === newCatBg ? 'var(--brand-primary)' : 'rgba(148,163,184,0.35)'};"></button>`).join('');
+      }
+    }
+    renderNewCatEmojiPicker();
+
+    document.getElementById('new-cat-emoji-btn')?.addEventListener('click', () => {
+      const panel = document.getElementById('new-cat-emoji-panel');
+      const btn = document.getElementById('new-cat-emoji-btn');
+      if (!panel) return;
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      btn?.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) renderNewCatEmojiPicker();
+    });
+    document.getElementById('new-cat-emoji-grid')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-new-em]');
+      if (!b) return;
+      newCatEmoji = b.dataset.newEm;
+      const cust = document.getElementById('new-cat-emoji-custom');
+      if (cust) cust.value = newCatEmoji;
+      renderNewCatEmojiPicker();
+    });
+    document.getElementById('new-cat-bg-grid')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-new-bg]');
+      if (!b) return;
+      newCatBg = b.dataset.newBg;
+      renderNewCatEmojiPicker();
+    });
+    document.getElementById('new-cat-emoji-custom')?.addEventListener('input', e => {
+      const val = e.target.value.trim();
+      if (val) { newCatEmoji = val; renderNewCatEmojiPicker(); }
+    });
+
+    document.getElementById('add-cat-btn').addEventListener('click', () => {
+      const nameEl = document.getElementById('new-cat-input');
+      const name = nameEl.value.trim();
+      const type = document.getElementById('new-cat-type').value;
+      if (!name) return showToast('Isi nama kategori dulu', 'error');
+      if (state.categories[type].includes(name)) {
+        return showToast(`Kategori "${name}" sudah ada`, 'warning');
+      }
+      state.categories[type].push(name);
+      ensureCategoryIconsStore()[name] = [newCatEmoji || '🏷️', newCatBg || '#EDF4FF'];
+      saveState();
+      renderKategori();
+      nameEl.value = '';
+      document.getElementById('new-cat-emoji-panel')?.classList.add('hidden');
+      document.getElementById('new-cat-emoji-btn')?.setAttribute('aria-expanded', 'false');
+      newCatEmoji = '🏷️';
+      newCatBg = '#EDF4FF';
+      const cust = document.getElementById('new-cat-emoji-custom');
+      if (cust) cust.value = '';
+      renderNewCatEmojiPicker();
+      showToast(`Kategori "${name}" ditambahkan & tersinkron`, 'success');
     });
 
     // ================== MULTI-STEP ONBOARDING: PROFIL KEKAYAAN AWAL ==================
@@ -16158,21 +16431,6 @@ openTxModal = function (...args) {
   (nom.closest('.grid') || nom.parentElement).after(bar);
 };
 
-// Pengingat backup (lebih dari 30 hari)
-const duikuStrip = renderBerandaUxStrip;
-renderBerandaUxStrip = function () {
-  duikuStrip();
-  const strip = document.getElementById('duiku-beranda-ux-strip');
-  const old = !state.lastBackupAt || Date.now() - Date.parse(state.lastBackupAt) > 30 * 864e5;
-  if (!strip || !old || !state.transactions.length || document.getElementById('duiku-backup-nudge') || sessionStorage.getItem('duiku_hide_backup')) return;
-  const d = document.createElement('div'); d.id = 'duiku-backup-nudge'; d.className = 'garden-card px-4 py-3 flex flex-wrap items-center gap-2 text-xs font-bold';
-  d.innerHTML = '<span class="flex-1">Sudah waktunya mencadangkan data.</span><button type="button" class="btn-primary text-xs">Unduh Backup</button><button type="button" class="btn-soft text-xs">Nanti</button>';
-  const [ok, later] = d.querySelectorAll('button');
-  ok.onclick = () => { duikuExportBackupJson(); d.remove(); };
-  later.onclick = () => { sessionStorage.setItem('duiku_hide_backup', '1'); d.remove(); };
-  strip.classList.remove('hidden'); strip.appendChild(d);
-};
-
 // Kunci PIN (privasi layar, bukan enkripsi)
 const PIN_KEY = 'duiku_pin_hash';
 async function duikuHashPin(p) {
@@ -16215,7 +16473,6 @@ document.addEventListener('visibilitychange', () => {
 });
 duikuLock(); renderBerandaUxStrip();
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 </script>
 </body>
 </html>
