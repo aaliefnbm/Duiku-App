@@ -121,7 +121,6 @@
       background-color: var(--bg-cloud);
       overflow-x: clip;
       min-height: 100vh;
-      min-height: 100dvh;
     }
 
     h1, h2, h3, .font-display {
@@ -440,7 +439,6 @@
       top: 16px;
       align-self: flex-start;
       max-height: calc(100vh - 32px);
-      max-height: calc(100dvh - 32px);
       transition: width 460ms var(--duiku-spring, cubic-bezier(0.22, 1, 0.36, 1));
       z-index: 30;
     }
@@ -455,7 +453,6 @@
       border-radius: 28px;
       box-shadow: var(--shadow-card);
       max-height: calc(100vh - 32px);
-      max-height: calc(100dvh - 32px);
       overflow-y: auto;
       overflow-x: hidden;
       scrollbar-width: thin;
@@ -3102,7 +3099,7 @@
     }
   </style>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#35669B" />
+  <meta name="theme-color" content="#EAEEF3" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
   <script src="./supabase-config.js"></script>
 </head>
@@ -7553,11 +7550,10 @@
         const active = state.goals.filter(g => g.status === 'active');
         const defaultSimGoal = active[0] || null;
         box.innerHTML = `
-          <section class="garden-card p-5">
+          <section class="garden-card p-5 overflow-x-auto">
             <h3 class="font-display font-black text-base mb-1">Perencanaan Setoran Berkala</h3>
             <p class="text-xs font-semibold mb-4" style="color:var(--text-muted);">Rumus otomatis: <b>Setoran berkala = Sisa target ÷ Jumlah periode tersisa</b>. Realisasi bulan ini tidak dihitung sebagai pengeluaran konsumsi.</p>
-            <div class="overflow-x-auto -mx-2 px-2">
-            <table class="w-full text-xs text-left min-w-[620px]">
+            <table class="w-full text-xs text-left min-w-[680px]">
               <thead>
                 <tr class="border-b" style="border-color:var(--border-soft); color:var(--text-muted);">
                   <th class="py-2 pr-3">Tujuan</th>
@@ -7584,7 +7580,6 @@
                 }).join('') : `<tr><td colspan="7" class="py-6 text-center" style="color:var(--text-muted);">Belum ada tujuan aktif untuk direncanakan.</td></tr>`}
               </tbody>
             </table>
-            </div>
           </section>
 
           <section class="garden-card p-5 flex flex-col gap-3">
@@ -16067,6 +16062,7 @@ document.addEventListener('visibilitychange', () => {
 });
 duikuLock(); renderBerandaUxStrip();
 
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 </script>
 </body>
 </html>
