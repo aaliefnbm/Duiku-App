@@ -5814,7 +5814,6 @@
       ]},
       { label: 'Analisis & Perencanaan', items: [
         { id: 'laporan', label: 'Laporan', icon: 'bar-chart-3' },
-        { id: 'laporan-level', goto: 'laporan', reportTab: 'level', label: 'Level & Kekayaan', icon: 'trophy' },
         { id: 'net-worth', label: 'Kekayaan Bersih', icon: 'scale' },
         { id: 'kalender', label: 'Kalender Finansial', icon: 'calendar-days' },
         { id: 'jurnal', label: 'Jurnal Keuangan', icon: 'book-open-text' }
@@ -5834,7 +5833,7 @@
           const targetView = item.goto || item.id;
           const isAct = item.reportTab
             ? (state.activeView === 'laporan' && state.activeReport === item.reportTab)
-            : (state.activeView === targetView && !(targetView === 'laporan' && state.activeReport === 'level'));
+            : (state.activeView === targetView);
           const extraAttr = item.reportTab ? `data-nav-report="${item.reportTab}"` : '';
           return `
             <button type="button" data-goto="${targetView}" ${extraAttr} class="nav-btn ${isAct ? 'active' : ''}" title="${item.label}" aria-label="${item.label}">
@@ -5851,7 +5850,7 @@
             const targetView = item.goto || item.id;
             const isAct = item.reportTab
               ? (state.activeView === 'laporan' && state.activeReport === item.reportTab)
-              : (state.activeView === targetView && !(targetView === 'laporan' && state.activeReport === 'level'));
+              : (state.activeView === targetView);
             const extraAttr = item.reportTab ? `data-nav-report="${item.reportTab}"` : '';
             return `
               <button type="button" data-goto="${targetView}" ${extraAttr} class="mob-drawer-btn ${isAct ? 'active' : ''}" aria-label="${item.label}">
@@ -5971,7 +5970,7 @@
         const navRep = b.dataset.navReport || '';
         const isAct = navRep
           ? (valid === 'laporan' && state.activeReport === navRep)
-          : (b.dataset.goto === valid && !(valid === 'laporan' && state.activeReport === 'level'));
+          : (b.dataset.goto === valid);
         b.classList.toggle('active', isAct);
       });
       syncDesktopNavPill();
@@ -8490,7 +8489,16 @@
 
         const topStatusHtml = `
           ${leveledUp ? `<div class="mb-3 p-3 rounded-2xl border flex items-center gap-2.5 text-xs font-extrabold animate-pulse" style="background:rgba(61,115,57,0.12); border-color:rgba(61,115,57,0.35); color:var(--semantic-success);"><i data-lucide="sparkles" class="w-4 h-4"></i> Selamat! Kamu baru saja naik ke ${lvl.level} — ${esc(lvl.label)}!</div>` : ''}
-          ${lvl.isUnrated ? `<div class="mb-3 p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style="background:rgba(53,102,155,0.08); border-color:rgba(53,102,155,0.22); color:var(--text-secondary);"><span><i data-lucide="info" class="w-3.5 h-3.5 inline mr-1"></i>${esc(lvl.desc)}</span><button type="button" onclick="openOnboardingModal()" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold text-white cursor-pointer" style="background:var(--brand-primary);">Atur Profil Keuangan</button></div>` : ''}
+          ${lvl.isUnrated ? `<div class="mb-3 p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style="background:rgba(53,102,155,0.08); border-color:rgba(53,102,155,0.22); color:var(--text-secondary);"><span><i data-lucide="info" class="w-3.5 h-3.5 inline mr-1"></i>${esc(lvl.desc)}</span><button type="button" onclick="openOnboarding(0)" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold text-white cursor-pointer" style="background:var(--brand-primary);">Atur Profil Keuangan</button></div>` : ''}
+          ${!lvl.isUnrated ? `
+          <div class="mb-3 p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold" style="background:rgba(53,102,155,0.06); border-color:rgba(53,102,155,0.20); color:var(--text-secondary);">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span><i data-lucide="calculator" class="w-3.5 h-3.5 inline mr-1" style="color:var(--brand-primary);"></i><b>Dasar hitung:</b> Pengeluaran <b>${formatRp(lvl.monthlyExp, true)}/bln</b> <span class="opacity-75">(${lvl.expSource === 'tx' ? 'transaksi aktual' : 'profil awal'})</span></span>
+              <span>• Dana darurat: <b>${lvl.emergencyMonths.toFixed(1).replace('.', ',')} bln</b> (${formatRp(ws.totalKas, true)} ÷ ${formatRp(lvl.monthlyExp, true)})</span>
+              ${!ch.isMax && ch.nextLevel ? `<span>• Menuju <b>${ch.nextLevel.level}</b>: butuh <b>${formatRp(ch.targetVal, true)}</b> (kurang <b>${formatRp(ch.gap, true)}</b>)</span>` : `<span>• <b>Level puncak tercapai</b></span>`}
+            </div>
+            <button type="button" onclick="openOnboarding(0)" class="px-2.5 py-1 rounded-xl text-[10.5px] font-extrabold cursor-pointer shrink-0 border" style="background:var(--surface-solid); border-color:var(--border-soft); color:var(--brand-primary);">Ubah Profil</button>
+          </div>` : ''}
           <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
             <div class="col-span-2 lg:col-span-1 p-3.5 rounded-2xl text-white flex flex-col justify-between" style="background: linear-gradient(135deg, #2B598C 0%, #3F76AD 100%);">
               <div class="text-[10px] font-bold uppercase tracking-wider text-blue-100">Level Saat Ini</div>
@@ -10362,7 +10370,7 @@
           const navRep = b.dataset.navReport || '';
           const isAct = navRep
             ? (state.activeView === 'laporan' && state.activeReport === navRep)
-            : (b.dataset.goto === state.activeView && !(state.activeView === 'laporan' && state.activeReport === 'level'));
+            : (b.dataset.goto === state.activeView);
           b.classList.toggle('active', isAct);
         });
         return;
