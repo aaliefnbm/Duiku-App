@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.10</span>
+              <span>Core Ledger v26.10.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.10 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.10.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4823,7 +4823,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.10 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.10.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4850,7 +4850,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.10</span>
+          <span>Core Ledger v26.10.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -7646,7 +7646,7 @@
       })();
       document.getElementById('home-income').textContent = formatRp(cur.income, true);
       document.getElementById('home-expense').textContent = formatRp(cur.expense, true);
-      /* v26.10: di HP label dipendekkan agar tampil penuh satu baris */
+      /* v26.10.1: di HP label dipendekkan agar tampil penuh satu baris */
       const _hpLabel = window.innerWidth < 640;
       document.getElementById('home-income-label').textContent = isYr ? (_hpLabel ? 'Masuk Tahun Ini' : 'Pemasukan Tahun Ini') : (_hpLabel ? 'Masuk Bulan Ini' : 'Pemasukan Bulan Ini');
       document.getElementById('home-expense-label').textContent = isYr ? (_hpLabel ? 'Keluar Tahun Ini' : 'Pengeluaran Tahun Ini') : (_hpLabel ? 'Keluar Bulan Ini' : 'Pengeluaran Bulan Ini');
@@ -15037,7 +15037,7 @@
         const startPad = (firstDt.getUTCDay() + 6) % 7;
         const daysInMo = new Date(Date.UTC(y, m, 0)).getUTCDate();
         const dayNames = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-        /* v26.10: donut mini per tanggal — proporsi kategori pengeluaran hari itu,
+        /* v26.10.1: donut mini per tanggal — proporsi kategori pengeluaran hari itu,
            warna mengikuti palet donut Beranda (peringkat kategori sebulan). */
         const donutPalette = ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4', '#4E8E8A', '#C27E63', '#A66F89', '#7BA870', '#69788C', '#B8845B'];
         const monthCatTotals = {};
@@ -15114,7 +15114,7 @@
         if (!events.length) {
           body.innerHTML = `<div class="text-xs font-semibold text-center py-10 rounded-2xl border" style="color:var(--text-muted); border-color:var(--border-soft); background:var(--surface-soft);">Tidak ada agenda finansial pada filter dan periode ini.</div>`;
         } else {
-          /* v26.10: Agenda di HP dipaginasi 5 per halaman; tablet/desktop tetap seperti semula */
+          /* v26.10.1: Agenda di HP dipaginasi 5 per halaman; tablet/desktop tetap seperti semula */
           const agendaPhone = window.innerWidth < 640;
           const agendaPerPage = agendaPhone ? 5 : 60;
           const agendaPages = Math.max(1, Math.ceil(Math.min(events.length, agendaPhone ? events.length : 60) / agendaPerPage));
@@ -16067,7 +16067,7 @@
             <div class="v2610-debt-optional-slot hidden sm:block"></div>
           </div>
 
-          <!-- v26.10: Jatuh tempo + skema pembayaran opsional, terlipat di HP -->
+          <!-- v26.10.1: Jatuh tempo + skema pembayaran opsional, terlipat di HP -->
           <button type="button" id="p6-optional-toggle" class="sm:hidden w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl border text-xs font-extrabold cursor-pointer" style="background:var(--surface-soft); border-color:var(--border-soft); color:var(--text-secondary);" aria-expanded="${existing && (existing.jatuh_tempo || existing.bunga_persen || existing.tenor || existing.nominal_cicilan || existing.jenis_pembayaran === 'sekaligus') ? 'true' : 'false'}" aria-controls="p6-optional-wrap">
             <span>Jatuh tempo &amp; skema pembayaran <span style="color:var(--text-muted);">(opsional)</span></span>
             <span id="p6-optional-chevron" aria-hidden="true" style="transition:transform .25s;">▾</span>
@@ -16163,7 +16163,7 @@
           updHint();
         });
       });
-      /* v26.10: buka/tutup bagian opsional (jatuh tempo + skema) di HP */
+      /* v26.10.1: buka/tutup bagian opsional (jatuh tempo + skema) di HP */
       const optToggle = document.getElementById('p6-optional-toggle');
       const optWrap = document.getElementById('p6-optional-wrap');
       const optChevron = document.getElementById('p6-optional-chevron');
@@ -16811,7 +16811,7 @@
       if (!strip) return;
       const prog = (typeof getGuideProgress === 'function') ? getGuideProgress() : {};
       const doneCount = (typeof GUIDE_STEPS !== 'undefined') ? GUIDE_STEPS.filter(s => prog[s.id]).length : 5;
-      const hideGuide = sessionStorage.getItem('duiku_hide_guide_strip') === '1' || doneCount >= 5 || !!prog.__skipped; /* v26.10: lewati permanen */
+      const hideGuide = sessionStorage.getItem('duiku_hide_guide_strip') === '1' || doneCount >= 5 || !!prog.__skipped; /* v26.10.1: lewati permanen */
 
       const cards = [];
       if (!hideGuide) {
@@ -25737,7 +25737,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.10</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.10.1</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26378,7 +26378,7 @@ duikuLock(); renderBerandaUxStrip();
      form utang/piutang ringkas, tukar Catatan Cepat, footer edit, donut kalender,
      agenda paginasi HP, lewati panduan permanen) START -->
 <style id="duiku-v2610-css">
-/* v26.10 — khusus HP (<640px) kecuali disebut lain. Tablet/desktop tidak diubah. */
+/* v26.10.1 — khusus HP (<640px) kecuali disebut lain. Tablet/desktop tidak diubah. */
 .v2610-cal-donut{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
 .v2610-cal-donut-center{width:32px;height:32px;border-radius:50%;background:var(--surface-card);color:var(--text-primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;line-height:1}
 @media(max-width:639px){
@@ -26388,7 +26388,10 @@ duikuLock(); renderBerandaUxStrip();
   #home-income-label,#home-expense-label{white-space:nowrap;overflow:visible;text-overflow:clip}
   #home-income,#home-expense{overflow:visible;text-overflow:clip}
   /* 3. Achievement daftar satu kolom, ketuk buka/tutup syarat/tanggal */
-  .v269-level .v2610-ach-grid{grid-template-columns:1fr!important}
+  /* v26.10.1.1: spesifisitas 5 class mengalahkan aturan v26.9 (4 class) yg memaksa 2 kolom */
+  .v269-level .grid.grid-cols-2.sm\:grid-cols-3.v2610-ach-grid{grid-template-columns:1fr!important}
+  .v269-level .grid.grid-cols-2.sm\:grid-cols-3.v2610-ach-grid>div{height:auto;overflow-wrap:normal!important;word-break:normal!important}
+  .v2610-ach-main,.v2610-ach-main *,.v2610-ach-detail{overflow-wrap:normal!important;word-break:normal!important}
   .v2610-ach-card{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"icon main status" "icon detail detail";column-gap:12px;row-gap:4px;align-items:start;cursor:pointer;min-height:44px}
   .v2610-ach-head{display:contents}
   .v2610-ach-icon{grid-area:icon;width:40px!important;height:40px!important;border-radius:14px!important}
@@ -26411,7 +26414,7 @@ duikuLock(); renderBerandaUxStrip();
 }
 </style>
 <script>
-/* DUIKU' v26.10 — interaksi lapisan HP. */
+/* DUIKU' v26.10.1 — interaksi lapisan HP. */
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
