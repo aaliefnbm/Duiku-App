@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.8</span>
+              <span>Core Ledger v26.9</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.8 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.9 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4097,12 +4097,13 @@
               <div class="relative w-36 h-36 shrink-0">
                 <canvas id="home-category-chart"></canvas>
                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span class="text-[10px] font-bold" style="color: var(--text-muted);">Total</span>
+                  <span id="home-donut-label" class="text-[10px] font-bold" style="color: var(--text-muted);">Total</span>
                   <span id="home-donut-total" class="font-display font-black text-sm tabular-nums">Rp 0</span>
+                  <span id="home-donut-pct" class="text-[11px] font-extrabold tabular-nums" style="color: var(--text-main);"></span>
                 </div>
               </div>
               <div id="home-category-legend" class="w-full min-w-0 max-h-[168px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold"></div>
-              <p class="text-[10px] font-semibold text-center -mt-2" style="color: var(--text-muted);">Klik kategori untuk membuka rincian struk transaksi</p>
+              <p class="text-[10px] font-semibold text-center -mt-2" style="color: var(--text-muted);">Ketuk irisan untuk info, ketuk lagi untuk rincian struk</p>
             </div>
           </section>
         </div>
@@ -4272,9 +4273,9 @@
               <h2 class="font-display font-black text-xl">Laporan &amp; Wealth Checker 📈</h2>
               <p class="text-xs font-semibold" style="color: var(--text-muted);">Pilih laporan untuk melihat detail perhitungan real-time.</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="v269-report-month flex items-center gap-2">
               <button id="report-month-prev" type="button" class="btn-soft px-3 py-1.5 text-xs">←</button>
-              <span id="report-month-label" class="text-xs font-extrabold px-2">Desember 2026</span>
+              <button id="report-month-label" type="button" class="text-xs font-extrabold px-2" title="Pilih bulan dan tahun" aria-label="Pilih bulan dan tahun">Desember 2026</button>
               <button id="report-month-next" type="button" class="btn-soft px-3 py-1.5 text-xs">→</button>
             </div>
           </div>
@@ -4822,7 +4823,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.8 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.9 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4849,7 +4850,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.8</span>
+          <span>Core Ledger v26.9</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -7888,13 +7889,47 @@
       const ctxDonut = document.getElementById('home-category-chart');
       if (homeCategoryChart) { homeCategoryChart.destroy(); homeCategoryChart = null; }
       if (!ctxDonut || typeof Chart === 'undefined') return;
+      /* v26.9: ketuk sekali = pilih & info solid di tengah; ketuk lagi = rincian */
+      let selIdx = entries.findIndex(e => e[0] === window.__duikuDonutSel);
+      const dim = (hex) => hex + '40';
+      const colorsFor = () => entries.length
+        ? entries.map((_, i) => (selIdx < 0 || i === selIdx) ? donutColors[i % donutColors.length] : dim(donutColors[i % donutColors.length]))
+        : ['rgba(148,163,184,0.25)'];
+      const paintCenter = () => {
+        const lbl = document.getElementById('home-donut-label');
+        const val = document.getElementById('home-donut-total');
+        const pctEl = document.getElementById('home-donut-pct');
+        if (!lbl || !val || !pctEl) return;
+        if (selIdx >= 0 && entries[selIdx]) {
+          const [cat, v] = entries[selIdx];
+          lbl.textContent = cat;
+          lbl.style.cssText = 'color:var(--text-main);font-size:12px;font-weight:900;line-height:1.25;max-width:104px;overflow-wrap:anywhere;';
+          val.textContent = state.privacyHidden ? '••••' : formatRp(v);
+          val.style.fontSize = (!state.privacyHidden && formatRp(v).length > 14) ? '12px' : '14px';
+          pctEl.textContent = (totalExp > 0 ? ((v / totalExp) * 100).toFixed(1).replace('.', ',') : '0') + '%';
+        } else {
+          lbl.textContent = 'Total';
+          lbl.style.cssText = 'color:var(--text-muted);';
+          val.textContent = state.privacyHidden ? '••••' : formatShortRp(totalExp, false);
+          val.style.fontSize = '';
+          pctEl.textContent = '';
+        }
+      };
+      const paintLegendSel = () => {
+        document.querySelectorAll('#home-category-legend [data-donut-idx]').forEach(b => {
+          const on = Number(b.dataset.donutIdx) === selIdx;
+          b.style.borderColor = on ? donutColors[selIdx % donutColors.length] : 'transparent';
+          b.style.boxShadow = on ? 'inset 0 0 0 1px ' + donutColors[selIdx % donutColors.length] : '';
+          b.setAttribute('aria-pressed', String(on));
+        });
+      };
       homeCategoryChart = new Chart(ctxDonut, {
         type: 'doughnut',
         data: {
           labels: entries.length ? entries.map(e => e[0]) : ['Kosong'],
           datasets: [{
             data: entries.length ? entries.map(e => e[1]) : [1],
-            backgroundColor: entries.length ? entries.map((_, i) => donutColors[i % donutColors.length]) : ['rgba(148,163,184,0.25)'],
+            backgroundColor: colorsFor(),
             borderWidth: 0,
             hoverOffset: 7
           }]
@@ -7904,29 +7939,37 @@
           maintainAspectRatio: false,
           cutout: '66%',
           onClick: (_, elems) => {
-            if (elems && elems.length && entries[elems[0].index]) {
-              openCategoryReceiptModal(entries[elems[0].index][0]);
-            }
+            if (!(elems && elems.length && entries[elems[0].index])) return;
+            const idx = elems[0].index;
+            if (idx === selIdx) { openCategoryReceiptModal(entries[idx][0]); return; }
+            selIdx = idx;
+            window.__duikuDonutSel = entries[idx][0];
+            homeCategoryChart.data.datasets[0].backgroundColor = colorsFor();
+            homeCategoryChart.update();
+            paintCenter();
+            paintLegendSel();
           },
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: c => `${c.label}: ${formatRp(c.raw, true)}` } }
+            tooltip: { enabled: false }
           }
         }
       });
 
       document.getElementById('home-category-legend').innerHTML = entries.length ? entries.map(([cat, val], i) => {
-        const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
+        const pct = totalExp > 0 ? ((val / totalExp) * 100).toFixed(1).replace('.', ',') : '0';
         return `
-          <button type="button" data-open-cat-receipt="${esc(cat)}" class="flex items-center justify-between gap-2 min-w-0 px-2.5 py-1.5 rounded-xl border border-transparent hover:border-[#35669B]/35 transition cursor-pointer text-left" style="background:var(--surface-soft);" title="Lihat struk kategori ${esc(cat)}">
+          <button type="button" data-open-cat-receipt="${esc(cat)}" data-donut-idx="${i}" aria-pressed="false" class="flex items-center justify-between gap-2 min-w-0 px-2.5 py-1.5 rounded-xl border border-transparent hover:border-[#35669B]/35 transition cursor-pointer text-left" style="background:var(--surface-soft);" title="Lihat struk kategori ${esc(cat)}">
             <span class="flex items-center gap-1.5 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${donutColors[i % donutColors.length]}"></span>
               <span class="truncate font-bold text-[11px]">${esc(cat)}</span>
             </span>
-            <span class="tabular-nums font-black text-[11px] shrink-0" style="color:var(--text-main);">${pct}%</span>
+            <span class="tabular-nums font-black text-[11px] shrink-0 text-right" style="color:var(--text-main);">${state.privacyHidden ? '••••' : formatRp(val)}<span class="block text-[10px] font-extrabold" style="color:var(--text-muted);">${pct}%</span></span>
           </button>
         `;
       }).join('') : `<p class="text-xs col-span-full text-center" style="color:var(--text-muted);">Belum ada pengeluaran bulan ini.</p>`;
+      paintCenter();
+      paintLegendSel();
     }
 
     // ================== VIEW 2: TRANSAKSI (7 RUANG PENCATATAN) ==================
@@ -8063,7 +8106,7 @@
         .sort((a,b)=>String(b.tanggal+(b.waktu||'')+(b.created_at||'')).localeCompare(String(a.tanggal+(a.waktu||'')+(a.created_at||''))));
       const top5=allList.slice(0,5);
       document.getElementById('tx-recent-count').textContent=`Menampilkan ${top5.length} dari ${formatIdNumber(allList.length,0)}`;
-      document.getElementById('tx-recent-5-list').innerHTML=top5.length?top5.map(t=>renderTxRowHtml(t,true)).join(''):`<p class="text-sm py-6 text-center font-semibold" style="color:var(--text-muted);">Belum ada transaksi.</p>`;
+      document.getElementById('tx-recent-5-list').innerHTML=top5.length?top5.map(t=>renderTxRowHtml(t,false)).join(''):`<p class="text-sm py-6 text-center font-semibold" style="color:var(--text-muted);">Belum ada transaksi.</p>`;
       if(window.lucide)lucide.createIcons();
     }
 
@@ -9598,6 +9641,7 @@
       const lvl = getWealthLevel(ws.netWorth);
       const cur = getMonthSummary(getActivePeriodPrefix());
       const box = document.getElementById('report-detail-box');
+      if (box) box.classList.toggle('v269-level', state.activeReport === 'level');
 
       document.querySelectorAll('.report-select-btn').forEach(btn => {
         const active = btn.dataset.report === state.activeReport;
@@ -9800,17 +9844,17 @@
               </div>
 
               <div class="flex flex-col gap-1.5">
-                <div class="rounded-xl px-3 py-2 border text-[11.5px] flex items-center gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
+                <button type="button" data-open-lr-modal="inc" class="v269-ps-row rounded-xl px-3 py-2 border text-[11.5px] flex items-center gap-2 text-left w-full cursor-pointer" style="background: var(--surface-soft); border-color: var(--border-soft);">
                   <i data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0" style="color: var(--semantic-success);"></i>
-                  <span class="truncate"><b class="mr-1">Utama:</b><span style="color:var(--text-secondary);">${topInc}</span></span>
-                </div>
-                <div class="rounded-xl px-3 py-2 border text-[11.5px] flex items-center gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
+                  <span class="v269-ps-text truncate"><b class="mr-1">Utama:</b><span style="color:var(--text-secondary);">${topInc}</span></span>
+                </button>
+                <button type="button" data-open-lr-modal="exp" class="v269-ps-row rounded-xl px-3 py-2 border text-[11.5px] flex items-center gap-2 text-left w-full cursor-pointer" style="background: var(--surface-soft); border-color: var(--border-soft);">
                   <i data-lucide="flame" class="w-3.5 h-3.5 shrink-0" style="color: var(--semantic-danger);"></i>
-                  <span class="truncate"><b class="mr-1">Terbesar:</b><span style="color:var(--text-secondary);">${topExp}</span></span>
-                </div>
-                <div class="rounded-xl px-3 py-2 border text-[11.5px] flex items-center gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
+                  <span class="v269-ps-text truncate"><b class="mr-1">Terbesar:</b><span style="color:var(--text-secondary);">${topExp}</span></span>
+                </button>
+                <div class="v269-ps-row rounded-xl px-3 py-2 border text-[11.5px] flex items-center gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
                   <i data-lucide="scale" class="w-3.5 h-3.5 shrink-0" style="color: var(--brand-primary);"></i>
-                  <span class="truncate"><b class="mr-1">vs ${prevLabel}:</b><span style="color:var(--text-secondary);">${saving - prevSaving >= 0 ? 'Lebih baik ' : 'Turun '}${formatRp(Math.abs(saving - prevSaving))}</span></span>
+                  <span class="v269-ps-text truncate"><b class="mr-1">vs ${prevLabel}:</b><span style="color:var(--text-secondary);">${saving - prevSaving >= 0 ? 'Lebih baik ' : 'Turun '}${formatRp(Math.abs(saving - prevSaving))}</span></span>
                 </div>
               </div>
 
@@ -16774,7 +16818,8 @@
     buildNav();
     applySidebarState();
     applyTheme(state.theme);
-    switchView(state.activeView || 'beranda');
+    state.txRoom = ''; /* v26.9: buka baru/refresh selalu mulai Beranda */
+    switchView('beranda');
     updateReminderBanner();
     (function prepareBootSplash() {
       const parts = getJakartaParts();
@@ -17008,7 +17053,7 @@
             const parsed = data.state_json;
             state = normalizeLoadedState(parsed, empty);
             state.config = { ...state.config, ...credsBackup };
-            if (silent) state.activeView = keepView;
+            state.activeView = keepView; /* v26.9: sinkronisasi tidak memindah layar */
             if (parsed.theme && ['light', 'dark', 'pro'].includes(parsed.theme)) state.theme = parsed.theme;
             duikuLastCloudUpdatedAt = remoteTs || new Date().toISOString();
             duikuLastCloudSig = remoteSig;
@@ -23538,10 +23583,76 @@ duikuLock(); renderBerandaUxStrip();
     }
     return true;
   }
+  /* v26.9 hierarki Back: lapisan > ruang/detail > modul lain ke Beranda >
+     Beranda tekan dua kali untuk keluar. Satu entri sentinel menjaga Back
+     tetap di aplikasi; entri modal/drawer existing tetap di atasnya. */
+  var exitArmedAt = 0;
+  function pushSentinel() {
+    try { history.pushState({ duikuNav: 'root' }, ''); } catch (e) {}
+  }
+  function handleNavBack() {
+    var gate = document.getElementById('duiku-auth-gate');
+    var onboarding = document.getElementById('onboarding-overlay');
+    if (gate || (onboarding && !onboarding.classList.contains('hidden'))) {
+      pushSentinel();
+      return;
+    }
+    var openMenu = document.querySelector('.duiku-menu.is-open');
+    if (openMenu) {
+      openMenu.classList.remove('is-open');
+      var trg = openMenu.querySelector('.duiku-menu-trigger');
+      if (trg) trg.setAttribute('aria-expanded', 'false');
+      pushSentinel();
+      return;
+    }
+    if (modalOpen()) {
+      if (document.querySelector('#tx-form,#edit-tx-form')) closeModal();
+      else if (typeof requestCloseModal === 'function') requestCloseModal();
+      else closeModal();
+      pushSentinel();
+      return;
+    }
+    if (drawerOpen()) {
+      if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+      pushSentinel();
+      return;
+    }
+    if (typeof state === 'object' && state && state.txRoom) {
+      state.txRoom = '';
+      if (typeof renderTransaksi === 'function') renderTransaksi();
+      exitArmedAt = 0;
+      pushSentinel();
+      return;
+    }
+    if (typeof state === 'object' && state && state.activeView && state.activeView !== 'beranda') {
+      exitArmedAt = 0;
+      if (typeof switchView === 'function') switchView('beranda');
+      pushSentinel();
+      return;
+    }
+    var now = Date.now();
+    if (now - exitArmedAt <= 2000) {
+      exitArmedAt = 0;
+      try { history.back(); } catch (e) {}
+      return;
+    }
+    exitArmedAt = now;
+    if (typeof showToast === 'function') showToast('Tekan kembali sekali lagi untuk keluar', 'info');
+    pushSentinel();
+  }
+  var sentinelPushed = false;
+  function maybePushSentinel() {
+    if (sentinelPushed || window.innerWidth > 768) return;
+    sentinelPushed = true;
+    pushSentinel();
+  }
   window.addEventListener('popstate', function () {
     if (suppressPop) { suppressPop = false; return; }
-    closeTopLayer();
+    if (closeTopLayer()) return;
+    if (window.innerWidth <= 768) handleNavBack();
   });
+  window.addEventListener('resize', maybePushSentinel, { passive: true });
+  maybePushSentinel();
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (layers.length) {
@@ -23813,11 +23924,11 @@ duikuLock(); renderBerandaUxStrip();
     openModal('Cari Transaksi',
       '<div style="display:flex;flex-direction:column;gap:12px">' +
       '<div style="position:relative">' +
-      '<input id="duiku-search-input" type="search" enterkeyhint="search" autocomplete="off" ' +
+      '<input id="duiku-search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" ' +
       'placeholder="Cari catatan, kategori, rekening…" aria-label="Cari transaksi" ' +
       'class="duiku-input" style="width:100%;min-height:52px;font-size:16px;padding:12px 52px 12px 16px;border-radius:16px" value="' + escHtml(current) + '" />' +
       '<button type="button" id="duiku-search-clear" aria-label="Hapus pencarian" title="Hapus pencarian" ' +
-      'style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--text-muted);font-size:18px;font-weight:900">×</button>' +
+      'hidden style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--text-muted);font-size:18px;font-weight:900">×</button>' +
       '</div>' +
       '<p id="duiku-search-count" class="scan-sub" aria-live="polite" style="margin:0"></p>' +
       '<div id="duiku-search-results" class="duiku-search-results"></div>' +
@@ -23830,6 +23941,8 @@ duikuLock(); renderBerandaUxStrip();
     var countEl = $('duiku-search-count');
     function renderResults() {
       var q = input.value;
+      var clearBtn = $('duiku-search-clear');
+      if (clearBtn) clearBtn.hidden = !q;
       state.searchQuery = q;
       updateHeaderButtons();
       var list = searchResults(q);
@@ -25527,7 +25640,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.8</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.9</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -25963,5 +26076,205 @@ duikuLock(); renderBerandaUxStrip();
 })();
 </script>
 <!-- DUIKU V26.8 END -->
+<!-- DUIKU V26.9: 11 PERBAIKAN HP + BERANDA AWAL + HIERARKI BACK START -->
+<style id="duiku-v269-css">
+/* v26.9 — khusus HP (<640px) kecuali disebut lain. Tablet/desktop tidak diubah. */
+#report-month-label{background:none;border:0;cursor:pointer;color:inherit;font-family:inherit}
+@media(min-width:640px){#report-month-label{pointer-events:none;cursor:default}button.v269-ps-row{pointer-events:none;cursor:default}}
+#duiku-search-clear[hidden]{display:none!important}
+#duiku-search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+@media(max-width:639px){
+  /* 1. Total Nominal ruang transaksi */
+  .tx-room-summary{grid-template-columns:.68fr 1.32fr!important}
+  .tx-room-summary-card{min-width:0}
+  #tx-room-total{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.25}
+  /* 3+11. Form & pencarian di atas keyboard */
+  html.duiku-kb-open #duiku-modal-backdrop{top:var(--v269-vv-top,0px)!important;height:var(--v269-vv-height,100dvh)!important;bottom:auto!important;align-items:flex-end!important;padding:0!important}
+  html.duiku-kb-open #duiku-modal-backdrop .duiku-modal-card{max-height:calc(var(--v269-vv-height,100dvh) - 8px)!important;width:100%!important;max-width:none!important}
+  #modal-body:has(#duiku-search-results)>div>div:first-child{position:sticky;top:-4px;z-index:3;background:var(--surface-solid);padding:4px 0}
+  .duiku-search-results{max-height:min(52dvh,430px)}
+  html.duiku-kb-open .duiku-search-results{max-height:max(120px,calc(var(--v269-vv-height,100dvh) - 320px))!important}
+  /* 4. Potential Saving dua baris */
+  .v269-ps-row{align-items:flex-start!important;min-height:52px}
+  .v269-ps-text{display:flex!important;flex-direction:column;gap:2px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0;line-height:1.4}
+  .v269-ps-text b{margin-right:0!important}
+  .v269-ps-text span{overflow-wrap:anywhere}
+  /* 5. Pill bulan Laporan */
+  .v269-report-month{width:100%;justify-content:space-between;background:var(--surface-soft);border:1px solid var(--border-soft);border-radius:999px;padding:5px}
+  .v269-report-month #report-month-prev,.v269-report-month #report-month-next{min-width:44px;min-height:44px;border-radius:999px;flex:none}
+  .v269-report-month #report-month-label{flex:1;text-align:center;font-size:14px;font-weight:900;min-height:44px}
+  /* 6. Level 0-6 */
+  .v269-level .truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+  .v269-level .text-\[9\.5px\],.v269-level .text-\[10px\],.v269-level .text-\[10\.5px\],.v269-level .text-\[11px\]{font-size:12px!important;line-height:1.5!important}
+  .v269-level div:has(>button[data-level-tab]){flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .v269-level div:has(>button[data-level-tab])::-webkit-scrollbar{display:none}
+  .v269-level button[data-level-tab]{flex:0 0 auto!important;min-width:0!important;white-space:nowrap;min-height:44px;scroll-snap-align:start}
+  .v269-level .grid.grid-cols-2.lg\:grid-cols-5{grid-template-columns:1fr 1fr!important}
+  .v269-level .grid.grid-cols-2.lg\:grid-cols-5 .font-display{overflow-wrap:anywhere;line-height:1.3}
+  .v269-level>div:has(>button[onclick="openOnboarding(0)"]){flex-direction:column;align-items:stretch!important}
+  .v269-level>div:has(>button[onclick="openOnboarding(0)"])>div{flex-direction:column;align-items:flex-start!important;gap:6px!important}
+  .v269-level>div:has(>button[onclick="openOnboarding(0)"])>div>span{display:block;line-height:1.55;overflow-wrap:anywhere}
+  .v269-level>div:has(>button[onclick="openOnboarding(0)"])>button{align-self:flex-start;min-height:44px}
+  .v269-level details{margin-left:12px}
+  .v269-level details>summary{flex-direction:column;align-items:stretch!important;gap:8px!important}
+  .v269-level details>summary>div:last-child{padding-left:44px;justify-content:flex-start}
+  .v269-level details>summary>div:last-child svg{margin-left:auto}
+  .v269-level .grid.grid-cols-2:not(.lg\:grid-cols-5):not(.sm\:grid-cols-3){grid-template-columns:1fr!important}
+  .v269-level input{min-height:48px!important;font-size:16px!important}
+  .v269-level button[data-sim-months]{min-height:40px}
+  .v269-level .grid.grid-cols-2.sm\:grid-cols-3{grid-template-columns:1fr 1fr!important;align-items:stretch}
+  .v269-level .grid.grid-cols-2.sm\:grid-cols-3>div{height:100%;overflow-wrap:anywhere}
+  .v269-level .flex.items-center.justify-between.text-xs.font-extrabold{flex-direction:column;align-items:flex-start;gap:2px}
+  /* 10. Menu dropdown tidak keluar layar (posisi dihitung JS) */
+  .duiku-menu-pop{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+</style>
+<script>
+/* DUIKU' v26.9 — lapisan perbaikan HP: total nominal, keyboard, pill bulan,
+   menu dropdown dalam layar, sinkron legenda donut. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var isPhone = function () { return window.innerWidth < 640; };
+
+  /* 1. Ukuran angka Total Nominal menyesuaikan panjangnya (HP) */
+  function fitRoomTotal() {
+    var el = $('tx-room-total');
+    if (!el) return;
+    if (!isPhone()) { el.style.fontSize = ''; return; }
+    var len = (el.textContent || '').trim().length;
+    el.style.fontSize = len <= 13 ? '17px' : len <= 16 ? '15px' : len <= 19 ? '13.5px' : '12px';
+  }
+  var totalEl = $('tx-room-total');
+  if (totalEl && window.MutationObserver) {
+    new MutationObserver(fitRoomTotal).observe(totalEl, { childList: true, characterData: true, subtree: true });
+  }
+  window.addEventListener('resize', fitRoomTotal, { passive: true });
+  fitRoomTotal();
+
+  /* 3+11. visualViewport: backdrop mengikuti area terlihat di atas keyboard */
+  function syncVv() {
+    var vv = window.visualViewport;
+    var h = vv ? vv.height : window.innerHeight;
+    var top = vv ? vv.offsetTop : 0;
+    document.documentElement.style.setProperty('--v269-vv-height', Math.round(h) + 'px');
+    document.documentElement.style.setProperty('--v269-vv-top', Math.round(top) + 'px');
+    document.documentElement.classList.toggle('duiku-kb-open', !!vv && h < window.innerHeight * 0.78);
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncVv);
+    window.visualViewport.addEventListener('scroll', syncVv);
+  }
+  window.addEventListener('resize', syncVv, { passive: true });
+  syncVv();
+  document.addEventListener('focusin', function (e) {
+    if (!isPhone() || !e.target.closest || !e.target.closest('#modal-body')) return;
+    syncVv();
+    setTimeout(function () {
+      if (document.activeElement === e.target && e.target.scrollIntoView) {
+        e.target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }, 360);
+  });
+
+  /* 5. Ketuk label bulan Laporan -> pemilih bulan-tahun langsung (HP) */
+  var monthLabel = $('report-month-label');
+  if (monthLabel) {
+    monthLabel.addEventListener('click', function () {
+      if (!isPhone() || typeof openModal !== 'function') return;
+      var names = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      var cur = String(state.selectedMonth || '');
+      var year = Number(cur.slice(0, 4)) || new Date().getFullYear();
+      function paint() {
+        var active = String(state.selectedMonth || '');
+        var grid = names.map(function (n, i) {
+          var ym = year + '-' + String(i + 1).padStart(2, '0');
+          var on = ym === active && state.periodMode !== 'yearly';
+          return '<button type="button" data-v269-month="' + ym + '" style="min-height:48px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer;border:1.5px solid ' +
+            (on ? 'var(--brand-primary)' : 'var(--border-soft)') + ';background:' + (on ? 'var(--brand-primary)' : 'var(--surface-soft)') +
+            ';color:' + (on ? 'var(--brand-on-primary,#fff)' : 'var(--text-main)') + '">' + n.slice(0, 3) + '</button>';
+        }).join('');
+        openModal('Pilih Bulan & Tahun',
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+          '<button type="button" id="v269-year-prev" class="btn-soft" style="min-width:48px;min-height:48px;border-radius:999px" aria-label="Tahun sebelumnya">←</button>' +
+          '<div class="font-display" style="font-size:20px;font-weight:900">' + year + '</div>' +
+          '<button type="button" id="v269-year-next" class="btn-soft" style="min-width:48px;min-height:48px;border-radius:999px" aria-label="Tahun berikutnya">→</button></div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">' + grid + '</div>' +
+          '<button type="button" id="v269-month-cancel" class="btn-soft" style="min-height:48px;font-weight:800">Batal</button></div>');
+        $('v269-year-prev').addEventListener('click', function () { year -= 1; paint(); });
+        $('v269-year-next').addEventListener('click', function () { year += 1; paint(); });
+        $('v269-month-cancel').addEventListener('click', function () { closeModal(); });
+        document.querySelectorAll('[data-v269-month]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.selectedMonth = b.getAttribute('data-v269-month');
+            state.periodMode = 'monthly';
+            if (typeof saveState === 'function') saveState();
+            closeModal();
+            if (typeof renderCurrentView === 'function') renderCurrentView();
+          });
+        });
+      }
+      paint();
+    });
+  }
+
+  /* 7. Legenda donut: catat pilihan agar tersinkron setelah modal ditutup */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#home-category-legend [data-open-cat-receipt]');
+    if (b) window.__duikuDonutSel = b.getAttribute('data-open-cat-receipt');
+  }, true);
+
+  /* 10. Menu dropdown HP: panel selalu di dalam layar (jarak aman 12px) */
+  function placeMenu(root) {
+    if (!isPhone() || !root.classList.contains('is-open')) return;
+    var panel = root.querySelector('.duiku-menu-pop');
+    var trigger = root.querySelector('.duiku-menu-trigger') || root.querySelector('button');
+    if (!panel || !trigger) return;
+    var r = root.getBoundingClientRect();
+    var t = trigger.getBoundingClientRect();
+    var w = Math.min(224, window.innerWidth - 24);
+    panel.style.width = w + 'px';
+    var desiredLeft = Math.min(Math.max(12, t.right - w), window.innerWidth - w - 12);
+    if (t.left + w <= window.innerWidth - 12 && t.left < window.innerWidth / 2) desiredLeft = Math.max(12, t.left);
+    panel.style.left = Math.round(desiredLeft - r.left) + 'px';
+    panel.style.right = 'auto';
+    var h = panel.offsetHeight || 180;
+    var below = window.innerHeight - t.bottom - 12;
+    var above = t.top - 12;
+    if (below >= h + 7 || below >= above) {
+      panel.style.top = Math.round(t.bottom - r.top + 7) + 'px';
+      panel.style.bottom = 'auto';
+      panel.style.maxHeight = Math.max(120, below - 7) + 'px';
+    } else {
+      panel.style.top = 'auto';
+      panel.style.bottom = Math.round(r.bottom - t.top + 7) + 'px';
+      panel.style.maxHeight = Math.max(120, above - 7) + 'px';
+    }
+  }
+  function clearMenu(root) {
+    var panel = root.querySelector('.duiku-menu-pop');
+    if (!panel) return;
+    panel.style.left = ''; panel.style.right = ''; panel.style.top = '';
+    panel.style.bottom = ''; panel.style.width = ''; panel.style.maxHeight = '';
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        var root = m.target;
+        if (!root.classList || !root.classList.contains('duiku-menu')) return;
+        if (root.classList.contains('is-open')) requestAnimationFrame(function () { placeMenu(root); });
+        else clearMenu(root);
+      });
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+  }
+  window.addEventListener('resize', function () {
+    document.querySelectorAll('.duiku-menu.is-open').forEach(placeMenu);
+  }, { passive: true });
+
+  window.__duikuV269Test = { fitRoomTotal: fitRoomTotal, placeMenu: placeMenu, syncVv: syncVv };
+})();
+</script>
+<!-- DUIKU V26.9 END -->
 </body>
 </html>
