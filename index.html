@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.6</span>
+              <span>Core Ledger v26.7</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.6 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.7 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -3915,7 +3915,7 @@
         <div id="duiku-beranda-ux-strip" class="hidden"></div>
         <!-- Row 1: Hero Saldo Kas & Bank (Likuid) + Kartu Ringkas Pemasukan/Pengeluaran -->
         <div class="flex flex-col gap-3">
-          <section class="hero-balance-card duiku-atm-card px-5 py-5 sm:px-7 sm:py-6 text-white flex flex-col gap-5 sm:gap-6 relative overflow-hidden">
+          <section class="hero-balance-card duiku-atm-card px-4 py-3.5 sm:px-7 sm:py-6 text-white flex flex-col gap-3 sm:gap-6 relative overflow-hidden">
             <!-- Faint geometric arcs echoing modern debit cards -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 280" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
               <circle cx="570" cy="40" r="185" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
@@ -3969,11 +3969,8 @@
             </div>
 
             <!-- ATM Card Footer: Clean Breakdown + Single CTA -->
-            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/15">
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-2.5 sm:pt-3.5 border-t border-white/15">
               <div id="home-liquid-breakdown" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] sm:text-xs font-medium text-white/80"></div>
-              <button type="button" data-goto="net-worth" class="duiku-atm-cta inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-bold transition cursor-pointer shrink-0 whitespace-nowrap">
-                Kekayaan Bersih <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
             </div>
           </section>
 
@@ -4820,7 +4817,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.6 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.7 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4847,7 +4844,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.6</span>
+          <span>Core Ledger v26.7</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -6051,7 +6048,7 @@
       return digits ? toIntRp(digits) : 0;
     }
 
-    function formatRp(num, maskable = true) {
+    function formatRp(num, maskable = false) {
       if (maskable && typeof state === 'object' && state && state.privacyHidden) return 'Rp ••••••••';
       const val = Number(num) || 0;
       const sign = val < 0 ? '-' : '';
@@ -6059,7 +6056,7 @@
     }
 
     function formatRpRaw(num) { return formatRp(num, false); }
-    function formatShortRp(num, maskable = true) {
+    function formatShortRp(num, maskable = false) {
       if (maskable && typeof state === 'object' && state && state.privacyHidden) return '••••';
       const abs = Math.abs(Number(num) || 0);
       if (abs >= 1e6) return `${(abs / 1e6).toFixed(abs % 1e6 === 0 ? 0 : 1).replace('.', ',')} jt`;
@@ -6100,7 +6097,6 @@
         container.firstElementChild.remove();
       }
 
-      if (typeof state === 'object' && state && state.privacyHidden) msg = String(msg || '').replace(/Rp\s*[0-9][0-9.]*/g, 'Rp ••••••••');
       const toast = document.createElement('div');
       toast.className = 'duiku-toast';
       toast.style.setProperty('--toast-accent', meta.accent);
@@ -7248,7 +7244,7 @@
           icon: 'alert-circle',
           color: 'var(--semantic-danger)',
           title: `Kewajiban aktif: ${esc(d.pihak)}`,
-          desc: `Sisa ${formatRp(sisa, true)} yang perlu dipantau.`
+          desc: `Sisa ${formatRp(sisa)} yang perlu dipantau.`
         });
       });
 
@@ -7264,7 +7260,7 @@
             icon: 'trophy',
             color: 'var(--semantic-success)',
             title: `Target tercapai: ${esc(a.nama)}`,
-            desc: `Saldo ${formatRp(bal, true)} sudah memenuhi target ${formatRp(tgt, true)}.`
+            desc: `Saldo ${formatRp(bal, true)} sudah memenuhi target ${formatRp(tgt)}.`
           });
         } else {
           items.push({
@@ -7273,7 +7269,7 @@
             icon: 'target',
             color: 'var(--brand-primary)',
             title: `Target belum tercapai: ${esc(a.nama)}`,
-            desc: `Progres ${pct}% (${formatRp(bal, true)} dari ${formatRp(tgt, true)}).`
+            desc: `Progres ${pct}% (${formatRp(bal, true)} dari ${formatRp(tgt)}).`
           });
         }
       });
@@ -7357,11 +7353,11 @@
     function renderNetWorth() {
       const ws = computeWealthSummary();
       const lvl = getWealthLevel(ws.netWorth);
-      document.getElementById('nw-hero-total').textContent = formatRp(ws.netWorth, true);
-      document.getElementById('nw-kpi-assets').textContent = formatRp(ws.totalAset, true);
-      document.getElementById('nw-kpi-inv').textContent = formatRp(ws.totalAsetInvestasi, true);
+      document.getElementById('nw-hero-total').textContent = formatRp(ws.netWorth);
+      document.getElementById('nw-kpi-assets').textContent = formatRp(ws.totalAset);
+      document.getElementById('nw-kpi-inv').textContent = formatRp(ws.totalAsetInvestasi);
       document.getElementById('nw-kpi-cash').textContent = formatRp(ws.totalKas, true);
-      document.getElementById('nw-kpi-debt').textContent = formatRp(ws.totalUtang, true);
+      document.getElementById('nw-kpi-debt').textContent = formatRp(ws.totalUtang);
       const _nwLvlEl = document.getElementById('nw-level-badge');
       _nwLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
       _nwLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
@@ -7384,7 +7380,7 @@
                 <div class="text-[11px] font-semibold truncate" style="color:var(--text-muted);">${esc(r.desc)} • ${pct}% porsi</div>
               </div>
             </div>
-            <div class="font-display font-black text-sm tabular-nums shrink-0" style="color:${r.color};">${formatRp(r.val, true)}</div>
+            <div class="font-display font-black text-sm tabular-nums shrink-0" style="color:${r.color};">${formatRp(r.val, r.label === 'Saldo Kas & Bank Likuid')}</div>
           </div>
         `;
       }).join('');
@@ -7398,7 +7394,7 @@
               <div class="font-extrabold text-xs sm:text-sm truncate">${esc(d.pihak)}</div>
               <div class="text-[11px] font-semibold" style="color:var(--text-muted);">${esc(d.jenis)} • Lunas ${formatRp(d.dibayar)} / ${formatRp(d.saldo_awal)}</div>
             </div>
-            <div class="font-display font-black text-sm tabular-nums shrink-0" style="color:var(--semantic-danger);">${formatRp(sisa, true)}</div>
+            <div class="font-display font-black text-sm tabular-nums shrink-0" style="color:var(--semantic-danger);">${formatRp(sisa)}</div>
           </div>
         `;
       }).join('') : `<div class="p-6 text-center rounded-2xl border text-xs font-semibold" style="background:var(--surface-soft); border-color:var(--border-soft); color:var(--text-muted);">Tidak ada kewajiban atau utang aktif.</div>`;
@@ -7511,7 +7507,6 @@
       if (btn) btn.addEventListener('click', () => runPrint(true));
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
-          if (state.privacyHidden && !confirm('Mode privasi aktif. Salinan struk akan memuat nominal asli. Lanjutkan menyalin?')) return;
           try {
             await navigator.clipboard.writeText(copyText);
             showToast('Ringkasan struk disalin!', 'success');
@@ -7649,7 +7644,7 @@
       document.getElementById('home-expense-label').textContent = isYr ? 'Pengeluaran Tahun Ini' : 'Pengeluaran Bulan Ini';
       const _homeLvlEl = document.getElementById('home-level-badge');
       _homeLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
-      _homeLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
+      _homeLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp, true)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
       _homeLvlEl.style.cursor = 'pointer';
       _homeLvlEl.onclick = () => { state.activeReport = 'level'; switchView('laporan'); };
       const liqEl = document.getElementById('home-liquid-breakdown');
@@ -7702,7 +7697,7 @@
                 <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:${bg}; color:${icCol};"><i data-lucide="${iconName}" class="w-4 h-4"></i></div>
                 <div class="min-w-0">
                   <div class="font-extrabold text-xs truncate">${esc(g.nama)}</div>
-                  <div class="text-[10px] font-semibold truncate" style="color:var(--text-muted);">${formatRp(bal, true)} / ${state.privacyHidden ? '••••' : formatShortRp(g.target_saldo, false)}</div>
+                  <div class="text-[10px] font-semibold truncate" style="color:var(--text-muted);">${formatRp(bal, true)} / ${formatShortRp(g.target_saldo, false)}</div>
                 </div>
               </div>
               <span class="font-display font-black text-xs tabular-nums" style="color:var(--primary);">${pct}%</span>
@@ -7735,7 +7730,7 @@
           const prefix = isInc ? '+' : (isTrf ? '' : '-');
           const [catEmoji] = getCategoryIcon(t.kategori);
           const tid = t.tx_id || t.id || '';
-          const displayAmt = state.privacyHidden ? '••••' : `${prefix}${formatShortRp(t.nominal)}`;
+          const displayAmt = `${prefix}${formatShortRp(t.nominal)}`;
           return `
             <li class="duiku-receipt-slip" style="--slip-accent:${accent};" data-slip-tx="${esc(tid)}" role="button" tabindex="0" title="${esc(t.catatan || t.kategori)} (${esc(t.rekening_asal || '')})">
               <span class="text-lg leading-none mt-1" aria-hidden="true">${catEmoji}</span>
@@ -7867,7 +7862,7 @@
             x: { grid: { display: false }, ticks: { color: pal.text, font: { weight: '700', size: 11 } } },
             y: {
               grid: { color: pal.grid },
-              ticks: { color: pal.text, font: { size: 10 }, callback: v => formatShortRp(v) }
+              ticks: { color: pal.text, font: { size: 10 }, callback: v => formatShortRp(v, true) }
             }
           }
         }
@@ -8054,11 +8049,9 @@
       ovPanel.classList.remove('hidden'); roomPanel.classList.add('hidden');
       document.getElementById('catat-7-cards').innerHTML=TX_ROOMS.map(c=>{
         const roomItems=state.transactions.filter(t=>t.tipe===c.tipe);
-        const roomTot=roomItems.reduce((s,t)=>{const d=duikuTxDirection(t);const v=d==='in'?Math.max(0,toIntRp(t.nominal)-toIntRp(t.biaya_admin)):toIntRp(t.nominal)+toIntRp(t.biaya_admin);return s+(d==='in'?v:d==='out'?-v:0);},0);
         return `<button type="button" data-open-tx-room="${c.tipe}" class="quick-tile text-left items-start p-3.5 gap-1.5 w-full">
           <div class="flex items-center justify-between w-full gap-2"><span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 duiku-emoji-tile duiku-tile-${c.tipe}" style="background:${c.bg};">${c.icon}</span><span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full tabular-nums" style="background:var(--surface-solid);color:var(--text-secondary);">${roomItems.length} tx</span></div>
-          <span class="font-extrabold text-sm mt-1">${c.label}</span><span class="text-xs font-semibold leading-snug" style="color:var(--text-muted);">${c.desc}</span>
-          <span class="font-display font-black text-[13px] tabular-nums mt-1" style="color:var(--brand-primary);">${roomTot>0?'+ ':roomTot<0?'− ':''}${formatRp(Math.abs(roomTot))}</span></button>`;
+          <span class="font-extrabold text-sm mt-1">${c.label}</span><span class="text-xs font-semibold leading-snug" style="color:var(--text-muted);">${c.desc}</span></button>`;
       }).join('');
       let allList=state.transactions.map(t=>duikuCanonicalizeTx(duikuClone(t)))
         .filter(t=>matches(t))
@@ -9938,9 +9931,9 @@
           ${!lvl.isUnrated ? `
           <div class="mb-3 p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold" style="background:rgba(53,102,155,0.06); border-color:rgba(53,102,155,0.20); color:var(--text-secondary);">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span><i data-lucide="calculator" class="w-3.5 h-3.5 inline mr-1" style="color:var(--brand-primary);"></i><b>Dasar hitung:</b> Pengeluaran <b>${formatRp(lvl.monthlyExp, true)}/bln</b> <span class="opacity-75">(${lvl.expSource === 'tx' ? 'transaksi aktual' : 'profil awal'})</span></span>
-              <span>• Dana darurat: <b>${lvl.emergencyMonths.toFixed(1).replace('.', ',')} bln</b> (${formatRp(ws.totalKas, true)} ÷ ${formatRp(lvl.monthlyExp, true)})</span>
-              ${!ch.isMax && ch.nextLevel ? `<span>• Menuju <b>${ch.nextLevel.level}</b>: butuh <b>${formatRp(ch.targetVal, true)}</b> (kurang <b>${formatRp(ch.gap, true)}</b>)</span>` : `<span>• <b>Level puncak tercapai</b></span>`}
+              <span><i data-lucide="calculator" class="w-3.5 h-3.5 inline mr-1" style="color:var(--brand-primary);"></i><b>Dasar hitung:</b> Pengeluaran <b>${formatRp(lvl.monthlyExp)}/bln</b> <span class="opacity-75">(${lvl.expSource === 'tx' ? 'transaksi aktual' : 'profil awal'})</span></span>
+              <span>• Dana darurat: <b>${lvl.emergencyMonths.toFixed(1).replace('.', ',')} bln</b> (${formatRp(ws.totalKas, true)} ÷ ${formatRp(lvl.monthlyExp)})</span>
+              ${!ch.isMax && ch.nextLevel ? `<span>• Menuju <b>${ch.nextLevel.level}</b>: butuh <b>${formatRp(ch.targetVal)}</b> (kurang <b>${formatRp(ch.gap)}</b>)</span>` : `<span>• <b>Level puncak tercapai</b></span>`}
             </div>
             <button type="button" onclick="openOnboarding(0)" class="px-2.5 py-1 rounded-xl text-[10.5px] font-extrabold cursor-pointer shrink-0 border" style="background:var(--surface-solid); border-color:var(--border-soft); color:var(--brand-primary);">Ubah Profil</button>
           </div>` : ''}
@@ -9952,17 +9945,17 @@
             </div>
             <div class="p-3.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
               <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Kekayaan Bersih</div>
-              <div class="font-display font-black text-base mt-1 tabular-nums" style="color:${ws.netWorth >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)'};">${formatRp(ws.netWorth, true)}</div>
+              <div class="font-display font-black text-base mt-1 tabular-nums" style="color:${ws.netWorth >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)'};">${formatRp(ws.netWorth)}</div>
               <div class="text-[10px] font-semibold mt-0.5" style="color:var(--text-muted);">Aset − Kewajiban</div>
             </div>
             <div class="p-3.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
               <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Total Aset</div>
-              <div class="font-display font-black text-base mt-1 tabular-nums" style="color:var(--brand-primary);">${formatRp(ws.totalAset, true)}</div>
+              <div class="font-display font-black text-base mt-1 tabular-nums" style="color:var(--brand-primary);">${formatRp(ws.totalAset)}</div>
               <div class="text-[10px] font-semibold mt-0.5" style="color:var(--text-muted);">Kas + Inv + Barang</div>
             </div>
             <div class="p-3.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
               <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Total Kewajiban</div>
-              <div class="font-display font-black text-base mt-1 tabular-nums" style="color:var(--semantic-danger);">${formatRp(ws.totalUtang, true)}</div>
+              <div class="font-display font-black text-base mt-1 tabular-nums" style="color:var(--semantic-danger);">${formatRp(ws.totalUtang)}</div>
               <div class="text-[10px] font-semibold mt-0.5" style="color:var(--text-muted);">Rasio ${hs.debtToAsset.toFixed(1)}%</div>
             </div>
             <div class="p-3.5 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);" title="Dihitung dari rasio utang, dana darurat, kemampuan menabung, dan rasio pengeluaran.">
@@ -10068,7 +10061,7 @@
                   <div class="h-full rounded-full transition-all duration-500" style="width:${ch.pct}%; background:var(--semantic-success);"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                  <div class="p-2.5 rounded-xl" style="background:var(--surface-solid);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Kekurangan Nominal</div><div class="font-extrabold tabular-nums mt-0.5">${formatRp(ch.gap, true)}</div></div>
+                  <div class="p-2.5 rounded-xl" style="background:var(--surface-solid);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Kekurangan Nominal</div><div class="font-extrabold tabular-nums mt-0.5">${formatRp(ch.gap)}</div></div>
                   <div class="p-2.5 rounded-xl" style="background:var(--surface-solid);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Estimasi Tercapai</div><div id="challenge-est-label" class="font-extrabold tabular-nums mt-0.5" style="color:var(--brand-primary);">${ch.isMax ? 'Sudah Tercapai' : ch.isUnrated ? 'Menunggu data' : `${estMonths} bulan`}</div></div>
                 </div>
                 <div>
@@ -10116,19 +10109,19 @@
               <div class="p-4 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Estimasi Pendapatan Pasif</div>
                 <div class="font-display font-black text-xl mt-1 tabular-nums" style="color:var(--semantic-success);">${passiveCoverPct}% <span class="text-xs font-bold" style="color:var(--text-muted);">pengeluaran</span></div>
-                <div class="text-[10.5px] font-semibold mt-1" style="color:var(--text-secondary);">${ws.totalAsetInvestasi > 0 ? `≈ ${formatRp(passiveEstMonthly, true)}/bln (asumsi 4%/thn)` : 'Belum ada data investasi.'}</div>
+                <div class="text-[10.5px] font-semibold mt-1" style="color:var(--text-secondary);">${ws.totalAsetInvestasi > 0 ? `≈ ${formatRp(passiveEstMonthly)}/bln (asumsi 4%/thn)` : 'Belum ada data investasi.'}</div>
               </div>
             </div>
             <div class="p-4 rounded-2xl border space-y-2.5" style="background:var(--surface-soft); border-color:var(--border-soft);">
               <div class="flex items-center justify-between text-xs font-extrabold">
-                <span>Progres Menuju Kebebasan Finansial (${formatRp(fiTarget, true)})</span>
+                <span>Progres Menuju Kebebasan Finansial (${formatRp(fiTarget)})</span>
                 <span class="tabular-nums" style="color:var(--brand-primary);">${fiPct}%</span>
               </div>
               <div class="w-full h-3 rounded-full overflow-hidden" style="background:rgba(15,23,42,0.08);">
                 <div class="h-full rounded-full" style="width:${fiPct}%; background:linear-gradient(90deg, var(--brand-primary), var(--semantic-success));"></div>
               </div>
               <div class="text-[10.5px] font-semibold leading-relaxed" style="color:var(--text-muted);">
-                Asumsi perhitungan: Pengeluaran bulanan <b>${formatRp(hs.monthlyExp, true)}</b> (${hs.isLiveTx ? 'dari transaksi aktual periode aktif' : 'dari rata-rata di pengaturan'}). Target FI memakai aturan konservatif <b>25× pengeluaran tahunan (4% Rule)</b>. Estimasi pendapatan pasif belum memperhitungkan inflasi dan pajak.
+                Asumsi perhitungan: Pengeluaran bulanan <b>${formatRp(hs.monthlyExp)}</b> (${hs.isLiveTx ? 'dari transaksi aktual periode aktif' : 'dari rata-rata di pengaturan'}). Target FI memakai aturan konservatif <b>25× pengeluaran tahunan (4% Rule)</b>. Estimasi pendapatan pasif belum memperhitungkan inflasi dan pajak.
               </div>
             </div>
           `;
@@ -10156,7 +10149,7 @@
                 ${hist.length ? hist.map(h => `
                   <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2 text-[11px]" style="background:var(--surface-solid); border-color:var(--border-soft);">
                     <div><div class="font-extrabold">${esc(h.level)} — ${esc(h.label)}</div><div class="text-[10px]" style="color:var(--text-muted);">${esc(h.date)}</div></div>
-                    <span class="font-bold tabular-nums" style="color:var(--brand-primary);">${formatRp(h.netWorth, true)}</span>
+                    <span class="font-bold tabular-nums" style="color:var(--brand-primary);">${formatRp(h.netWorth)}</span>
                   </div>
                 `).join('') : `<div class="text-xs font-semibold" style="color:var(--text-muted);">Belum ada riwayat perubahan level.</div>`}
               </div>
@@ -10193,8 +10186,8 @@
           if (stratBtn && stratBox) {
             stratBtn.addEventListener('click', () => {
               const tips = [];
-              if (ws.totalUtang > 0) tips.push(`• Prioritaskan pelunasan utang (${formatRp(ws.totalUtang, true)}) agar rasio utang turun lebih cepat.`);
-              if (liquidMonths < 6) tips.push(`• Bangun dana darurat minimal 6 bulan (${formatRp(hs.monthlyExp * 6, true)}) di kantong terpisah.`);
+              if (ws.totalUtang > 0) tips.push(`• Prioritaskan pelunasan utang (${formatRp(ws.totalUtang)}) agar rasio utang turun lebih cepat.`);
+              if (liquidMonths < 6) tips.push(`• Bangun dana darurat minimal 6 bulan (${formatRp(hs.monthlyExp * 6)}) di kantong terpisah.`);
               if (hs.savingRate < 20) tips.push(`• Naikkan rasio menabung dari ${hs.savingRate.toFixed(1)}% ke minimal 20% dengan mengevaluasi kategori pengeluaran terbesar.`);
               tips.push(`• Konsisten alokasikan tabungan & investasi otomatis tepat setelah menerima pemasukan.`);
               stratBox.innerHTML = tips.map(t => `<div>${t}</div>`).join('');
@@ -10236,7 +10229,7 @@
             const endSim = simArr[simArr.length - 1];
             const diff = endSim - ws.netWorth;
             const sumEl = document.getElementById('sim-summary-line');
-            if (sumEl) sumEl.textContent = `Proyeksi ${simMonths} bulan: ${formatRp(endSim, true)} (${diff >= 0 ? '+' : ''}${formatRp(diff, true)} dari posisi aktual)`;
+            if (sumEl) sumEl.textContent = `Proyeksi ${simMonths} bulan: ${formatRp(endSim)} (${diff >= 0 ? '+' : ''}${formatRp(diff)} dari posisi aktual)`;
             const ctxSim = document.getElementById('level-sim-chart');
             if (ctxSim && typeof Chart !== 'undefined') {
               if (window._levelSimChart) window._levelSimChart.destroy();
@@ -10265,7 +10258,7 @@
         box.innerHTML = `
           <h3 class="font-display font-black text-lg mb-3">💰 Ringkasan Kekayaan Bersih</h3>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="p-3.5 rounded-2xl bg-blue-500/10"><div class="text-[11px] font-bold">Total Kas &amp; Bank</div><div class="font-display font-black text-base mt-1">${formatRp(ws.totalKas)}</div></div>
+            <div class="p-3.5 rounded-2xl bg-blue-500/10"><div class="text-[11px] font-bold">Total Kas &amp; Bank</div><div class="font-display font-black text-base mt-1">${formatRp(ws.totalKas, true)}</div></div>
             <div class="p-3.5 rounded-2xl bg-emerald-500/10"><div class="text-[11px] font-bold">Aset &amp; Investasi</div><div class="font-display font-black text-base mt-1">${formatRp(ws.totalAsetInvestasi + ws.totalAsetBarang)}</div></div>
             <div class="p-3.5 rounded-2xl bg-red-500/10"><div class="text-[11px] font-bold">Total Utang</div><div class="font-display font-black text-base mt-1">${formatRp(ws.totalUtang)}</div></div>
             <div class="p-3.5 rounded-2xl bg-amber-500/15"><div class="text-[11px] font-bold">Net Worth</div><div class="font-display font-black text-base mt-1">${formatRp(ws.netWorth)}</div></div>
@@ -10570,7 +10563,7 @@
               </div>
               <div class="flex justify-between pt-1.5 mt-0.5 border-t text-xs font-black" style="border-color: rgba(53,102,155,0.18);">
                 <span>SALDO SAAT INI</span>
-                <span class="duiku-receipt-mono" style="color:var(--brand-primary);">${formatRp(bal)}</span>
+                <span class="duiku-receipt-mono" style="color:var(--brand-primary);">${formatRp(bal, true)}</span>
               </div>
             </div>
           </div>
@@ -10868,7 +10861,7 @@
           const h = Math.round(Number(it.harga_beli) || 0);
           return `<div class="flex items-center justify-between gap-2 text-[11px] font-semibold" style="color:var(--text-secondary);">
             <span>${q <= 0 ? 'Habis / Terjual' : `${formatIdQty(q)} × ${formatRp(h)}`}</span>
-            <span class="tabular-nums">${formatRp(val, true)}</span>
+            <span class="tabular-nums">${formatRp(val)}</span>
           </div>`;
         }).join('');
         return `
@@ -10880,7 +10873,7 @@
             <div class="space-y-1 pl-2 border-l-2" style="border-color:var(--border-soft);">${details}</div>
             <div class="pt-2 border-t flex items-center justify-between gap-2 text-xs font-extrabold" style="border-color:var(--border-soft); color:var(--semantic-success);">
               <span>Hasil: ${formatIdQty(g.totalQty)} × rata-rata ${formatRp(Math.round(g.avgPrice))}</span>
-              <span class="tabular-nums">${formatRp(g.totalModal, true)}</span>
+              <span class="tabular-nums">${formatRp(g.totalModal)}</span>
             </div>
           </div>
         `;
@@ -10966,7 +10959,7 @@
           }
           const mktNote = isInv && Number(a.jumlah) > 0
             ? (mktPrice !== null
-              ? `Pasar: ${formatRp(Math.round(mktPrice))} (${esc(a.harga_pasar_updated || 'manual')}) • ${unPL >= 0 ? '+' : ''}${formatRp(unPL, true)}`
+              ? `Pasar: ${formatRp(Math.round(mktPrice))} (${esc(a.harga_pasar_updated || 'manual')}) • ${unPL >= 0 ? '+' : ''}${formatRp(unPL)}`
               : `Harga pasar: <i>Belum diperbarui</i>`)
             : '';
           return `
@@ -10982,7 +10975,7 @@
                 </div>
               </div>
               <div class="text-right shrink-0">
-                <div class="font-display font-black text-sm sm:text-base tabular-nums" style="color:var(--semantic-success);">${formatRp(val, true)}</div>
+                <div class="font-display font-black text-sm sm:text-base tabular-nums" style="color:var(--semantic-success);">${formatRp(val)}</div>
                 <div class="flex items-center justify-end gap-1 mt-1">
                   ${isInv && Number(a.jumlah) > 0 ? `<button type="button" data-update-mkt-price="${esc(a.id)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer" style="background:var(--bg-surface-soft); color:var(--brand-primary);" title="Perbarui harga pasar manual">Update Harga</button>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--surface-solid); color:var(--text-secondary);">${isInv ? 'Investasi' : 'Barang'}</span>`}
                   <button type="button" data-edit-asset="${esc(a.id)}" class="w-6 h-6 rounded-lg inline-flex items-center justify-center cursor-pointer" style="background:var(--surface-solid); color:var(--text-secondary);" title="Edit aset"><i data-lucide="pencil" class="w-3 h-3"></i></button>
@@ -10997,21 +10990,21 @@
         const vu = document.getElementById('aset-val-unrealized');
         const vr = document.getElementById('aset-val-realized');
         const realPL = getTotalRealizedPL();
-        if (vm) vm.textContent = formatRp(invModalTotal, true);
-        if (vmk) vmk.textContent = formatRp(invMarketTotal, true);
+        if (vm) vm.textContent = formatRp(invModalTotal);
+        if (vmk) vmk.textContent = formatRp(invMarketTotal);
         if (vu) {
-          vu.textContent = hasAnyMarketPrice ? `${invUnrealizedTotal >= 0 ? '+' : ''}${formatRp(invUnrealizedTotal, true)}` : 'Belum diperbarui';
+          vu.textContent = hasAnyMarketPrice ? `${invUnrealizedTotal >= 0 ? '+' : ''}${formatRp(invUnrealizedTotal)}` : 'Belum diperbarui';
           vu.style.color = !hasAnyMarketPrice ? 'var(--text-muted)' : invUnrealizedTotal >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)';
         }
         if (vr) {
-          vr.textContent = `${realPL >= 0 ? '+' : ''}${formatRp(realPL, true)}`;
+          vr.textContent = `${realPL >= 0 ? '+' : ''}${formatRp(realPL)}`;
           vr.style.color = realPL >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)';
         }
       }
 
-      document.getElementById('aset-kpi-total').textContent = formatRp(totalAll, true);
-      document.getElementById('aset-kpi-inv').textContent = formatRp(totalInv, true);
-      document.getElementById('aset-kpi-goods').textContent = formatRp(totalGoods, true);
+      document.getElementById('aset-kpi-total').textContent = formatRp(totalAll);
+      document.getElementById('aset-kpi-inv').textContent = formatRp(totalInv);
+      document.getElementById('aset-kpi-goods').textContent = formatRp(totalGoods);
       if (typeof renderPortfolioDashboard === 'function') renderPortfolioDashboard();
       if (window.lucide) lucide.createIcons();
     }
@@ -11331,7 +11324,7 @@
             <button id="open-onboarding-btn" type="button" class="btn-primary text-xs inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Buka Wizard Kekayaan Awal</button>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div class="p-4 rounded-2xl bg-blue-500/10"><div class="text-xs font-bold">Total Kas &amp; Bank</div><div class="font-display font-black text-lg mt-1">${formatRp(ws.totalKas)}</div></div>
+            <div class="p-4 rounded-2xl bg-blue-500/10"><div class="text-xs font-bold">Total Kas &amp; Bank</div><div class="font-display font-black text-lg mt-1">${formatRp(ws.totalKas, true)}</div></div>
             <div class="p-4 rounded-2xl bg-emerald-500/10"><div class="text-xs font-bold">Aset Setara Kas</div><div class="font-display font-black text-lg mt-1">${formatRp(ws.totalAsetInvestasi)}</div></div>
             <div class="p-4 rounded-2xl bg-red-500/10"><div class="text-xs font-bold">Total Utang</div><div class="font-display font-black text-lg mt-1">${formatRp(ws.totalUtang)}</div></div>
             <div class="p-4 rounded-2xl bg-amber-500/15"><div class="text-xs font-bold">Kekayaan Bersih</div><div class="font-display font-black text-lg mt-1">${formatRp(ws.netWorth)}</div></div>
@@ -12225,7 +12218,7 @@
     // Avatar click now opens the sleek duiku-menu dropdown (Ganti Avatar, Tema, Pengaturan, Keluar)
     renderProfileAvatar();
     document.getElementById('theme-toggle-btn')?.addEventListener('click', () => applyTheme(nextThemeMode(state.theme), true));
-    document.getElementById('toggle-privacy-btn').addEventListener('click', () => { state.privacyHidden = !state.privacyHidden; saveState(); renderBeranda(); if (window.lucide) lucide.createIcons(); });
+    document.getElementById('toggle-privacy-btn').addEventListener('click', () => { state.privacyHidden = !state.privacyHidden; saveState(); renderCurrentView(); if (window.lucide) lucide.createIcons(); });
     document.getElementById('modal-close-btn').addEventListener('click', requestCloseModal);
     document.getElementById('duiku-modal-backdrop').addEventListener('click', e => { if (e.target.id === 'duiku-modal-backdrop') requestCloseModal(); });
 
@@ -12638,7 +12631,7 @@
         const h = parseIdNumber(hargaEl.value);
         const q = parseIdNumber(jmlEl.value);
         const tot = Math.round(h * q);
-        previewEl.textContent = `Total nilai: ${formatRp(tot, true)}`;
+        previewEl.textContent = `Total nilai: ${formatRp(tot)}`;
         const key = `${kelEl.value === 'Aset Setara Kas' ? 'INV' : 'NON'}::${normalizeAssetKey(namaEl.value)}`;
         const exist = normalizeAssetKey(namaEl.value) ? state.assets.find(a => getAssetMergeKey(a) === key) : null;
         if (exist) {
@@ -14134,7 +14127,7 @@
         const p = parseIdNumber(inp.value);
         const mv = Math.round(p * Math.max(0, Number(a.jumlah) || 0));
         const un = mv - getAssetCostBasis(a);
-        prev.textContent = `Nilai Pasar: ${formatRp(mv, true)} • Unrealized P/L: ${un >= 0 ? '+' : ''}${formatRp(un, true)}`;
+        prev.textContent = `Nilai Pasar: ${formatRp(mv)} • Unrealized P/L: ${un >= 0 ? '+' : ''}${formatRp(un)}`;
       };
       upd();
       inp.addEventListener('input', upd);
@@ -14461,7 +14454,7 @@
         insights.push({
           tone: 'rgba(217,155,38,0.12)', color: '#9a6b0d', icon: 'trending-up',
           text: `Pengeluaran <b>${esc(maxIncCat)}</b> meningkat <b>${maxIncPct}%</b> dibandingkan ${prevLabel}.`,
-          basis: `Dasar: ${curLabel} ${formatRp(maxIncCur, true)} vs ${prevLabel} ${formatRp(maxIncPrev, true)}.`
+          basis: `Dasar: ${curLabel} ${formatRp(maxIncCur)} vs ${prevLabel} ${formatRp(maxIncPrev)}.`
         });
         recs.push(`Evaluasi dan kurangi pengeluaran kategori <b>${esc(maxIncCat)}</b> agar anggaran ${curLabel} lebih lega.`);
       }
@@ -14472,7 +14465,7 @@
         insights.push({
           tone: 'rgba(53,102,155,0.10)', color: 'var(--brand-primary)', icon: 'pie-chart',
           text: `Kategori pengeluaran terbesar ${curLabel} adalah <b>${esc(topCat)}</b> (${share}% dari total).`,
-          basis: `Dasar: ${formatRp(topCatVal, true)} dari total pengeluaran ${formatRp(curSum.opExpense, true)}.`
+          basis: `Dasar: ${formatRp(topCatVal)} dari total pengeluaran ${formatRp(curSum.opExpense)}.`
         });
       }
 
@@ -14483,7 +14476,7 @@
           insights.push({
             tone: 'rgba(180,76,69,0.10)', color: 'var(--semantic-danger)', icon: 'trending-down',
             text: `Pemasukan ${curLabel} turun <b>${dropPct}%</b> dibanding ${prevLabel}.`,
-            basis: `Dasar: ${curLabel} ${formatRp(curSum.opIncome, true)} vs ${prevLabel} ${formatRp(prevSum.opIncome, true)}.`
+            basis: `Dasar: ${curLabel} ${formatRp(curSum.opIncome)} vs ${prevLabel} ${formatRp(prevSum.opIncome)}.`
           });
         }
       }
@@ -14496,8 +14489,8 @@
           tone: netFlow >= 0 ? 'rgba(61,115,57,0.12)' : 'rgba(180,76,69,0.10)',
           color: netFlow >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)',
           icon: netFlow >= 0 ? 'piggy-bank' : 'alert-triangle',
-          text: netFlow >= 0 ? `Arus kas bersih ${curLabel} surplus <b>${formatRp(netFlow, true)}</b> (saving rate <b>${rate}%</b>).` : `Pengeluaran ${curLabel} melampaui pemasukan sebesar <b>${formatRp(Math.abs(netFlow), true)}</b>.`,
-          basis: `Dasar: Pemasukan ${formatRp(curSum.opIncome, true)} − Pengeluaran ${formatRp(curSum.opExpense, true)}.`
+          text: netFlow >= 0 ? `Arus kas bersih ${curLabel} surplus <b>${formatRp(netFlow)}</b> (saving rate <b>${rate}%</b>).` : `Pengeluaran ${curLabel} melampaui pemasukan sebesar <b>${formatRp(Math.abs(netFlow))}</b>.`,
+          basis: `Dasar: Pemasukan ${formatRp(curSum.opIncome)} − Pengeluaran ${formatRp(curSum.opExpense)}.`
         });
         if (rate < 20) recs.push(`Tingkatkan tabungan bulanan menuju minimal 20% dari pemasukan (saat ini ${rate}%).`);
       }
@@ -14510,7 +14503,7 @@
       }
       const monthlyExp = curSum.opExpense > 0 ? curSum.opExpense : toIntRp(state.config?.pengeluaranAvg);
       if (monthlyExp > 0 && ws.totalKas < monthlyExp * 6) {
-        recs.push(`Lengkapi target dana darurat 6 bulan (${formatRp(monthlyExp * 6, true)}, kurang ${formatRp(monthlyExp * 6 - ws.totalKas, true)}).`);
+        recs.push(`Lengkapi target dana darurat 6 bulan (${formatRp(monthlyExp * 6)}, kurang ${formatRp(monthlyExp * 6 - ws.totalKas)}).`);
       }
 
       return { insights, recs, curLabel, prevLabel };
@@ -14656,12 +14649,12 @@
               </div>
               <div class="text-[10.5px] font-semibold" style="color:var(--text-muted);">Garis putus-putus = proyeksi (tidak mengubah saldo aktual)</div>
             </div>
-            ${fc.deficitWarning ? `<div class="p-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Peringatan: Proyeksi saldo berpotensi minus (${formatRp(fc.minBal, true)}) pada ${fc.minBalDate}.</div>` : ''}
+            ${fc.deficitWarning ? `<div class="p-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Peringatan: Proyeksi saldo berpotensi minus (${formatRp(fc.minBal)}) pada ${fc.minBalDate}.</div>` : ''}
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Proyeksi Saldo (${days} hr)</div><div class="font-display font-black text-sm sm:text-base tabular-nums mt-0.5" style="color:${fc.endBal >= 0 ? 'var(--brand-primary)' : 'var(--semantic-danger)'};">${formatRp(fc.endBal, true)}</div></div>
-              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Perkiraan Masuk</div><div class="font-display font-black text-sm sm:text-base tabular-nums mt-0.5" style="color:var(--semantic-success);">+${formatRp(fc.totalIn, true)}</div></div>
-              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Perkiraan Keluar</div><div class="font-display font-black text-sm sm:text-base tabular-nums mt-0.5" style="color:var(--semantic-danger);">−${formatRp(fc.totalOut, true)}</div></div>
-              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Kebutuhan Terbesar</div><div class="font-display font-black text-xs sm:text-sm tabular-nums mt-0.5">${fc.maxOut > 0 ? `${formatRp(fc.maxOut, true)} (${fc.maxOutDate.slice(5)})` : 'Tidak ada'}</div></div>
+              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Proyeksi Saldo (${days} hr)</div><div class="font-display font-black text-sm sm:text-base tabular-nums mt-0.5" style="color:${fc.endBal >= 0 ? 'var(--brand-primary)' : 'var(--semantic-danger)'};">${formatRp(fc.endBal)}</div></div>
+              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Perkiraan Masuk</div><div class="font-display font-black text-sm sm:text-base tabular-nums mt-0.5" style="color:var(--semantic-success);">+${formatRp(fc.totalIn)}</div></div>
+              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Perkiraan Keluar</div><div class="font-display font-black text-sm sm:text-base tabular-nums mt-0.5" style="color:var(--semantic-danger);">−${formatRp(fc.totalOut)}</div></div>
+              <div class="p-3 rounded-2xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div class="text-[10px] font-bold" style="color:var(--text-muted);">Kebutuhan Terbesar</div><div class="font-display font-black text-xs sm:text-sm tabular-nums mt-0.5">${fc.maxOut > 0 ? `${formatRp(fc.maxOut)} (${fc.maxOutDate.slice(5)})` : 'Tidak ada'}</div></div>
             </div>
             ${fc.hasSchedule ? `<div class="h-44 relative"><canvas id="smart-forecast-chart"></canvas></div>` : `<div class="p-4 rounded-2xl text-center text-xs font-semibold border" style="background:var(--surface-soft); border-color:var(--border-soft); color:var(--text-muted);">Belum ada jadwal transaksi berulang atau tagihan aktif. Tambahkan di tab <b>Rutin &amp; Tagihan</b> agar proyeksi lebih akurat.</div>`}
           </div>`;
@@ -14699,7 +14692,7 @@
                 <div class="p-3 rounded-2xl border flex items-center justify-between gap-2" style="background:var(--surface-soft); border-color:var(--border-soft); opacity:${r.aktif ? '1' : '0.6'};">
                   <div class="min-w-0">
                     <div class="font-extrabold text-xs truncate">${esc(r.nama)} <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="background:var(--surface-solid);">${esc(r.frekuensi)}</span></div>
-                    <div class="text-[10.5px] font-semibold mt-0.5" style="color:var(--text-muted);">${r.tipe === 'pendapatan' ? '+' : '−'}${formatRp(r.nominal, true)} • ${esc(r.rekening)}</div>
+                    <div class="text-[10.5px] font-semibold mt-0.5" style="color:var(--text-muted);">${r.tipe === 'pendapatan' ? '+' : '−'}${formatRp(r.nominal)} • ${esc(r.rekening)}</div>
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
                     <button type="button" data-toggle-rec="${esc(r.id)}" class="text-[10px] font-bold px-2 py-1 rounded-lg cursor-pointer" style="background:${r.aktif ? 'rgba(61,115,57,0.14)' : 'var(--surface-solid)'}; color:${r.aktif ? 'var(--semantic-success)' : 'var(--text-muted)'};">${r.aktif ? 'Aktif' : 'Nonaktif'}</button>
@@ -14720,7 +14713,7 @@
                     <div class="min-w-0">
                       <div class="font-extrabold text-xs truncate">${esc(b.nama)}</div>
                       <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px] font-bold">
-                        <span>${formatRp(b.nominal, true)} • JT ${esc(b.due_date)}</span>
+                        <span>${formatRp(b.nominal)} • JT ${esc(b.due_date)}</span>
                         <span class="px-2 py-0.5 rounded-full" style="background:${st.bg}; color:${st.color};">${st.label}</span>
                       </div>
                     </div>
@@ -14877,7 +14870,7 @@
           title: `Target: ${g.nama}`,
           amount: toIntRp(g.target || g.nominal_target || 0),
           direction: 'neutral',
-          sub: `Terkumpul ${formatRp(toIntRp(g.terkumpul || g.current || 0), true)}`,
+          sub: `Terkumpul ${formatRp(toIntRp(g.terkumpul || g.current || 0))}`,
           source: 'goal',
         });
       });
@@ -14923,7 +14916,7 @@
           <div class="p-3 rounded-xl border flex flex-col gap-1" style="background:var(--surface-card); border-color:var(--border-soft);">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="color:${meta.color}; background:${meta.bg};">${meta.label}</span>
-              <span class="text-xs font-black tabular-nums" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount, true) : '-'}</span>
+              <span class="text-xs font-black tabular-nums" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount) : '-'}</span>
             </div>
             <div class="text-xs font-bold leading-snug" style="color:var(--text-primary);">${esc(e.title)}</div>
             <div class="text-[10.5px] font-semibold" style="color:${e.statusColor || 'var(--text-muted)'};">${esc(e.sub)}</div>
@@ -15043,7 +15036,7 @@
                     <div class="text-[10.5px] font-semibold" style="color:var(--text-muted);">${e.date} • ${esc(e.sub)}</div>
                   </div>
                 </div>
-                <div class="text-xs font-black tabular-nums shrink-0" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount, true) : '-'}</div>
+                <div class="text-xs font-black tabular-nums shrink-0" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount) : '-'}</div>
               </button>`;
           }).join('')}</div>`;
         }
@@ -15076,21 +15069,21 @@
       const elMkt = document.getElementById('pf-kpi-market');
       const elUn = document.getElementById('pf-kpi-unrealized');
       const elRe = document.getElementById('pf-kpi-realized');
-      if (elModal) elModal.textContent = formatRp(totalModal, true);
-      if (elMkt) elMkt.textContent = formatRp(totalMarket, true);
+      if (elModal) elModal.textContent = formatRp(totalModal);
+      if (elMkt) elMkt.textContent = formatRp(totalMarket);
       if (elUn) {
         if (!invAssets.length || !hasMarket) {
           elUn.textContent = 'Belum ada harga pasar';
           elUn.style.color = 'var(--text-muted)';
         } else {
           const sign = unrealized >= 0 ? '+' : '';
-          elUn.textContent = `${sign}${formatRp(unrealized, true)} (${sign}${unrealizedPct.toFixed(1)}%)`;
+          elUn.textContent = `${sign}${formatRp(unrealized)} (${sign}${unrealizedPct.toFixed(1)}%)`;
           elUn.style.color = unrealized >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)';
         }
       }
       if (elRe) {
         const sign = realized >= 0 ? '+' : '';
-        elRe.textContent = `${realized === 0 ? 'Rp0' : sign + formatRp(realized, true)}`;
+        elRe.textContent = `${realized === 0 ? 'Rp0' : sign + formatRp(realized)}`;
         elRe.style.color = realized > 0 ? 'var(--semantic-success)' : (realized < 0 ? 'var(--semantic-danger)' : 'var(--text-primary)');
       }
 
@@ -15112,10 +15105,10 @@
               <tr class="border-b" style="border-color:var(--border-soft);">
                 <td class="py-2.5 pr-3 font-bold">${esc(a.nama)}<div class="text-[10px] font-semibold" style="color:var(--text-muted);">${esc(a.kategori || 'Investasi')}</div></td>
                 <td class="py-2.5 px-2 text-right tabular-nums font-semibold">${formatIdQty(qty)}</td>
-                <td class="py-2.5 px-2 text-right tabular-nums">${formatRp(Math.round(avgPrice), true)}</td>
-                <td class="py-2.5 px-2 text-right tabular-nums">${formatRp(modal, true)}</td>
-                <td class="py-2.5 px-2 text-right tabular-nums font-bold" style="color:var(--brand-primary);">${formatRp(mktVal, true)}<div class="text-[9.5px] font-semibold" style="color:var(--text-muted);">${mktP !== null ? (a.market_price_updated_at || 'Manual') : 'Basis modal'}</div></td>
-                <td class="py-2.5 pl-2 text-right tabular-nums font-bold" style="color:${pl === null ? 'var(--text-muted)' : (pl >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)')};">${pl === null ? '-' : `${pl >= 0 ? '+' : ''}${formatRp(pl, true)} (${pl >= 0 ? '+' : ''}${plPct.toFixed(1)}%)`}</td>
+                <td class="py-2.5 px-2 text-right tabular-nums">${formatRp(Math.round(avgPrice))}</td>
+                <td class="py-2.5 px-2 text-right tabular-nums">${formatRp(modal)}</td>
+                <td class="py-2.5 px-2 text-right tabular-nums font-bold" style="color:var(--brand-primary);">${formatRp(mktVal)}<div class="text-[9.5px] font-semibold" style="color:var(--text-muted);">${mktP !== null ? (a.market_price_updated_at || 'Manual') : 'Basis modal'}</div></td>
+                <td class="py-2.5 pl-2 text-right tabular-nums font-bold" style="color:${pl === null ? 'var(--text-muted)' : (pl >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)')};">${pl === null ? '-' : `${pl >= 0 ? '+' : ''}${formatRp(pl)} (${pl >= 0 ? '+' : ''}${plPct.toFixed(1)}%)`}</td>
               </tr>`;
           }).join('');
         }
@@ -15145,8 +15138,8 @@
                   </div>
                 </div>
                 <div class="text-right tabular-nums">
-                  <div class="text-xs font-black">${formatRp(toIntRp(t.nominal), true)}</div>
-                  ${plVal !== null ? `<div class="text-[10px] font-bold" style="color:${plVal >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)'};">Realized: ${plVal >= 0 ? '+' : ''}${formatRp(plVal, true)}</div>` : ''}
+                  <div class="text-xs font-black">${formatRp(toIntRp(t.nominal))}</div>
+                  ${plVal !== null ? `<div class="text-[10px] font-bold" style="color:${plVal >= 0 ? 'var(--semantic-success)' : 'var(--semantic-danger)'};">Realized: ${plVal >= 0 ? '+' : ''}${formatRp(plVal)}</div>` : ''}
                 </div>
               </div>`;
           }).join('');
@@ -15229,7 +15222,7 @@
               responsive: true,
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
-              scales: { y: { ticks: { callback: v => formatRp(v, true) } } }
+              scales: { y: { ticks: { callback: v => formatRp(v) } } }
             }
           });
         }
@@ -15256,15 +15249,15 @@
       snapEl.innerHTML = `
         <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
           <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Pemasukan ${formatMonthLabel(jurnalUI.month, true)}</div>
-          <div class="font-display font-black text-sm tabular-nums mt-0.5" style="color:var(--semantic-success);">${formatRp(sum.opIncome, true)}</div>
+          <div class="font-display font-black text-sm tabular-nums mt-0.5" style="color:var(--semantic-success);">${formatRp(sum.opIncome)}</div>
         </div>
         <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
           <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Pengeluaran ${formatMonthLabel(jurnalUI.month, true)}</div>
-          <div class="font-display font-black text-sm tabular-nums mt-0.5" style="color:var(--semantic-danger);">${formatRp(sum.opExpense, true)}</div>
+          <div class="font-display font-black text-sm tabular-nums mt-0.5" style="color:var(--semantic-danger);">${formatRp(sum.opExpense)}</div>
         </div>
         <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
           <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Selisih / Tabungan</div>
-          <div class="font-display font-black text-sm tabular-nums mt-0.5" style="color:${(sum.opIncome - sum.opExpense) >= 0 ? 'var(--brand-primary)' : 'var(--semantic-danger)'};">${formatRp(sum.opIncome - sum.opExpense, true)}</div>
+          <div class="font-display font-black text-sm tabular-nums mt-0.5" style="color:${(sum.opIncome - sum.opExpense) >= 0 ? 'var(--brand-primary)' : 'var(--semantic-danger)'};">${formatRp(sum.opIncome - sum.opExpense)}</div>
         </div>`;
 
       const existing = state.journal.find(j => j.month === jurnalUI.month);
@@ -15551,11 +15544,11 @@
       const elR = document.getElementById('utang-kpi-receivable');
       const elP = document.getElementById('utang-kpi-paid');
       const elN = document.getElementById('utang-kpi-net');
-      if (elD) elD.textContent = formatRp(totalDebtSisa, true);
-      if (elR) elR.textContent = formatRp(totalRecSisa, true);
-      if (elP) elP.textContent = formatRp(totalDebtPaid, true);
+      if (elD) elD.textContent = formatRp(totalDebtSisa);
+      if (elR) elR.textContent = formatRp(totalRecSisa);
+      if (elP) elP.textContent = formatRp(totalDebtPaid);
       if (elN) {
-        elN.textContent = `${net >= 0 ? '+' : '−'}${formatRp(Math.abs(net), true)}`;
+        elN.textContent = `${net >= 0 ? '+' : '−'}${formatRp(Math.abs(net))}`;
         elN.style.color = net > 0 ? 'var(--semantic-success)' : (net < 0 ? 'var(--semantic-danger)' : 'var(--text-primary)');
       }
       const cD = document.getElementById('utang-count-badge');
@@ -15585,7 +15578,7 @@
           </div>
           <div class="px-3 py-2 rounded-xl border text-[11px]" style="background:var(--surface-card); border-color:var(--border-soft);">
             <div class="font-bold" style="color:var(--text-muted);">Bayar Bulan Ini</div>
-            <div class="font-black mt-0.5 tabular-nums">${formatRp(paidThisMonth, true)}</div>
+            <div class="font-black mt-0.5 tabular-nums">${formatRp(paidThisMonth)}</div>
           </div>`;
       }
 
@@ -15607,7 +15600,7 @@
               <i data-lucide="bell-ring" class="w-4 h-4 shrink-0" style="color:${isOv ? 'var(--semantic-danger)' : '#9a6b0d'};"></i>
               <div class="text-xs font-semibold" style="color:var(--text-primary);">
                 ${isOv ? `<b>${overdueItems.length} item terlambat</b> melewati jatuh tempo.` : `<b>${soonItems.length} item segera jatuh tempo</b> dalam 7 hari ke depan.`}
-                Terdekat: <b>${esc(focus.pihak)}</b> (${formatRp(sisaFocus, true)}).
+                Terdekat: <b>${esc(focus.pihak)}</b> (${formatRp(sisaFocus)}).
               </div>
             </div>
             <button type="button" data-copy-reminder="${esc(msgTemplate)}" class="btn-soft text-[11px] font-bold px-3 py-1.5 inline-flex items-center gap-1.5 shrink-0">
@@ -15651,14 +15644,14 @@
                 </div>
               </div>
               <div class="text-right shrink-0">
-                <div class="font-display font-black text-base tabular-nums" style="color:${isPiutang ? 'var(--brand-primary)' : 'var(--semantic-danger)'};">${formatRp(sisa, true)}</div>
-                <div class="text-[10px] font-semibold" style="color:var(--text-muted);">dari ${formatRp(awal, true)}</div>
+                <div class="font-display font-black text-base tabular-nums" style="color:${isPiutang ? 'var(--brand-primary)' : 'var(--semantic-danger)'};">${formatRp(sisa)}</div>
+                <div class="text-[10px] font-semibold" style="color:var(--text-muted);">dari ${formatRp(awal)}</div>
               </div>
             </div>
             <div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background:${st.key === 'uncollectible' ? '#94a3b8' : (isPiutang ? 'var(--brand-primary)' : 'var(--semantic-success)')};"></div></div>
               <div class="flex justify-between text-[10px] font-semibold mt-1" style="color:var(--text-muted);">
-                <span>${isPiutang ? 'Kembali' : 'Terbayar'} ${formatRp(bayar, true)} (${pct}%)</span>
+                <span>${isPiutang ? 'Kembali' : 'Terbayar'} ${formatRp(bayar)} (${pct}%)</span>
                 ${d.lampiran_nama ? `<span>📎 ${esc(d.lampiran_nama)}</span>` : ''}
               </div>
             </div>
@@ -15690,7 +15683,7 @@
                   Perjalanan Bebas Utang (Debt-Free Journey)
                 </h3>
                 <p class="text-xs font-semibold" style="color:var(--text-muted);">
-                  ${totalDebtInit === 0 ? 'Belum ada catatan utang. Pertahankan kondisi keuangan bebas kewajiban!' : `Pelunasan kumulatif dari total pinjaman awal ${formatRp(totalDebtInit, true)}.`}
+                  ${totalDebtInit === 0 ? 'Belum ada catatan utang. Pertahankan kondisi keuangan bebas kewajiban!' : `Pelunasan kumulatif dari total pinjaman awal ${formatRp(totalDebtInit)}.`}
                 </p>
               </div>
               <span class="font-display font-black text-lg tabular-nums" style="color:var(--semantic-success);">${totalDebtInit > 0 ? payoffPct + '%' : '100%'}</span>
@@ -15699,11 +15692,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="font-bold" style="color:var(--text-muted);">Total Utang Awal</div>
-                <div class="font-black mt-0.5 tabular-nums">${formatRp(totalDebtInit, true)}</div>
+                <div class="font-black mt-0.5 tabular-nums">${formatRp(totalDebtInit)}</div>
               </div>
               <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="font-bold" style="color:var(--text-muted);">Berhasil Dilunasi</div>
-                <div class="font-black mt-0.5 tabular-nums" style="color:var(--semantic-success);">${formatRp(totalDebtPaid, true)} (${paidOffCount} utang lunas)</div>
+                <div class="font-black mt-0.5 tabular-nums" style="color:var(--semantic-success);">${formatRp(totalDebtPaid)} (${paidOffCount} utang lunas)</div>
               </div>
               <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="font-bold" style="color:var(--text-muted);">Estimasi Bebas Utang</div>
@@ -15763,7 +15756,7 @@
                   <div class="text-[11px] font-semibold mt-0.5" style="color:var(--text-muted);">Jatuh tempo: ${esc(d.jatuh_tempo)}</div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="font-display font-black text-sm tabular-nums">${formatRp(getDebtRemaining(d), true)}</span>
+                  <span class="font-display font-black text-sm tabular-nums">${formatRp(getDebtRemaining(d))}</span>
                   ${getDebtRemaining(d) > 0 ? `<button type="button" data-debt-pay="${esc(d.id)}" data-pay-mode="partial" class="btn-primary text-[11px] px-2.5 py-1">${d.jenis === 'Piutang' ? 'Terima' : 'Bayar'}</button>` : ''}
                 </div>
               </div>`).join('')}</div>` : `<div class="duiku-empty-state">Tidak ada jadwal jatuh tempo pada filter ini.</div>`}
@@ -15797,7 +15790,7 @@
                 <td class="py-2.5 pr-2 whitespace-nowrap font-semibold">${esc(t.tanggal)}</td>
                 <td class="py-2.5 px-2"><div class="font-bold">${esc(t.catatan || t.kategori)}</div><div class="text-[10px]" style="color:var(--text-muted);">${t.is_interest ? 'Bunga' : esc(t.tipe)}</div></td>
                 <td class="py-2.5 px-2 font-semibold">${esc(t.rekening_asal || '-')}</td>
-                <td class="py-2.5 px-2 text-right font-black tabular-nums">${formatRp(toIntRp(t.nominal), true)}</td>
+                <td class="py-2.5 px-2 text-right font-black tabular-nums">${formatRp(toIntRp(t.nominal))}</td>
                 <td class="py-2.5 pl-2 text-right whitespace-nowrap">
                   <button type="button" data-debt-receipt="${esc(t.tx_id)}" class="btn-soft text-[10.5px] font-bold px-2 py-1 mr-1">Kuitansi</button>
                   <button type="button" data-delete-tx="${esc(t.tx_id)}" class="btn-soft text-[10.5px] font-bold px-2 py-1" style="color:var(--semantic-danger);">Hapus</button>
@@ -15838,15 +15831,15 @@
               </div>
               <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Estimasi Total Bunga</div>
-                <div class="font-display font-black text-base mt-0.5 tabular-nums">${chosen.hasInterest ? formatRp(chosen.totalInterest, true) : 'Tanpa bunga'}</div>
+                <div class="font-display font-black text-base mt-0.5 tabular-nums">${chosen.hasInterest ? formatRp(chosen.totalInterest) : 'Tanpa bunga'}</div>
               </div>
               <div class="p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="text-[10.5px] font-bold" style="color:var(--text-muted);">Total Pembayaran</div>
-                <div class="font-display font-black text-base mt-0.5 tabular-nums">${formatRp(chosen.totalPaid, true)}</div>
+                <div class="font-display font-black text-base mt-0.5 tabular-nums">${formatRp(chosen.totalPaid)}</div>
               </div>
             </div>
             <div class="text-[11px] font-semibold p-3 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft); color:var(--text-secondary);">
-              Perbandingan — <b>Snowball</b> (saldo terkecil dulu): ${snow.canPay ? `${snow.months} bln` : '>30 thn'} (bunga ${formatRp(snow.totalInterest, true)}) • <b>Avalanche</b> (bunga tertinggi dulu): ${aval.canPay ? `${aval.months} bln` : '>30 thn'} (bunga ${formatRp(aval.totalInterest, true)}).
+              Perbandingan — <b>Snowball</b> (saldo terkecil dulu): ${snow.canPay ? `${snow.months} bln` : '>30 thn'} (bunga ${formatRp(snow.totalInterest)}) • <b>Avalanche</b> (bunga tertinggi dulu): ${aval.canPay ? `${aval.months} bln` : '>30 thn'} (bunga ${formatRp(aval.totalInterest)}).
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -15902,7 +15895,7 @@
             labels: ['Total Utang', 'Total Piutang'],
             datasets: [{ label: 'Sisa (Rp)', data: [totalDebtSisa, totalRecSisa], backgroundColor: ['#b44c45', '#35669b'], borderRadius: 10 }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { callback: v => formatRp(v, true) } } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { callback: v => formatRp(v) } } } }
         });
       }
     }
@@ -16030,7 +16023,7 @@
         const ten = Math.max(0, Number(document.getElementById('p6-tenor')?.value || 0));
         if (!hint) return;
         if (nom > 0 && ten > 0) {
-          hint.textContent = `Estimasi cicilan pokok rata-rata: ${formatRp(Math.round(nom / ten), true)}/bulan`;
+          hint.textContent = `Estimasi cicilan pokok rata-rata: ${formatRp(Math.round(nom / ten))}/bulan`;
         } else {
           hint.textContent = '';
         }
@@ -16067,11 +16060,11 @@
         <form id="p6-debt-pay-form" class="flex flex-col gap-3">
           <input type="hidden" name="debt_id" value="${esc(d.id)}" />
           <div class="p-3 rounded-xl border text-xs" style="background:var(--surface-soft); border-color:var(--border-soft);">
-            <b>${esc(d.pihak)}</b> — Sisa pokok saat ini: <b class="tabular-nums">${formatRp(sisa, true)}</b>
+            <b>${esc(d.pihak)}</b> — Sisa pokok saat ini: <b class="tabular-nums">${formatRp(sisa)}</b>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold mb-1">Pokok (Rp, maks ${formatRp(sisa, true)})</label>
+              <label class="block text-xs font-bold mb-1">Pokok (Rp, maks ${formatRp(sisa)})</label>
               <input name="principal" type="number" min="0" max="${sisa}" required class="duiku-input w-full text-xs tabular-nums" value="${defaultPrin}" />
             </div>
             <div>
@@ -16129,10 +16122,10 @@
             <span style="color:var(--text-muted);">${esc(d.kategori || d.jenis)}</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">Awal</div><div class="font-black tabular-nums">${formatRp(awal, true)}</div></div>
-            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">${isPiutang ? 'Kembali' : 'Dibayar'}</div><div class="font-black tabular-nums" style="color:var(--semantic-success);">${formatRp(bayar, true)}</div></div>
-            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">Bunga</div><div class="font-black tabular-nums">${formatRp(totalBunga, true)}</div></div>
-            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">Sisa</div><div class="font-black tabular-nums">${formatRp(sisa, true)}</div></div>
+            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">Awal</div><div class="font-black tabular-nums">${formatRp(awal)}</div></div>
+            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">${isPiutang ? 'Kembali' : 'Dibayar'}</div><div class="font-black tabular-nums" style="color:var(--semantic-success);">${formatRp(bayar)}</div></div>
+            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">Bunga</div><div class="font-black tabular-nums">${formatRp(totalBunga)}</div></div>
+            <div class="p-2.5 rounded-xl border" style="background:var(--surface-soft); border-color:var(--border-soft);"><div style="color:var(--text-muted);">Sisa</div><div class="font-black tabular-nums">${formatRp(sisa)}</div></div>
           </div>
           <div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background:var(--semantic-success);"></div></div>
@@ -16142,7 +16135,7 @@
           ${d.catatan ? `<div><b>Catatan:</b> ${esc(d.catatan)}</div>` : ''}
           <div>
             <div class="font-extrabold mb-1.5">Timeline Pembayaran (${hist.length})</div>
-            ${hist.length ? hist.map(t => `<div class="py-1.5 border-b flex justify-between" style="border-color:var(--border-soft);"><span>${esc(t.tanggal)} • ${t.is_interest ? 'Bunga' : 'Pokok'} (${esc(t.rekening_asal || '-')})</span><b class="tabular-nums">${formatRp(toIntRp(t.nominal), true)}</b></div>`).join('') : `<div style="color:var(--text-muted);">Belum ada riwayat transaksi.</div>`}
+            ${hist.length ? hist.map(t => `<div class="py-1.5 border-b flex justify-between" style="border-color:var(--border-soft);"><span>${esc(t.tanggal)} • ${t.is_interest ? 'Bunga' : 'Pokok'} (${esc(t.rekening_asal || '-')})</span><b class="tabular-nums">${formatRp(toIntRp(t.nominal))}</b></div>`).join('') : `<div style="color:var(--text-muted);">Belum ada riwayat transaksi.</div>`}
           </div>
         </div>
       `);
@@ -16155,7 +16148,7 @@
         <form id="p6-writeoff-form" class="flex flex-col gap-3 text-xs">
           <input type="hidden" name="debt_id" value="${esc(d.id)}" />
           <div class="p-3 rounded-xl border" style="background:rgba(180,76,69,0.08); border-color:rgba(180,76,69,0.28); color:var(--semantic-danger);">
-            Piutang kepada <b>${esc(d.pihak)}</b> (sisa ${formatRp(getDebtRemaining(d), true)}) akan ditandai <b>Tidak Tertagih</b> dan dikeluarkan dari Total Piutang / Net Worth. Riwayat transaksi tetap tersimpan permanen.
+            Piutang kepada <b>${esc(d.pihak)}</b> (sisa ${formatRp(getDebtRemaining(d))}) akan ditandai <b>Tidak Tertagih</b> dan dikeluarkan dari Total Piutang / Net Worth. Riwayat transaksi tetap tersimpan permanen.
           </div>
           <div>
             <label class="block font-bold mb-1">Alasan Penghapusbukuan (wajib)</label>
@@ -16182,7 +16175,7 @@
           <div class="flex justify-between"><span>Jenis</span><b>${t.is_interest ? 'Bunga' : esc(t.tipe)}</b></div>
           <div class="flex justify-between"><span>Rekening</span><b>${esc(t.rekening_asal || '-')}</b></div>
           <div class="flex justify-between"><span>Keterangan</span><b>${esc(t.catatan || t.kategori)}</b></div>
-          <div class="flex justify-between text-sm pt-2 border-t" style="border-color:var(--border-soft);"><span>Total Nominal</span><b class="tabular-nums">${formatRp(toIntRp(t.nominal), true)}</b></div>
+          <div class="flex justify-between text-sm pt-2 border-t" style="border-color:var(--border-soft);"><span>Total Nominal</span><b class="tabular-nums">${formatRp(toIntRp(t.nominal))}</b></div>
           <button type="button" onclick="window.print()" class="btn-primary text-xs py-2 mt-2">Cetak Kuitansi</button>
         </div>
       `);
@@ -18716,7 +18709,7 @@ duikuLock(); renderBerandaUxStrip();
     if (typeof bindIdMoneyInput === 'function') bindIdMoneyInput(hargaEl);
     function upd() {
       var h = parseIdNumber(hargaEl.value), q = parseIdNumber(jmlEl.value);
-      previewEl.textContent = 'Total nilai: ' + formatRp(Math.round(h * q), true);
+      previewEl.textContent = 'Total nilai: ' + formatRp(Math.round(h * q));
       var key = (kelEl.value === 'Aset Setara Kas' ? 'INV' : 'NON') + '::' + normalizeAssetKey(namaEl.value);
       var exist = normalizeAssetKey(namaEl.value)
         ? state.assets.find(function (a) { return getAssetMergeKey(a) === key; }) : null;
@@ -18824,7 +18817,7 @@ duikuLock(); renderBerandaUxStrip();
     }
     openModal('Hapus Aset',
       '<div class="flex flex-col gap-3"><p class="text-xs font-semibold">Yakin ingin menghapus aset <b>' + esc(a.nama)
-      + '</b> (' + formatRp(assetMarketTotal(a), true) + ')? Total kekayaan akan berkurang sebesar nilai aset ini.</p>'
+      + '</b> (' + formatRp(assetMarketTotal(a)) + ')? Total kekayaan akan berkurang sebesar nilai aset ini.</p>'
       + '<div class="flex justify-between gap-2 pt-2 border-t" style="border-color:var(--border-soft);">'
       + '<button type="button" id="dast-cancel" class="btn-soft text-xs">Batal</button>'
       + '<button type="button" id="dast-ok" class="text-xs font-extrabold px-4 py-2 rounded-xl text-white cursor-pointer" style="background:var(--semantic-danger);">Hapus Aset</button></div></div>');
@@ -19204,7 +19197,7 @@ duikuLock(); renderBerandaUxStrip();
           + '), beli/jual aset (' + signedRp(d.detail.invIn - d.detail.invOut)
           + '), dan pembayaran kartu kredit. Belanja memakai kartu kredit belum mengurangi kas sampai kartunya dibayar.')
       + row('4. Kekayaan bersih saat ini', formatRp(d.netWorth),
-          'Kas likuid ' + formatRp(d.totalKas) + ' + aset + piutang − utang ' + formatRp(d.totalUtang)
+          'Kas likuid ' + formatRp(d.totalKas, true) + ' + aset + piutang − utang ' + formatRp(d.totalUtang)
           + (d.creditCardLiability ? ' (termasuk tagihan kartu kredit ' + formatRp(d.creditCardLiability) + ')' : '')
           + '. Perubahan kekayaan satu periode tidak sama dengan arus kas: ia juga dipengaruhi realized P/L'
           + (d.hasMarket ? ' dan unrealized P/L saat ini ' + signedRp(d.unrealized) + ' (nilai pasar manual)' : '')
@@ -19296,7 +19289,7 @@ duikuLock(); renderBerandaUxStrip();
         Array.prototype.forEach.call(sub.children, function (card) {
           if (/Bayar Bulan Ini/.test(card.textContent)) {
             var val = card.querySelector('.font-black');
-            if (val) val.textContent = formatRp(paid, true);
+            if (val) val.textContent = formatRp(paid);
           }
         });
       }
@@ -19487,7 +19480,7 @@ duikuLock(); renderBerandaUxStrip();
     }
     openModal('Hapus Catatan ' + d.jenis,
       '<div class="flex flex-col gap-3"><p class="text-xs font-semibold">Yakin ingin menghapus catatan <b>'
-      + esc(d.pihak) + '</b> (sisa ' + formatRp(getDebtRemaining(d), true) + ')?</p>'
+      + esc(d.pihak) + '</b> (sisa ' + formatRp(getDebtRemaining(d)) + ')?</p>'
       + '<div class="flex justify-between gap-2 pt-2 border-t" style="border-color:var(--border-soft);">'
       + '<button type="button" id="ddbt-cancel" class="btn-soft text-xs">Batal</button>'
       + '<button type="button" id="ddbt-ok" class="text-xs font-extrabold px-4 py-2 rounded-xl text-white cursor-pointer" style="background:var(--semantic-danger);">Hapus</button></div></div>');
@@ -19628,11 +19621,11 @@ duikuLock(); renderBerandaUxStrip();
     var rows = missed.slice(0, 8).map(function (m) {
       return '<div class="flex justify-between gap-2 text-xs font-semibold py-1 border-b" style="border-color:var(--border-soft);">'
         + '<span>' + esc(m.rule.nama) + ' • ' + esc(m.date) + '</span><b class="tabular-nums">'
-        + (m.rule.tipe === 'pendapatan' ? '+' : '−') + formatRp(m.rule.nominal, true) + '</b></div>';
+        + (m.rule.tipe === 'pendapatan' ? '+' : '−') + formatRp(m.rule.nominal) + '</b></div>';
     }).join('');
     openModal('Transaksi Berulang Terlewat',
       '<div class="flex flex-col gap-3"><p class="text-xs font-semibold leading-relaxed">Ada <b>' + missed.length
-      + '</b> jadwal berulang yang terlewat (total ' + formatRp(total, true)
+      + '</b> jadwal berulang yang terlewat (total ' + formatRp(total)
       + ') karena aplikasi tidak dibuka. Catat sekarang dengan tanggal jadwalnya, atau lewati?</p>'
       + '<div>' + rows + (missed.length > 8 ? '<div class="text-[11px] font-semibold pt-1" style="color:var(--text-muted);">…dan ' + (missed.length - 8) + ' lainnya</div>' : '') + '</div>'
       + '<div class="flex flex-wrap justify-between gap-2 pt-2 border-t" style="border-color:var(--border-soft);">'
@@ -19718,8 +19711,8 @@ duikuLock(); renderBerandaUxStrip();
             events.push({
               id: 'cc-stmt-' + a.id + '-' + ym, date: sDate, type: 'tagihan',
               title: 'Cetak tagihan ' + a.nama, amount: liability, direction: 'neutral',
-              sub: 'Kartu kredit • tagihan berjalan ' + formatRp(liability, true)
-                + (a.credit_limit ? ' dari limit ' + formatRp(a.credit_limit, true) : ''),
+              sub: 'Kartu kredit • tagihan berjalan ' + formatRp(liability)
+                + (a.credit_limit ? ' dari limit ' + formatRp(a.credit_limit) : ''),
               source: 'credit-card'
             });
           }
@@ -19781,8 +19774,8 @@ duikuLock(); renderBerandaUxStrip();
           id: 'goal-' + g.id, date: g.target_date, type: 'target',
           title: 'Target: ' + g.nama, amount: toIntRp(g.target_nominal),
           direction: 'neutral',
-          sub: 'Terkumpul ' + formatRp(toIntRp(g.dana_terkumpul), true)
-            + ' dari ' + formatRp(toIntRp(g.target_nominal), true),
+          sub: 'Terkumpul ' + formatRp(toIntRp(g.dana_terkumpul))
+            + ' dari ' + formatRp(toIntRp(g.target_nominal)),
           source: 'goal'
         });
       }
@@ -19818,7 +19811,7 @@ duikuLock(); renderBerandaUxStrip();
           type: isRec ? 'gajian' : 'cicilan',
           title: (isRec ? 'Piutang jatuh tempo: ' : 'Utang jatuh tempo: ') + d.pihak,
           amount: sisa, direction: isRec ? 'in' : 'out',
-          sub: d.jenis + ' • sisa ' + formatRp(sisa, true), source: 'debt'
+          sub: d.jenis + ' • sisa ' + formatRp(sisa), source: 'debt'
         });
       }
       var cicilan = toIntRp(d.nominal_cicilan);
@@ -19835,7 +19828,7 @@ duikuLock(); renderBerandaUxStrip();
               type: isRec ? 'gajian' : 'cicilan',
               title: (isRec ? 'Cicilan piutang: ' : 'Cicilan utang: ') + d.pihak,
               amount: Math.min(cicilan, sisa), direction: isRec ? 'in' : 'out',
-              sub: d.jenis + ' • sisa ' + formatRp(sisa, true), source: 'debt-installment'
+              sub: d.jenis + ' • sisa ' + formatRp(sisa), source: 'debt-installment'
             });
           }
           if (typeof shiftMonth !== 'function') break;
@@ -22432,7 +22425,6 @@ duikuLock(); renderBerandaUxStrip();
   window.__duikuFormsMobileV25 = true;
 
   var DRAFT_KEY = 'duiku_tx_draft_v25';
-  var DRAWER_KEY = 'duiku_drawer_recent_v25';
   var TYPE_LABEL = { pendapatan: 'Pendapatan', pengeluaran: 'Pengeluaran', pindah_kas: 'Pindah Kas', piutang: 'Piutang', utang: 'Utang', beli_jual: 'Beli / Jual Barang', investasi: 'Investasi' };
   var ARAH = {
     utang: [['ambil', 'Ambil utang · kas masuk'], ['bayar', 'Bayar utang · kas keluar']],
@@ -22442,7 +22434,6 @@ duikuLock(); renderBerandaUxStrip();
   };
   var INV_CATS = ['Emas', 'Saham', 'Reksa Dana', 'Obligasi', 'Cryptocurrency', 'Deposito', 'Aset Investasi Lainnya'];
   var BARANG_CATS = ['Barang', 'Elektronik', 'Kendaraan', 'Properti', 'Koleksi', 'Lainnya'];
-  var VIEW_LABEL = { transaksi: 'Transaksi', rekening: 'Rekening & Kantong', aset: 'Investasi & Aset', utang: 'Utang & Piutang', anggaran: 'Anggaran', tujuan: 'Tujuan Keuangan', kategori: 'Kategori', laporan: 'Laporan', 'net-worth': 'Kekayaan Bersih', kalender: 'Kalender Finansial', pengaturan: 'Pengaturan & Profil', panduan: 'Panduan Pemula' };
 
   function $(id) { return document.getElementById(id); }
   function isDebt(t) { return t === 'utang' || t === 'piutang'; }
@@ -22645,11 +22636,6 @@ duikuLock(); renderBerandaUxStrip();
       '.dtf-sticky-save{bottom:-18px}' +
     '}',
     'html.duiku-kb-open #duiku-modal-backdrop .duiku-modal-card{max-height:calc(var(--duiku-vv-height,100dvh) - 8px)!important}',
-    /* drawer: fitur terakhir */
-    '#mobile-drawer-nav .dtf-recent{margin:2px 0 10px;padding:10px;border-radius:16px;border:1px dashed var(--border-soft);background:var(--surface-soft)}',
-    '#mobile-drawer-nav .dtf-recent-title{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin:0 2px 8px}',
-    '#mobile-drawer-nav .dtf-recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
-    '#mobile-drawer-nav .dtf-recent-btn{min-height:48px;padding:9px 11px;border-radius:13px;border:1.5px solid var(--border-soft);background:var(--surface-solid);color:var(--text-main);font-size:13px;font-weight:800;text-align:left;cursor:pointer;touch-action:manipulation}',
     '#mobile-menu-drawer .mob-drawer-btn{min-height:48px;font-size:14px}',
     /* blur adaptif: perangkat lemah / reduced transparency */
     'html.duiku-low-power #duiku-modal-backdrop,html.duiku-low-power #mobile-menu-backdrop,' +
@@ -23315,59 +23301,6 @@ duikuLock(); renderBerandaUxStrip();
     });
   };
 
-  /* ================= DRAWER: ingat fitur terakhir ================= */
-  function drawerRecent() {
-    var list = [];
-    try { list = JSON.parse(localStorage.getItem(DRAWER_KEY) || '[]'); } catch (e) {}
-    if (!Array.isArray(list) || !list.length) {
-      list = (state.uiPrefs && Array.isArray(state.uiPrefs.drawerRecent)) ? state.uiPrefs.drawerRecent.slice() : [];
-    }
-    return list.filter(function (v, i) { return VIEW_LABEL[v] && list.indexOf(v) === i; }).slice(0, 5);
-  }
-  function renderDrawerRecent() {
-    var nav = $('mobile-drawer-nav');
-    if (!nav) return;
-    var old = nav.querySelector('.dtf-recent');
-    if (old) old.remove();
-    var recent = drawerRecent().filter(function (v) { return v !== state.activeView; }).slice(0, 4);
-    if (!recent.length) return;
-    var box = document.createElement('div');
-    box.className = 'dtf-recent';
-    box.innerHTML = '<p class="dtf-recent-title">Terakhir dibuka</p><div class="dtf-recent-grid">' +
-      recent.map(function (v) {
-        return '<button type="button" class="dtf-recent-btn" data-goto="' + esc(v) + '">' + esc(VIEW_LABEL[v]) + '</button>';
-      }).join('') + '</div>';
-    nav.insertBefore(box, nav.firstChild);
-  }
-  var origSwitchView = (typeof switchView === 'function') ? switchView : null;
-  if (origSwitchView) {
-    switchView = function (viewId) {
-      var result = origSwitchView.apply(this, arguments);
-      try {
-        var mapped = viewId === 'aset-utang' ? 'rekening' : viewId;
-        if (VIEW_LABEL[mapped]) {
-          var list = [mapped].concat(drawerRecent().filter(function (v) { return v !== mapped; })).slice(0, 5);
-          state.uiPrefs = state.uiPrefs || {};
-          state.uiPrefs.drawerRecent = list; /* ikut tersimpan pada saveState berikutnya */
-          try { localStorage.setItem(DRAWER_KEY, JSON.stringify(list)); } catch (e) {}
-        }
-        renderDrawerRecent();
-      } catch (e) {}
-      return result;
-    };
-  }
-  var drawerNav = $('mobile-drawer-nav');
-  if (drawerNav && window.MutationObserver) {
-    var renderingRecent = false;
-    new MutationObserver(function () {
-      if (renderingRecent) return;
-      if (!drawerNav.querySelector('.dtf-recent') && drawerRecent().length) {
-        renderingRecent = true; renderDrawerRecent(); renderingRecent = false;
-      }
-    }).observe(drawerNav, { childList: true });
-  }
-  renderDrawerRecent();
-
   /* ================= BACK GESTURE / ESCAPE =================
      Modal & drawer mendorong satu history entry; Back/Escape menutup lapisan
      teratas dulu. Tutup manual mengonsumsi entry-nya agar Back berikutnya
@@ -23434,7 +23367,7 @@ duikuLock(); renderBerandaUxStrip();
       if (modalOpen()) pushLayer('modal'); else layerClosedManually('modal');
     }).observe(backdrop, { attributes: true, attributeFilter: ['class'] });
     if (drawer) new MutationObserver(function () {
-      if (drawerOpen()) { pushLayer('drawer'); renderDrawerRecent(); }
+      if (drawerOpen()) { pushLayer('drawer'); }
       else layerClosedManually('drawer');
     }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
   }
@@ -25401,7 +25334,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.6</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.7</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
