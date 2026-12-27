@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.9</span>
+              <span>Core Ledger v26.10</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.9 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.10 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -3992,7 +3992,7 @@
 
           <!-- Pemasukan & Pengeluaran (Slim, minimalist, always side-by-side) -->
           <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
-            <div class="garden-card garden-card-hover px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5" style="background: linear-gradient(135deg, var(--surface) 60%, rgba(139,203,104,0.14) 100%);">
+            <div id="home-income-card" role="button" tabindex="0" data-home-room="pendapatan" aria-label="Lihat rincian Pendapatan" title="Lihat rincian Pendapatan" class="garden-card garden-card-hover px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5 cursor-pointer" style="background: linear-gradient(135deg, var(--surface) 60%, rgba(139,203,104,0.14) 100%);">
               <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center border border-[#8BCB68]/35" style="background: rgba(139,203,104,0.20); color: var(--success-dark);">
                   <i data-lucide="trending-up" class="w-4 h-4"></i>
@@ -4005,7 +4005,7 @@
               <span class="hidden sm:inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0" style="background: rgba(139,203,104,0.18); color: var(--success-dark);">Masuk</span>
             </div>
 
-            <div class="garden-card garden-card-hover px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5" style="background: linear-gradient(135deg, var(--surface) 60%, rgba(255,153,149,0.15) 100%);">
+            <div id="home-expense-card" role="button" tabindex="0" data-home-room="pengeluaran" aria-label="Lihat rincian Pengeluaran" title="Lihat rincian Pengeluaran" class="garden-card garden-card-hover px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5 cursor-pointer" style="background: linear-gradient(135deg, var(--surface) 60%, rgba(255,153,149,0.15) 100%);">
               <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center border border-[#FF9995]/40" style="background: rgba(255,153,149,0.20); color: var(--danger-dark);">
                   <i data-lucide="trending-down" class="w-4 h-4"></i>
@@ -4040,7 +4040,7 @@
               </span>
               <span class="duiku-orbit-lbl">Pengeluaran</span>
             </button>
-            <button type="button" data-quick-tx="pindah_kas" class="duiku-orbit-item" data-slot="2" style="--i: 2" aria-label="Catat Pindah Kas">
+            <button type="button" data-quick-tx="pindah_kas" class="duiku-orbit-item" data-slot="5" style="--i: 5" aria-label="Catat Pindah Kas">
               <span class="duiku-orbit-circle">
                 <span class="w-8 h-8 rounded-xl flex items-center justify-center duiku-tile-pindah_kas" style="background: rgba(49,133,232,0.16); color: #1E63BA;"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></span>
               </span>
@@ -4058,7 +4058,7 @@
               </span>
               <span class="duiku-orbit-lbl">Piutang</span>
             </button>
-            <button type="button" data-quick-tx="investasi" class="duiku-orbit-item" data-slot="5" style="--i: 5" aria-label="Catat Investasi">
+            <button type="button" data-quick-tx="investasi" class="duiku-orbit-item" data-slot="2" style="--i: 2" aria-label="Catat Investasi">
               <span class="duiku-orbit-circle">
                 <span class="w-8 h-8 rounded-xl flex items-center justify-center duiku-tile-investasi" style="background: rgba(139,203,104,0.22); color: #3B8224;"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
               </span>
@@ -4823,7 +4823,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.9 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.10 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4835,7 +4835,7 @@
   <aside id="mobile-menu-drawer" aria-label="Menu navigasi lengkap" aria-hidden="true">
     <div class="flex items-center justify-between gap-2 px-4 pb-3 border-b" style="border-color: var(--border-soft);">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-black text-white shrink-0" style="background: var(--brand-primary);">D</div>
+        <img src="data:image/webp;base64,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" alt="DUIKU’" class="w-9 h-9 rounded-xl shrink-0 object-cover shadow-md" />
         <div class="min-w-0">
           <div class="font-display font-black text-[18px] leading-none truncate" style="color: var(--text-main);">DUIKU’</div>
           <div class="text-[10px] font-bold mt-0.5 truncate" style="color: var(--text-muted);">Plan Better. Live Better.</div>
@@ -4850,7 +4850,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.9</span>
+          <span>Core Ledger v26.10</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -7646,8 +7646,10 @@
       })();
       document.getElementById('home-income').textContent = formatRp(cur.income, true);
       document.getElementById('home-expense').textContent = formatRp(cur.expense, true);
-      document.getElementById('home-income-label').textContent = isYr ? 'Pemasukan Tahun Ini' : 'Pemasukan Bulan Ini';
-      document.getElementById('home-expense-label').textContent = isYr ? 'Pengeluaran Tahun Ini' : 'Pengeluaran Bulan Ini';
+      /* v26.10: di HP label dipendekkan agar tampil penuh satu baris */
+      const _hpLabel = window.innerWidth < 640;
+      document.getElementById('home-income-label').textContent = isYr ? (_hpLabel ? 'Masuk Tahun Ini' : 'Pemasukan Tahun Ini') : (_hpLabel ? 'Masuk Bulan Ini' : 'Pemasukan Bulan Ini');
+      document.getElementById('home-expense-label').textContent = isYr ? (_hpLabel ? 'Keluar Tahun Ini' : 'Pengeluaran Tahun Ini') : (_hpLabel ? 'Keluar Bulan Ini' : 'Pengeluaran Bulan Ini');
       const _homeLvlEl = document.getElementById('home-level-badge');
       _homeLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
       _homeLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp, true)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
@@ -10178,22 +10180,22 @@
           const hist = (state.levelHistory || []).slice().reverse();
           tabBody = `
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-2.5 v2610-ach-grid">
                 ${achievements.map(ac => `
-                  <div class="p-3 rounded-2xl border flex flex-col justify-between gap-2 transition" style="background:${ac.unlocked ? 'rgba(61,115,57,0.08)' : 'var(--surface-soft)'}; border-color:${ac.unlocked ? 'rgba(61,115,57,0.32)' : 'var(--border-soft)'}; opacity:${ac.unlocked ? '1' : '0.68'};">
-                    <div class="flex items-center justify-between">
-                      <span class="w-8 h-8 rounded-xl inline-flex items-center justify-center" style="background:${ac.unlocked ? 'rgba(61,115,57,0.18)' : 'var(--surface-solid)'}; color:${ac.unlocked ? 'var(--semantic-success)' : 'var(--text-muted)'};"><i data-lucide="${ac.icon}" class="w-4 h-4"></i></span>
-                      <span class="text-[9.5px] font-black px-2 py-0.5 rounded-full" style="background:${ac.unlocked ? 'var(--semantic-success)' : 'var(--surface-solid)'}; color:${ac.unlocked ? '#fff' : 'var(--text-muted)'};">${ac.unlocked ? 'Terbuka' : 'Terkunci'}</span>
+                  <div class="p-3 rounded-2xl border flex flex-col justify-between gap-2 transition v2610-ach-card" data-ach-toggle role="button" tabindex="0" aria-expanded="false" style="background:${ac.unlocked ? 'rgba(61,115,57,0.08)' : 'var(--surface-soft)'}; border-color:${ac.unlocked ? 'rgba(61,115,57,0.32)' : 'var(--border-soft)'}; opacity:${ac.unlocked ? '1' : '0.68'};">
+                    <div class="flex items-center justify-between v2610-ach-head">
+                      <span class="w-8 h-8 rounded-xl inline-flex items-center justify-center v2610-ach-icon" style="background:${ac.unlocked ? 'rgba(61,115,57,0.18)' : 'var(--surface-solid)'}; color:${ac.unlocked ? 'var(--semantic-success)' : 'var(--text-muted)'};"><i data-lucide="${ac.icon}" class="w-4 h-4"></i></span>
+                      <span class="text-[9.5px] font-black px-2 py-0.5 rounded-full v2610-ach-status" style="background:${ac.unlocked ? 'var(--semantic-success)' : 'var(--surface-solid)'}; color:${ac.unlocked ? '#fff' : 'var(--text-muted)'};">${ac.unlocked ? 'Terbuka' : 'Terkunci'}</span>
                     </div>
-                    <div>
+                    <div class="v2610-ach-main">
                       <div class="font-extrabold text-xs">${esc(ac.name)}</div>
                       <div class="text-[10px] font-semibold mt-0.5 leading-snug" style="color:var(--text-muted);">${esc(ac.desc)}</div>
                     </div>
-                    <div class="text-[9.5px] font-bold" style="color:${ac.unlocked ? 'var(--semantic-success)' : 'var(--text-muted)'};">${ac.unlocked ? `Dicapai: ${ac.date}` : `Syarat: ${esc(ac.req)}`}</div>
+                    <div class="text-[9.5px] font-bold v2610-ach-detail" style="color:${ac.unlocked ? 'var(--semantic-success)' : 'var(--text-muted)'};">${ac.unlocked ? `Dicapai: ${ac.date}` : `Syarat: ${esc(ac.req)}`}</div>
                   </div>
                 `).join('')}
               </div>
-              <div class="p-3.5 rounded-2xl border space-y-2" style="background:var(--surface-soft); border-color:var(--border-soft);">
+              <div class="p-3.5 rounded-2xl border space-y-2 v2610-level-history" style="background:var(--surface-soft); border-color:var(--border-soft);">
                 <div class="font-display font-black text-sm">Riwayat Level</div>
                 ${hist.length ? hist.map(h => `
                   <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2 text-[11px]" style="background:var(--surface-solid); border-color:var(--border-soft);">
@@ -15035,6 +15037,36 @@
         const startPad = (firstDt.getUTCDay() + 6) % 7;
         const daysInMo = new Date(Date.UTC(y, m, 0)).getUTCDate();
         const dayNames = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        /* v26.10: donut mini per tanggal — proporsi kategori pengeluaran hari itu,
+           warna mengikuti palet donut Beranda (peringkat kategori sebulan). */
+        const donutPalette = ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4', '#4E8E8A', '#C27E63', '#A66F89', '#7BA870', '#69788C', '#B8845B'];
+        const monthCatTotals = {};
+        const dayCatTotals = {};
+        (state.transactions || []).forEach(t => {
+          if (t.tipe !== 'pengeluaran' || !t.tanggal || t.tanggal.slice(0, 7) !== calUI.month) return;
+          const cat = t.kategori || 'Lainnya';
+          const amt = toIntRp(t.nominal) + toIntRp(t.biaya_admin);
+          if (amt <= 0) return;
+          monthCatTotals[cat] = (monthCatTotals[cat] || 0) + amt;
+          if (!dayCatTotals[t.tanggal]) dayCatTotals[t.tanggal] = {};
+          dayCatTotals[t.tanggal][cat] = (dayCatTotals[t.tanggal][cat] || 0) + amt;
+        });
+        const monthCats = Object.entries(monthCatTotals).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+        const catColor = cat => donutPalette[Math.max(0, monthCats.indexOf(cat)) % donutPalette.length];
+        const dayDonut = dIso => {
+          const cats = dayCatTotals[dIso];
+          if (!cats) return '';
+          const entries = Object.entries(cats).sort((a, b) => monthCats.indexOf(a[0]) - monthCats.indexOf(b[0]));
+          const total = entries.reduce((s, e) => s + e[1], 0);
+          if (total <= 0) return '';
+          let acc = 0;
+          const stops = entries.map(([cat, amt]) => {
+            const from = (acc / total) * 100; acc += amt;
+            const to = (acc / total) * 100;
+            return `${catColor(cat)} ${from.toFixed(2)}% ${to.toFixed(2)}%`;
+          });
+          return `conic-gradient(${stops.join(', ')})`;
+        };
         let html = `<div class="grid grid-cols-7 gap-1.5 mb-1.5">${dayNames.map(d => `<div class="text-center text-[10.5px] font-extrabold py-1" style="color:var(--text-muted);">${d}</div>`).join('')}</div>`;
         html += `<div class="grid grid-cols-7 gap-1.5">`;
         for (let p = 0; p < startPad; p++) html += `<div class="h-16 sm:h-20 rounded-xl opacity-30" style="background:var(--surface-soft);"></div>`;
@@ -15043,18 +15075,20 @@
           const dayEv = events.filter(e => e.date === dIso);
           const isToday = dIso === todayIso;
           const isSel = dIso === calUI.selectedDate;
-          const dots = [...new Set(dayEv.map(e => e.type))].slice(0, 4).map(t => `<span class="w-1.5 h-1.5 rounded-full" style="background:${(CAL_TYPE_META[t] || CAL_TYPE_META.transaksi).color};"></span>`).join('');
+          const donut = dayDonut(dIso);
           html += `
-            <button type="button" data-cal-day="${dIso}" class="h-16 sm:h-20 p-1.5 rounded-xl border text-left flex flex-col justify-between cursor-pointer transition-all"
-              style="background:${isSel ? 'var(--bg-surface-soft)' : 'var(--surface-card)'}; border-color:${isSel ? 'var(--brand-primary)' : (isToday ? 'rgba(53,102,155,0.55)' : 'var(--border-soft)')};">
-              <div class="flex items-center justify-between w-full">
-                <span class="text-[11px] font-black ${isToday ? 'px-1.5 rounded-full' : ''}" style="${isToday ? 'background:var(--brand-primary); color:#fff;' : 'color:var(--text-primary);'}">${d}</span>
-                ${dayEv.length ? `<span class="text-[9.5px] font-bold" style="color:var(--text-muted);">${dayEv.length}</span>` : ''}
-              </div>
-              <div class="flex items-center gap-0.5 flex-wrap">${dots}</div>
+            <button type="button" data-cal-day="${dIso}" class="h-16 sm:h-20 p-1.5 rounded-xl border cursor-pointer transition-all relative flex items-center justify-center"
+              style="background:${isSel ? 'var(--bg-surface-soft)' : 'var(--surface-card)'}; border-color:${isSel ? 'var(--brand-primary)' : (isToday ? 'rgba(53,102,155,0.55)' : 'var(--border-soft)')};" aria-label="Tanggal ${d}${donut ? ', ada pengeluaran' : ''}">
+              <span class="v2610-cal-donut" style="background:${donut || 'var(--surface-soft)'};${donut ? '' : 'box-shadow:inset 0 0 0 2px var(--border-soft);'}">
+                <span class="v2610-cal-donut-center" style="${isToday ? 'background:var(--brand-primary); color:#fff;' : ''}">${d}</span>
+              </span>
+              ${dayEv.length ? `<span class="absolute top-1 right-1.5 text-[9.5px] font-bold" style="color:var(--text-muted);">${dayEv.length}</span>` : ''}
             </button>`;
         }
         html += `</div>`;
+        if (monthCats.length) {
+          html += `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-2.5" aria-label="Legenda kategori pengeluaran bulan ini">${monthCats.map(cat => `<span class="inline-flex items-center gap-1.5 text-[10.5px] font-bold" style="color:var(--text-secondary);"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${catColor(cat)}"></span>${esc(cat)}</span>`).join('')}</div>`;
+        }
         body.innerHTML = html;
       } else if (calUI.mode === 'week') {
         const dayNames = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -15080,7 +15114,15 @@
         if (!events.length) {
           body.innerHTML = `<div class="text-xs font-semibold text-center py-10 rounded-2xl border" style="color:var(--text-muted); border-color:var(--border-soft); background:var(--surface-soft);">Tidak ada agenda finansial pada filter dan periode ini.</div>`;
         } else {
-          body.innerHTML = `<div class="flex flex-col gap-2">${events.slice(0, 60).map(e => {
+          /* v26.10: Agenda di HP dipaginasi 5 per halaman; tablet/desktop tetap seperti semula */
+          const agendaPhone = window.innerWidth < 640;
+          const agendaPerPage = agendaPhone ? 5 : 60;
+          const agendaPages = Math.max(1, Math.ceil(Math.min(events.length, agendaPhone ? events.length : 60) / agendaPerPage));
+          calUI.agendaPage = Math.min(Math.max(0, calUI.agendaPage || 0), agendaPages - 1);
+          const agendaItems = agendaPhone
+            ? events.slice(calUI.agendaPage * agendaPerPage, calUI.agendaPage * agendaPerPage + agendaPerPage)
+            : events.slice(0, 60);
+          body.innerHTML = `<div class="flex flex-col gap-2">${agendaItems.map(e => {
             const meta = CAL_TYPE_META[e.type] || CAL_TYPE_META.transaksi;
             const amtPrefix = e.direction === 'in' ? '+' : (e.direction === 'out' ? '-' : '');
             const amtColor = e.direction === 'in' ? 'var(--semantic-success)' : (e.direction === 'out' ? 'var(--semantic-danger)' : 'var(--text-primary)');
@@ -15095,7 +15137,18 @@
                 </div>
                 <div class="text-xs font-black tabular-nums shrink-0" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount) : '-'}</div>
               </button>`;
-          }).join('')}</div>`;
+          }).join('')}</div>` + (agendaPhone && agendaPages > 1 ? `
+            <div class="flex items-center justify-between gap-2 mt-3">
+              <button type="button" data-cal-agenda-page="prev" class="btn-soft text-xs px-4 py-2.5 font-extrabold" ${calUI.agendaPage <= 0 ? 'disabled style="opacity:.45;"' : ''}>← Sebelumnya</button>
+              <span class="text-[11px] font-extrabold" style="color:var(--text-muted);">Halaman ${calUI.agendaPage + 1} dari ${agendaPages}</span>
+              <button type="button" data-cal-agenda-page="next" class="btn-soft text-xs px-4 py-2.5 font-extrabold" ${calUI.agendaPage >= agendaPages - 1 ? 'disabled style="opacity:.45;"' : ''}>Berikutnya →</button>
+            </div>` : '');
+          body.querySelectorAll('[data-cal-agenda-page]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              calUI.agendaPage = Math.min(Math.max(0, (calUI.agendaPage || 0) + (btn.dataset.calAgendaPage === 'next' ? 1 : -1)), agendaPages - 1);
+              renderKalender();
+            });
+          });
         }
       }
 
@@ -15361,9 +15414,9 @@
     // Part 4 Delegated Event Listeners
     document.addEventListener('click', (e) => {
       const modeBtn = e.target.closest('[data-cal-mode]');
-      if (modeBtn) { calUI.mode = modeBtn.dataset.calMode; renderKalender(); return; }
+      if (modeBtn) { calUI.mode = modeBtn.dataset.calMode; calUI.agendaPage = 0; renderKalender(); return; }
       const filtBtn = e.target.closest('[data-cal-filter]');
-      if (filtBtn) { calUI.filter = filtBtn.dataset.calFilter; renderKalender(); return; }
+      if (filtBtn) { calUI.filter = filtBtn.dataset.calFilter; calUI.agendaPage = 0; renderKalender(); return; }
       const dayBtn = e.target.closest('[data-cal-day]');
       if (dayBtn) { calUI.selectedDate = dayBtn.dataset.calDay; renderKalender(); return; }
       if (e.target.closest('#cal-prev-btn')) {
@@ -16005,17 +16058,27 @@
             </div>
           </div>
 
-          <!-- Tanggal Mulai & Jatuh Tempo -->
+          <!-- Tanggal Mulai -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">Tanggal Mulai</label>
               <input name="tanggal_mulai" type="date" class="duiku-input w-full text-xs" value="${esc(existing ? (existing.tanggal_mulai || getJakartaParts().iso) : getJakartaParts().iso)}" />
             </div>
-            <div>
-              <label class="block text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">Jatuh Tempo</label>
-              <input name="jatuh_tempo" type="date" class="duiku-input w-full text-xs" value="${esc(existing ? (existing.jatuh_tempo || '') : '')}" />
-            </div>
+            <div class="v2610-debt-optional-slot hidden sm:block"></div>
           </div>
+
+          <!-- v26.10: Jatuh tempo + skema pembayaran opsional, terlipat di HP -->
+          <button type="button" id="p6-optional-toggle" class="sm:hidden w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl border text-xs font-extrabold cursor-pointer" style="background:var(--surface-soft); border-color:var(--border-soft); color:var(--text-secondary);" aria-expanded="${existing && (existing.jatuh_tempo || existing.bunga_persen || existing.tenor || existing.nominal_cicilan || existing.jenis_pembayaran === 'sekaligus') ? 'true' : 'false'}" aria-controls="p6-optional-wrap">
+            <span>Jatuh tempo &amp; skema pembayaran <span style="color:var(--text-muted);">(opsional)</span></span>
+            <span id="p6-optional-chevron" aria-hidden="true" style="transition:transform .25s;">▾</span>
+          </button>
+          <div id="p6-optional-wrap" class="v2610-debt-optional flex flex-col gap-4 ${existing && (existing.jatuh_tempo || existing.bunga_persen || existing.tenor || existing.nominal_cicilan || existing.jenis_pembayaran === 'sekaligus') ? 'is-open' : ''}">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">Jatuh Tempo</label>
+                <input name="jatuh_tempo" type="date" class="duiku-input w-full text-xs" value="${esc(existing ? (existing.jatuh_tempo || '') : '')}" />
+              </div>
+            </div>
 
           <!-- Skema Pembayaran (Interaktif) -->
           <div class="p-3.5 rounded-2xl border flex flex-col gap-3" style="background:var(--surface-soft); border-color:var(--border-soft);">
@@ -16047,6 +16110,7 @@
               <div id="p6-cicilan-hint" class="text-[10.5px] font-semibold" style="color:var(--brand-primary);"></div>
             </div>
           </div>
+          </div><!-- /p6-optional-wrap -->
 
           ${!existing ? `
           <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border cursor-pointer text-xs font-semibold" style="background:var(--surface-soft); border-color:var(--border-soft); color:var(--text-primary);">
@@ -16099,6 +16163,17 @@
           updHint();
         });
       });
+      /* v26.10: buka/tutup bagian opsional (jatuh tempo + skema) di HP */
+      const optToggle = document.getElementById('p6-optional-toggle');
+      const optWrap = document.getElementById('p6-optional-wrap');
+      const optChevron = document.getElementById('p6-optional-chevron');
+      const syncOpt = () => {
+        const open = !!(optWrap && optWrap.classList.contains('is-open'));
+        if (optToggle) optToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (optChevron) optChevron.style.transform = open ? 'rotate(180deg)' : '';
+      };
+      optToggle?.addEventListener('click', () => { optWrap?.classList.toggle('is-open'); syncOpt(); });
+      syncOpt();
       document.getElementById('p6-saldo-awal')?.addEventListener('input', updHint);
       document.getElementById('p6-tenor')?.addEventListener('input', updHint);
       updHint();
@@ -16541,6 +16616,12 @@
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-black" style="background:var(--surface-card); color:var(--brand-primary);">${doneCount}/${GUIDE_STEPS.length} selesai (${pct}%)</span>
             </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${prog.__skipped
+                ? `<span class="text-[11px] font-extrabold px-3 py-2 rounded-full" style="background:var(--surface-card); color:var(--text-muted);">Pengingat panduan sudah dimatikan — panduan tetap bisa dibuka dari sini kapan saja.</span>`
+                : `<button type="button" id="guide-skip-btn" class="btn-soft text-[11px] px-3 py-2 font-extrabold">Lewati &amp; jangan tampilkan lagi</button>
+                   <span class="text-[11px] font-semibold" style="color:var(--text-muted);">Sudah paham? Lewati tahap ini, pengingatnya tidak muncul lagi.</span>`}
+            </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
           </section>
 
@@ -16648,6 +16729,14 @@
           </section>`;
       }
 
+      box.querySelector('#guide-skip-btn')?.addEventListener('click', () => {
+        const p = getGuideProgress();
+        p.__skipped = true;
+        setGuideProgress(p);
+        renderPanduan();
+        if (typeof renderBerandaUxStrip === 'function') renderBerandaUxStrip();
+        if (typeof showToast === 'function') showToast('Panduan dilewati. Pengingatnya tidak akan muncul lagi.', 'success');
+      });
       box.querySelectorAll('[data-guide-check]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-guide-check');
@@ -16722,7 +16811,7 @@
       if (!strip) return;
       const prog = (typeof getGuideProgress === 'function') ? getGuideProgress() : {};
       const doneCount = (typeof GUIDE_STEPS !== 'undefined') ? GUIDE_STEPS.filter(s => prog[s.id]).length : 5;
-      const hideGuide = sessionStorage.getItem('duiku_hide_guide_strip') === '1' || doneCount >= 5;
+      const hideGuide = sessionStorage.getItem('duiku_hide_guide_strip') === '1' || doneCount >= 5 || !!prog.__skipped; /* v26.10: lewati permanen */
 
       const cards = [];
       if (!hideGuide) {
@@ -16738,6 +16827,7 @@
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-goto="panduan" class="btn-primary text-[11px] px-3 py-1.5">Buka Panduan</button>
               <button type="button" id="ux-dismiss-guide" class="btn-soft text-[11px] px-2 py-1.5" aria-label="Sembunyikan kartu panduan">Nanti</button>
+              <button type="button" id="ux-skip-guide" class="btn-soft text-[11px] px-2 py-1.5" aria-label="Lewati panduan dan jangan tampilkan lagi">Lewati &amp; jangan tampilkan lagi</button>
             </div>
           </div>`);
       }
@@ -16750,6 +16840,13 @@
       strip.className = 'flex flex-col gap-2';
       strip.innerHTML = cards.join('');
       document.getElementById('ux-dismiss-guide')?.addEventListener('click', () => { sessionStorage.setItem('duiku_hide_guide_strip', '1'); renderBerandaUxStrip(); });
+      document.getElementById('ux-skip-guide')?.addEventListener('click', () => {
+        const p = (typeof getGuideProgress === 'function') ? getGuideProgress() : {};
+        p.__skipped = true;
+        if (typeof setGuideProgress === 'function') setGuideProgress(p);
+        renderBerandaUxStrip();
+        if (typeof showToast === 'function') showToast('Panduan dilewati. Pengingatnya tidak akan muncul lagi.', 'success');
+      });
     }
 
     function openCommandPalette() {
@@ -25640,7 +25737,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.9</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.10</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26276,5 +26373,138 @@ duikuLock(); renderBerandaUxStrip();
 })();
 </script>
 <!-- DUIKU V26.9 END -->
+
+<!-- DUIKU V26.10: 10 PERBAIKAN (label/kartu Beranda, achievement, logo drawer,
+     form utang/piutang ringkas, tukar Catatan Cepat, footer edit, donut kalender,
+     agenda paginasi HP, lewati panduan permanen) START -->
+<style id="duiku-v2610-css">
+/* v26.10 — khusus HP (<640px) kecuali disebut lain. Tablet/desktop tidak diubah. */
+.v2610-cal-donut{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.v2610-cal-donut-center{width:32px;height:32px;border-radius:50%;background:var(--surface-card);color:var(--text-primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;line-height:1}
+@media(max-width:639px){
+  .v2610-cal-donut{width:40px;height:40px}
+  .v2610-cal-donut-center{width:28px;height:28px;font-size:12.5px}
+  /* 1. Label Masuk/Keluar tampil penuh, nominal menyesuaikan */
+  #home-income-label,#home-expense-label{white-space:nowrap;overflow:visible;text-overflow:clip}
+  #home-income,#home-expense{overflow:visible;text-overflow:clip}
+  /* 3. Achievement daftar satu kolom, ketuk buka/tutup syarat/tanggal */
+  .v269-level .v2610-ach-grid{grid-template-columns:1fr!important}
+  .v2610-ach-card{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"icon main status" "icon detail detail";column-gap:12px;row-gap:4px;align-items:start;cursor:pointer;min-height:44px}
+  .v2610-ach-head{display:contents}
+  .v2610-ach-icon{grid-area:icon;width:40px!important;height:40px!important;border-radius:14px!important}
+  .v2610-ach-status{grid-area:status;justify-self:end;font-size:11px!important;padding:3px 9px!important;white-space:nowrap}
+  .v2610-ach-main{grid-area:main;min-width:0}
+  .v2610-ach-main .font-extrabold{font-size:13.5px;line-height:1.35}
+  .v2610-ach-main .text-\[10px\]{font-size:12px!important;line-height:1.5!important}
+  .v2610-ach-detail{grid-area:detail;display:none;font-size:12px!important;line-height:1.5!important;overflow-wrap:break-word}
+  .v2610-ach-card.is-open .v2610-ach-detail{display:block}
+  .v2610-level-history .flex.items-center.justify-between{gap:8px}
+  .v2610-level-history .font-bold.tabular-nums{white-space:nowrap}
+  /* 5. Form utang/piutang: bagian opsional terlipat di HP */
+  .v2610-debt-optional{display:none!important}
+  .v2610-debt-optional.is-open{display:flex!important}
+  /* 7. Footer Edit Transaksi: total satu baris sendiri di atas tombol */
+  #edit-tx-form .dtf-sticky-save{flex-wrap:wrap}
+  #edit-tx-form .dtf-total{order:-1;flex:1 1 100%;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  #edit-tx-form .dtf-total b{display:inline;white-space:nowrap;overflow:visible;text-overflow:clip;text-align:right}
+  #edit-tx-form .dtf-cancel,#edit-tx-form .dtf-save{flex:1 1 0}
+}
+</style>
+<script>
+/* DUIKU' v26.10 — interaksi lapisan HP. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var isPhone = function () { return window.innerWidth < 640; };
+
+  /* 1. Nominal Masuk/Keluar menyesuaikan panjangnya di HP (tidak terpotong) */
+  function fitHomeAmounts() {
+    ['home-income', 'home-expense'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      if (!isPhone()) { el.style.fontSize = ''; return; }
+      var len = (el.textContent || '').trim().length;
+      el.style.fontSize = len <= 12 ? '' : len <= 15 ? '13px' : len <= 18 ? '12px' : '11px';
+    });
+  }
+  ['home-income', 'home-expense'].forEach(function (id) {
+    var el = $(id);
+    if (el && window.MutationObserver) {
+      new MutationObserver(fitHomeAmounts).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+  });
+
+  /* Label Beranda mengikuti lebar layar saat melewati batas HP/tablet */
+  var wasPhone = isPhone();
+  window.addEventListener('resize', function () {
+    fitHomeAmounts();
+    fitEditTotal();
+    var nowPhone = isPhone();
+    if (nowPhone !== wasPhone) {
+      wasPhone = nowPhone;
+      if (typeof state === 'object' && state && state.activeView === 'beranda' && typeof renderBeranda === 'function') renderBeranda();
+      if (typeof state === 'object' && state && state.activeView === 'kalender' && typeof renderKalender === 'function') renderKalender();
+    }
+  }, { passive: true });
+  fitHomeAmounts();
+
+  /* 2. Ketuk kartu Masuk/Keluar -> ruang Pendapatan/Pengeluaran (periode aktif tetap) */
+  function openHomeRoom(card) {
+    var room = card.getAttribute('data-home-room');
+    if (!room || typeof state !== 'object' || !state) return;
+    state.txRoom = room;
+    if (typeof switchView === 'function') switchView('transaksi');
+  }
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('[data-home-room]');
+    if (card) openHomeRoom(card);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest && e.target.closest('[data-home-room]');
+    if (card) { e.preventDefault(); openHomeRoom(card); }
+  });
+
+  /* 3. Achievement HP: ketuk baris membuka/menutup syarat atau tanggal */
+  document.addEventListener('click', function (e) {
+    if (!isPhone()) return;
+    var card = e.target.closest && e.target.closest('[data-ach-toggle]');
+    if (!card) return;
+    var open = card.classList.toggle('is-open');
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!isPhone() || (e.key !== 'Enter' && e.key !== ' ')) return;
+    var card = e.target.closest && e.target.closest('[data-ach-toggle]');
+    if (card) {
+      e.preventDefault();
+      var open = card.classList.toggle('is-open');
+      card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  });
+
+  /* 7. Nominal total Edit Transaksi menyesuaikan panjangnya di HP */
+  function fitEditTotal() {
+    var el = $('etx-total');
+    if (!el) return;
+    var len = (el.textContent || '').trim().length;
+    var size = !isPhone() ? '' : len <= 15 ? '16px' : len <= 19 ? '14.5px' : len <= 23 ? '13px' : '12px';
+    if (el.style.fontSize !== size) el.style.fontSize = size;
+  }
+  if (window.MutationObserver) {
+    var modalBody = $('modal-body');
+    if (modalBody) {
+      new MutationObserver(function () { if ($('etx-total')) fitEditTotal(); })
+        .observe(modalBody, { childList: true, subtree: true, characterData: true });
+    }
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && (e.target.id === 'etx-nom' || e.target.id === 'etx-admin')) setTimeout(fitEditTotal, 0);
+  });
+
+  window.__duikuV2610Test = { fitHomeAmounts: fitHomeAmounts, fitEditTotal: fitEditTotal, openHomeRoom: openHomeRoom };
+})();
+</script>
+<!-- DUIKU V26.10 END -->
 </body>
 </html>
