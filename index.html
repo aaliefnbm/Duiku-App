@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.13</span>
+              <span>Core Ledger v26.14</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.13 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.14 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4349,7 +4349,7 @@
       <!-- ================= VIEW 6A: REKENING ================= -->
       <main id="view-rekening" class="hidden view-enter flex flex-col gap-4">
         <section class="duiku-rek-phone-summary garden-card" aria-label="Ringkasan rekening">
-          <button id="add-account-btn-phone" type="button" class="duiku-rek-phone-add" aria-label="Tambah Rekening">＋ Tambah</button>
+          <button id="add-account-btn-phone" type="button" class="duiku-rek-phone-add" aria-label="Tambah Rekening" title="Tambah Rekening">+</button>
           <div class="duiku-rek-phone-summary-label">Total Kas &amp; Bank Likuid</div>
           <div id="rek-phone-kpi-liquid" class="duiku-rek-phone-summary-total">Rp0</div>
           <div class="duiku-rek-phone-chips">
@@ -4381,7 +4381,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="font-display font-black text-xl">Rekening &amp; Kantong Bank</h2>
-              <p class="text-xs font-semibold" style="color: var(--text-muted);">Saldo dihitung otomatis dari saldo awal + mutasi transaksi. Aset, investasi, dan utang dikelola di menu terpisah.</p>
+              <p class="duiku-rek-subtitle text-xs font-semibold" style="color: var(--text-muted);">Saldo dihitung otomatis dari saldo awal + mutasi transaksi. Aset, investasi, dan utang dikelola di menu terpisah.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="duiku-rek-mode-toggle inline-flex p-1 rounded-xl border" style="background: var(--surface-soft); border-color: var(--border-soft);" role="group" aria-label="Mode tampilan rekening">
@@ -4841,7 +4841,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.13 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.14 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4868,7 +4868,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.13</span>
+          <span>Core Ledger v26.14</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -10803,7 +10803,7 @@
       host.innerHTML = `
         <div class="duiku-stack-stage" id="duiku-stack-stage" tabindex="0" role="group" aria-label="Geser kartu rekening">${cardsHtml}</div>
         <div class="duiku-stack-chips" aria-label="Pilih rekening">${chipsHtml}</div>
-        <section class="duiku-pocket-panel" aria-label="Kantong ${esc(activeInst)}">
+        <section class="duiku-pocket-panel is-dropup" data-front-inst="${esc(activeInst)}" aria-label="Kantong ${esc(activeInst)}">
           <div class="duiku-pocket-panel-head">
             <span><small>${activeList.length} kantong</small><b>Kantong ${esc(activeInst)}</b></span>
             <span class="duiku-pocket-panel-total"><small>Total saldo</small><b>${formatRp(activeTotal, true)}</b></span>
@@ -10836,6 +10836,7 @@
         const paint = () => {
           front.style.setProperty('--drag-x', dragX + 'px');
           front.style.setProperty('--drag-rot', (dragX / 28) + 'deg');
+          front.style.setProperty('--drag-lift', String(Math.min(1, Math.abs(dragX) / 110)));
           host.querySelectorAll('.duiku-stack-card:not(.is-front)').forEach((card, i) => {
             const lift = Math.min(1, Math.abs(dragX) / 110);
             card.style.setProperty('--back-lift', String(lift * (i === 0 ? 1 : 0.55)));
@@ -10981,8 +10982,10 @@
             `;
           }).join('');
 
+          const accOpenSet = window.__duikuAccOpen || (window.__duikuAccOpen = new Set());
+          const accIsOpen = isPhone ? accOpenSet.has(inst) : (gi === 0 || isMulti);
           return `
-            <details class="rounded-2xl border overflow-hidden" style="background:var(--surface-soft); border-color:var(--border-soft);" ${gi === 0 || isMulti ? 'open' : ''}>
+            <details class="rounded-2xl border overflow-hidden" data-acc-inst="${esc(inst)}" style="background:var(--surface-soft); border-color:var(--border-soft);" ${accIsOpen ? 'open' : ''}>
               <summary class="duiku-acc-summary px-4 py-3 cursor-pointer select-none hover:bg-blue-500/5">
                 <div class="duiku-acc-main">
                   <div class="duiku-acc-thumb w-[54px] shrink-0">${renderCardThumbHtml(list[0].nama, inst, 'w-full', list[0].card_skin || '')}</div>
@@ -11004,6 +11007,14 @@
         }).join('');
       }
       if (window.lucide) lucide.createIcons();
+      if (isPhone) {
+        grid.querySelectorAll('details[data-acc-inst]').forEach(d => {
+          d.addEventListener('toggle', () => {
+            const set = window.__duikuAccOpen || (window.__duikuAccOpen = new Set());
+            if (d.open) set.add(d.dataset.accInst); else set.delete(d.dataset.accInst);
+          });
+        });
+      }
     }
 
     document.addEventListener('click', e => {
@@ -11011,6 +11022,7 @@
       if (phoneModeBtn) {
         state.uiPrefs = (state.uiPrefs && typeof state.uiPrefs === 'object') ? state.uiPrefs : {};
         state.uiPrefs.rekeningPhoneViewMode = phoneModeBtn.dataset.phoneRekMode === 'accordion' ? 'accordion' : 'stack';
+        if (state.uiPrefs.rekeningPhoneViewMode === 'accordion') window.__duikuAccOpen = new Set();
         saveState();
         renderRekening();
         return;
@@ -25949,7 +25961,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.13</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.14</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26893,7 +26905,7 @@ html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 
   // Geser halaman seperlunya agar el terlihat penuh di atas bottom nav.
   // Tidak bergerak bila sudah terlihat penuh; tidak mendorong kepala el ke atas batas atas.
   function ensureVisible(el){
-    if (!el || !isPhone()) return 0;
+    if (!el) return 0; // v26.14: HP + desktop
     var r = el.getBoundingClientRect();
     var limit = window.innerHeight - bottomNavH() - 12;
     var delta = 0;
@@ -26907,7 +26919,7 @@ html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 
   // Ikuti perubahan tinggi/posisi selama animasi (buka Catat Cepat / panel naik).
   var followToken = 0;
   function followVisible(el, ms){
-    if (!el || !isPhone()) return;
+    if (!el) return; // v26.14: HP + desktop
     if (reduced()) { setTimeout(function(){ ensureVisible(el); }, 30); return; }
     var token = ++followToken;
     var start = null;
@@ -26937,8 +26949,7 @@ html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 
     new MutationObserver(function(){
       var open = orbit.classList.contains('is-open');
       if (open === catatWasOpen) return;
-      catatWasOpen = open;
-      if (!isPhone()) return;
+      catatWasOpen = open; // v26.14: berlaku HP + desktop
       if (open) {
         catatPrevY = window.scrollY || window.pageYOffset || 0;
         var before = catatPrevY;
@@ -26968,8 +26979,8 @@ html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 
       lastFront = inst;
       if (!changed || !isPhone()) return;
       if (stackHost.style.display === 'none') return;
-      var panel = stackHost.querySelector('.duiku-pocket-panel');
-      if (panel) followVisible(panel, 520);
+      /* v26.14: panel drop-up naik sendiri (blok v26.14); halaman tidak lagi
+         di-auto-scroll agar kartu tidak terdorong keluar layar. */
     }).observe(stackHost, { childList: true });
   }
 
@@ -26978,6 +26989,147 @@ html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 
 })();
 </script>
 <!-- DUIKU V26.13 END -->
+<!-- DUIKU V26.14 START -->
+<style id="duiku-v2614-css">
+@media(max-width:639px){
+  /* 1. Tiga chip ringkasan selalu satu baris sejajar */
+  .duiku-rek-phone-summary{padding-right:66px}
+  .duiku-rek-phone-chips{flex-wrap:nowrap}
+  .duiku-rek-phone-chip{flex:1 1 0;min-width:0;text-align:center;padding:7px 3px;font-size:10.5px;letter-spacing:-.01em}
+  /* 2. Tombol tambah hanya lingkaran + */
+  .duiku-rek-phone-add{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;font-weight:800}
+  /* 5. Subtitle Rekening hilang di HP (desktop tetap) */
+  .duiku-rek-subtitle{display:none!important}
+  /* 6. Toggle Tumpukan/Akordeon lebih kecil & ringkas, sentuh tetap 44px */
+  .duiku-phone-rek-toggle{width:fit-content;max-width:100%;margin:0 auto 12px;padding:3px;border-radius:12px;gap:3px}
+  .duiku-phone-rek-toggle button{min-height:44px;padding:6px 14px;border-radius:9px;font-size:11px}
+  /* 3+4. Panel kantong drop-up/bottom-sheet + micro-animasi kartu */
+  .duiku-stack-card{transition:transform .52s cubic-bezier(.2,.9,.25,1.12),opacity .35s,box-shadow .35s}
+  .duiku-stack-card.is-front{transform:translateX(calc(-50% + var(--stack-x,0px) + var(--drag-x,0px))) translateY(calc(var(--stack-y,0px) - (var(--drag-lift,0) * 7px))) scale(calc(var(--stack-scale,1) + (var(--drag-lift,0) * .018))) rotate(calc(var(--stack-rot,0deg) + var(--drag-rot,0deg)))}
+  .duiku-stack-card.is-dragging{box-shadow:0 26px 44px rgba(0,0,0,.34)}
+  .duiku-stack-chipbtn{transition:transform .18s ease,background .2s,color .2s}
+  .duiku-stack-chipbtn:active{transform:scale(.95)}
+  .duiku-pocket-panel.is-dropup{position:sticky;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:35;max-height:44vh;max-height:44dvh;display:flex;flex-direction:column;border-radius:24px 24px 18px 18px;box-shadow:0 -14px 38px rgba(15,23,42,.22);animation:none;padding-top:22px}
+  .duiku-pocket-panel.is-dropup:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:var(--border-soft)}
+  .duiku-pocket-panel.is-dropup.is-rising{animation:duikuDropUpRise .55s cubic-bezier(.2,.9,.25,1.18)}
+  @keyframes duikuDropUpRise{0%{transform:translateY(46px);opacity:.25}70%{transform:translateY(-5px);opacity:1}100%{transform:translateY(0);opacity:1}}
+  .duiku-pocket-panel-head{flex:none}
+  .duiku-pocket-list{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+  .duiku-pocket-receipt{flex:none}
+  .duiku-pocket-bar i{transform-origin:left;animation:duikuPocketBarGrow .6s cubic-bezier(.2,.85,.25,1)}
+  @keyframes duikuPocketBarGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:380px){
+  .duiku-rek-phone-chip{font-size:9.5px;padding:7px 1px}
+  .duiku-rek-phone-summary-total{font-size:23px}
+}
+/* 8. Ikon hidup gaya Muse: diam normalnya, bergerak sekali saat hover/sentuh/focus.
+      Bentuk/ukuran tombol tetap; tanpa label melebar, tanpa ripple/getaran. */
+button svg.lucide,a svg.lucide,summary svg.lucide,[role="button"] svg.lucide{transform-origin:center}
+button:hover svg.lucide,button:active svg.lucide,button:focus-visible svg.lucide,
+a:hover svg.lucide,a:active svg.lucide,a:focus-visible svg.lucide,
+[role="button"]:hover svg.lucide,[role="button"]:active svg.lucide,[role="button"]:focus-visible svg.lucide{animation:duikuIconPop .55s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes duikuIconPop{0%,100%{transform:none}40%{transform:translateY(-2.5px) scale(1.12) rotate(-4deg)}70%{transform:translateY(.5px) scale(.98) rotate(2deg)}}
+/* Pencarian: versi pilihan Alif — menyapu kanan-atas lalu kiri-bawah, gagang mengikuti */
+button:hover svg.lucide-search,button:active svg.lucide-search,button:focus-visible svg.lucide-search{animation:duikuIconSearch 1s cubic-bezier(.2,.8,.25,1.15)}
+@keyframes duikuIconSearch{0%,100%{transform:none}25%{transform:translate(2.5px,-2px) rotate(7deg) scale(1.05)}52%{transform:translate(-2px,1.5px) rotate(-6deg) scale(.98)}76%{transform:translate(1px,-.5px) rotate(2deg) scale(1.02)}}
+button:hover svg.lucide-camera,button:active svg.lucide-camera,button:focus-visible svg.lucide-camera{animation:duikuIconCam .65s ease}
+@keyframes duikuIconCam{0%,100%{transform:none}40%{transform:translateY(-2px) scale(1.14)}70%{transform:scale(.96)}}
+button:hover svg.lucide-bell,button:active svg.lucide-bell,button:focus-visible svg.lucide-bell,
+button:hover svg.lucide-bell-ring,button:active svg.lucide-bell-ring{animation:duikuIconBell .8s ease;transform-origin:50% 12%}
+@keyframes duikuIconBell{0%,100%{transform:rotate(0)}22%{transform:rotate(13deg)}48%{transform:rotate(-11deg)}72%{transform:rotate(6deg)}88%{transform:rotate(-3deg)}}
+button:hover svg.lucide-eye,button:active svg.lucide-eye,button:focus-visible svg.lucide-eye,
+button:hover svg.lucide-eye-off,button:active svg.lucide-eye-off{animation:duikuIconBlink .6s ease}
+@keyframes duikuIconBlink{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.5)}}
+button:hover svg.lucide-sun,button:active svg.lucide-sun,button:focus-visible svg.lucide-sun,
+button:hover svg.lucide-settings,button:active svg.lucide-settings,button:focus-visible svg.lucide-settings{animation:duikuIconSpin .8s cubic-bezier(.25,.75,.3,1.1)}
+@keyframes duikuIconSpin{to{transform:rotate(90deg)}}
+button:hover svg.lucide-moon,button:active svg.lucide-moon,button:focus-visible svg.lucide-moon{animation:duikuIconMoon .7s ease}
+@keyframes duikuIconMoon{0%,100%{transform:none}45%{transform:rotate(-18deg) scale(1.1)}}
+button:hover svg.lucide-home,button:active svg.lucide-home,button:focus-visible svg.lucide-home{animation:duikuIconHome .65s ease}
+@keyframes duikuIconHome{0%,100%{transform:none}40%{transform:translateY(-3px)}70%{transform:translateY(.5px)}}
+button:hover svg.lucide-receipt,button:active svg.lucide-receipt,button:focus-visible svg.lucide-receipt,
+button:hover svg.lucide-wallet,button:active svg.lucide-wallet,button:focus-visible svg.lucide-wallet,
+button:hover svg.lucide-landmark,button:active svg.lucide-landmark,
+button:hover svg.lucide-credit-card,button:active svg.lucide-credit-card{animation:duikuIconSlide .65s ease}
+@keyframes duikuIconSlide{0%,100%{transform:none}35%{transform:translateX(2.5px) rotate(3deg)}65%{transform:translateX(-2px) rotate(-2deg)}}
+button:hover svg.lucide-bar-chart-3,button:active svg.lucide-bar-chart-3,button:focus-visible svg.lucide-bar-chart-3{animation:duikuIconBars .65s ease;transform-origin:50% 100%}
+@keyframes duikuIconBars{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.72)}65%{transform:scaleY(1.1)}}
+button:hover svg.lucide-target,button:active svg.lucide-target,button:focus-visible svg.lucide-target{animation:duikuIconTarget .7s ease}
+@keyframes duikuIconTarget{0%,100%{transform:scale(1)}45%{transform:scale(1.2)}70%{transform:scale(.93)}}
+button:hover svg.lucide-trending-up,button:active svg.lucide-trending-up,button:focus-visible svg.lucide-trending-up{animation:duikuIconTrendUp .65s ease}
+@keyframes duikuIconTrendUp{0%,100%{transform:none}45%{transform:translate(2px,-2.5px) scale(1.08)}}
+button:hover svg.lucide-trending-down,button:active svg.lucide-trending-down{animation:duikuIconTrendDown .65s ease}
+@keyframes duikuIconTrendDown{0%,100%{transform:none}45%{transform:translate(2px,2.5px) scale(1.08)}}
+button:hover svg.lucide-arrow-left-right,button:active svg.lucide-arrow-left-right,button:focus-visible svg.lucide-arrow-left-right,
+button:hover svg.lucide-repeat,button:active svg.lucide-repeat{animation:duikuIconSwap .65s ease}
+@keyframes duikuIconSwap{0%,100%{transform:none}30%{transform:translateX(3px)}60%{transform:translateX(-3px)}}
+button:hover svg.lucide-hand-coins,button:active svg.lucide-hand-coins,button:focus-visible svg.lucide-hand-coins{animation:duikuIconCoin .75s ease}
+@keyframes duikuIconCoin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(70deg) scale(1.1)}}
+button:hover svg.lucide-pie-chart,button:active svg.lucide-pie-chart,button:focus-visible svg.lucide-pie-chart{animation:duikuIconPie .7s ease}
+@keyframes duikuIconPie{0%,100%{transform:none}45%{transform:rotate(24deg) scale(1.08)}}
+button:hover svg.lucide-menu,button:active svg.lucide-menu,button:focus-visible svg.lucide-menu{animation:duikuIconMenu .6s ease}
+@keyframes duikuIconMenu{0%,100%{transform:scaleX(1)}40%{transform:scaleX(.7)}70%{transform:scaleX(1.08)}}
+button:hover svg.lucide-plus,button:active svg.lucide-plus,button:focus-visible svg.lucide-plus,
+button:hover svg.lucide-x,button:active svg.lucide-x{animation:duikuIconSpin .55s ease}
+button:hover svg.lucide-chevron-left,button:active svg.lucide-chevron-left{animation:duikuIconChevL .5s ease}
+@keyframes duikuIconChevL{50%{transform:translateX(-3px)}}
+button:hover svg.lucide-chevron-right,button:active svg.lucide-chevron-right{animation:duikuIconChevR .5s ease}
+@keyframes duikuIconChevR{50%{transform:translateX(3px)}}
+button:hover svg.lucide-calendar,button:active svg.lucide-calendar,
+button:hover svg.lucide-calendar-days,button:active svg.lucide-calendar-days,
+button:hover svg.lucide-calendar-range,button:active svg.lucide-calendar-range,
+button:hover svg.lucide-calendar-clock,button:active svg.lucide-calendar-clock{animation:duikuIconHome .65s ease}
+button:hover svg.lucide-book-open,button:active svg.lucide-book-open,button:focus-visible svg.lucide-book-open{animation:duikuIconBook .65s ease}
+@keyframes duikuIconBook{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.78)}}
+button:hover svg.lucide-scale,button:active svg.lucide-scale{animation:duikuIconBell .8s ease;transform-origin:50% 18%}
+button:hover svg.lucide-gem,button:active svg.lucide-gem,button:focus-visible svg.lucide-gem,
+button:hover svg.lucide-sparkles,button:active svg.lucide-sparkles{animation:duikuIconGem .7s ease}
+@keyframes duikuIconGem{0%,100%{transform:none}45%{transform:rotate(12deg) scale(1.15)}}
+button:hover svg.lucide-download,button:active svg.lucide-download,
+button:hover svg.lucide-file-down,button:active svg.lucide-file-down{animation:duikuIconDown .6s ease}
+@keyframes duikuIconDown{50%{transform:translateY(3px)}}
+button:hover svg.lucide-upload,button:active svg.lucide-upload{animation:duikuIconUp .6s ease}
+@keyframes duikuIconUp{50%{transform:translateY(-3px)}}
+button:hover svg.lucide-trash-2,button:active svg.lucide-trash-2{animation:duikuIconBell .6s ease}
+button:hover svg.lucide-pencil,button:active svg.lucide-pencil{animation:duikuIconTrendUp .6s ease}
+button:hover svg.lucide-layers,button:active svg.lucide-layers{animation:duikuIconHome .65s ease}
+button:hover svg.lucide-layout-grid,button:active svg.lucide-layout-grid{animation:duikuIconTarget .65s ease}
+button:hover svg.lucide-database,button:active svg.lucide-database{animation:duikuIconBars .65s ease}
+@media(prefers-reduced-motion:reduce){
+  button svg.lucide,a svg.lucide,summary svg.lucide,[role="button"] svg.lucide{animation:none!important}
+  .duiku-pocket-panel.is-dropup.is-rising,.duiku-pocket-bar i{animation:none!important}
+  .duiku-stack-card,.duiku-stack-chipbtn{transition:none!important}
+}
+</style>
+<script id="duiku-v2614-js">
+(function(){
+  'use strict';
+  /* 3. Panel drop-up naik hanya saat kartu depan benar berubah.
+        Render awal / klik kantong (front sama) / swipe gagal: tidak naik ulang. */
+  var host = document.getElementById('duiku-phone-card-stack');
+  var lastFront = null, riseCount = 0;
+  if (host && window.MutationObserver) {
+    new MutationObserver(function(){
+      var panel = host.querySelector('.duiku-pocket-panel.is-dropup');
+      var inst = panel ? panel.getAttribute('data-front-inst') : null;
+      if (!inst) { lastFront = null; return; }
+      var changed = lastFront !== null && inst !== lastFront;
+      lastFront = inst;
+      if (!changed || window.innerWidth >= 640) return;
+      if (host.style.display === 'none') return;
+      panel.classList.remove('is-rising');
+      void panel.offsetWidth;
+      panel.classList.add('is-rising');
+      riseCount++;
+      setTimeout(function(){ panel.classList.remove('is-rising'); }, 650);
+    }).observe(host, { childList: true });
+  }
+  window.__duikuV2614Test = { getLastFront: function(){ return lastFront; },
+    getRiseCount: function(){ return riseCount; } };
+})();
+</script>
+<!-- DUIKU V26.14 END -->
 </body>
 
 </html>
