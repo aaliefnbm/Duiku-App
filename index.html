@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.14</span>
+              <span>Core Ledger v26.14.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.14 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.14.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4841,7 +4841,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.14 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.14.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4868,7 +4868,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.14</span>
+          <span>Core Ledger v26.14.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -10803,10 +10803,10 @@
       host.innerHTML = `
         <div class="duiku-stack-stage" id="duiku-stack-stage" tabindex="0" role="group" aria-label="Geser kartu rekening">${cardsHtml}</div>
         <div class="duiku-stack-chips" aria-label="Pilih rekening">${chipsHtml}</div>
-        <section class="duiku-pocket-panel is-dropup" data-front-inst="${esc(activeInst)}" aria-label="Kantong ${esc(activeInst)}">
+        <section class="duiku-pocket-panel is-flow" data-front-inst="${esc(activeInst)}" aria-label="Kantong ${esc(activeInst)}">
           <div class="duiku-pocket-panel-head">
             <span><small>${activeList.length} kantong</small><b>Kantong ${esc(activeInst)}</b></span>
-            <span class="duiku-pocket-panel-total"><small>Total saldo</small><b>${formatRp(activeTotal, true)}</b></span>
+            <span class="duiku-pocket-panel-total"><small>Total Saldo</small><b>${formatRp(activeTotal, true)}</b></span>
           </div>
           <div class="duiku-pocket-list">${pocketsHtml}</div>
           ${selected ? `<button type="button" class="duiku-pocket-receipt" data-open-receipt="${esc(selected.nama)}">Lihat Kwitansi ${esc(selected.nama)}</button>` : ''}
@@ -25961,7 +25961,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.14</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.14.1</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -27111,7 +27111,7 @@ button:hover svg.lucide-database,button:active svg.lucide-database{animation:dui
   var lastFront = null, riseCount = 0;
   if (host && window.MutationObserver) {
     new MutationObserver(function(){
-      var panel = host.querySelector('.duiku-pocket-panel.is-dropup');
+      var panel = host.querySelector('.duiku-pocket-panel.is-flow');
       var inst = panel ? panel.getAttribute('data-front-inst') : null;
       if (!inst) { lastFront = null; return; }
       var changed = lastFront !== null && inst !== lastFront;
@@ -27125,11 +27125,30 @@ button:hover svg.lucide-database,button:active svg.lucide-database{animation:dui
       setTimeout(function(){ panel.classList.remove('is-rising'); }, 650);
     }).observe(host, { childList: true });
   }
-  window.__duikuV2614Test = { getLastFront: function(){ return lastFront; },
+  window.__duikuV2614Test = window.__duikuV26141Test = { getLastFront: function(){ return lastFront; },
     getRiseCount: function(){ return riseCount; } };
 })();
 </script>
 <!-- DUIKU V26.14 END -->
+<!-- DUIKU V26.14.1 START -->
+<style id="duiku-v26141-css">
+@media(max-width:639px){
+  /* Panel kantong mengalir normal di bawah chip nama: tidak sticky,
+     tidak overlay, tidak menimpa chip/dock saat scroll. */
+  .duiku-stack-chips{position:relative;z-index:auto}
+  .duiku-pocket-panel.is-flow{position:relative;bottom:auto;z-index:auto;max-height:none;display:flex;flex-direction:column;border-radius:24px;box-shadow:var(--shadow-card);animation:none;padding-top:18px;margin-top:2px}
+  .duiku-pocket-panel.is-flow:before{content:none}
+  .duiku-pocket-panel.is-flow.is-rising{animation:duikuPocketFlowRise .5s cubic-bezier(.2,.9,.25,1.12)}
+  @keyframes duikuPocketFlowRise{0%{transform:translateY(20px);opacity:.3}70%{transform:translateY(-3px);opacity:1}100%{transform:translateY(0);opacity:1}}
+  .duiku-pocket-panel-total b{font-size:17px;color:var(--brand-primary)}
+  .duiku-pocket-panel.is-flow .duiku-pocket-list{max-height:min(360px,44vh);max-height:min(360px,44dvh);overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+  .duiku-pocket-panel.is-flow .duiku-pocket-receipt{flex:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .duiku-pocket-panel.is-flow.is-rising{animation:none!important}
+}
+</style>
+<!-- DUIKU V26.14.1 END -->
 </body>
 
 </html>
