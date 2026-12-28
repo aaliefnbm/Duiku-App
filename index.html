@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.12</span>
+              <span>Core Ledger v26.13</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.12 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.13 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4349,6 +4349,7 @@
       <!-- ================= VIEW 6A: REKENING ================= -->
       <main id="view-rekening" class="hidden view-enter flex flex-col gap-4">
         <section class="duiku-rek-phone-summary garden-card" aria-label="Ringkasan rekening">
+          <button id="add-account-btn-phone" type="button" class="duiku-rek-phone-add" aria-label="Tambah Rekening">＋ Tambah</button>
           <div class="duiku-rek-phone-summary-label">Total Kas &amp; Bank Likuid</div>
           <div id="rek-phone-kpi-liquid" class="duiku-rek-phone-summary-total">Rp0</div>
           <div class="duiku-rek-phone-chips">
@@ -4840,7 +4841,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.12 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.13 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4867,7 +4868,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.12</span>
+          <span>Core Ledger v26.13</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -10762,7 +10763,6 @@
       const selected = activeList.find(a => a.nama === selectedByInst[activeInst]) || activeList[0];
       const cardsHtml = order.map((inst, pos) => {
         const list = groupMap[inst] || [];
-        const total = list.reduce((sum, a) => sum + toIntRp(ws.balances[a.nama]), 0);
         const repAcc = list.find(a => resolveCardArtKey(a.nama, inst, a.card_skin || '')) || list[0] || { nama: inst, card_skin: '' };
         const artKey = resolveCardArtKey(repAcc.nama, inst, repAcc.card_skin || '');
         const artHtml = artKey && CARD_ART_MAP[artKey]
@@ -10775,10 +10775,6 @@
             style="--stack-x:${x}px;--stack-y:${y}px;--stack-scale:${scale};--stack-rot:${rot}deg;z-index:${30-pos};opacity:${pos > 2 ? 0 : 1 - pos * 0.13};"
             aria-hidden="${pos === 0 ? 'false' : 'true'}">
             ${artHtml}
-            <div class="duiku-stack-glass">
-              <span class="duiku-stack-glass-main"><small>${esc(inst)} • ${list.length} kantong</small><b>Total saldo</b></span>
-              <span class="duiku-stack-total"><b>${formatRp(total, true)}</b></span>
-            </div>
           </article>`;
       }).join('');
       const chipsHtml = entries.map(([inst]) => {
@@ -21152,7 +21148,7 @@ duikuLock(); renderBerandaUxStrip();
     if (!t || !t.closest) return;
     var stop = function () { e.preventDefault(); e.stopPropagation(); };
 
-    if (t.closest('#add-account-btn')) { stop(); openAddAccountModalV25(); return; }
+    if (t.closest('#add-account-btn, #add-account-btn-phone')) { stop(); openAddAccountModalV25(); return; }
     if (t.closest('#add-asset-btn')) { stop(); openAddAssetModalV25(); return; }
 
     var delCat = t.closest('[data-del-cat-name]');
@@ -25953,7 +25949,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.12</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.13</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26867,6 +26863,121 @@ html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 
 @media(min-width:640px){.duiku-phone-rek-toggle{display:none!important}}
 </style>
 <!-- DUIKU V26.12 END -->
+
+<!-- DUIKU V26.13 START -->
+<style id="duiku-v2613-css">
+@media(max-width:639px){
+  /* 1. Kartu tumpukan murni gambar existing, tanpa overlay saldo/nama */
+  .duiku-stack-glass{display:none!important}
+  /* 2. Tambah Rekening kecil di sudut kanan ringkasan; tombol besar lama disembunyikan di HP */
+  .duiku-rek-phone-summary{position:relative;padding-right:118px}
+  .duiku-rek-phone-add{position:absolute;top:14px;right:14px;min-height:44px;border:0;border-radius:999px;background:var(--brand-primary);color:var(--brand-on-primary);font-size:12px;font-weight:900;padding:10px 14px;cursor:pointer;box-shadow:0 6px 14px rgba(53,102,155,.25);white-space:nowrap}
+  .duiku-rek-phone-add:active{transform:scale(.96)}
+  #add-account-btn{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .duiku-rek-phone-add{transition:none!important}
+}
+</style>
+<script id="duiku-v2613-js">
+(function(){
+  'use strict';
+  var isPhone = function(){ return window.innerWidth < 640; };
+  var reduced = function(){ try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(_){ return false; } };
+  function bottomNavH(){
+    var nav = document.querySelector('.mobile-dock');
+    if (!nav) return 0;
+    var r = nav.getBoundingClientRect();
+    return (r && r.height > 0 && r.top < window.innerHeight) ? r.height : 0;
+  }
+  // Geser halaman seperlunya agar el terlihat penuh di atas bottom nav.
+  // Tidak bergerak bila sudah terlihat penuh; tidak mendorong kepala el ke atas batas atas.
+  function ensureVisible(el){
+    if (!el || !isPhone()) return 0;
+    var r = el.getBoundingClientRect();
+    var limit = window.innerHeight - bottomNavH() - 12;
+    var delta = 0;
+    if (r.bottom > limit) delta = r.bottom - limit;
+    var maxDelta = r.top - 72;
+    if (delta > 0 && maxDelta > 0) delta = Math.min(delta, maxDelta);
+    if (delta <= 1) return 0;
+    window.scrollBy({ top: delta, behavior: reduced() ? 'auto' : 'smooth' });
+    return delta;
+  }
+  // Ikuti perubahan tinggi/posisi selama animasi (buka Catat Cepat / panel naik).
+  var followToken = 0;
+  function followVisible(el, ms){
+    if (!el || !isPhone()) return;
+    if (reduced()) { setTimeout(function(){ ensureVisible(el); }, 30); return; }
+    var token = ++followToken;
+    var start = null;
+    var step = function(ts){
+      if (token !== followToken) return;
+      if (start == null) start = ts;
+      var r = el.getBoundingClientRect();
+      var limit = window.innerHeight - bottomNavH() - 12;
+      var excess = r.bottom - limit;
+      var maxDelta = r.top - 72;
+      if (excess > 1 && maxDelta > 0) window.scrollBy(0, Math.min(excess, maxDelta));
+      if (ts - start < ms) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function cancelFollow(){ followToken++; }
+  ['wheel','touchstart'].forEach(function(ev){
+    window.addEventListener(ev, cancelFollow, { passive: true });
+  });
+
+  /* 3. Beranda HP: Catat Cepat membuka -> layar mengikuti turun;
+        menutup/menciut -> layar kembali halus ke posisi sebelum dibuka. */
+  var orbit = document.getElementById('catat-orbit-stage');
+  var catatCard = document.getElementById('catat-cepat-card');
+  var catatPrevY = null, catatWasOpen = false, catatScrolled = false;
+  if (orbit && catatCard && window.MutationObserver) {
+    new MutationObserver(function(){
+      var open = orbit.classList.contains('is-open');
+      if (open === catatWasOpen) return;
+      catatWasOpen = open;
+      if (!isPhone()) return;
+      if (open) {
+        catatPrevY = window.scrollY || window.pageYOffset || 0;
+        var before = catatPrevY;
+        followVisible(catatCard, 560);
+        setTimeout(function(){ catatScrolled = Math.abs((window.scrollY || 0) - before) > 2; }, 600);
+      } else {
+        cancelFollow();
+        if (catatPrevY != null && catatScrolled) {
+          window.scrollTo({ top: catatPrevY, behavior: reduced() ? 'auto' : 'smooth' });
+        }
+        catatPrevY = null; catatScrolled = false;
+      }
+    }).observe(orbit, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* 4. Rekening HP mode Tumpukan: kartu depan berubah (swipe/chip/klik kartu belakang)
+        -> panel kantong kartu depan naik dan layar mengikuti agar panel terlihat.
+        Render awal / render ulang dengan kartu depan sama tidak menggeser layar. */
+  var stackHost = document.getElementById('duiku-phone-card-stack');
+  var lastFront = null;
+  if (stackHost && window.MutationObserver) {
+    new MutationObserver(function(){
+      var front = stackHost.querySelector('.duiku-stack-card.is-front');
+      var inst = front ? front.getAttribute('data-stack-inst') : null;
+      if (!inst) { lastFront = null; return; }
+      var changed = lastFront !== null && inst !== lastFront;
+      lastFront = inst;
+      if (!changed || !isPhone()) return;
+      if (stackHost.style.display === 'none') return;
+      var panel = stackHost.querySelector('.duiku-pocket-panel');
+      if (panel) followVisible(panel, 520);
+    }).observe(stackHost, { childList: true });
+  }
+
+  window.__duikuV2613Test = { ensureVisible: ensureVisible, followVisible: followVisible,
+    getLastFront: function(){ return lastFront; } };
+})();
+</script>
+<!-- DUIKU V26.13 END -->
 </body>
 
 </html>

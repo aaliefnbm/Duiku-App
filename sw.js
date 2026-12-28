@@ -1,5 +1,5 @@
-// DUIKU’ — Service Worker PWA v26.12
-const CACHE_NAME = 'duiku-pwa-v26-12';
+// DUIKU’ — Service Worker PWA v26.13
+const CACHE_NAME = 'duiku-pwa-v26-13';
 const CORE_ASSETS = [
   './',
   './index.html',
