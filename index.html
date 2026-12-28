@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.10.2</span>
+              <span>Core Ledger v26.11</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.10.2 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.11 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -3865,7 +3865,7 @@
       </header>
 
       <!-- Greeting (no glass card) + Live Date/Clock above greeting -->
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1 mt-0.5">
+      <div id="duiku-greeting-block" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1 mt-0.5">
         <!-- Left: Live Date & WIB Clock right ABOVE medium Greeting (plain on sky, no glass box) -->
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -4022,8 +4022,8 @@
 
         <!-- Catat Cepat (Tombol di tengah + 6 aksi mengorbit penuh 360°, tanpa Beli/Jual) -->
         <section id="catat-cepat-card" class="garden-card px-4 py-5 sm:px-7 sm:py-6 flex flex-col items-center">
-          <div class="w-full flex items-center justify-between gap-2 mb-0.5">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap" style="background: var(--bg-surface-soft); color: var(--brand-primary);">6 menu cepat</span>
+          <div class="duiku-catat-toprow w-full flex items-center justify-between gap-2 mb-0.5">
+            <span class="duiku-catat-count px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap" style="background: var(--bg-surface-soft); color: var(--brand-primary);">6 menu cepat</span>
             <button type="button" data-goto="transaksi" id="quick-history-link" class="text-[11px] font-extrabold hover:underline cursor-pointer shrink-0 whitespace-nowrap" style="color: var(--primary);">Riwayat →</button>
           </div>
 
@@ -4102,7 +4102,7 @@
                   <span id="home-donut-pct" class="text-[11px] font-extrabold tabular-nums" style="color: var(--text-main);"></span>
                 </div>
               </div>
-              <div id="home-category-legend" class="w-full min-w-0 max-h-[168px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold"></div>
+              <div id="home-category-legend" class="duiku-home-category-legend w-full min-w-0 overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold"></div>
               <p class="text-[10px] font-semibold text-center -mt-2" style="color: var(--text-muted);">Ketuk irisan untuk info, ketuk lagi untuk rincian struk</p>
             </div>
           </section>
@@ -4371,7 +4371,7 @@
               <p class="text-xs font-semibold" style="color: var(--text-muted);">Saldo dihitung otomatis dari saldo awal + mutasi transaksi. Aset, investasi, dan utang dikelola di menu terpisah.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex p-1 rounded-xl border" style="background: var(--surface-soft); border-color: var(--border-soft);" role="group" aria-label="Mode tampilan rekening">
+              <div class="duiku-rek-mode-toggle inline-flex p-1 rounded-xl border" style="background: var(--surface-soft); border-color: var(--border-soft);" role="group" aria-label="Mode tampilan rekening">
                 <button type="button" data-rek-mode="accordion" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer transition-all">
                   <i data-lucide="layers" class="w-3.5 h-3.5"></i> Akordeon
                 </button>
@@ -4384,6 +4384,7 @@
               </button>
             </div>
           </div>
+          <div id="duiku-phone-card-stack" class="duiku-phone-card-stack" aria-label="Kartu rekening bertumpuk"></div>
           <div id="accounts-grid" class="flex flex-col gap-3"></div>
         </section>
       </main>
@@ -4823,7 +4824,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.10.2 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.11 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4850,7 +4851,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.10.2</span>
+          <span>Core Ledger v26.11</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -7168,6 +7169,7 @@
       const mapped = viewId === 'aset-utang' ? 'rekening' : viewId;
       const valid = NAV_ITEMS.some(n => n.id === mapped) ? mapped : 'beranda';
       state.activeView = valid;
+      document.body.dataset.activeView = valid;
       NAV_ITEMS.forEach(n => {
         const el = document.getElementById(`view-${n.id}`);
         if (!el) return;
@@ -7203,6 +7205,7 @@
     }
 
     function renderCurrentView() {
+      document.body.dataset.activeView = state.activeView || 'beranda';
       updateSmartHeaderClock();
       const isYr = state.periodMode === 'yearly';
       const headerMonthEl = document.getElementById('header-month-label');
@@ -7720,11 +7723,11 @@
       const pfx = getActivePeriodPrefix();
       let recent = state.transactions.filter(t => (t.tanggal || '').startsWith(pfx)).sort((a, b) => (b.tanggal + b.waktu).localeCompare(a.tanggal + a.waktu));
       if (q) recent = recent.filter(t => `${t.catatan} ${t.kategori} ${t.rekening_asal}`.toLowerCase().includes(q));
-      recent = recent.slice(0, 4);
+      recent = recent.slice(0, 8);
 
       const recentEl = document.getElementById('home-recent-tx');
       if (recentEl) {
-        const recent5 = recent.slice(0, 5);
+        const recent5 = recent.slice(0, 8);
         const fmtShortDate = (iso) => {
           if (!iso || iso.length < 10) return iso || '';
           const mNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
@@ -7964,7 +7967,7 @@
           <button type="button" data-open-cat-receipt="${esc(cat)}" data-donut-idx="${i}" aria-pressed="false" class="flex items-center justify-between gap-2 min-w-0 px-2.5 py-1.5 rounded-xl border border-transparent hover:border-[#35669B]/35 transition cursor-pointer text-left" style="background:var(--surface-soft);" title="Lihat struk kategori ${esc(cat)}">
             <span class="flex items-center gap-1.5 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${donutColors[i % donutColors.length]}"></span>
-              <span class="truncate font-bold text-[11px]">${esc(cat)}</span>
+              <span class="duiku-home-category-name font-bold text-[11px]">${esc(cat)}</span>
             </span>
             <span class="tabular-nums font-black text-[11px] shrink-0 text-right" style="color:var(--text-main);">${state.privacyHidden ? '••••' : formatRp(val)}<span class="block text-[10px] font-extrabold" style="color:var(--text-muted);">${pct}%</span></span>
           </button>
@@ -10696,6 +10699,145 @@
     }
 
     // ================== VIEW 6A: REKENING ==================
+    // v26.11: kartu ATM bertumpuk khusus HP + panel kantong minimalis.
+    function renderPhoneCardStack(groups, ws) {
+      const host = document.getElementById('duiku-phone-card-stack');
+      if (!host) return;
+      const entries = Object.entries(groups || {});
+      if (!entries.length) {
+        host.innerHTML = '<div class="duiku-phone-empty">Belum ada rekening. Tambahkan rekening pertama untuk mulai.</div>';
+        return;
+      }
+      const keys = entries.map(([inst]) => inst);
+      let order = Array.isArray(window.__duikuPhoneCardOrder) ? window.__duikuPhoneCardOrder.filter(k => keys.includes(k)) : [];
+      keys.forEach(k => { if (!order.includes(k)) order.push(k); });
+      window.__duikuPhoneCardOrder = order;
+      const selectedByInst = window.__duikuPhonePocketByInst || (window.__duikuPhonePocketByInst = {});
+      const palette = [
+        ['#123c69','#1d6fa5','#39a7a5'], ['#4c1d95','#7c3aed','#db2777'],
+        ['#064e3b','#059669','#84cc16'], ['#7c2d12','#c2410c','#f59e0b'],
+        ['#312e81','#4f46e5','#06b6d4'], ['#500724','#be185d','#f59e0b']
+      ];
+      const colorFor = (inst) => {
+        let h = 0; for (const ch of String(inst)) h = ((h << 5) - h + ch.charCodeAt(0)) | 0;
+        return palette[Math.abs(h) % palette.length];
+      };
+      const groupMap = Object.fromEntries(entries);
+      const activeInst = order[0];
+      const activeList = groupMap[activeInst] || [];
+      if (!activeList.some(a => a.nama === selectedByInst[activeInst])) selectedByInst[activeInst] = activeList[0] ? activeList[0].nama : '';
+      const selected = activeList.find(a => a.nama === selectedByInst[activeInst]) || activeList[0];
+      const cardsHtml = order.map((inst, pos) => {
+        const list = groupMap[inst] || [];
+        const total = list.reduce((sum, a) => sum + toIntRp(ws.balances[a.nama]), 0);
+        const masked = maskAccountNumber((list.find(a => a.account_number) || {}).account_number);
+        const [c1,c2,c3] = colorFor(inst);
+        const x = pos === 0 ? 0 : (pos % 2 ? 16 : -16) * Math.min(pos, 2);
+        const y = pos * 12, scale = 1 - pos * 0.045, rot = pos === 0 ? 0 : (pos % 2 ? 2 : -2) * Math.min(pos, 2);
+        return `
+          <article class="duiku-stack-card ${pos === 0 ? 'is-front is-entering' : ''}" data-stack-inst="${esc(inst)}" data-stack-pos="${pos}"
+            style="--stack-x:${x}px;--stack-y:${y}px;--stack-scale:${scale};--stack-rot:${rot}deg;z-index:${30-pos};opacity:${pos > 2 ? 0 : 1 - pos * 0.13};background:linear-gradient(135deg,${c1},${c2} 58%,${c3});"
+            aria-hidden="${pos === 0 ? 'false' : 'true'}">
+            <div class="duiku-stack-card-top"><span class="duiku-stack-inst">${esc(inst)}</span><span class="duiku-stack-count">${list.length} kantong</span></div>
+            <div class="duiku-stack-chip" aria-hidden="true"></div>
+            <div class="duiku-stack-number">${esc(masked || '•••• ••••')}</div>
+            <div class="duiku-stack-card-bottom">
+              <span><small>Total semua kantong</small><b>${esc(inst)}</b></span>
+              <span class="duiku-stack-total"><small>Saldo</small><b>${formatRp(total, true)}</b></span>
+            </div>
+          </article>`;
+      }).join('');
+      const chipsHtml = entries.map(([inst]) => {
+        const [c1] = colorFor(inst);
+        return `<button type="button" class="duiku-stack-chipbtn ${inst === activeInst ? 'is-on' : ''}" data-stack-jump="${esc(inst)}" aria-pressed="${inst === activeInst}"><i style="background:${c1}"></i>${esc(inst)}</button>`;
+      }).join('');
+      const pocketsHtml = activeList.map(a => {
+        const bal = toIntRp(ws.balances[a.nama]);
+        const target = toIntRp(a.target_saldo);
+        const pctRaw = target > 0 ? Math.round((Math.max(0, bal) / target) * 100) : null;
+        const pctBar = pctRaw == null ? 0 : Math.max(0, Math.min(100, pctRaw));
+        const typeLabel = [getPurposeLabel(a.purpose), a.jenis].filter((v,i,arr) => v && arr.indexOf(v) === i).join(' • ');
+        const [c1] = colorFor(activeInst + a.nama);
+        const isSel = selected && a.nama === selected.nama;
+        return `
+          <button type="button" class="duiku-pocket-row ${isSel ? 'is-on' : ''}" data-stack-pocket="${esc(a.nama)}" aria-pressed="${!!isSel}">
+            <span class="duiku-pocket-main">
+              <span class="duiku-pocket-icon" style="background:${c1}">${esc(String(a.nama || '?').trim().charAt(0).toUpperCase() || '?')}</span>
+              <span class="duiku-pocket-text"><b>${esc(a.nama)}</b><small>${esc(typeLabel)}</small></span>
+              <span class="duiku-pocket-amount"><b>${formatRp(bal, true)}</b><small>${pctRaw == null ? 'Target belum diatur' : pctRaw + '% target terpenuhi'}</small></span>
+            </span>
+            <span class="duiku-pocket-bar" aria-hidden="true"><i style="width:${pctBar}%"></i></span>
+          </button>`;
+      }).join('');
+      const activeTotal = activeList.reduce((sum, a) => sum + toIntRp(ws.balances[a.nama]), 0);
+      host.innerHTML = `
+        <div class="duiku-stack-stage" id="duiku-stack-stage" tabindex="0" role="group" aria-label="Geser kartu rekening">${cardsHtml}</div>
+        <div class="duiku-stack-chips" aria-label="Pilih rekening">${chipsHtml}</div>
+        <section class="duiku-pocket-panel" aria-label="Kantong ${esc(activeInst)}">
+          <div class="duiku-pocket-panel-head">
+            <span><small>${activeList.length} kantong</small><b>Kantong ${esc(activeInst)}</b></span>
+            <span class="duiku-pocket-panel-total"><small>Total saldo</small><b>${formatRp(activeTotal, true)}</b></span>
+          </div>
+          <div class="duiku-pocket-list">${pocketsHtml}</div>
+          ${selected ? `<button type="button" class="duiku-pocket-receipt" data-open-receipt="${esc(selected.nama)}">Lihat Kwitansi ${esc(selected.nama)}</button>` : ''}
+        </section>`;
+      const jumpTo = (inst) => {
+        if (!groupMap[inst] || inst === window.__duikuPhoneCardOrder[0]) return;
+        window.__duikuPhoneCardOrder = [inst, ...window.__duikuPhoneCardOrder.filter(k => k !== inst)];
+        renderPhoneCardStack(groups, ws);
+      };
+      const rotate = (dir) => {
+        const ord = window.__duikuPhoneCardOrder.slice();
+        if (ord.length < 2) return;
+        if (dir > 0) ord.push(ord.shift()); else ord.unshift(ord.pop());
+        window.__duikuPhoneCardOrder = ord;
+        renderPhoneCardStack(groups, ws);
+      };
+      host.querySelectorAll('[data-stack-jump]').forEach(btn => btn.addEventListener('click', () => jumpTo(btn.dataset.stackJump)));
+      host.querySelectorAll('[data-stack-pocket]').forEach(btn => btn.addEventListener('click', () => {
+        selectedByInst[activeInst] = btn.dataset.stackPocket;
+        renderPhoneCardStack(groups, ws);
+      }));
+      host.querySelectorAll('.duiku-stack-card:not(.is-front)').forEach(card => card.addEventListener('click', () => jumpTo(card.dataset.stackInst)));
+      const stage = host.querySelector('#duiku-stack-stage');
+      const front = host.querySelector('.duiku-stack-card.is-front');
+      if (stage && front) {
+        let startX = null, dragX = 0;
+        const paint = () => {
+          front.style.setProperty('--drag-x', dragX + 'px');
+          front.style.setProperty('--drag-rot', (dragX / 28) + 'deg');
+          host.querySelectorAll('.duiku-stack-card:not(.is-front)').forEach((card, i) => {
+            const lift = Math.min(1, Math.abs(dragX) / 110);
+            card.style.setProperty('--back-lift', String(lift * (i === 0 ? 1 : 0.55)));
+          });
+        };
+        stage.addEventListener('pointerdown', (e) => {
+          startX = e.clientX; dragX = 0;
+          front.classList.add('is-dragging');
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (startX == null) return;
+          dragX = e.clientX - startX;
+          paint();
+        });
+        const endDrag = () => {
+          if (startX == null) return;
+          const x = dragX; startX = null; dragX = 0;
+          front.classList.remove('is-dragging');
+          if (x < -55) rotate(1);
+          else if (x > 55) rotate(-1);
+          else { paint(); host.querySelectorAll('.duiku-stack-card').forEach(c => c.style.removeProperty('--back-lift')); }
+        };
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); rotate(1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); rotate(-1); }
+        });
+      }
+    }
+
     function renderRekening() {
       const ws = computeWealthSummary();
       const mode = state.rekeningViewMode || 'accordion';
@@ -10720,8 +10862,10 @@
       });
 
       const grid = document.getElementById('accounts-grid');
+      renderPhoneCardStack(groups, ws);
+      const effectiveMode = window.innerWidth < 640 ? 'accordion' : mode;
 
-      if (mode === 'wallet') {
+      if (effectiveMode === 'wallet') {
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
         grid.innerHTML = state.accounts.map(a => {
           const bal = toIntRp(ws.balances[a.nama]);
@@ -10733,7 +10877,7 @@
               ${renderCardThumbHtml(a.nama, a.institution || a.nama, 'w-full', a.card_skin || '')}
               <div class="flex items-start justify-between gap-2 px-0.5">
                 <div class="min-w-0">
-                  <div class="font-extrabold text-sm truncate" style="color:var(--text-primary);">${esc(a.nama)}</div>
+                  <div class="duiku-account-name font-extrabold text-sm" style="color:var(--text-primary);">${esc(a.nama)}</div>
                   <div class="text-[10.5px] font-semibold mt-0.5" style="color:var(--text-muted);">${esc(a.institution || a.jenis)}${masked ? ' • ' + esc(masked) : ''}${a.archived ? ' • Arsip' : ''}${a.jenis === 'Kartu Kredit' && bal < 0 ? ' • Tagihan' : ''}</div>
                 </div>
                 <span class="text-[9.5px] font-black px-2 py-0.5 rounded-full shrink-0" style="background:${isLocked ? 'var(--semantic-warning-bg)' : 'rgba(53,102,155,0.10)'}; color:${isLocked ? 'var(--semantic-warning-text)' : 'var(--primary)'};">${isLocked ? 'Tabungan' : esc(pLabel)}</span>
@@ -10757,7 +10901,7 @@
           const isMulti = list.length > 1;
           const totalLiquidInst = list.filter(a => a.jenis !== 'Kartu Kredit').reduce((s, a) => s + toIntRp(ws.balances[a.nama]), 0);
           const headerBadge = isMulti
-            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--bg-surface-soft); color:var(--primary);">${list.length} Kantong</span>`
+            ? `<span class="duiku-pocket-count text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--bg-surface-soft); color:var(--primary);">${list.length} kantong</span>`
             : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--surface-solid); color:var(--text-secondary);">${esc(list[0].jenis)}</span>`;
 
           const pocketsHtml = list.map(a => {
@@ -10772,7 +10916,7 @@
                   <div class="w-[74px] shrink-0">${renderCardThumbHtml(a.nama, inst, 'w-full', a.card_skin || '')}</div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-start justify-between gap-1.5">
-                      <div class="font-extrabold text-sm truncate" style="color:var(--text-primary);">${esc(a.nama)}</div>
+                      <div class="duiku-account-name font-extrabold text-sm" style="color:var(--text-primary);">${esc(a.nama)}</div>
                       <span class="text-[9.5px] font-black px-2 py-0.5 rounded-full shrink-0" style="background:${isLocked ? 'var(--semantic-warning-bg)' : 'rgba(53,102,155,0.10)'}; color:${isLocked ? 'var(--semantic-warning-text)' : 'var(--primary)'};">${isLocked ? 'Tabungan' : esc(pLabel)}</span>
                     </div>
                     <div class="text-[10px] font-semibold mt-0.5" style="color:var(--text-muted);">${esc(pLabel)}${masked ? ' • ' + esc(masked) : ''}${a.archived ? ' • Arsip' : ''}${a.jenis === 'Kartu Kredit' && bal < 0 ? ' • Tagihan' : ''}</div>
@@ -10790,15 +10934,15 @@
 
           return `
             <details class="rounded-2xl border overflow-hidden" style="background:var(--surface-soft); border-color:var(--border-soft);" ${gi === 0 || isMulti ? 'open' : ''}>
-              <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-blue-500/5">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-[54px] shrink-0">${renderCardThumbHtml(list[0].nama, inst, 'w-full', list[0].card_skin || '')}</div>
-                  <div class="flex items-center gap-2 min-w-0 flex-wrap">
-                    <span class="font-display font-black text-sm sm:text-base truncate">${esc(inst)}</span>
+              <summary class="duiku-acc-summary px-4 py-3 cursor-pointer select-none hover:bg-blue-500/5">
+                <div class="duiku-acc-main">
+                  <div class="duiku-acc-thumb w-[54px] shrink-0">${renderCardThumbHtml(list[0].nama, inst, 'w-full', list[0].card_skin || '')}</div>
+                  <div class="duiku-acc-title">
+                    <span class="duiku-acc-name font-display font-black text-sm sm:text-base">${esc(inst)}</span>
                     ${headerBadge}
                   </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="duiku-acc-total">
                   <span class="font-display font-black text-sm sm:text-base tabular-nums">${formatRp(totalLiquidInst, true)}</span>
                   <i data-lucide="chevron-down" class="w-4 h-4" style="color:var(--text-muted);"></i>
                 </div>
@@ -25748,7 +25892,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.10.2</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.11</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26456,6 +26600,7 @@ duikuLock(); renderBerandaUxStrip();
     var nowPhone = isPhone();
     if (nowPhone !== wasPhone) {
       wasPhone = nowPhone;
+      if (typeof state === 'object' && state && state.activeView === 'rekening' && typeof renderRekening === 'function') renderRekening();
       if (typeof state === 'object' && state && state.activeView === 'beranda' && typeof renderBeranda === 'function') renderBeranda();
       if (typeof state === 'object' && state && state.activeView === 'kalender' && typeof renderKalender === 'function') renderKalender();
     }
@@ -26520,5 +26665,98 @@ duikuLock(); renderBerandaUxStrip();
 })();
 </script>
 <!-- DUIKU V26.10 END -->
+<!-- DUIKU V26.11 START -->
+<style id="duiku-v2611-css">
+@media(max-width:639px){
+  body:not([data-active-view="beranda"]) #duiku-greeting-block{display:none!important}
+  #catat-cepat-card .duiku-catat-toprow{display:none!important}
+  .duiku-rek-mode-toggle{display:none!important}
+}
+.duiku-phone-card-stack{display:none}
+@media(max-width:639px){
+  .duiku-phone-card-stack{display:block;margin:2px 0 18px}
+  .duiku-phone-empty{padding:18px;border:1px dashed var(--border-soft);border-radius:18px;color:var(--text-muted);font-size:13px;font-weight:700;text-align:center}
+  .duiku-stack-stage{position:relative;height:262px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+  .duiku-stack-stage:focus-visible{outline:2px solid var(--brand-primary);outline-offset:3px;border-radius:24px}
+  .duiku-stack-card{position:absolute;left:50%;top:6px;width:min(88%,340px);aspect-ratio:1.586;border-radius:24px;padding:20px;color:#fff;box-shadow:0 18px 34px rgba(0,0,0,.28);overflow:hidden;transform:translateX(calc(-50% + var(--stack-x,0px) + var(--drag-x,0px))) translateY(calc(var(--stack-y,0px) - (var(--back-lift,0) * 7px))) scale(calc(var(--stack-scale,1) + (var(--back-lift,0) * .025))) rotate(calc(var(--stack-rot,0deg) + var(--drag-rot,0deg)));transition:transform .48s cubic-bezier(.2,.85,.25,1),opacity .35s}
+  .duiku-stack-card.is-dragging{transition:none;cursor:grabbing}
+  .duiku-stack-card:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-90px;top:-115px;background:rgba(255,255,255,.16)}
+  .duiku-stack-card:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+  .duiku-stack-card.is-entering:after{animation:duikuStackShine .75s ease .08s both}
+  @keyframes duikuStackShine{to{transform:translateX(120%)}}
+  .duiku-stack-card>*{position:relative;z-index:1}
+  .duiku-stack-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .duiku-stack-inst{font-weight:900;letter-spacing:.03em;overflow-wrap:anywhere}
+  .duiku-stack-count{font-size:11px;font-weight:800;white-space:nowrap;opacity:.9}
+  .duiku-stack-chip{width:42px;height:31px;border-radius:7px;background:linear-gradient(135deg,#ffe9a8,#c99b3f);margin-top:20px}
+  .duiku-stack-number{margin-top:14px;font-size:17px;letter-spacing:.12em;font-weight:800;white-space:nowrap}
+  .duiku-stack-card-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:14px}
+  .duiku-stack-card-bottom span{min-width:0}.duiku-stack-card-bottom small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.78}
+  .duiku-stack-card-bottom b{display:block;margin-top:2px;overflow-wrap:anywhere}
+  .duiku-stack-total{text-align:right}.duiku-stack-total b{font-size:18px;white-space:nowrap}
+  .duiku-stack-chips{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;position:relative;z-index:40}
+  .duiku-stack-chips::-webkit-scrollbar{display:none}
+  .duiku-stack-chipbtn{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-height:44px;border:1px solid var(--border-soft);background:var(--surface-solid);color:var(--text-main);border-radius:999px;padding:9px 13px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+  .duiku-stack-chipbtn i{width:9px;height:9px;border-radius:50%;flex:none}
+  .duiku-stack-chipbtn.is-on{background:var(--brand-primary);color:var(--brand-on-primary);border-color:transparent}
+  .duiku-pocket-panel{background:var(--surface-solid);border:1px solid var(--border-soft);border-radius:24px;padding:18px;box-shadow:var(--shadow-card);animation:duikuPocketRise .45s cubic-bezier(.2,.9,.25,1)}
+  @keyframes duikuPocketRise{from{transform:translateY(26px);opacity:.3}to{transform:translateY(0);opacity:1}}
+  .duiku-pocket-panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .duiku-pocket-panel-head small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+  .duiku-pocket-panel-head b{display:block;margin-top:3px;font-size:17px;overflow-wrap:anywhere}
+  .duiku-pocket-panel-total{text-align:right}.duiku-pocket-panel-total b{font-size:15px;white-space:nowrap}
+  .duiku-pocket-list{margin-top:13px;border-top:1px solid var(--border-soft)}
+  .duiku-pocket-row{position:relative;width:100%;min-height:64px;text-align:left;border:0;border-bottom:1px solid var(--border-soft);background:transparent;color:var(--text-main);padding:13px 2px;cursor:pointer}
+  .duiku-pocket-row:before{content:"";position:absolute;left:-18px;top:14px;bottom:14px;width:4px;border-radius:99px;background:transparent}
+  .duiku-pocket-row.is-on:before{background:var(--brand-primary)}
+  .duiku-pocket-main{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center}
+  .duiku-pocket-icon{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900}
+  .duiku-pocket-row.is-on .duiku-pocket-icon{animation:duikuPocketPop .32s var(--ease-pop,ease)}
+  @keyframes duikuPocketPop{40%{transform:scale(1.14)}}
+  .duiku-pocket-text{min-width:0}.duiku-pocket-text b{display:block;font-size:14px;overflow-wrap:anywhere}.duiku-pocket-text small{display:block;margin-top:2px;color:var(--text-muted);font-size:11px;overflow-wrap:anywhere}
+  .duiku-pocket-amount{text-align:right}.duiku-pocket-amount b{display:block;font-size:13px;white-space:nowrap}.duiku-pocket-amount small{display:block;margin-top:2px;color:var(--text-muted);font-size:11px;white-space:nowrap}
+  .duiku-pocket-bar{display:block;height:6px;background:var(--border-soft);border-radius:99px;overflow:hidden;margin:10px 0 0 46px}
+  .duiku-pocket-bar i{display:block;height:100%;background:var(--brand-primary);border-radius:99px;transition:width .5s cubic-bezier(.2,.85,.25,1)}
+  .duiku-pocket-receipt{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:15px;padding:14px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:900;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+}
+.duiku-acc-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.duiku-acc-main{display:flex;align-items:center;gap:12px;min-width:0}
+.duiku-acc-title{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.duiku-acc-name,.duiku-account-name{overflow-wrap:anywhere;white-space:normal}
+.duiku-pocket-count{white-space:nowrap;flex:none}
+.duiku-acc-total{display:flex;align-items:center;gap:8px;white-space:nowrap}
+@media(max-width:639px){
+  .duiku-acc-summary{padding-left:12px!important;padding-right:12px!important;gap:8px}
+  .duiku-acc-main{gap:9px}.duiku-acc-thumb{width:46px!important}
+  .duiku-acc-title{gap:5px}.duiku-acc-total{font-size:12px}
+}
+.duiku-receipt-rail{background:linear-gradient(145deg,#6fa8cf,#8fc3dd 52%,#9fd3bd)}
+html[data-theme="dark"] .duiku-receipt-rail{background:linear-gradient(145deg,#172554,#1e3a8a 52%,#134e4a)}
+html[data-theme="pro"] .duiku-receipt-rail{background:radial-gradient(circle at 88% 8%,rgba(47,91,255,.24),transparent 42%),radial-gradient(circle at 8% 96%,rgba(212,245,60,.08),transparent 30%),linear-gradient(145deg,#0b1a5c,#0b0f14 72%);border:1px solid rgba(212,245,60,.25)}
+.duiku-receipt-slip{background:#fff8e7;color:#243447}
+.duiku-receipt-slip span{color:inherit}
+@media(min-width:640px){
+  .duiku-receipt-rail{padding:20px 14px 22px}
+  .duiku-receipt-rail::after{content:"";position:absolute;left:0;right:0;top:158px;height:10px;background:rgba(11,15,20,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.22)}
+  .duiku-receipt-rail ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 10px;justify-content:stretch}
+  .duiku-receipt-slip{max-width:none;min-height:124px}
+}
+@media(min-width:640px) and (max-width:860px){
+  .duiku-receipt-rail ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 7px}
+  .duiku-receipt-slip{padding-left:5px;padding-right:5px}
+}
+.duiku-home-category-name{overflow-wrap:anywhere;white-space:normal;line-height:1.3}
+.duiku-home-category-legend{max-height:240px;scrollbar-width:thin}
+.duiku-home-category-legend>button{min-height:44px}
+@media(min-width:1024px){
+  .duiku-home-category-legend{grid-template-columns:1fr!important;max-height:252px}
+}
+@media(prefers-reduced-motion:reduce){
+  .duiku-stack-card,.duiku-pocket-panel,.duiku-pocket-bar i{transition:none!important;animation:none!important}
+  .duiku-stack-card.is-entering:after,.duiku-pocket-row.is-on .duiku-pocket-icon{animation:none!important}
+}
+</style>
+<!-- DUIKU V26.11 END -->
 </body>
+
 </html>
