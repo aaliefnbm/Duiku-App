@@ -69,6 +69,13 @@
     .duiku-boot-status { min-height: 20px; color: var(--boot-muted); font-size: 12.5px; font-weight: 800; }
     .duiku-boot-skip { display: none; margin: 18px auto 0; border: 0; border-radius: 999px; padding: 10px 16px; background: var(--boot-brand); color: #fff; font: inherit; font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px rgba(53,102,155,.28); }
     #duiku-boot-splash.is-slow .duiku-boot-skip { display: inline-flex; }
+    /* P1-8: .hidden normally comes from Tailwind CDN; if it fails these fixed
+       overlays must still stay hidden instead of trapping every click. Targeted
+       (not a global .hidden) so responsive utilities like lg:flex keep working. */
+    #onboarding-overlay.hidden, #duiku-modal-backdrop.hidden { display: none !important; }
+    .duiku-boot-retry { display: none; margin: 18px 6px 0; border: 2px solid var(--boot-brand); border-radius: 999px; padding: 9px 16px; background: transparent; color: var(--boot-brand); font: inherit; font-size: 13px; font-weight: 900; cursor: pointer; }
+    #duiku-boot-splash.is-error .duiku-boot-retry, #duiku-boot-splash.is-error .duiku-boot-skip { display: inline-flex; }
+    #duiku-boot-splash.is-error .duiku-boot-progress { visibility: hidden; }
     @keyframes duikuBootFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.025); } }
     @keyframes duikuBootRing { 0% { opacity: .75; transform: scale(.82) rotate(0deg); } 100% { opacity: 0; transform: scale(1.18) rotate(8deg); } }
     @keyframes duikuBootSpin { to { transform: rotate(360deg); } }
@@ -1458,6 +1465,7 @@
     .ps-hold .ps-fill{position:absolute;inset:0;width:0;background:var(--brand-primary)}
     .ps-hold span{position:relative;z-index:1}
     .ps-hold.filling{color:#fff}
+    .ps-thumb:focus-visible,.ps-hold:focus-visible,#duiku-confirm-thumb:focus-visible,#duiku-confirm-hold:focus-visible{outline:3px solid var(--brand-primary,#35669B);outline-offset:1px}
     /* v26.17.0 Ganti Password */
     .cp-pass-wrap{position:relative}
     .cp-pass-wrap .duiku-input{width:100%;padding-right:46px}
@@ -3729,6 +3737,7 @@
       <div class="duiku-boot-tagline">Menyiapkan ruang keuanganmu</div>
       <div class="duiku-boot-progress" aria-hidden="true"><span></span></div>
       <div class="duiku-boot-status" id="duiku-boot-status">Memuat aplikasi…</div>
+      <button class="duiku-boot-retry" id="duiku-boot-retry" type="button">Coba muat ulang</button>
       <button class="duiku-boot-skip" id="duiku-boot-skip" type="button">Buka aplikasi sekarang</button>
     </div>
   </div>
@@ -3738,8 +3747,25 @@
       var status = document.getElementById('duiku-boot-status');
       var greeting = document.getElementById('duiku-boot-greeting');
       var skip = document.getElementById('duiku-boot-skip');
+      var retry = document.getElementById('duiku-boot-retry');
       var startedAt = performance.now();
       var finished = false;
+      var finishWaiters = [];
+      /* P1-8: Tailwind (layout + .hidden) is the one CDN the shell cannot run
+         without; it loads synchronously in <head>, so absence is known here. */
+      var cdnMissing = !window.tailwind;
+      function showBootError(message) {
+        if (finished || !splash) return;
+        splash.classList.add('is-error');
+        if (status) status.textContent = message;
+        if (skip) skip.textContent = 'Tetap buka aplikasi';
+        if (retry) retry.focus();
+      }
+      var watchdog = setTimeout(function () {
+        showBootError(cdnMissing
+          ? 'File pendukung tampilan gagal dimuat — mungkin koneksi terputus dan belum tersimpan di perangkat ini. Periksa koneksi, lalu coba muat ulang.'
+          : 'Aplikasi belum selesai dimuat, mungkin koneksi sedang bermasalah. Coba muat ulang, atau tetap buka untuk memakai data lokal.');
+      }, cdnMissing ? 2500 : 15000);
       var slowTimer = setTimeout(function () {
         if (finished || !splash) return;
         splash.classList.add('is-slow');
@@ -3747,10 +3773,17 @@
       }, 9000);
       function setStatus(text) { if (status && text) status.textContent = text; }
       function setGreeting(text) { if (greeting && text) greeting.textContent = text; }
-      function finish() {
+      function finish(force) {
         if (finished) return Promise.resolve();
+        if (cdnMissing && !force) {
+          showBootError('File pendukung tampilan gagal dimuat — mungkin koneksi terputus dan belum tersimpan di perangkat ini. Periksa koneksi, lalu coba muat ulang.');
+          /* Resolve only once the user chooses, so onboarding etc. do not
+             open behind the error state and trap clicks. */
+          return new Promise(function (resolve) { finishWaiters.push(resolve); });
+        }
         finished = true;
         clearTimeout(slowTimer);
+        clearTimeout(watchdog);
         var wait = Math.max(0, 950 - (performance.now() - startedAt));
         var fontsReady = (document.fonts && document.fonts.ready)
           ? Promise.race([document.fonts.ready, new Promise(function (resolve) { setTimeout(resolve, 700); })])
@@ -3765,10 +3798,39 @@
               splash.classList.add('is-leaving');
               setTimeout(function () { splash.remove(); }, 620);
             }
+            finishWaiters.forEach(function (resolve) { resolve(); });
+            finishWaiters = [];
           });
       }
-      if (skip) skip.addEventListener('click', finish);
+      if (skip) skip.addEventListener('click', function () { finish(true); });
+      if (retry) retry.addEventListener('click', function () { location.reload(); });
       window.DUIKU_BOOT = { setStatus: setStatus, setGreeting: setGreeting, finish: finish };
+      /* P1-7: press-and-hold via keyboard for slide/hold confirmations.
+         Enter/Space keydown starts (repeat ignored), keyup/blur cancels;
+         the caller drives progress and only confirms after the full hold. */
+      window.duikuKeyHold = function (el, start, cancel) {
+        if (!el) return;
+        var holding = false;
+        function isKey(e) { return e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'; }
+        el.addEventListener('keydown', function (e) {
+          if (!isKey(e)) return;
+          e.preventDefault();
+          if (e.repeat || holding) return;
+          holding = true;
+          el.setAttribute('aria-pressed', 'true');
+          if (start() === false) { holding = false; el.removeAttribute('aria-pressed'); }
+        });
+        function release(e) {
+          if (e && !isKey(e)) return;
+          if (e) e.preventDefault();
+          if (!holding) return;
+          holding = false;
+          el.removeAttribute('aria-pressed');
+          cancel();
+        }
+        el.addEventListener('keyup', release);
+        el.addEventListener('blur', function () { release(null); });
+      };
     })();
   </script>
   <div class="garden-backdrop"></div>
@@ -3820,14 +3882,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.2</span>
+              <span>Core Ledger v26.19.3</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.2 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.3 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4914,7 +4976,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.2 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.19.3 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4941,7 +5003,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.2</span>
+          <span>Core Ledger v26.19.3</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -5033,7 +5095,7 @@
   <script>
     // ================== CONSTANTS & DUIKU’ CORE LEDGER SCHEMA ==================
     const STORAGE_KEY = 'duiku_core_state_v4';
-    /* v26.19.2 Nama panggilan persisten: setiap simpan eksplisit diberi
+    /* v26.19.3 Nama panggilan persisten: setiap simpan eksplisit diberi
        timestamp (config.userNameUpdatedAt) + cadangan lokal terpisah, agar
        refresh/reopen/pull cloud lama tidak mengembalikan sapaan ke "Kamu".
        Kandidat dengan timestamp terbaru menang; kosong eksplisit yang lebih
@@ -5186,6 +5248,11 @@
        Periode berlabel ym memakai segmen terakhir dengan fromYm <= ym.
        "Hitung ulang semua" = satu segmen sejak awal. "Berlaku mulai periode ini"
        = segmen baru mulai label periode berjalan; label sebelumnya tetap aturan lama.
+       Di batas segmen, periode transisi (label pertama aturan baru) dimulai tepat
+       sehari setelah periode lama terakhir berakhir, lalu berakhir sehari sebelum
+       awal nominal periode berikutnya: transisi bisa lebih pendek/panjang, tetapi
+       rentang semua label selalu membagi garis waktu tanpa tumpang tindih/celah,
+       jadi setiap transaksi masuk tepat satu periode.
        Tanpa pengaturan (bawaan) = tanggal 1, identik perilaku lama. */
     const ID_HOLIDAYS = {
       // 2026 Libur Nasional
@@ -5287,14 +5354,17 @@
       while (!isWorkingDayISO(iso)) { d--; iso = `${ym}-${String(d).padStart(2, '0')}`; }
       return iso;
     }
-    function periodRuleForYm(ym) {
-      const segs = (typeof state === 'object' && state && state.periodStart && Array.isArray(state.periodStart.segments)) ? state.periodStart.segments : [];
+    function periodSegments() {
+      return (typeof state === 'object' && state && state.periodStart && Array.isArray(state.periodStart.segments)) ? state.periodStart.segments : [];
+    }
+    function periodRuleForYmIn(ym, segs) {
       let rule = { mode: 'day', day: 1 };
-      segs.slice().sort((a, b) => String(a.fromYm).localeCompare(String(b.fromYm))).forEach(sg => {
+      (Array.isArray(segs) ? segs : []).slice().sort((a, b) => String(a.fromYm).localeCompare(String(b.fromYm))).forEach(sg => {
         if (String(sg.fromYm || '0000-01') <= ym) rule = { mode: sg.mode === 'lastWork' ? 'lastWork' : 'day', day: Math.min(28, Math.max(1, Number(sg.day) || 1)) };
       });
       return rule;
     }
+    function periodRuleForYm(ym) { return periodRuleForYmIn(ym, periodSegments()); }
     function periodRangeForRule(ym, rule) {
       const [y, m] = ym.split('-').map(Number);
       const prevYm = shiftMonth(ym, -1);
@@ -5313,8 +5383,35 @@
       }
       return { start: `${prevYm}-${String(d).padStart(2, '0')}`, end: `${ym}-${String(d - 1).padStart(2, '0')}` };
     }
-    function periodRange(ym) { return periodRangeForRule(ym, periodRuleForYm(ym)); }
+    /* Awal aktual periode ym. Tanpa perubahan aturan, awal nominal aturan ym.
+       Pada label pertama aturan baru, awalnya adalah awal nominal ym menurut
+       aturan LAMA (= sehari setelah periode lama terakhir berakhir), sehingga
+       periode lama tidak berubah dan tidak ada tanggal yang dobel/terlewat;
+       periode transisi itu yang memendek/memanjang. Awal aktual selalu di
+       rentang [bulan-lalu tgl 2 .. ym tgl 1], jadi awal label berurutan selalu
+       naik dan rentang [awal ym, awal ym+1 - 1 hari] membagi garis waktu. */
+    function periodStartForYmIn(ym, segs) {
+      const rule = periodRuleForYmIn(ym, segs);
+      const prevRule = periodRuleForYmIn(shiftMonth(ym, -1), segs);
+      const sameRule = rule.mode === prevRule.mode && Number(rule.day) === Number(prevRule.day);
+      return periodRangeForRule(ym, sameRule ? rule : prevRule).start;
+    }
+    function periodRangeForSegments(ym, segs) {
+      const start = periodStartForYmIn(ym, segs);
+      const nextStart = periodStartForYmIn(shiftMonth(ym, 1), segs);
+      const [ny, nm, nd] = nextStart.split('-').map(Number);
+      const end = new Date(Date.UTC(ny, nm - 1, nd - 1)).toISOString().slice(0, 10);
+      return { start, end };
+    }
+    function periodRange(ym) { return periodRangeForSegments(ym, periodSegments()); }
     function isDefaultPeriodRule(rule) { return rule.mode === 'day' && Number(rule.day) === 1; }
+    /* Label rentang ditampilkan berdasarkan rentang AKTUAL, bukan aturan:
+       transisi ke tanggal 1 bisa memanjang melewati bulan kalender. */
+    function isCalendarPeriod(ym) {
+      const r = periodRange(ym);
+      const cal = periodRangeForRule(ym, { mode: 'day', day: 1 });
+      return r.start === cal.start && r.end === cal.end;
+    }
     function txInPeriod(dateStr, prefix) {
       const ds = String(dateStr || '');
       if (!prefix || String(prefix).length === 4) return ds.startsWith(String(prefix || ''));
@@ -5396,7 +5493,7 @@
           { id: 'ast-02', kelompok: 'Aset Tidak Lancar', nama: 'Handphone', harga_beli: 8000000, jumlah: 1 }
         ],
         debts: [
-          { id: 'up-01', jenis: 'Kartu Kredit', pihak: 'BCA Credit Card', saldo_awal: 2500000, dibayar: 1000000 },
+          { id: 'up-01', jenis: 'Utang', kategori: 'Kartu Kredit', pihak: 'BCA Credit Card', saldo_awal: 2500000, dibayar: 1000000 },
           { id: 'up-02', jenis: 'Piutang', pihak: 'Andi', saldo_awal: 1000000, dibayar: 500000 }
         ],
         accounts: [
@@ -6239,7 +6336,19 @@
       merged.debts = asArray(srcObj.debts, seed.debts).map(d => {
         const out = { ...d };
         out.id = uniqueId(out, 'DBT', debtIds);
-        out.jenis = out.jenis === 'Piutang' ? 'Piutang' : (cleanString(out.jenis, 80) || 'Utang');
+        /* P1-4: jenis valid hanya Utang/Piutang. Legacy seed memakai
+           jenis 'Kartu Kredit' -> Utang + kategori 'Kartu Kredit' (semantik
+           kartu & dedupe tagihan dipertahankan); jenis legacy lain yang
+           sebenarnya kategori dipindah ke kategori bila masih kosong. */
+        const rawJenis = cleanString(out.jenis, 80);
+        const jenisKey = rawJenis.toLowerCase().replace(/\s+/g, ' ');
+        if (jenisKey === 'piutang') out.jenis = 'Piutang';
+        else {
+          out.jenis = 'Utang';
+          if (!cleanString(out.kategori, 80) && rawJenis && jenisKey !== 'utang') {
+            out.kategori = (jenisKey === 'credit card') ? 'Kartu Kredit' : rawJenis;
+          }
+        }
         out.pihak = cleanString(out.pihak, 200) || 'Tanpa nama';
         out.saldo_awal = Math.max(0, toIntRp(out.saldo_awal));
         out.dibayar = Math.max(0, Math.min(out.saldo_awal, toIntRp(out.dibayar)));
@@ -6248,6 +6357,13 @@
         if (acc) { out.rekening = acc.nama; out.rekening_id = acc.id; }
         const linkedAcc = ensureAccountRef(out.linked_account_name, out.linked_account_id);
         if (linkedAcc) { out.linked_account_id = linkedAcc.id; out.linked_account_name = linkedAcc.nama; }
+        /* P1-4: utang kartu kredit yang pihak-nya sama dengan rekening kartu
+           ditautkan ke rekening itu agar tagihan tidak dihitung dua kali. */
+        if (out.kategori === 'Kartu Kredit' && !out.linked_account_id) {
+          const ccAcc = merged.accounts.find(a => (a.jenis === 'Kartu Kredit' || a.purpose === 'kredit')
+            && a.nama.toLowerCase() === out.pihak.toLowerCase());
+          if (ccAcc) { out.linked_account_id = ccAcc.id; out.linked_account_name = ccAcc.nama; }
+        }
         return out;
       });
 
@@ -6969,7 +7085,7 @@
     function getActivePeriodLabel() {
       if (state.periodMode === 'yearly') return `Tahun ${getActiveYear()}`;
       const base = formatMonthLabel(state.selectedMonth);
-      return isDefaultPeriodRule(periodRuleForYm(state.selectedMonth)) ? base : `${base} · ${formatPeriodRange(state.selectedMonth)}`;
+      return isCalendarPeriod(state.selectedMonth) ? base : `${base} · ${formatPeriodRange(state.selectedMonth)}`;
     }
 
 
@@ -8061,7 +8177,7 @@
       document.getElementById('home-expense').textContent = formatRp(cur.expense, true);
       /* v26.10.2: di HP label dipendekkan agar tampil penuh satu baris */
       const _hpLabel = window.innerWidth < 640;
-      const _perLabel = !isYr && !isDefaultPeriodRule(periodRuleForYm(state.selectedMonth));
+      const _perLabel = !isYr && !isCalendarPeriod(state.selectedMonth);
       document.getElementById('home-income-label').textContent = isYr ? (_hpLabel ? 'Masuk Tahun Ini' : 'Pemasukan Tahun Ini') : (_perLabel ? (_hpLabel ? 'Masuk Periode Ini' : 'Pemasukan Periode Ini') : (_hpLabel ? 'Masuk Bulan Ini' : 'Pemasukan Bulan Ini'));
       document.getElementById('home-expense-label').textContent = isYr ? (_hpLabel ? 'Keluar Tahun Ini' : 'Pengeluaran Tahun Ini') : (_perLabel ? (_hpLabel ? 'Keluar Periode Ini' : 'Pengeluaran Periode Ini') : (_hpLabel ? 'Keluar Bulan Ini' : 'Pengeluaran Bulan Ini'));
       const _incCard = document.getElementById('home-income-label'); if (_incCard) _incCard.title = getActivePeriodLabel();
@@ -8496,12 +8612,33 @@
       }, { passive: true });
     }
 
+    /* Saringan kategori/subkategori disimpan PER RUANG (pengeluaran &
+       pendapatan punya set sendiri), bukan satu set global: saringan di satu
+       ruang tidak boleh menyembunyikan transaksi ruang lain/overview yang
+       chip aktifnya tidak terlihat di sana. Kunci basi (kategori/subkategori
+       sudah dihapus/diganti nama) dibuang agar tidak ada saringan tak terlihat. */
+    function duikuTxFilterForRoom(room) {
+      if (room !== 'pengeluaran' && room !== 'pendapatan') return null;
+      if (!window.__duikuSubFilterByRoom || typeof window.__duikuSubFilterByRoom !== 'object') window.__duikuSubFilterByRoom = {};
+      delete window.__duikuSubFilter; /* set global lama: ruangnya tak diketahui, jangan dipakai lagi */
+      let sel = window.__duikuSubFilterByRoom[room];
+      if (!(sel instanceof Set)) { sel = new Set(); window.__duikuSubFilterByRoom[room] = sel; }
+      const cats = (state.categories && Array.isArray(state.categories[room])) ? state.categories[room] : [];
+      Array.from(sel).forEach(k => {
+        const cut = String(k).lastIndexOf('|');
+        const cat = cut >= 0 ? String(k).slice(0, cut) : '';
+        const sub = cut >= 0 ? String(k).slice(cut + 1) : '';
+        if (!cats.includes(cat) || (sub !== '*' && !duikuSubcategoriesFor(room, cat).includes(sub))) sel.delete(k);
+      });
+      return sel;
+    }
+
     function renderTransaksi() {
       const ovPanel=document.getElementById('tx-overview-panel');
       const roomPanel=document.getElementById('tx-room-panel');
       const q=(state.searchQuery||'').toLowerCase().trim();
       const activeRoom=state.txRoom||'';
-      const subFilter=window.__duikuSubFilter||null;
+      const subFilter=duikuTxFilterForRoom(activeRoom);
       const matches=t=>(!subFilter||!subFilter.size||subFilter.has((t.kategori||'')+'|'+(t.subkategori||''))||subFilter.has((t.kategori||'')+'|*'))&&(!q||`${t.catatan||''} ${t.kategori||''} ${t.subkategori||''} ${t.rekening_asal||''} ${t.rekening_tujuan||''} ${t.pihak||''} ${t.asset_name||''} ${t.tipe||''}`.toLowerCase().includes(q));
       if(activeRoom){
         const meta=TX_ROOMS.find(r=>r.tipe===activeRoom)||TX_ROOMS[0];
@@ -8531,7 +8668,7 @@
           <p class="text-xs font-bold text-center min-w-0" style="color:var(--text-muted);">Halaman ${formatIdNumber(page,0)} dari ${formatIdNumber(pageCount,0)}<span class="hidden sm:inline"> • ${formatIdNumber(start+1,0)}–${formatIdNumber(start+visible.length,0)} dari ${formatIdNumber(list.length,0)} transaksi</span></p>
           <button type="button" id="tx-page-next-btn" class="btn-soft px-4 py-2.5 text-xs sm:text-sm font-extrabold shrink-0" style="min-height:44px;${page>=pageCount?'opacity:.45;cursor:not-allowed;':''}" ${page>=pageCount?'disabled aria-disabled="true"':''}>Berikutnya →</button>
         </nav>`:'';
-        document.getElementById('tx-room-list').innerHTML=list.length?rowsHtml+pagerHtml:`<p class="text-sm py-8 text-center font-semibold" style="color:var(--text-muted);">Belum ada transaksi ${esc(meta.label.toLowerCase())}.</p>`;
+        document.getElementById('tx-room-list').innerHTML=list.length?rowsHtml+pagerHtml:`<p class="text-sm py-8 text-center font-semibold" style="color:var(--text-muted);">${(subFilter&&subFilter.size)||q?`Tidak ada transaksi ${esc(meta.label.toLowerCase())} yang cocok dengan saringan/pencarian.`:`Belum ada transaksi ${esc(meta.label.toLowerCase())}.`}</p>`;
         const prevBtn=document.getElementById('tx-page-prev-btn');
         const nextBtn=document.getElementById('tx-page-next-btn');
         if(prevBtn)prevBtn.addEventListener('click',()=>{if(window.__duikuTxPage>1){window.__duikuTxPage--;renderTransaksi();}});
@@ -11998,7 +12135,7 @@
                 <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(53,102,155,.12); font-size:18px;" aria-hidden="true">🗓️</span>
                 <span class="min-w-0 flex-1">
                   <span class="block text-xs font-bold" style="color:var(--text-primary);">Awal Periode</span>
-                  <span class="block text-[11px] font-semibold" style="color:var(--text-muted);">${esc(periodRuleLabel(periodRuleForYm(currentPeriodYm())))}${isDefaultPeriodRule(periodRuleForYm(currentPeriodYm())) ? '' : ' · ' + esc(formatPeriodRange(currentPeriodYm()))}</span>
+                  <span class="block text-[11px] font-semibold" style="color:var(--text-muted);">${esc(periodRuleLabel(periodRuleForYm(currentPeriodYm())))}${isCalendarPeriod(currentPeriodYm()) ? '' : ' · ' + esc(formatPeriodRange(currentPeriodYm()))}</span>
                 </span>
                 <span aria-hidden="true" style="color:var(--text-muted); font-size:18px;">›</span>
               </button>
@@ -12219,10 +12356,10 @@
       const chipsHtml = [['1','Tanggal 1'],['15','Tanggal 15'],['20','Tanggal 20'],['25','Tanggal 25'],['last','Hari kerja terakhir'],['custom','Tanggal lain…']]
         .map(([v,l]) => `<button type="button" class="ps-chip" data-ps-choice="${v}">${l}</button>`).join('');
       const confirmHtml = isDesktop
-        ? `<button type="button" class="ps-hold" id="ps-confirm"><span class="ps-fill" id="ps-fill"></span><span id="ps-confirm-label">Tahan untuk menyetujui</span></button>
-           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Tekan dan tahan sampai penuh. Dilepas di tengah = batal, tidak ada yang berubah.</p>`
-        : `<div class="ps-slide" id="ps-slide"><div class="ps-track" id="ps-track"></div><div class="ps-slabel" id="ps-slabel">Geser untuk menyetujui ›››</div><div class="ps-thumb" id="ps-thumb" role="button" aria-label="Geser untuk menyetujui">›</div></div>
-           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Geser sampai ujung untuk menyetujui. Dilepas di tengah = batal, tidak ada yang berubah.</p>`;
+        ? `<button type="button" class="ps-hold" id="ps-confirm" aria-describedby="ps-confirm-hint"><span class="ps-fill" id="ps-fill"></span><span id="ps-confirm-label">Tahan untuk menyetujui</span></button>
+           <p class="text-[11px] font-semibold text-center" id="ps-confirm-hint" style="color:var(--text-muted);">Tekan dan tahan sampai penuh — di keyboard, fokus ke tombol lalu tahan Enter/Spasi. Dilepas di tengah = batal, tidak ada yang berubah.</p>`
+        : `<div class="ps-slide" id="ps-slide"><div class="ps-track" id="ps-track"></div><div class="ps-slabel" id="ps-slabel">Geser untuk menyetujui ›››</div><div class="ps-thumb" id="ps-thumb" role="button" tabindex="0" aria-describedby="ps-confirm-hint" aria-label="Geser untuk menyetujui, atau tekan dan tahan Enter atau Spasi">›</div></div>
+           <p class="text-[11px] font-semibold text-center" id="ps-confirm-hint" style="color:var(--text-muted);">Geser sampai ujung untuk menyetujui — di keyboard, fokus ke tombol geser lalu tahan Enter/Spasi sampai penuh. Dilepas di tengah = batal, tidak ada yang berubah.</p>`;
       openModal('Awal Periode', `
         <div class="flex flex-col gap-3.5">
           <p class="text-[13px] font-semibold" style="color:var(--text-secondary);">Sesuaikan periode keuangan dengan tanggal gajianmu. Memilih saja belum mengubah apa pun.</p>
@@ -12248,20 +12385,32 @@
         body.querySelectorAll('[data-ps-day]').forEach(b => b.classList.toggle('on', Number(b.dataset.psDay) === customDay));
         body.querySelectorAll('[data-ps-treatment]').forEach(b => b.classList.toggle('on', b.dataset.psTreatment === treatment));
         const rule = chosenRule();
-        /* Label periode berjalan menurut aturan baru: cari label yang rentangnya memuat hari ini */
+        /* Pratinjau memakai segmen persis seperti yang akan disimpan applyPs,
+           termasuk periode transisi, supaya rentang yang ditampilkan sama
+           dengan rentang aktual setelah diubah (bukan rentang nominal aturan
+           baru yang bisa tumpang tindih dengan periode lama). */
+        const hypoSegs = treatment === 'recalc'
+          ? [{ fromYm: '0000-01', mode: rule.mode, day: rule.day }]
+          : periodSegments().filter(sg => String(sg.fromYm || '0000-01') < curYm)
+              .concat([{ fromYm: curYm, mode: rule.mode, day: rule.day }]);
         const today = getJakartaParts().iso;
         let lbl = today.slice(0,7);
-        let r = periodRangeForRule(lbl, rule);
-        if (today > r.end) { lbl = shiftMonth(lbl, 1); r = periodRangeForRule(lbl, rule); }
+        let r = periodRangeForSegments(lbl, hypoSegs);
+        if (today > r.end) { lbl = shiftMonth(lbl, 1); r = periodRangeForSegments(lbl, hypoSegs); }
+        else if (today < r.start) { lbl = shiftMonth(lbl, -1); r = periodRangeForSegments(lbl, hypoSegs); }
         const mon = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
         const f = iso => `${Number(iso.slice(8,10))} ${mon[Number(iso.slice(5,7))-1]} ${iso.slice(0,4)}`;
-        const nextLbl = shiftMonth(lbl, 1), nr = periodRangeForRule(nextLbl, rule);
+        const nextLbl = shiftMonth(lbl, 1), nr = periodRangeForSegments(nextLbl, hypoSegs);
+        const tr = periodRangeForSegments(curYm, hypoSegs);
         body.querySelector('#ps-info').innerHTML =
           `<b>Setelah diubah:</b> periode berjalan menjadi <b>${f(r.start)} – ${f(r.end)}</b> (${esc(formatMonthLabel(lbl))}), lalu <b>${f(nr.start)} – ${f(nr.end)}</b>, dan seterusnya. ` +
           `Ringkasan Beranda, anggaran, laporan, perbandingan, dan tutup buku mengikuti rentang ini. ` +
           `Tanggal transaksi tidak berubah, hanya cara pengelompokannya.` +
           (rule.mode === 'lastWork' ? `<br>Hari kerja terakhir dihitung dari kalender libur Indonesia, termasuk cuti bersama.` : '') +
-          (treatment === 'fromnow' ? `<br>Periode sebelum ${esc(formatMonthLabel(curYm))} tetap memakai aturan lama.` : '');
+          (treatment === 'fromnow'
+            ? (lbl !== curYm ? `<br>Periode transisi ${esc(formatMonthLabel(curYm))} menjadi <b>${f(tr.start)} – ${f(tr.end)}</b> agar tidak ada tanggal yang terhitung dua kali atau terlewat.` : '')
+              + `<br>Periode sebelum ${esc(formatMonthLabel(curYm))} tetap memakai aturan lama.`
+            : '');
       };
       body.querySelectorAll('[data-ps-choice]').forEach(b => b.addEventListener('click', () => { choice = b.dataset.psChoice; renderPs(); }));
       body.querySelectorAll('[data-ps-day]').forEach(b => b.addEventListener('click', () => { customDay = Number(b.dataset.psDay); renderPs(); }));
@@ -12291,10 +12440,13 @@
         let raf = null, t0 = 0;
         const step = t => { const p = Math.min(1, (t - t0) / 1200); fill.style.width = (p * 100) + '%'; btn.classList.toggle('filling', p > 0.45);
           if (p >= 1) { lab.textContent = '✓ Disetujui'; applyPs(); return; } raf = requestAnimationFrame(step); };
-        btn.addEventListener('pointerdown', e => { e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+        const startHold = () => { if (applied) return false; t0 = performance.now(); raf = requestAnimationFrame(step); };
+        btn.addEventListener('pointerdown', e => { e.preventDefault(); startHold(); });
         const cancelHold = () => { if (applied) return; cancelAnimationFrame(raf); fill.style.width = '0'; btn.classList.remove('filling'); lab.textContent = 'Tahan untuk menyetujui'; };
         btn.addEventListener('pointerup', cancelHold);
         btn.addEventListener('pointerleave', cancelHold);
+        btn.addEventListener('pointercancel', cancelHold);
+        if (window.duikuKeyHold) duikuKeyHold(btn, startHold, cancelHold);
       } else {
         const slide = body.querySelector('#ps-slide'), thumb = body.querySelector('#ps-thumb'),
               track = body.querySelector('#ps-track'), slab = body.querySelector('#ps-slabel');
@@ -12310,6 +12462,14 @@
           if (x >= 5 + max - 2) { drag = false; slab.textContent = '✓ Disetujui'; setTimeout(applyPs, 250); } });
         thumb.addEventListener('pointerup', () => { if (drag) { drag = false; resetSlide(); } });
         thumb.addEventListener('pointercancel', () => { if (drag) { drag = false; resetSlide(); } });
+        let kbRaf = null, kbT0 = 0;
+        const kbStep = t => { const max = Math.max(0, slide.clientWidth - 58); const p = Math.min(1, (t - kbT0) / 1200);
+          const x = 5 + p * max; thumb.style.left = x + 'px'; track.style.width = (x + 48) + 'px';
+          slab.textContent = 'Menahan… ' + Math.round(p * 100) + '%';
+          if (p >= 1) { slab.textContent = '✓ Disetujui'; setTimeout(applyPs, 250); return; } kbRaf = requestAnimationFrame(kbStep); };
+        if (window.duikuKeyHold) duikuKeyHold(thumb,
+          () => { if (applied) return false; kbT0 = performance.now(); kbRaf = requestAnimationFrame(kbStep); },
+          () => { cancelAnimationFrame(kbRaf); if (!applied) resetSlide(); });
       }
       renderPs();
     }
@@ -12346,10 +12506,10 @@
       }
       const isDesktop = window.innerWidth >= 1024 && window.matchMedia && window.matchMedia('(pointer:fine)').matches;
       const confirmHtml = isDesktop
-        ? `<button type="button" class="ps-hold" id="cp-confirm"><span class="ps-fill" id="cp-fill"></span><span id="cp-confirm-label">Tahan untuk mengganti password</span></button>
-           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Tekan dan tahan sampai penuh. Dilepas di tengah = batal, tidak ada yang berubah.</p>`
-        : `<div class="ps-slide" id="cp-slide"><div class="ps-track" id="cp-track"></div><div class="ps-slabel" id="cp-slabel">Geser untuk mengganti password ›››</div><div class="ps-thumb" id="cp-thumb" role="button" aria-label="Geser untuk mengganti password">›</div></div>
-           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Geser sampai ujung untuk mengganti. Dilepas di tengah = batal, tidak ada yang berubah.</p>`;
+        ? `<button type="button" class="ps-hold" id="cp-confirm" aria-describedby="cp-confirm-hint"><span class="ps-fill" id="cp-fill"></span><span id="cp-confirm-label">Tahan untuk mengganti password</span></button>
+           <p class="text-[11px] font-semibold text-center" id="cp-confirm-hint" style="color:var(--text-muted);">Tekan dan tahan sampai penuh — di keyboard, fokus ke tombol lalu tahan Enter/Spasi. Dilepas di tengah = batal, tidak ada yang berubah.</p>`
+        : `<div class="ps-slide" id="cp-slide"><div class="ps-track" id="cp-track"></div><div class="ps-slabel" id="cp-slabel">Geser untuk mengganti password ›››</div><div class="ps-thumb" id="cp-thumb" role="button" tabindex="0" aria-describedby="cp-confirm-hint" aria-label="Geser untuk mengganti password, atau tekan dan tahan Enter atau Spasi">›</div></div>
+           <p class="text-[11px] font-semibold text-center" id="cp-confirm-hint" style="color:var(--text-muted);">Geser sampai ujung untuk mengganti — di keyboard, fokus ke tombol geser lalu tahan Enter/Spasi sampai penuh. Dilepas di tengah = batal, tidak ada yang berubah.</p>`;
       const field = (id, label, ac) => `
         <div>
           <label class="text-xs font-bold block mb-1.5" style="color:var(--text-muted);" for="${id}">${label}</label>
@@ -12456,10 +12616,13 @@
         let raf = null, t0 = 0;
         const step = t => { const p = Math.min(1, (t - t0) / 1200); fill.style.width = (p * 100) + '%'; btn.classList.toggle('filling', p > 0.45);
           if (p >= 1) { lab.textContent = 'Memproses…'; applyChange(); return; } raf = requestAnimationFrame(step); };
-        btn.addEventListener('pointerdown', e => { if (busy || done) return; e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+        const startHold = () => { if (busy || done) return false; t0 = performance.now(); raf = requestAnimationFrame(step); };
+        btn.addEventListener('pointerdown', e => { e.preventDefault(); startHold(); });
         const cancelHold = () => { if (busy || done) return; cancelAnimationFrame(raf); fill.style.width = '0'; btn.classList.remove('filling'); lab.textContent = 'Tahan untuk mengganti password'; };
         btn.addEventListener('pointerup', cancelHold);
         btn.addEventListener('pointerleave', cancelHold);
+        btn.addEventListener('pointercancel', cancelHold);
+        if (window.duikuKeyHold) duikuKeyHold(btn, startHold, cancelHold);
         resetGesture = () => { cancelAnimationFrame(raf); fill.style.width = '0'; btn.classList.remove('filling'); lab.textContent = 'Tahan untuk mengganti password'; };
       } else {
         const slide = body.querySelector('#cp-slide'), thumb = body.querySelector('#cp-thumb'),
@@ -12476,6 +12639,14 @@
           if (x >= 5 + max - 2) { drag = false; slab.textContent = 'Memproses…'; setTimeout(applyChange, 200); } });
         thumb.addEventListener('pointerup', () => { if (drag) { drag = false; resetGesture(); } });
         thumb.addEventListener('pointercancel', () => { if (drag) { drag = false; resetGesture(); } });
+        let kbRaf = null, kbT0 = 0;
+        const kbStep = t => { const max = Math.max(0, slide.clientWidth - 58); const p = Math.min(1, (t - kbT0) / 1200);
+          const x = 5 + p * max; thumb.style.left = x + 'px'; track.style.width = (x + 48) + 'px';
+          slab.textContent = 'Menahan… ' + Math.round(p * 100) + '%';
+          if (p >= 1) { slab.textContent = 'Memproses…'; setTimeout(applyChange, 200); return; } kbRaf = requestAnimationFrame(kbStep); };
+        if (window.duikuKeyHold) duikuKeyHold(thumb,
+          () => { if (busy || done) return false; kbT0 = performance.now(); kbRaf = requestAnimationFrame(kbStep); },
+          () => { cancelAnimationFrame(kbRaf); if (!busy && !done) resetGesture(); });
       }
     }
 
@@ -12917,7 +13088,7 @@
           showToast('Pengaturan disimpan & sinkronisasi diperbarui', 'success');
           checkSupabaseAuthAndBoot(true);
         } else {
-          /* v26.19.2: jangan pull cloud setelah simpan (bisa menimpa nama
+          /* v26.19.3: jangan pull cloud setelah simpan (bisa menimpa nama
              yang baru ditulis); unggah perubahan ini sekarang juga. */
           if (duikuAuthUser && duikuSupabaseClient && typeof pushStateToCloudNow === 'function') {
             if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
@@ -13238,7 +13409,7 @@
       const btn = document.getElementById('period-filter-btn');
       const dot = document.getElementById('period-filter-dot');
       if (btn) {
-        const labelText = isYr ? `Tahun ${activeYear}` : (isDefaultPeriodRule(periodRuleForYm(activeMonthYm)) ? formatMonthLabel(activeMonthYm) : `${formatMonthLabel(activeMonthYm)} · ${formatPeriodRange(activeMonthYm)}`);
+        const labelText = isYr ? `Tahun ${activeYear}` : (isCalendarPeriod(activeMonthYm) ? formatMonthLabel(activeMonthYm) : `${formatMonthLabel(activeMonthYm)} · ${formatPeriodRange(activeMonthYm)}`);
         btn.title = `Filter Periode: ${labelText}`;
         btn.setAttribute('aria-label', `Filter Periode: ${labelText}`);
       }
@@ -18149,9 +18320,31 @@
           try { dirty = localStorage.getItem('duiku_dirty') === user.id; syncedAt = localStorage.getItem('duiku_synced_at') || ''; } catch (e) {}
           if (dirty) {
             const cloudUnchanged = syncedAt && Date.parse(remoteTs) <= Date.parse(syncedAt);
-            const keepLocal = cloudUnchanged || confirm('Ada perubahan di perangkat ini yang belum terunggah, dan data cloud juga berbeda.\n\nOK = pakai data PERANGKAT INI\nBatal = pakai data CLOUD');
-            try { localStorage.setItem('duiku_conflict_backup', JSON.stringify(keepLocal ? data.state_json : state)); } catch (e) {}
-            if (keepLocal) { await pushStateToCloudNow(true); return; }
+            if (!cloudUnchanged) {
+              /* P1-2: konflik boot/manual TIDAK boleh memakai confirm lama
+                 (OK = data lokal menimpa cloud). Boot bisa memulai pull versi
+                 ini sebelum overlay merge terpasang, jadi delegasikan ke
+                 dialog merge yang sama dengan pull manual; helper overlay
+                 sudah ada saat fetch ini selesai. Bila helper tidak ada,
+                 jangan timpa sisi mana pun. */
+              const resolveSyncConflict = window.__duikuResolveSyncConflict;
+              if (typeof resolveSyncConflict === 'function') {
+                await resolveSyncConflict(user, data);
+                return;
+              }
+              try {
+                localStorage.setItem('duiku_conflict_backup', JSON.stringify({
+                  at: new Date().toISOString(), local: state,
+                  remote: data.state_json, remoteUpdatedAt: remoteTs
+                }));
+              } catch (e) {}
+              updateSidebarDbLabel('Konflik sinkron \u2022 Lokal');
+              showToast('Data perangkat & cloud berbeda dan belum digabungkan. Muat ulang halaman untuk memilih cara menggabungkannya; tidak ada data yang ditimpa.', 'warning');
+              return;
+            }
+            try { localStorage.setItem('duiku_conflict_backup', JSON.stringify(data.state_json)); } catch (e) {}
+            await pushStateToCloudNow(true, { afterPull: true });
+            return;
           }
           const keepView = state.activeView || 'beranda';
           const credsBackup = {
@@ -18447,12 +18640,15 @@
       state.config = { ...state.config, ...credsBackup };
       state.theme = keepTheme;
       try {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem('duiku_owner_uid_v1');
-        localStorage.removeItem('duiku_dirty');
-        localStorage.removeItem('duiku_synced_at');
-        localStorage.removeItem('duiku_guide_progress_v1');
-        localStorage.removeItem('duiku_notif_read_sig');
+        /* P1-3: sapu semua sisa lokal user (lihat daftar kunci & yang
+           dipertahankan di signOutSupabase versi overlay): seluruh kunci
+           duiku_* di local/sessionStorage + token sesi sb-*. */
+        Object.keys(localStorage)
+          .filter(k => k.startsWith('duiku_') || k.startsWith('sb-'))
+          .forEach(k => localStorage.removeItem(k));
+        Object.keys(sessionStorage)
+          .filter(k => k.startsWith('duiku_'))
+          .forEach(k => sessionStorage.removeItem(k));
       } catch (e) {}
       duikuIsApplyingCloudState = false;
       updateSidebarDbLabel('Belum Login');
@@ -19064,6 +19260,9 @@
 @media (pointer:coarse){button{min-height:40px;min-width:40px}}
 #duiku-lock{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#1f3a5c;color:#fff;padding:24px;text-align:center}
 #duiku-lock input{font-size:22px;text-align:center;width:200px;padding:10px;border-radius:12px;color:#111;background:#fff}
+@keyframes duikuPinShake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+#duiku-lock.pin-shake input{animation:duikuPinShake .4s ease}
+@media (prefers-reduced-motion:reduce){#duiku-lock.pin-shake input{animation:none}}
 </style>
 <script>
 // Label terhubung ke input (pembaca layar)
@@ -19079,6 +19278,8 @@ new MutationObserver(link).observe(document.body, { childList: true, subtree: tr
 
 // Kunci PIN (privasi layar, bukan enkripsi)
 const PIN_KEY = 'duiku_pin_hash';
+const PIN_LEN_KEY = 'duiku_pin_len'; /* length only (4-6), so a wrong PIN gets feedback at full length instead of waiting for 6 digits */
+function duikuPinLen() { const n = parseInt(localStorage.getItem(PIN_LEN_KEY), 10); return n >= 4 && n <= 6 ? n : 0; }
 async function duikuHashPin(p) {
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('duiku:' + p));
   return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -19087,14 +19288,32 @@ function duikuLock() {
   if (!localStorage.getItem(PIN_KEY) || document.getElementById('duiku-lock')) return;
   const o = document.createElement('div'); o.id = 'duiku-lock';
   o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
-  o.innerHTML = '<b>Masukkan PIN DUIKU’</b><input type="password" inputmode="numeric" maxlength="6" aria-label="PIN"><p role="alert"></p><button type="button" class="underline text-sm">Lupa PIN</button>';
+  o.innerHTML = '<b>Masukkan PIN DUIKU’</b><input type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN" aria-describedby="duiku-pin-msg"><p id="duiku-pin-msg" role="alert"></p><button type="button" class="underline text-sm">Lupa PIN</button>';
   const rest = [...document.body.children]; rest.forEach(el => el.inert = true);
   document.body.appendChild(o);
   const input = o.querySelector('input');
-  input.oninput = async () => {
-    if (input.value.length < 4) return;
-    if (await duikuHashPin(input.value) === localStorage.getItem(PIN_KEY)) { rest.forEach(el => el.inert = false); o.remove(); }
-    else if (input.value.length === 6) { input.value = ''; o.querySelector('p').textContent = 'PIN salah'; }
+  const msg = o.querySelector('p');
+  let pinTimer = null;
+  const pinFail = () => {
+    input.value = '';
+    msg.textContent = 'PIN salah, coba lagi';
+    o.classList.remove('pin-shake'); void o.offsetWidth; o.classList.add('pin-shake');
+    input.focus();
+  };
+  input.oninput = () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 6);
+    const val = input.value;
+    clearTimeout(pinTimer);
+    if (val.length < 4) return;
+    (async () => {
+      if (await duikuHashPin(val) === localStorage.getItem(PIN_KEY)) {
+        if (input.value !== val) return;
+        localStorage.setItem(PIN_LEN_KEY, String(val.length)); /* learn length for legacy PINs */
+        rest.forEach(el => el.inert = false); o.remove();
+      } else if (input.value !== val) return;
+      else if (duikuPinLen() ? val.length >= duikuPinLen() : val.length === 6) pinFail();
+      else pinTimer = setTimeout(() => { if (input.value === val) pinFail(); }, 1200); /* legacy PIN, length not stored yet */
+    })();
   };
   o.querySelector('button').onclick = () => {
     if (!confirm('Reset PIN akan MENGHAPUS data di perangkat ini dan mengeluarkan akun. Data yang belum ada di cloud atau file backup akan hilang. Lanjutkan?')) return;
@@ -19108,9 +19327,9 @@ async function duikuSetPin() {
   const has = localStorage.getItem(PIN_KEY);
   const p = prompt(has ? 'PIN baru (4–6 angka). Kosongkan untuk mematikan PIN.' : 'Buat PIN (4–6 angka)');
   if (p === null) return;
-  if (!p && has) { localStorage.removeItem(PIN_KEY); return showToast('PIN dimatikan', 'info'); }
+  if (!p && has) { localStorage.removeItem(PIN_KEY); localStorage.removeItem(PIN_LEN_KEY); return showToast('PIN dimatikan', 'info'); }
   if (!/^\d{4,6}$/.test(p) || prompt('Ulangi PIN') !== p) return showToast('PIN harus 4–6 angka dan sama', 'error');
-  localStorage.setItem(PIN_KEY, await duikuHashPin(p)); showToast('PIN berhasil disimpan', 'success');
+  localStorage.setItem(PIN_KEY, await duikuHashPin(p)); localStorage.setItem(PIN_LEN_KEY, String(p.length)); showToast('PIN berhasil disimpan', 'success');
 }
 let duikuHiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
@@ -21520,6 +21739,9 @@ duikuLock(); renderBerandaUxStrip();
           remoteVersion: remoteInfo.version, remoteUpdatedAt: remoteInfo.updated_at
         }));
       } catch (e) {}
+      /* P1-2: dialog merge bisa muncul saat boot; splash boot (z-index
+         tertinggi) harus dilepas dulu agar dialog terlihat & bisa dipilih. */
+      try { if (window.DUIKU_BOOT) await window.DUIKU_BOOT.finish(); } catch (e) {}
       var choice = await conflictDialog(remoteInfo);
       if (choice === 'cloud') {
         applyCloudState(remoteInfo.state_json, user, remoteInfo.version, remoteInfo.updated_at);
@@ -21554,6 +21776,21 @@ duikuLock(); renderBerandaUxStrip();
     if (res.error) throw res.error;
     return res.data || null;
   }
+
+  /* P1-2: pintu masuk konflik untuk pullStateFromCloud versi lama (jalur
+     boot yang mulai sebelum overlay ini terpasang). Ambil baris cloud
+     terbaru (termasuk version) lalu pakai dialog merge yang sama persis
+     dengan pull manual; resolveConflict menyimpan salinan kedua versi di
+     duiku_conflict_backup sebelum user memilih. */
+  window.__duikuResolveSyncConflict = async function (user, row) {
+    var fresh = null;
+    try { fresh = await fetchCloudRow(user); } catch (e) {}
+    var info = (fresh && fresh.state_json && Object.keys(fresh.state_json).length)
+      ? { state_json: fresh.state_json, version: fresh.version, updated_at: fresh.updated_at }
+      : { state_json: row && row.state_json, version: row ? row.version : null, updated_at: row ? row.updated_at : '' };
+    if (!info.state_json) return false;
+    return resolveConflict(user, info);
+  };
 
   scheduleSupabaseSync = function () {
     if (duikuIsApplyingCloudState || !duikuAuthUser || !duikuSupabaseClient) return;
@@ -21706,8 +21943,13 @@ duikuLock(); renderBerandaUxStrip();
       var remoteSig = stateSig(row.state_json);
       var localSig = stateSig(buildPayload());
       var base = readBase(user.id);
+      /* P1-2: writer legacy bisa menaikkan updated_at tanpa version; cloud
+         hanya "tidak berubah" bila version sama DAN updated_at tidak lebih
+         baru dari base, agar data lokal dirty tidak menimpa diam-diam. */
       var cloudUnchanged = (row.version !== null && row.version !== undefined && base.version !== null)
-        ? Number(row.version) === Number(base.version)
+        ? (Number(row.version) === Number(base.version)
+            && !(base.updated_at && row.updated_at
+                 && Date.parse(row.updated_at) > Date.parse(base.updated_at)))
         : (base.updated_at && row.updated_at
             && Date.parse(row.updated_at) <= Date.parse(base.updated_at));
       if (opts.onlyIfNewer && (cloudUnchanged || remoteSig === duikuLastCloudSig)) {
@@ -21891,9 +22133,24 @@ duikuLock(); renderBerandaUxStrip();
     state.config = Object.assign({}, state.config, creds);
     state.theme = keepTheme;
     try {
-      [STORAGE_KEY, DUIKU_OWNER_KEY, 'duiku_dirty', 'duiku_synced_at',
-       'duiku_guide_progress_v1', 'duiku_notif_read_sig', BASE_KEY,
-       'duiku_conflict_backup'].forEach(function (k) { localStorage.removeItem(k); });
+      /* P1-3: sapu SEMUA sisa lokal user, bukan daftar sebagian. Kunci
+         duiku_* yang dikenal: duiku_core_state_v4, duiku_mvp_state_v3,
+         duiku_owner_uid_v1, duiku_dirty, duiku_synced_at,
+         duiku_base_version_v25, duiku_guide_progress_v1,
+         duiku_notif_read_sig, duiku_nickname_v1, duiku_conflict_backup,
+         duiku_corrupt_backup, duiku_pre_restore_backup,
+         duiku_tx_draft_v25, duiku_scan_pending_attachment_deletes_v26,
+         duiku_pin_hash (+ sessionStorage duiku_hide_guide_strip /
+         duiku_hide_onb_banner); awalan duiku_ juga menutup kunci masa
+         depan. Token sesi sb-* dibuang bila signOut gagal/offline.
+         Yang dipertahankan hanya di memori (tidak ditulis ke storage):
+         tema aktif + kredensial Supabase untuk form login ulang. */
+      Object.keys(localStorage)
+        .filter(function (k) { return k.indexOf('duiku_') === 0 || k.indexOf('sb-') === 0; })
+        .forEach(function (k) { localStorage.removeItem(k); });
+      Object.keys(sessionStorage)
+        .filter(function (k) { return k.indexOf('duiku_') === 0; })
+        .forEach(function (k) { sessionStorage.removeItem(k); });
     } catch (e) {}
     duikuIsApplyingCloudState = false;
     duikuLocalSig = stateSig(state);
@@ -23378,7 +23635,14 @@ duikuLock(); renderBerandaUxStrip();
     (data.debts || []).forEach(function (d, i) {
       if (!d || typeof d !== 'object') return;
       var label = 'Catatan ' + (d.jenis || 'utang/piutang') + ' ' + (d.pihak || ('#' + (i + 1)));
-      if (['Utang', 'Piutang'].indexOf(d.jenis) < 0) err(label + ': jenis harus Utang atau Piutang.');
+      var debtJenisKey = String(d.jenis || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (debtJenisKey === 'kartu kredit' || debtJenisKey === 'credit card') {
+        warn(label + ': jenis legacy "' + d.jenis + '" akan dimigrasi menjadi Utang kategori Kartu Kredit saat restore.');
+      } else if (['utang', 'piutang'].indexOf(debtJenisKey) < 0) {
+        err(label + ': jenis harus Utang atau Piutang.');
+      } else if (d.jenis !== 'Utang' && d.jenis !== 'Piutang') {
+        warn(label + ': jenis "' + d.jenis + '" akan dinormalkan saat restore.');
+      }
       if (!String(d.pihak || '').trim()) err(label + ': pihak kosong.');
       checkMoney(label, 'saldo_awal', d.saldo_awal, { gteZero: true });
       checkMoney(label, 'dibayar', d.dibayar, { gteZero: true });
@@ -28451,26 +28715,38 @@ function slideHoldConfirm(opts){
   var isDesktop=window.innerWidth>=1024;
   openModal(opts.title,'<div class="flex flex-col gap-3"><div class="text-xs font-semibold leading-relaxed" style="color:var(--text-primary)">'+opts.bodyHtml+'</div>'+
     (isDesktop
-      ? '<button type="button" id="duiku-confirm-hold" class="btn-primary text-xs" style="min-height:50px;position:relative;overflow:hidden"><span id="duiku-confirm-fill" style="position:absolute;inset:0;width:0;background:rgba(255,255,255,.35)"></span><span style="position:relative">Tahan untuk '+escH(opts.confirmLabel)+'</span></button>'
-      : '<div id="duiku-confirm-slide" style="position:relative;height:54px;border-radius:999px;background:var(--surface-soft);border:1.5px solid var(--border-soft);overflow:hidden;touch-action:none"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--text-muted);padding-left:42px">Geser untuk '+escH(opts.confirmLabel)+' ›››</div><div id="duiku-confirm-thumb" style="position:absolute;top:4px;left:4px;width:46px;height:44px;border-radius:999px;background:var(--semantic-danger,#b44c45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:grab">›</div></div>')+
+      ? '<button type="button" id="duiku-confirm-hold" class="btn-primary text-xs" aria-label="Tahan untuk '+escH(opts.confirmLabel)+', atau tekan dan tahan Enter atau Spasi" style="min-height:50px;position:relative;overflow:hidden"><span id="duiku-confirm-fill" style="position:absolute;inset:0;width:0;background:rgba(255,255,255,.35)"></span><span style="position:relative">Tahan untuk '+escH(opts.confirmLabel)+'</span></button>'
+      : '<div id="duiku-confirm-slide" style="position:relative;height:54px;border-radius:999px;background:var(--surface-soft);border:1.5px solid var(--border-soft);overflow:hidden;touch-action:none"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--text-muted);padding-left:42px">Geser untuk '+escH(opts.confirmLabel)+' ›››</div><div id="duiku-confirm-thumb" role="button" tabindex="0" aria-label="Geser untuk '+escH(opts.confirmLabel)+', atau tekan dan tahan Enter atau Spasi" style="position:absolute;top:4px;left:4px;width:46px;height:44px;border-radius:999px;background:var(--semantic-danger,#b44c45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:grab">›</div></div>')+
     '<button type="button" id="duiku-confirm-cancel" class="btn-soft text-xs">Batal</button></div>');
   document.getElementById('duiku-confirm-cancel').addEventListener('click',closeModal);
+  var done=false,confirm=function(){if(done)return;done=true;closeModal();opts.onConfirm();};
   if(isDesktop){
     var btn=document.getElementById('duiku-confirm-hold'),fill=document.getElementById('duiku-confirm-fill'),raf,start;
-    btn.addEventListener('pointerdown',function(e){e.preventDefault();start=performance.now();
+    var startHold=function(){if(done)return false;start=performance.now();
       var step=function(t){var p=Math.min(1,(t-start)/1200);fill.style.width=(p*100)+'%';
-        if(p>=1){closeModal();opts.onConfirm();return;}raf=requestAnimationFrame(step);};
-      raf=requestAnimationFrame(step);});
-    ['pointerup','pointerleave'].forEach(function(ev){btn.addEventListener(ev,function(){cancelAnimationFrame(raf);fill.style.width='0';});});
+        if(p>=1){confirm();return;}raf=requestAnimationFrame(step);};
+      raf=requestAnimationFrame(step);};
+    btn.addEventListener('pointerdown',function(e){e.preventDefault();startHold();});
+    var cancelHold=function(){if(done)return;cancelAnimationFrame(raf);fill.style.width='0';};
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,cancelHold);});
+    if(window.duikuKeyHold)duikuKeyHold(btn,startHold,cancelHold);
   }else{
     var slide=document.getElementById('duiku-confirm-slide'),thumb=document.getElementById('duiku-confirm-thumb'),drag=false,dx=0;
+    var resetThumb=function(){thumb.style.transition='left .3s';thumb.style.left='4px';
+      setTimeout(function(){thumb.style.transition='';},320);};
     thumb.addEventListener('pointerdown',function(e){drag=true;dx=e.clientX-thumb.offsetLeft;thumb.setPointerCapture(e.pointerId);});
     thumb.addEventListener('pointermove',function(e){if(!drag)return;var max=slide.clientWidth-54;
       var x=Math.max(4,Math.min(4+max,e.clientX-dx));thumb.style.left=x+'px';
-      if(x>=4+max-2){drag=false;closeModal();opts.onConfirm();}});
-    thumb.addEventListener('pointerup',function(){if(!drag)return;drag=false;
-      thumb.style.transition='left .3s';thumb.style.left='4px';
-      setTimeout(function(){thumb.style.transition='';},320);});
+      if(x>=4+max-2){drag=false;confirm();}});
+    thumb.addEventListener('pointerup',function(){if(!drag)return;drag=false;resetThumb();});
+    thumb.addEventListener('pointercancel',function(){if(!drag)return;drag=false;resetThumb();});
+    var kbRaf=null,kbT0=0;
+    var kbStep=function(t){var max=Math.max(0,slide.clientWidth-54);var p=Math.min(1,(t-kbT0)/1200);
+      thumb.style.left=(4+p*max)+'px';
+      if(p>=1){confirm();return;}kbRaf=requestAnimationFrame(kbStep);};
+    if(window.duikuKeyHold)duikuKeyHold(thumb,
+      function(){if(done)return false;kbT0=performance.now();kbRaf=requestAnimationFrame(kbStep);},
+      function(){cancelAnimationFrame(kbRaf);if(!done)resetThumb();});
   }
 }
 document.addEventListener('click',function(e){
@@ -28637,8 +28913,8 @@ function txFilterChips(){
   }
   var cats=(state.categories&&state.categories[room])||[];
   if(!cats.length){if(existing)existing.remove();return;}
-  if(!window.__duikuSubFilter)window.__duikuSubFilter=new Set();
-  var sel=window.__duikuSubFilter;
+  var sel=(typeof duikuTxFilterForRoom==='function')?duikuTxFilterForRoom(room):null;
+  if(!sel){if(existing)existing.remove();return;}
   if(!window.__duikuFilterFocus)window.__duikuFilterFocus={};
   var focus=window.__duikuFilterFocus[room];
   if(!focus||cats.indexOf(focus)<0){
@@ -28666,7 +28942,18 @@ function txFilterChips(){
     });
     html+='</div>';
   }
-  if(sel.size)html+='<div class="duiku-filter-reset"><button type="button" data-filter-clear="1">✕ Atur ulang saringan</button></div>';
+  if(sel.size){
+    /* Semua saringan aktif ruang ini selalu terlihat (termasuk subkategori
+       dari kategori yang sedang tidak difokuskan) dan bisa dilepas satu-satu. */
+    html+='<div class="duiku-filter-subs" role="group" aria-label="Saringan aktif">';
+    Array.from(sel).sort().forEach(function(k){
+      var cut=k.lastIndexOf('|'),cat=cut>=0?k.slice(0,cut):k,sub=cut>=0?k.slice(cut+1):'';
+      var label=sub==='*'?cat:cat+' › '+sub;
+      html+='<button type="button" class="duiku-subchip is-on" data-filter-remove="'+escH(k)+'" aria-label="Lepas saringan '+escH(label)+'">'+escH(label)+' ✕</button>';
+    });
+    html+='</div>';
+    html+='<div class="duiku-filter-reset"><button type="button" data-filter-clear="1">✕ Atur ulang saringan</button></div>';
+  }
   wrap.innerHTML=html;
   panel.insertBefore(wrap,list);
   wrap.querySelectorAll('[data-filter-cat]').forEach(function(b){
@@ -28684,6 +28971,9 @@ function txFilterChips(){
       if(sel.has(k))sel.delete(k);else sel.add(k);
       wrap.remove();renderTransaksi();
     });
+  });
+  wrap.querySelectorAll('[data-filter-remove]').forEach(function(b){
+    b.addEventListener('click',function(){sel.delete(b.dataset.filterRemove);wrap.remove();renderTransaksi();});
   });
   wrap.querySelectorAll('[data-filter-clear]').forEach(function(b){
     b.addEventListener('click',function(){sel.clear();wrap.remove();renderTransaksi();});
