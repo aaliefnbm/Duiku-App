@@ -3800,14 +3800,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.17.1</span>
+              <span>Core Ledger v26.17.2</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.17.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.17.2 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4896,7 +4896,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.17.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.17.2 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4923,7 +4923,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.17.1</span>
+          <span>Core Ledger v26.17.2</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -17452,6 +17452,7 @@
       { q: 'Gajianku bukan tanggal 1, periode keuangannya bisa disesuaikan?', a: 'Bisa banget! Buka Pengaturan → Awal Periode, lalu pilih tanggal mulai yang sesuai gajianmu: tanggal 15, 20, 25, tanggal lain 2–28, atau Hari kerja terakhir kalau gajianmu di akhir bulan dan kadang dimajukan karena tanggal merah. Hari kerja terakhir dihitung otomatis dari kalender libur Indonesia. Setelah memilih, konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop, lalu tentukan apakah riwayat lama dihitung ulang atau aturan baru berlaku mulai periode ini. Pengguna baru juga bisa langsung memilihnya saat mengisi Profil Kekayaan Awal.' },
       { q: 'Bisa tidak pengeluaran dirinci per subkategori, misalnya bensin dan parkir?', a: 'Bisa! Saat mencatat pengeluaran, ketuk chip kategori utama (misalnya Transportasi), lalu chip subkategorinya muncul di bawahnya (Bensin, Parkir, Tol, dan seterusnya). Subkategori tidak wajib, jadi mencatat tetap cepat. Subkategori bawaan bisa kamu tambah, ubah, atau hapus di menu Kategori. Anggaran tetap dihitung di kategori utama, dan rincian subkategorinya bisa dilihat di donut Beranda, halaman Anggaran, dan Laporan mode rinci.' },
       { q: 'Akunku dibuatkan admin, passwordnya bisa kuganti sendiri?', a: 'Bisa banget, dan memang sebaiknya langsung diganti! Masuk dengan password awal dari admin, lalu buka Pengaturan → Ganti Password. Isi password saat ini (yang dari admin), buat password barumu minimal 6 karakter, lalu konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop. Supabase mengganti passwordnya otomatis di server, password buatan admin langsung tidak berlaku, dan masuk berikutnya memakai password barumu. Kalau mau, sekalian aktifkan pilihan keluar dari perangkat lain.' },
+      { q: 'Struk minimarket ada diskon dan baris minus, Pindai Struk paham nggak?', a: 'Paham, dan ditampilkan transparan di layar periksa. Diskon di bawah item mengurangi item itu (ditulis bruto − diskon = neto), baris qty/nominal minus dianggap pembatalan dan ditampilkan dicoret bertanda dibatalkan tanpa masuk total, kantong plastik (KP) masuk Belanja Rumah bukan Konsumsi, dan PPN yang sudah termasuk harga tidak ditambahkan lagi. Jumlah rincian wajib sama persis dengan total yang dibayar; kalau ada selisih belum terjelaskan, barisnya ditandai peringatan supaya kamu periksa dulu sebelum simpan. Koreksi kategori per toko juga diingat untuk pindai berikutnya.' },
       { q: 'Bisa pakai mode gelap biar mata nggak capek?', a: 'Bisa banget! Tekan tombol tema (ikon bulan/matahari) di bagian atas layar — logo DUIKU’ juga otomatis ikut berubah ke versi Dark Mode.' }
     ];
 
@@ -23523,7 +23524,7 @@ duikuLock(); renderBerandaUxStrip();
   function nominalFieldHtml(inputHtml, tipe, withFreq) {
     return '<div class="dtf-nominal-wrap">' + inputHtml +
       '<button type="button" class="dtf-nominal-clear" aria-label="Hapus nominal" title="Hapus nominal" hidden>&times;</button></div>' +
-      ''; /* v26.17.1: Sering dipakai dihilangkan atas permintaan Alif */
+      ''; /* v26.17.2: Sering dipakai dihilangkan atas permintaan Alif */
   }
   function bindNominalTools(scope) {
     scope.querySelectorAll('.dtf-nominal-wrap').forEach(function (wrap) {
@@ -24772,6 +24773,10 @@ duikuLock(); renderBerandaUxStrip();
     '.scan-row-name-wrap{min-width:0}',
     '.scan-row-grid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}',
     '.scan-row input,.scan-row select,.scan-fee-row input,#scan-final-total{min-height:48px;font-size:16px;width:100%;min-width:0;box-sizing:border-box}',
+    '.scan-row-batal{opacity:.62;background:var(--surface-soft)}',
+    '.scan-row-batal .scan-row-name,.scan-row-batal .scan-row-nom{text-decoration:line-through}',
+    '.scan-row-selisih{border-color:rgba(217,164,65,.75);background:rgba(217,164,65,.10)}',
+    '.scan-row-note{font-size:12.5px;font-weight:700;color:var(--text-muted);line-height:1.5;overflow-wrap:anywhere}',
     '.scan-mini-label{display:block;font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:4px}',
     '.scan-remove{min-height:48px;min-width:44px;border-radius:12px;border:0;background:rgba(180,76,69,.10);color:var(--semantic-danger,#b44c45);font-size:16px;font-weight:900;cursor:pointer}',
     '.scan-add-row{width:100%;min-height:48px;font-weight:800;border-style:dashed;margin-top:10px}',
@@ -25502,6 +25507,17 @@ duikuLock(); renderBerandaUxStrip();
   function heuristicItemCategory(tipe, itemName, mainCategory) {
     if (tipe !== 'pengeluaran') return '';
     var name = ' ' + String(itemName || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+    /* v26.17.2 singkatan minimarket: KP = kantong plastik, bukan Konsumsi. */
+    if (/( kp branding | kp | kantong plastik | kantong belanja | tas plastik | shopping bag )/.test(name))
+      return fallbackScanCategory(tipe, ['Belanja Rumah', 'Lainnya'], mainCategory);
+    if (/( rinso | sunlight | mama lemon | deterjen | detergen | sabun | sampo | shampoo | pasta gigi | sikat gigi | tisu | tissue | pembersih | karbol | pewangi | molto | downy | vanish | wipol | soklin | daia | attack | lifeboy | lifebuoy | lux | dove | pantene | head shoulders | clear | rejoice | pepsodent | close up | sensodyne | baygon | hit | vape | autan | soffell )/.test(name))
+      return fallbackScanCategory(tipe, ['Belanja Rumah', 'Lainnya'], mainCategory);
+    if (/( sosro | otside | teh botol | ultramilk | ultra milk | indomilk | frisian | bear brand | susu beruang | le minerale | aqua | hydro coco | buavita | floridina | milku | golda | kopiko | nescafe | good day | kapal api | torabika | abc kopi | white koffie | luwak | pocari | yakult | cimory | greenfields | diamond | tropicana | minute maid | pulpy | nu green tea | ichitan | ocha | teh pucuk | pucuk harum | fruit tea | frestea | teh kotak | sariwangi | tong tji | cap botol | fanta | sprite | coca cola | pepsi | big cola | ale ale | teh gelas | okky | jelly drink | inaco | nata de coco | cincau | es doger | you c1000 | c1000 | kratingdaeng | extra joss | kukubima | hemaviton | adem sari | larutan | cap kaki tiga | badak )/.test(name))
+      return fallbackScanCategory(tipe, ['Konsumsi', 'Lainnya'], mainCategory);
+    if (/( indomie | mie sedap | pop mie | supermi | sarimi | mie | beras | minyak goreng | gula | garam | kecap | saus | sambal botol | tepung | telur | roti tawar | sari roti )/.test(name))
+      return fallbackScanCategory(tipe, ['Konsumsi', 'Lainnya'], mainCategory);
+    if (/( chitato | qtela | lays | oreo | beng beng | silverqueen | silver queen | kitkat | kit kat | toblerone | cadbury | astor | wafer | biskuit | biscuit | roma | khong guan | nissin | monde | good time | chips | keripik | kacang | garuda | dua kelinci | permen | yupi | mentos | happydent | coklat | cokelat )/.test(name))
+      return fallbackScanCategory(tipe, ['Konsumsi', 'Lainnya'], mainCategory);
     var drink = /( ocha | teh | kopi | coffee | latte | cappuccino | espresso | americano | matcha | jus | juice | air mineral | air putih | air minum | aqua | soda | cola | sprite | fanta | susu | milk | boba | bubble tea | smoothie | lemonade | lemon tea | es teh | es kopi | minuman | sirup | yakult | pocari | isotonik | teh botol | mineral water | sparkling | cokelat panas | coklat panas | hot chocolate | beer | bir | wine )/;
     if (drink.test(name) || name.trim() === 'air') return fallbackScanCategory(tipe, ['Minuman', 'Konsumsi', 'Lainnya'], mainCategory);
     var food = /( nasi | ayam | sapi | ikan | mie | bakso | sate | rendang | burger | pizza | pasta | roti | kue | snack | keripik | cokelat | coklat | permen | buah | sayur | telur | keju | daging | seafood | udang | cumi | kepiting | salad | sup | soto | gado gado | pecel | lontong | ketupat | bubur | sandwich | kentang | fries | piring | plate | sushi | sashimi | ramen | udon | dimsum | dim sum | siomay | gorengan | tempe | tahu | sambal | lauk | makanan | sarapan | breakfast | lunch | dinner | steak | spaghetti | kwetiau | bihun | capcay | martabak | pempek | rawon | opor | gulai | bebek | kambing | babi | pork | chicken | beef | fish | rice | noodle )/;
@@ -25509,14 +25525,21 @@ duikuLock(); renderBerandaUxStrip();
     return '';
   }
   function initialItemCategory(tipe, item, mainCategory, learned) {
-    var suggested = matchScanCategory(tipe, item && item.kategori_saran);
-    if (suggested) return suggested;
+    /* v26.17.2: koreksi user per toko menang atas saran AI. */
     var key = merchantKey(item && item.nama);
     var learnedCats = learned && learned.item_categories && typeof learned.item_categories === 'object'
       ? learned.item_categories : null;
     if (key && learnedCats) {
       var fromLearned = matchScanCategory(tipe, learnedCats[key]);
       if (fromLearned) return fromLearned;
+    }
+    var suggested = matchScanCategory(tipe, item && item.kategori_saran);
+    if (suggested) {
+      /* KP/kantong plastik tidak pernah Konsumsi walau AI menyarankan. */
+      var heur = heuristicItemCategory(tipe, item && item.nama, mainCategory);
+      var nm = ' ' + String(item && item.nama || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+      if (heur && /( kp branding | kp | kantong plastik | kantong belanja )/.test(nm)) return heur;
+      return suggested;
     }
     var heuristic = heuristicItemCategory(tipe, item && item.nama, mainCategory);
     if (heuristic) return heuristic;
@@ -25529,6 +25552,11 @@ duikuLock(); renderBerandaUxStrip();
     if (tipe !== 'pengeluaran') return '';
     var name = ' ' + String(itemName || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
     var rules = [
+      [/( kp branding | kp | kantong plastik | kantong belanja | tas plastik )/, 'Lainnya'],
+      [/( rinso | sunlight | mama lemon | deterjen | detergen | sabun | sampo | shampoo | pasta gigi | tisu | tissue | pembersih | pewangi )/, 'Kebersihan'],
+      [/( sosro | otside | teh botol | ultramilk | indomilk | le minerale | aqua | milku | golda | nescafe | good day | pocari | yakult | cimory | ichitan | teh pucuk | fruit tea | frestea | teh kotak | fanta | sprite | coca cola | kratingdaeng | extra joss )/, 'Kopi & minuman'],
+      [/( chitato | qtela | lays | oreo | beng beng | silverqueen | wafer | biskuit | keripik | kacang | permen | yupi | coklat | cokelat )/, 'Jajanan'],
+      [/( indomie | mie sedap | pop mie | beras | minyak goreng | gula | kecap | tepung | telur | roti tawar | sari roti )/, 'Bahan makanan'],
       [/( kopi | coffee | latte | cappuccino | espresso | americano | matcha | teh | jus | juice | boba | susu | milk | soda | cola | minuman | es teh | es kopi )/, 'Kopi & minuman'],
       [/( bensin | pertamax | pertalite | solar | dexlite | spbu | fuel )/, 'Bensin'],
       [/( parkir | parking )/, 'Parkir'],
@@ -25549,15 +25577,15 @@ duikuLock(); renderBerandaUxStrip();
     return '';
   }
   function initialItemSubcategory(tipe, item, cat, learned) {
-    var ai = matchScanSubcategory(tipe, cat, item && (item.subkategori_saran || item.subkategori));
-    if (ai) return ai;
     var key = merchantKey(item && item.nama);
     var learnedSubs = learned && learned.item_subcategories && typeof learned.item_subcategories === 'object'
       ? learned.item_subcategories : null;
-    if (key && learnedSubs) {
+    if (key && learnedSubs && learnedSubs[key]) {
       var fromLearned = matchScanSubcategory(tipe, cat, learnedSubs[key]);
       if (fromLearned) return fromLearned;
     }
+    var ai = matchScanSubcategory(tipe, cat, item && (item.subkategori_saran || item.subkategori));
+    if (ai) return ai;
     return heuristicItemSubcategory(tipe, item && item.nama, cat);
   }
   function buildBreakdownRows(result, mapped) {
@@ -25565,22 +25593,50 @@ duikuLock(); renderBerandaUxStrip();
     var comp = mapped.components;
     var rows = [];
     var items = Array.isArray(result.items) ? result.items.slice(0, 60) : [];
+    var itemDiskonTotal = 0;
     items.forEach(function (it) {
       if (!it || typeof it !== 'object') return;
-      var qty = Number(it.qty) > 0 ? Number(it.qty) : 1;
+      var rawQty = Number(it.qty);
+      var qty = rawQty !== 0 && isFinite(rawQty) ? rawQty : 1;
       var unit = Math.max(0, intAmount(it.harga_satuan));
       var line = intAmount(it.total_baris);
       if (!line && unit) line = Math.round(qty * unit);
+      /* v26.17.2 diskon per item (Disc. di bawah item): tampil bruto - diskon = neto. */
+      var itemDiskon = Math.max(0, intAmount(it.diskon != null ? it.diskon
+        : (it.discount != null ? it.discount : it.diskon_baris)));
+      var gross = line;
+      if (itemDiskon > 0 && line > 0) {
+        if (line > itemDiskon && Math.abs(line - itemDiskon) > 0 && it.total_baris_neto == null) {
+          /* total_baris dianggap bruto bila diskon item terpisah */
+          line = line - itemDiskon;
+        }
+        itemDiskonTotal += itemDiskon;
+      }
       rows.push({
         kind: 'item',
         nama: String(it.nama || 'Item').slice(0, 120),
         qty: qty,
         harga_satuan: unit,
         nominal: line,
+        bruto: gross,
+        diskon_item: itemDiskon,
         kategori: initialItemCategory(tipe, it, mapped.kategori, mapped.learnedRecord),
         subkategori: ''
       });
       rows[rows.length-1].subkategori = initialItemSubcategory(tipe, it, rows[rows.length-1].kategori, mapped.learnedRecord);
+    });
+    /* v26.17.2: baris minus = pembatalan. Pasangan nama sama +/- saling
+       menghapus dan ditampilkan dicoret "dibatalkan", tidak masuk total. */
+    rows.forEach(function (r) {
+      if (r.kind !== 'item' || !(r.nominal < 0 || r.qty < 0)) return;
+      var partner = null;
+      for (var i = 0; i < rows.length; i++) {
+        var c = rows[i];
+        if (c !== r && c.kind === 'item' && merchantKey(c.nama) === merchantKey(r.nama) &&
+            c.nominal > 0 && Math.abs(c.nominal) === Math.abs(r.nominal)) { partner = c; break; }
+      }
+      r.kind = 'batal';
+      if (partner) partner.kind = 'batal';
     });
     if (!rows.length) {
       var base = comp.subtotal > 0 ? comp.subtotal : 0;
@@ -25619,13 +25675,14 @@ duikuLock(); renderBerandaUxStrip();
           : fallbackScanCategory(tipe, ['Biaya Tambahan', 'Lainnya'], mapped.kategori)
       });
     }
-    if (comp.diskon > 0) {
+    var sisaDiskon = Math.max(0, comp.diskon - itemDiskonTotal);
+    if (sisaDiskon > 0) {
       rows.push({
-        kind: 'diskon', nama: 'Diskon', qty: 1, harga_satuan: comp.diskon,
-        nominal: -comp.diskon, kategori: ''
+        kind: 'diskon', nama: 'Diskon', qty: 1, harga_satuan: sisaDiskon,
+        nominal: -sisaDiskon, kategori: ''
       });
     }
-    var sum = rows.reduce(function (s, r) { return s + r.nominal; }, 0);
+    var sum = rows.reduce(function (s, r) { return s + (r.kind === 'batal' ? 0 : r.nominal); }, 0);
     var selisih = mapped.finalTotal - sum;
     if (selisih !== 0) {
       rows.push({
@@ -25697,7 +25754,7 @@ duikuLock(); renderBerandaUxStrip();
       return byCat[key];
     }
     (rows || []).forEach(function (r) {
-      if (r.kind === 'diskon') return;
+      if (r.kind === 'diskon' || r.kind === 'batal') return;
       var g = ensure(r.kategori || '', r.subkategori || '');
       g.gross += intAmount(r.nominal);
       g.rows.push(r);
@@ -25882,14 +25939,21 @@ duikuLock(); renderBerandaUxStrip();
   function scanRowHtml(row, tipe) {
     var cats = scanCategoryOptions(tipe);
     var isDiscount = row.kind === 'diskon';
-    var qty = Number(row.qty) > 0 ? Number(row.qty) : 1;
+    var qty = Number(row.qty) !== 0 && isFinite(Number(row.qty)) ? Number(row.qty) : 1;
     var kindLabel = {
       item: 'Item', manual: 'Item tambahan', pajak: 'Pajak & servis',
       ongkir: 'Ongkir', admin: 'Admin', diskon: 'Diskon pengurang',
-      selisih: 'Selisih'
+      selisih: '⚠ Selisih belum terjelaskan — periksa', batal: 'Dibatalkan — tidak masuk total'
     }[row.kind] || 'Item';
-    return '<div class="scan-row" data-scan-row data-kind="' + escHtml(row.kind) + '"' +
-      ' data-unit-price="' + escHtml(row.harga_satuan || 0) + '">' +
+    var noteHtml = '';
+    if (row.kind === 'batal') noteHtml = '<p class="scan-row-note">Baris ini dibatalkan di struk (qty/nominal minus) dan tidak dihitung ke total.</p>';
+    else if (row.diskon_item > 0) noteHtml = '<p class="scan-row-note">' + escHtml(rp(row.bruto || (row.nominal + row.diskon_item))) +
+      ' − diskon ' + escHtml(rp(row.diskon_item)) + ' = ' + escHtml(rp(row.nominal)) + '</p>';
+    else if (row.kind === 'selisih') noteHtml = '<p class="scan-row-note">Rincian belum menjelaskan jumlah ini. Ubah baris item/selisih ini sampai pas, atau biarkan hanya bila memang belum diketahui.</p>';
+    return '<div class="scan-row' + (row.kind === 'batal' ? ' scan-row-batal' : '') +
+      (row.kind === 'selisih' ? ' scan-row-selisih' : '') + '" data-scan-row data-kind="' + escHtml(row.kind) + '"' +
+      ' data-unit-price="' + escHtml(row.harga_satuan || 0) + '"' +
+      ' data-bruto="' + escHtml(row.bruto || 0) + '" data-diskon-item="' + escHtml(row.diskon_item || 0) + '">' +
       '<div class="scan-row-top">' +
       '<div class="scan-row-name-wrap"><span class="scan-mini-label">' + escHtml(kindLabel) + '</span>' +
       '<input class="duiku-input scan-row-name" type="text" autocomplete="off" aria-label="Nama baris" value="' +
@@ -25915,6 +25979,7 @@ duikuLock(); renderBerandaUxStrip();
           }).join('') + '</select>' +
           '<input type="hidden" class="scan-row-subkat" value="' + escHtml(row.subkategori || '') + '" />' +
           '<div class="duiku-scan-subchips" data-scan-subchips></div></div>') +
+      noteHtml +
       '</div>';
   }
   function readScanRows() {
@@ -25927,6 +25992,8 @@ duikuLock(); renderBerandaUxStrip();
         nama: row.querySelector('.scan-row-name').value.trim().slice(0, 120),
         qty: qty > 0 ? qty : 0,
         harga_satuan: intAmount(row.getAttribute('data-unit-price')),
+        bruto: intAmount(row.getAttribute('data-bruto')),
+        diskon_item: intAmount(row.getAttribute('data-diskon-item')),
         nominal: moneyOf(row.querySelector('.scan-row-nom')),
         kategori: kat ? kat.value : '',
         subkategori: kat ? matchScanSubcategory($('tx-tipe') ? $('tx-tipe').value : 'pengeluaran', kat.value,
@@ -26031,8 +26098,9 @@ duikuLock(); renderBerandaUxStrip();
       var diff = finalTotal - grouped.total;
       var negative = grouped.groups.filter(function (g) { return g.nominal < 0; });
       var badCategory = rows.filter(function (r) {
-        return r.kind !== 'diskon' && !matchScanCategory(tipe, r.kategori);
+        return r.kind !== 'diskon' && r.kind !== 'batal' && !matchScanCategory(tipe, r.kategori);
       })[0];
+      var selisihRow = rows.filter(function (r) { return r.kind === 'selisih' && r.nominal !== 0; })[0];
       if (!scanCategoryOptions(tipe).length) problem = noScanCategoryMessage(tipe);
       else if (badCategory) problem = 'Kategori baris "' + (badCategory.nama || 'Item') + '" tidak ada di fitur Kategori. Pilih kategori yang sudah ada.';
       else if (!(finalTotal > 0)) problem = 'Total akhir harus lebih dari Rp0.';
@@ -26044,8 +26112,15 @@ duikuLock(); renderBerandaUxStrip();
           ' (selisih ' + rp(Math.abs(diff)) + '). Ubah baris selisih/item atau total akhir.';
       }
       if (status) {
-        status.className = problem ? 'scan-danger' : 'scan-ok';
-        status.textContent = problem || ('Pas: rincian sama persis dengan total akhir ' + rp(finalTotal) + '.');
+        if (problem) { status.className = 'scan-danger'; status.textContent = problem; }
+        else if (selisihRow) {
+          status.className = 'scan-warn';
+          status.textContent = '⚠ Ada selisih belum terjelaskan ' + rp(Math.abs(selisihRow.nominal)) +
+            '. Rincian memang berjumlah ' + rp(finalTotal) + ', tapi periksa baris selisih itu dulu — ubah itemnya bila tahu penyebabnya.';
+        } else {
+          status.className = 'scan-ok';
+          status.textContent = 'Pas: rincian sama persis dengan total akhir ' + rp(finalTotal) + '.';
+        }
       }
       current.scanRows = rows;
       current.scanGrouped = grouped;
@@ -26095,6 +26170,7 @@ duikuLock(); renderBerandaUxStrip();
     return (rows || []).map(function (r) {
       var copy = Object.assign({}, r);
       if (copy.kind === 'diskon') { copy.kategori = ''; return copy; }
+      if (copy.kind === 'batal') return copy;
       if (copy.kind === 'pajak') copy.kategori = fallbackScanCategory(tipe, ['Pajak & Servis', 'Lainnya'], mapped.kategori);
       else if (copy.kind === 'ongkir' || copy.kind === 'admin') {
         copy.kategori = tipe === 'pendapatan'
@@ -26419,7 +26495,7 @@ duikuLock(); renderBerandaUxStrip();
         return (r.kind === 'item' || r.kind === 'manual') && !(Number(r.qty) > 0);
       })[0];
       var badCategory = rows.filter(function (r) {
-        return r.kind !== 'diskon' && !matchScanCategory(tipe, r.kategori);
+        return r.kind !== 'diskon' && r.kind !== 'batal' && !matchScanCategory(tipe, r.kategori);
       })[0];
       if (!scanCategoryOptions(tipe).length) problem = noScanCategoryMessage(tipe);
       else if (!rows.length) problem = 'Rincian kosong. Tambah minimal satu baris item.';
@@ -26708,7 +26784,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.17.1</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.17.2</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
