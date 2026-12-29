@@ -3820,14 +3820,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.1</span>
+              <span>Core Ledger v26.19.2</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.2 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4914,7 +4914,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.19.2 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4941,7 +4941,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.1</span>
+          <span>Core Ledger v26.19.2</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -5033,6 +5033,69 @@
   <script>
     // ================== CONSTANTS & DUIKU’ CORE LEDGER SCHEMA ==================
     const STORAGE_KEY = 'duiku_core_state_v4';
+    /* v26.19.2 Nama panggilan persisten: setiap simpan eksplisit diberi
+       timestamp (config.userNameUpdatedAt) + cadangan lokal terpisah, agar
+       refresh/reopen/pull cloud lama tidak mengembalikan sapaan ke "Kamu".
+       Kandidat dengan timestamp terbaru menang; kosong eksplisit yang lebih
+       baru tetap "Kamu"; cloud kosong tanpa timestamp tidak menimpa lokal. */
+    const DUIKU_NICKNAME_KEY = 'duiku_nickname_v1';
+    function duikuNicknameTs(v) { const t = Date.parse(v || ''); return Number.isFinite(t) ? t : 0; }
+    function duikuReadNicknameBackup() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DUIKU_NICKNAME_KEY) || 'null');
+        if (raw && typeof raw === 'object') return {
+          name: String(raw.name || '').trim().slice(0, 120),
+          updatedAt: String(raw.updatedAt || ''),
+          uid: String(raw.uid || '')
+        };
+      } catch (e) {}
+      return null;
+    }
+    function duikuWriteNicknameBackup(name, updatedAt, uid) {
+      try {
+        let authUid = '';
+        try { authUid = (typeof duikuAuthUser !== 'undefined' && duikuAuthUser) ? duikuAuthUser.id : ''; } catch (e) {}
+        localStorage.setItem(DUIKU_NICKNAME_KEY, JSON.stringify({
+          name: String(name || '').trim().slice(0, 120),
+          updatedAt: updatedAt || '',
+          uid: String(uid || authUid || localStorage.getItem('duiku_owner_uid_v1') || '')
+        }));
+      } catch (e) {}
+    }
+    function duikuSetNickname(name) {
+      if (!state.config) state.config = {};
+      state.config.userName = String(name || '').trim().slice(0, 120);
+      state.config.userNameUpdatedAt = new Date().toISOString();
+      duikuWriteNicknameBackup(state.config.userName, state.config.userNameUpdatedAt);
+      return state.config.userName;
+    }
+    function duikuReconcileNickname(target, localCandidate) {
+      if (!target || typeof target !== 'object') return false;
+      if (!target.config || typeof target.config !== 'object') target.config = {};
+      const backup = duikuReadNicknameBackup();
+      let owner = '';
+      try { owner = localStorage.getItem('duiku_owner_uid_v1') || ''; } catch (e) {}
+      const candidates = [{
+        name: String(target.config.userName || '').trim(),
+        updatedAt: String(target.config.userNameUpdatedAt || '')
+      }];
+      if (localCandidate && localCandidate.config) candidates.push({
+        name: String(localCandidate.config.userName || '').trim(),
+        updatedAt: String(localCandidate.config.userNameUpdatedAt || '')
+      });
+      if (backup && (!backup.uid || !owner || backup.uid === owner)) candidates.push(backup);
+      let winner = candidates[0];
+      candidates.forEach(c => {
+        const ct = duikuNicknameTs(c.updatedAt), wt = duikuNicknameTs(winner.updatedAt);
+        if (ct > wt || (ct === wt && ct === 0 && !winner.name && c.name)) winner = c;
+      });
+      const changed = target.config.userName !== winner.name
+        || String(target.config.userNameUpdatedAt || '') !== String(winner.updatedAt || '');
+      target.config.userName = winner.name;
+      if (winner.updatedAt) target.config.userNameUpdatedAt = winner.updatedAt;
+      if (duikuNicknameTs(winner.updatedAt) > 0) duikuWriteNicknameBackup(winner.name, winner.updatedAt, backup && backup.uid);
+      return changed;
+    }
 
     const TX_TYPE_MAP = {
       pendapatan: 'Pendapatan',
@@ -5298,7 +5361,7 @@
           pendapatan: ['Gaji', 'Proyek', 'Bonus', 'Dividen', 'Lainnya']
         },
         config: {
-          userName: '', /* v26.18.0: pengguna baru disapa "Kamu" sampai mengisi Nama panggilan sendiri */
+          userName: '', userNameUpdatedAt: '', /* pengguna baru disapa "Kamu" sampai mengisi Nama panggilan sendiri */
           supabaseUrl: '',
           supabaseAnonKey: '',
           schemaVersion: '1.0',
@@ -6000,6 +6063,7 @@
         monthlyBudgets: {},
         config: {
           userName: '',
+          userNameUpdatedAt: '',
           tanggalLahir: '',
           usiaPensiun: 60,
           pemasukanAvg: 0,
@@ -6056,8 +6120,13 @@
       };
       delete merged.config.spreadsheetId;
       merged.config.userName = cleanString(merged.config.userName, 120);
-      /* v26.18.0 migrasi: nama bawaan lama pada state demo/contoh dikosongkan agar pengguna baru disapa "Kamu"; nama tersimpan pengguna nyata dipertahankan. */
-      if (merged.isDemoData && merged.config.userName === 'Alief') merged.config.userName = '';
+      merged.config.userNameUpdatedAt = cleanString(merged.config.userNameUpdatedAt, 40);
+      /* Migrasi nama bawaan lama pada state demo/contoh dikosongkan agar
+         pengguna baru disapa "Kamu" — HANYA bila belum pernah disimpan
+         eksplisit (tanpa userNameUpdatedAt). Nama yang ditulis pengguna
+         sendiri, termasuk "Alief", tidak pernah dihapus migrasi ini. */
+      if (merged.isDemoData && merged.config.userName === 'Alief' && !merged.config.userNameUpdatedAt) merged.config.userName = '';
+      duikuReconcileNickname(merged);
       merged.config.avatarEmoji = duikuSafeIcon(merged.config.avatarEmoji, '👤');
       merged.config.avatarBg = duikuSafeColor(merged.config.avatarBg, '#E0F2FE');
       if (merged.config.avatarUrl && !/^(https:\/\/|data:image\/)/i.test(String(merged.config.avatarUrl))) merged.config.avatarUrl = '';
@@ -6309,6 +6378,9 @@
     }
 
     function saveState() {
+      if (state && state.config && state.config.userNameUpdatedAt) {
+        duikuWriteNicknameBackup(state.config.userName, state.config.userNameUpdatedAt);
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
       catch (e) { setTimeout(() => showToast('Gagal menyimpan: penyimpanan penuh atau diblokir. Segera unduh Backup JSON.', 'error'), 50); }
       duikuMarkDirty();
@@ -12829,7 +12901,8 @@
       if (payDebt) { openDebtPayModal(payDebt.dataset.payDebt, 'partial'); return; }
 
       if (e.target.id === 'save-cfg-btn') {
-        state.config.userName = document.getElementById('cfg-username').value.trim(); /* v26.18.0: kosong = disapa "Kamu" */
+        const prevCreds = getSupabaseCreds();
+        duikuSetNickname(document.getElementById('cfg-username').value); /* kosong = disapa "Kamu" */
         const sbEl = document.getElementById('cfg-supabase-url');
         const sbKeyEl = document.getElementById('cfg-supabase-anon');
         if (sbEl) state.config.supabaseUrl = sbEl.value.trim();
@@ -12837,12 +12910,19 @@
         saveState();
         const greetCfg = document.getElementById('top-greeting');
         if (greetCfg) greetCfg.textContent = getGreetingText();
-        initSupabaseClient(true);
         const creds = getSupabaseCreds();
-        if (creds.url && creds.anonKey) {
+        const credsChanged = creds.url !== prevCreds.url || creds.anonKey !== prevCreds.anonKey;
+        if (credsChanged && creds.url && creds.anonKey) {
+          initSupabaseClient(true);
           showToast('Pengaturan disimpan & sinkronisasi diperbarui', 'success');
           checkSupabaseAuthAndBoot(true);
         } else {
+          /* v26.19.2: jangan pull cloud setelah simpan (bisa menimpa nama
+             yang baru ditulis); unggah perubahan ini sekarang juga. */
+          if (duikuAuthUser && duikuSupabaseClient && typeof pushStateToCloudNow === 'function') {
+            if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
+            pushStateToCloudNow(true);
+          }
           showToast('Pengaturan berhasil disimpan', 'success');
         }
         renderCurrentView();
@@ -13119,9 +13199,7 @@
       });
 
       document.getElementById('profile-save-btn').addEventListener('click', () => {
-        const newName = (document.getElementById('profile-name-input').value || '').trim();
-        if (!state.config) state.config = {};
-        state.config.userName = newName;
+        const newName = duikuSetNickname(document.getElementById('profile-name-input').value || '');
         state.config.avatarId = pickedId;
         saveState();
         renderProfileAvatar();
@@ -13729,8 +13807,9 @@
       seed.onboardingCompleted = true;
       seed.profile = seed.profile || {};
       if (onbDraft && onbDraft.userName && onbDraft.userName.trim()) {
-        seed.profile.userName = onbDraft.userName.trim();
-        seed.userName = onbDraft.userName.trim();
+        seed.config.userName = onbDraft.userName.trim().slice(0, 120);
+        seed.config.userNameUpdatedAt = new Date().toISOString();
+        duikuWriteNicknameBackup(seed.config.userName, seed.config.userNameUpdatedAt);
       }
       state = normalizeLoadedState(seed, createSeedState());
       if (onbDraft && onbDraft.periodChoice && onbDraft.periodChoice !== '1') {
@@ -14151,7 +14230,7 @@
           state.journal = [];
         }
         state.isDemoData = false;
-        state.config.userName = (onbDraft.userName || '').trim();
+        duikuSetNickname(onbDraft.userName || '');
         state.config.tanggalLahir = onbDraft.tanggalLahir || '';
         state.config.pemasukanAvg = toIntRp(onbDraft.pemasukanAvg);
         state.config.pengeluaranAvg = toIntRp(onbDraft.pengeluaranAvg);
@@ -18079,11 +18158,16 @@
             supabaseUrl: state.config.supabaseUrl || '',
             supabaseAnonKey: state.config.supabaseAnonKey || ''
           };
+          const localBeforePull = state;
+          let nicknameRestored = false;
           duikuIsApplyingCloudState = true;
           try {
             const empty = createEmptyState();
             const parsed = data.state_json;
             state = normalizeLoadedState(parsed, empty);
+            duikuReconcileNickname(state, localBeforePull);
+            nicknameRestored = String(state.config.userName || '').trim()
+              !== String((parsed.config && parsed.config.userName) || '').trim();
             state.config = { ...state.config, ...credsBackup };
             state.activeView = keepView; /* v26.9: sinkronisasi tidak memindah layar */
             if (parsed.theme && ['light', 'dark', 'pro'].includes(parsed.theme)) state.theme = parsed.theme;
@@ -18096,9 +18180,15 @@
               localStorage.setItem(DUIKU_OWNER_KEY, user.id);
             } catch (e) {}
             duikuLocalSig = computeStateSig(state);
-            duikuMarkSynced(remoteTs);
+            window.__duikuInitialPullDone = true;
+            if (nicknameRestored) {
+              try { localStorage.setItem('duiku_dirty', user.id); } catch (e) {}
+              duikuHasPendingSync = true;
+            } else {
+              duikuMarkSynced(remoteTs);
+              duikuHasPendingSync = false;
+            }
             if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
-            duikuHasPendingSync = false;
             applyTheme(state.theme);
             buildNav();
             switchView(state.activeView || 'beranda');
@@ -18107,6 +18197,7 @@
           }
           updateSidebarDbLabel('Tersinkron • Cloud');
           showToast(silent ? 'Data terbaru disinkronkan dari perangkat lain' : ('Data cloud dimuat untuk ' + (user.email || 'akunmu')), 'success');
+          if (nicknameRestored) pushStateToCloudNow(true);
         } else {
           // Guard against leaking another account's local cache into a brand-new user account
           const prevOwner = (() => { try { return localStorage.getItem(DUIKU_OWNER_KEY) || ''; } catch (e) { return ''; } })();
@@ -18130,6 +18221,7 @@
             buildNav();
             switchView('beranda');
           }
+          window.__duikuInitialPullDone = true;
           await pushStateToCloudNow(true);
           updateSidebarDbLabel('Tersinkron • Cloud');
         }
@@ -21170,6 +21262,8 @@ duikuLock(); renderBerandaUxStrip();
   }
   function applyCloudState(remoteState, user, version, updatedAt, opts) {
     opts = opts || {};
+    var localBeforeCloud = state;
+    var remoteNickname = String((remoteState && remoteState.config && remoteState.config.userName) || '').trim();
     var keepView = state.activeView || 'beranda';
     var creds = {
       supabaseUrl: (state.config && state.config.supabaseUrl) || '',
@@ -21179,6 +21273,9 @@ duikuLock(); renderBerandaUxStrip();
     duikuIsApplyingCloudState = true;
     try {
       state = normalizeLoadedState(clone(remoteState), createEmptyState());
+      /* Nama lokal/cadangan yang lebih baru tidak boleh ditimpa cloud lama/kosong. */
+      if (typeof duikuReconcileNickname === 'function') duikuReconcileNickname(state, localBeforeCloud);
+      if (String(state.config.userName || '').trim() !== remoteNickname) opts.dirty = true;
       state.config = Object.assign({}, state.config, creds);
       if (opts.keepView !== false) state.activeView = keepView;
       if (!remoteState.theme && keepTheme) state.theme = keepTheme;
@@ -21207,6 +21304,7 @@ duikuLock(); renderBerandaUxStrip();
       duikuIsApplyingCloudState = false;
     }
     window.__duikuInitialPullDone = true;
+    if (opts.dirty && typeof scheduleSupabaseSync === 'function') scheduleSupabaseSync();
     ensureGoalsInitialized();
     if (typeof switchView === 'function') switchView(state.activeView || 'beranda');
     else rerender();
@@ -21314,6 +21412,13 @@ duikuLock(); renderBerandaUxStrip();
       });
     });
     merged.monthlyClosings = Object.assign({}, remote.monthlyClosings || {}, local.monthlyClosings || {});
+    /* Nama panggilan: timestamp simpan terbaru menang (termasuk kosong eksplisit). */
+    if (typeof duikuNicknameTs === 'function'
+        && duikuNicknameTs(remote.config && remote.config.userNameUpdatedAt)
+           > duikuNicknameTs(local.config && local.config.userNameUpdatedAt)) {
+      merged.config.userName = remote.config.userName || '';
+      merged.config.userNameUpdatedAt = remote.config.userNameUpdatedAt || '';
+    }
 
     /* Rekonsiliasi turunan dari ledger gabungan. */
     merged.debts.forEach(function (d) {
@@ -21453,7 +21558,12 @@ duikuLock(); renderBerandaUxStrip();
   scheduleSupabaseSync = function () {
     if (duikuIsApplyingCloudState || !duikuAuthUser || !duikuSupabaseClient) return;
     duikuHasPendingSync = true;
-    if (!window.__duikuInitialPullDone) return; /* tunggu pull awal */
+    if (!window.__duikuInitialPullDone) {
+      /* Pull awal mungkin selesai lewat jalur lama sebelum override ini
+         terpasang; picu pull sekarang agar unggahan tidak tertahan. */
+      pullStateFromCloud(duikuAuthUser, { silent: true });
+      return;
+    }
     if (duikuSyncTimer) clearTimeout(duikuSyncTimer);
     updateSidebarDbLabel(navigator.onLine ? 'Menyinkronkan...' : 'Menunggu Koneksi...');
     duikuSyncTimer = setTimeout(function () { pushStateToCloudNow(true); }, 900);
@@ -21467,6 +21577,7 @@ duikuLock(); renderBerandaUxStrip();
     }
     if (!window.__duikuInitialPullDone && !opts.afterPull) {
       duikuHasPendingSync = true;
+      pullStateFromCloud(duikuAuthUser, { silent: true });
       return false;
     }
     if (duikuIsSyncing) { duikuHasPendingSync = true; return false; }
@@ -21845,6 +21956,8 @@ duikuLock(); renderBerandaUxStrip();
         if (typeof closeAuthGate === 'function') closeAuthGate();
         if (window.DUIKU_BOOT) window.DUIKU_BOOT.setStatus('Menyinkronkan data terbaru…');
         await pullStateFromCloud(user);
+        window.__duikuInitialPullDone = true;
+        if (duikuHasPendingSync) scheduleSupabaseSync();
         startCloudRealtime(user);
       } else {
         duikuAuthUser = null;
