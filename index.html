@@ -3745,14 +3745,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.14.1</span>
+              <span>Core Ledger v26.14.2</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.14.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.14.2 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4841,7 +4841,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.14.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.14.2 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4868,7 +4868,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.14.1</span>
+          <span>Core Ledger v26.14.2</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -15176,11 +15176,37 @@
       lbl.textContent = calUI.selectedDate;
       const items = allEvents.filter(e => e.date === calUI.selectedDate);
       cnt.textContent = `${items.length} aktivitas`;
-      if (!items.length) {
+      /* v26.14.2: chip kategori pengeluaran tanggal ini, warna mengikuti
+         palet + peringkat kategori sebulan yang sama dengan segmen ring. */
+      const donutPalette = ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4', '#4E8E8A', '#C27E63', '#A66F89', '#7BA870', '#69788C', '#B8845B'];
+      const selMonth = calUI.selectedDate.slice(0, 7);
+      const monthCatTotals = {}, dayCatTotals = {};
+      (state.transactions || []).forEach(t => {
+        if (t.tipe !== 'pengeluaran' || !t.tanggal || t.tanggal.slice(0, 7) !== selMonth) return;
+        const cat = t.kategori || 'Lainnya';
+        const amt = toIntRp(t.nominal) + toIntRp(t.biaya_admin);
+        if (amt <= 0) return;
+        monthCatTotals[cat] = (monthCatTotals[cat] || 0) + amt;
+        if (t.tanggal === calUI.selectedDate) dayCatTotals[cat] = (dayCatTotals[cat] || 0) + amt;
+      });
+      const monthCats = Object.entries(monthCatTotals).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+      const dayCatEntries = Object.entries(dayCatTotals).sort((a, b) => monthCats.indexOf(a[0]) - monthCats.indexOf(b[0]));
+      const dayCatTotal = dayCatEntries.reduce((sum, e) => sum + e[1], 0);
+      const chipTextColor = hex => {
+        const n = parseInt(hex.slice(1), 16);
+        const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+        return lum > 0.62 ? '#22303f' : '#ffffff';
+      };
+      const catChipsHtml = dayCatEntries.length ? `<div class="flex flex-wrap gap-1.5" aria-label="Kategori pengeluaran tanggal ini">${dayCatEntries.map(([cat, amt]) => {
+        const color = donutPalette[Math.max(0, monthCats.indexOf(cat)) % donutPalette.length];
+        const pct = dayCatTotal > 0 ? Math.round((amt / dayCatTotal) * 100) : 0;
+        return `<span class="inline-flex items-center gap-1 text-[10.5px] font-extrabold px-2.5 py-1 rounded-full" style="background:${color}; color:${chipTextColor(color)};">${esc(cat)} ${pct}%</span>`;
+      }).join('')}</div>` : '';
+      if (!items.length && !catChipsHtml) {
         box.innerHTML = `<div class="text-xs font-semibold text-center py-6 rounded-xl border border-dashed" style="color:var(--text-muted); border-color:var(--border-soft);">Tidak ada jadwal atau transaksi pada tanggal ini.</div>`;
         return;
       }
-      box.innerHTML = items.map(e => {
+      box.innerHTML = catChipsHtml + items.map(e => {
         const meta = CAL_TYPE_META[e.type] || CAL_TYPE_META.transaksi;
         const amtPrefix = e.direction === 'in' ? '+' : (e.direction === 'out' ? '-' : '');
         const amtColor = e.direction === 'in' ? 'var(--semantic-success)' : (e.direction === 'out' ? 'var(--semantic-danger)' : 'var(--text-primary)');
@@ -15301,18 +15327,15 @@
           const isToday = dIso === todayIso;
           const isSel = dIso === calUI.selectedDate;
           const hasExp = !!dayCatTotals[dIso];
-          const evDots = dayEv.length ? '●'.repeat(Math.min(dayEv.length, 3)) : '';
           html += `
             <button type="button" data-cal-day="${dIso}" class="h-16 sm:h-20 p-1 sm:p-1.5 rounded-xl border cursor-pointer transition-all relative flex flex-col items-center justify-center gap-0.5"
               style="background:${isSel ? 'var(--bg-surface-soft)' : 'var(--surface-card)'}; border-color:${isSel ? 'var(--brand-primary)' : (isToday ? 'rgba(53,102,155,0.55)' : 'var(--border-soft)')}; border-width:${isSel ? '2px' : '1px'};" aria-label="Tanggal ${d}${hasExp ? ', ada pengeluaran' : ''}${dayEv.length ? `, ${dayEv.length} peristiwa` : ''}">
               ${dayArc(dIso, d, isToday)}
-              <span class="v26102-cal-ev-dots" aria-hidden="true">${evDots}</span>
             </button>`;
         }
         html += `</div>`;
-        if (monthCats.length) {
-          html += `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-2.5" aria-label="Legenda kategori pengeluaran bulan ini">${monthCats.map(cat => `<span class="inline-flex items-center gap-1.5 text-[10.5px] font-bold" style="color:var(--text-secondary);"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${catColor(cat)}"></span>${esc(cat)}</span>`).join('')}</div>`;
-        }
+        /* v26.14.2: legenda kategori di bawah kalender dihilangkan (rame);
+           kategori tampil sebagai chip berwarna di Detail Tanggal. */
         body.innerHTML = html;
       } else if (calUI.mode === 'week') {
         const dayNames = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -25961,7 +25984,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.14.1</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.14.2</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26342,7 +26365,9 @@ duikuLock(); renderBerandaUxStrip();
     renderKalender = function () {
       origRenderKalender.apply(this, arguments);
       calLegend();
-      if (window.innerWidth >= 640) return;
+      /* v26.14.2: titik agenda berlaku semua tampilan (dulu HP saja),
+         khusus mode Bulanan; swipe bulan tetap khusus HP. */
+      if (typeof calUI !== 'undefined' && calUI && calUI.mode !== 'month') return;
       var body = $('cal-main-body');
       if (!body) return;
       /* Penanda arah: hijau masuk, merah keluar, cincin kuning jatuh tempo. */
@@ -26355,7 +26380,7 @@ duikuLock(); renderBerandaUxStrip();
           events = getCalendarEventsForRange(ym + '-01', ym + '-' + String(last).padStart(2, '0'));
         }
       } catch (e) { events = []; }
-      body.querySelectorAll('[data-cal-day]').forEach(function (cell) {
+      body.querySelectorAll('button[data-cal-day]').forEach(function (cell) {
         var date = cell.getAttribute('data-cal-day');
         var dayEv = events.filter(function (e) { return e.date === date; });
         if (!dayEv.length) return;
