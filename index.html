@@ -1436,8 +1436,8 @@
       transform: translateX(2.5px);
     }
 
-    /* v26.15.0 Awal Periode */
-    .hidden{display:none!important}
+    /* v26.15.1 Awal Periode */
+    /* v26.15.1: jangan definisikan .hidden di sini; Tailwind yang mengaturnya agar lg:flex sidebar bekerja */
     .ps-chips{display:flex;flex-wrap:wrap;gap:8px}
     .ps-chip{border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--text-primary);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
     .ps-chip.on{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--brand-on-primary,#fff)}
@@ -2012,6 +2012,25 @@
       user-select: none;
     }
     #desktop-sidebar.collapsed .nav-group-label { display: none; }
+
+    /* v26.15.1: laptop berskala tampilan besar (lebar efektif 900-1023px) tetap
+       mendapat sidebar ikon ringkas; dock bawah disembunyikan di rentang ini. */
+    @media (min-width: 900px) and (max-width: 1023.98px) {
+      #app-shell { flex-direction: row; padding-bottom: 2rem; }
+      #desktop-sidebar { display: flex; width: 76px; }
+      .mobile-dock { display: none !important; }
+      #header-brand { display: none !important; }
+      #desktop-sidebar .sidebar-shell { padding: 14px 10px; border-radius: 24px; }
+      #desktop-sidebar .sidebar-hide-collapsed { display: none !important; }
+      #desktop-sidebar .sidebar-brand-row { flex-direction: column; align-items: center; gap: 10px; }
+      #desktop-sidebar #brand-home-btn { justify-content: center; }
+      #desktop-sidebar .nav-btn { justify-content: center; padding: 11px 0; gap: 0; }
+      #desktop-sidebar .nav-btn:hover { transform: none; }
+      #desktop-sidebar .nav-group-label { display: none; }
+      #desktop-sidebar .sidebar-db-card { padding: 10px 0; display: flex; justify-content: center; align-items: center; }
+      #desktop-sidebar .sidebar-db-mini { display: inline-flex; }
+      #sidebar-collapse-btn { display: none; }
+    }
     .garden-card {
       transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -3735,7 +3754,7 @@
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- App Shell -->
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 pb-28 lg:pb-8 flex flex-col lg:flex-row gap-4 lg:gap-5 relative z-10">
+  <div id="app-shell" class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 pb-28 lg:pb-8 flex flex-col lg:flex-row gap-4 lg:gap-5 relative z-10">
 
     <!-- Floating Left Sidebar (Desktop • Sticky & Collapsible) -->
     <aside id="desktop-sidebar" class="hidden lg:flex flex-col shrink-0 gap-4">
@@ -3768,14 +3787,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.15.0</span>
+              <span>Core Ledger v26.15.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.15.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.15.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -3788,7 +3807,7 @@
 
       <!-- Top Utility Bar (clean & responsive: zero clipping on mobile) -->
       <header class="duiku-header-bar flex items-center justify-between gap-2 sm:gap-3 px-0.5 sm:px-1 min-w-0">
-        <div class="flex items-center gap-2 lg:hidden shrink-0">
+        <div id="header-brand" class="flex items-center gap-2 lg:hidden shrink-0">
           <button id="mobile-menu-btn" type="button" class="hidden" aria-hidden="true" tabindex="-1" aria-label="Buka semua menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
@@ -4864,7 +4883,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.15.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.15.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4891,7 +4910,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.15.0</span>
+          <span>Core Ledger v26.15.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -5067,7 +5086,7 @@
     }
 
 
-    /* ===== v26.15.0: Awal Periode + Kalender Libur Indonesia =====
+    /* ===== v26.15.1: Awal Periode + Kalender Libur Indonesia =====
        Aturan periode disimpan sebagai segmen riwayat di state.periodStart.segments:
        [{fromYm:'YYYY-MM', mode:'day'|'lastWork', day:1..28}].
        Periode berlabel ym memakai segmen terakhir dengan fromYm <= ym.
@@ -15504,7 +15523,7 @@
       lbl.textContent = calUI.selectedDate;
       const items = allEvents.filter(e => e.date === calUI.selectedDate);
       cnt.textContent = `${items.length} aktivitas`;
-      /* v26.15.0: chip kategori pengeluaran tanggal ini, warna mengikuti
+      /* v26.15.1: chip kategori pengeluaran tanggal ini, warna mengikuti
          palet + peringkat kategori sebulan yang sama dengan segmen ring. */
       const donutPalette = ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4', '#4E8E8A', '#C27E63', '#A66F89', '#7BA870', '#69788C', '#B8845B'];
       const selMonth = calUI.selectedDate.slice(0, 7);
@@ -15667,7 +15686,7 @@
             </button>`;
         }
         html += `</div>`;
-        /* v26.15.0: legenda kategori di bawah kalender dihilangkan (rame);
+        /* v26.15.1: legenda kategori di bawah kalender dihilangkan (rame);
            kategori tampil sebagai chip berwarna di Detail Tanggal. */
         body.innerHTML = html;
       } else if (calUI.mode === 'week') {
@@ -26320,7 +26339,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.15.0</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.15.1</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26701,7 +26720,7 @@ duikuLock(); renderBerandaUxStrip();
     renderKalender = function () {
       origRenderKalender.apply(this, arguments);
       calLegend();
-      /* v26.15.0: titik agenda berlaku semua tampilan (dulu HP saja),
+      /* v26.15.1: titik agenda berlaku semua tampilan (dulu HP saja),
          khusus mode Bulanan; swipe bulan tetap khusus HP. */
       if (typeof calUI !== 'undefined' && calUI && calUI.mode !== 'month') return;
       var body = $('cal-main-body');
