@@ -3800,14 +3800,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.17.0</span>
+              <span>Core Ledger v26.17.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.17.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.17.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4896,7 +4896,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.17.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.17.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4923,7 +4923,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.17.0</span>
+          <span>Core Ledger v26.17.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -23523,7 +23523,7 @@ duikuLock(); renderBerandaUxStrip();
   function nominalFieldHtml(inputHtml, tipe, withFreq) {
     return '<div class="dtf-nominal-wrap">' + inputHtml +
       '<button type="button" class="dtf-nominal-clear" aria-label="Hapus nominal" title="Hapus nominal" hidden>&times;</button></div>' +
-      (withFreq ? '<div class="dtf-quick dtf-freq">' + freqChipsHtml(tipe) + '</div>' : '');
+      ''; /* v26.17.1: Sering dipakai dihilangkan atas permintaan Alif */
   }
   function bindNominalTools(scope) {
     scope.querySelectorAll('.dtf-nominal-wrap').forEach(function (wrap) {
@@ -23680,7 +23680,14 @@ duikuLock(); renderBerandaUxStrip();
   var css = [
     '.dtf-form{display:flex;flex-direction:column;gap:12px;font-size:14px}',
     '.dtf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
-    '@media(max-width:420px){.dtf-grid2{grid-template-columns:1fr 1fr}}',
+    '.dtf-topgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.22fr);gap:10px}',
+    '.dtf-topgrid input[type="date"]{padding-left:10px;padding-right:6px;font-size:14px}',
+    '.dtf-field{min-width:0}',
+    '.dtf-form select,.dtf-form input{max-width:100%;box-sizing:border-box;text-overflow:ellipsis}',
+    '.dtf-row-body{display:flex;flex-direction:column;gap:10px;min-width:0}',
+    '.dtf-row-summary>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}',
+    '.dtf-sticky-save{box-sizing:border-box;width:100%}',
+    '@media(max-width:420px){.dtf-grid2{grid-template-columns:1fr 1fr}.dtf-save{padding:12px 14px;font-size:14px}.dtf-total{font-size:11.5px}}',
     '.dtf-label{display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:var(--text-main)}',
     '.dtf-hint{font-size:12px;font-weight:600;color:var(--text-muted);margin-top:4px;line-height:1.45}',
     '.dtf-err{font-size:12px;font-weight:700;color:var(--semantic-danger,#b44c45);margin-top:4px;line-height:1.4}',
@@ -23894,35 +23901,33 @@ duikuLock(); renderBerandaUxStrip();
       '<form id="tx-form" class="dtf-form" novalidate>' +
       '<div class="dtf-error-box" role="alert" hidden></div>' +
       (restored ? '<div class="dtf-banner"><span>Draft belum tersimpan dipulihkan.</span><button type="button" class="dtf-chip" id="tx-draft-discard">Buang draft</button></div>' : '') +
-      '<div class="dtf-grid2">' +
-        field('Jenis transaksi', '<select id="tx-tipe" name="tx-tipe" class="duiku-input">' + typeOpts + '</select>') +
+      '<select id="tx-tipe" name="tx-tipe" hidden aria-hidden="true" tabindex="-1">' + typeOpts + '</select>' +
+      '<button type="button" id="tx-main-summary" class="dtf-row-summary" aria-expanded="false" hidden></button>' +
+      '<div id="tx-main-body">' +
+      '<div class="dtf-topgrid">' +
         field('Tanggal', '<input id="tx-tanggal" name="tx-tanggal" class="duiku-input" type="date" value="' + esc(init.tanggal) + '" />') +
+        field('Rekening asal / penerima', '<select id="tx-asal" name="tx-asal" class="duiku-input">' + accountOptions(init.asalId) + '</select>') +
       '</div>' +
       '<div id="tx-arah-wrap" class="dtf-field"' + (ARAH[init.tipe] ? '' : ' hidden') + '>' +
         '<label class="dtf-label">Arah transaksi</label>' +
         '<div class="dtf-seg" id="tx-arah-seg" role="group" aria-label="Arah transaksi"></div>' +
         '<select id="tx-arah" name="tx-arah" class="duiku-input" hidden></select>' +
         '<p class="dtf-err" role="alert" hidden></p></div>' +
-      '<button type="button" id="tx-main-summary" class="dtf-row-summary" aria-expanded="false" hidden></button>' +
-      '<div id="tx-main-body">' +
-      field('Nominal (Rp)', nominalFieldHtml('<input id="tx-nominal" name="tx-nominal" class="duiku-input dtf-nominal tabular-nums" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="' + esc(init.nominal || '') + '" />', init.tipe, true)) +
-      '<div class="dtf-grid2">' +
-        '<div id="tx-kategori-wrap">' + field('Kategori', '<select id="tx-kategori" name="tx-kategori" class="duiku-input">' + catOptions(init.tipe, init.kategori) + '</select>') + '</div>' +
-        field('Rekening asal / penerima', '<select id="tx-asal" name="tx-asal" class="duiku-input">' + accountOptions(init.asalId) + '</select>') +
-      '</div>' +
+      field('Nominal (Rp)', nominalFieldHtml('<input id="tx-nominal" name="tx-nominal" class="duiku-input dtf-nominal tabular-nums" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="' + esc(init.nominal || '') + '" />', init.tipe, false)) +
+      '<div id="tx-kategori-wrap">' + field('Kategori utama', '<select id="tx-kategori" name="tx-kategori" class="duiku-input">' + catOptions(init.tipe, init.kategori) + '</select>') + '</div>' +
       '<div id="tx-tujuan-wrap"' + (init.tipe === 'pindah_kas' ? '' : ' hidden') + '>' +
         field('Rekening tujuan (wajib)', '<select id="tx-tujuan" name="tx-tujuan" class="duiku-input">' + accountOptions(init.tujuanId) + '</select>') +
       '</div>' +
       '<div id="tx-conditional">' + conditionalHtml('tx', init.tipe, init.arah, init) + '</div>' +
-      '<details class="dtf-details" id="tx-details"' + ((init.catatan || (init.admin && init.admin !== '0')) ? ' open' : '') + '>' +
-        '<summary>Detail tambahan · catatan, admin, waktu</summary><div class="dtf-details-body">' +
-        field('Catatan / keterangan', '<input id="tx-catatan" name="tx-catatan" class="duiku-input" type="text" placeholder="Contoh: Makan siang bersama" value="' + esc(init.catatan || '') + '" />') +
+      field('Catatan', '<input id="tx-catatan" name="tx-catatan" class="duiku-input" type="text" placeholder="Opsional" value="' + esc(init.catatan || '') + '" />') +
+      '<details class="dtf-details" id="tx-details"' + (((init.admin && init.admin !== '0')) ? ' open' : '') + '>' +
+        '<summary>Detail tambahan · admin, waktu</summary><div class="dtf-details-body">' +
         '<div class="dtf-grid2">' +
           field('Biaya admin (Rp)', '<input id="tx-admin" name="tx-admin" class="duiku-input tabular-nums" type="text" inputmode="numeric" value="' + esc(init.admin || '0') + '" />') +
           field('Waktu', '<input id="tx-waktu" name="tx-waktu" class="duiku-input" type="time" value="' + esc(init.waktu || now.time) + '" />') +
         '</div></div></details></div>' +
       '<div id="tx-extra-rows" style="display:flex;flex-direction:column;gap:10px"></div>' +
-      '<button type="button" id="tx-add-row-btn" class="btn-soft" style="min-height:48px;font-size:13.5px;font-weight:800;border-style:dashed">+ Tambah baris transaksi lain (batch)</button>' +
+      '<button type="button" id="tx-add-row-btn" class="btn-soft" style="min-height:48px;font-size:13.5px;font-weight:800;border-style:dashed">+ Tambah transaksi lain (batch)</button>' +
       '<div class="dtf-info-wrap">' +
         '<button type="button" id="tx-info-btn" class="dtf-info-btn" aria-expanded="false" aria-controls="tx-info-panel" aria-label="Lihat ringkasan transaksi" title="Ringkasan transaksi">i</button>' +
         '<div id="tx-info-panel" class="dtf-info-panel" role="region" aria-label="Ringkasan transaksi" hidden></div>' +
@@ -24008,26 +24013,29 @@ duikuLock(); renderBerandaUxStrip();
       return '<div class="dtf-row tx-extra-row" data-row-prefix="' + p + '">' +
         '<button type="button" class="dtf-row-summary tx-row-summary" aria-expanded="false"></button>' +
         '<div class="dtf-row-body">' +
-        '<div class="dtf-row-head"><span class="dtf-row-title">Baris tambahan</span>' +
+        '<div class="dtf-row-head"><span class="dtf-row-title">Transaksi tambahan</span>' +
         '<button type="button" class="dtf-remove tx-remove-row">Hapus baris</button></div>' +
-        '<div class="dtf-grid2">' +
-          field('Nominal (Rp) *', nominalFieldHtml('<input name="' + p + '-nom" class="duiku-input tx-extra-nom tabular-nums" type="text" inputmode="numeric" placeholder="0" value="' + esc(vals.nominal || '') + '" />', t, true)) +
-          field('Kategori', '<select name="' + p + '-kat" class="duiku-input tx-extra-kat">' + catOptions(t, vals.kategori || $('tx-kategori').value) + '</select>') +
+        '<div class="dtf-topgrid">' +
+          field('Tanggal', '<input name="' + p + '-tgl" class="duiku-input tx-extra-tgl" type="date" value="' + esc(vals.tanggal || $('tx-tanggal').value) + '" />') +
+          field(t === 'pendapatan' ? 'Rekening penerima' : 'Rekening asal', '<select name="' + p + '-asal" class="duiku-input tx-extra-asal">' + accountOptions(vals.asalId || selAccount($('tx-asal')).id) + '</select>') +
         '</div>' +
-        (t === 'pindah_kas' ? field('Rekening tujuan baris ini (wajib)',
+        field('Nominal (Rp)', nominalFieldHtml('<input name="' + p + '-nom" class="duiku-input dtf-nominal tx-extra-nom tabular-nums" type="text" inputmode="numeric" placeholder="0" value="' + esc(vals.nominal || '') + '" />', t, false)) +
+        field('Kategori utama', '<select name="' + p + '-kat" class="duiku-input tx-extra-kat">' + catOptions(t, vals.kategori || $('tx-kategori').value) + '</select>') +
+        (t === 'pindah_kas' ? field('Rekening tujuan (wajib)',
           '<select name="' + p + '-tujuan" class="duiku-input tx-extra-tujuan">' + accountOptions(vals.tujuanId || selAccount($('tx-tujuan')).id) + '</select>') : '') +
         '<div class="tx-row-conditional">' + conditionalHtml(p, t, a, vals) + '</div>' +
-        '<div class="dtf-grid2">' +
-          field('Catatan baris ini', '<input name="' + p + '-note" class="duiku-input tx-extra-note" type="text" placeholder="Keterangan baris ini" value="' + esc(vals.catatan || '') + '" />') +
-          field('Biaya admin (Rp)', '<input name="' + p + '-admin" class="duiku-input tx-extra-admin tabular-nums" type="text" inputmode="numeric" value="' + esc(vals.admin || '0') + '" />') +
-        '</div></div></div>';
+        field('Catatan', '<input name="' + p + '-note" class="duiku-input tx-extra-note" type="text" placeholder="Opsional" value="' + esc(vals.catatan || '') + '" />') +
+        field('Biaya admin (Rp)', '<input name="' + p + '-admin" class="duiku-input tx-extra-admin tabular-nums" type="text" inputmode="numeric" value="' + esc(vals.admin || '0') + '" />') +
+        '</div></div>';
     }
     function rowSummaryText(row, idx) {
       var note = row.querySelector('.tx-extra-note').value.trim();
       var kat = row.querySelector('.tx-extra-kat').value;
+      var sub = (row.querySelector('.duiku-subkat-value') || {}).value || '';
       var nom = moneyOf(row.querySelector('.tx-extra-nom'));
-      return '<span>Transaksi ' + (idx + 2) + ' · ' + esc(note || kat || TYPE_LABEL[curTipe()]) +
-        '<small>' + esc(TYPE_LABEL[curTipe()]) + (kat ? ' · ' + esc(kat) : '') + ' — ketuk untuk ubah</small></span><b>' + esc(formatRp(nom)) + '</b>';
+      var asalSel = row.querySelector('.tx-extra-asal');
+      return '<span>🧾 Transaksi ' + (idx + 2) + ' · ' + esc(kat || TYPE_LABEL[curTipe()]) + (sub ? ' › ' + esc(sub) : '') +
+        '<small>' + esc(note || (asalSel ? selAccount(asalSel).nama : '') || TYPE_LABEL[curTipe()]) + ' — ketuk untuk membuka lagi</small></span><b>' + esc(formatRp(nom)) + '</b><span aria-hidden="true">⌄</span>';
     }
     function refreshRowSummaries() {
       var rows = Array.from(form.querySelectorAll('.tx-extra-row'));
@@ -24040,9 +24048,10 @@ duikuLock(); renderBerandaUxStrip();
       var ms = $('tx-main-summary');
       if (ms) {
         var note = $('tx-catatan').value.trim();
-        ms.innerHTML = '<span>Transaksi 1 · ' + esc(note || $('tx-kategori').value || TYPE_LABEL[curTipe()]) +
-          '<small>' + esc(TYPE_LABEL[curTipe()]) + ' · ' + esc(selAccount($('tx-asal')).nama || '-') + ' — ketuk untuk ubah</small></span><b>' +
-          esc(formatRp(moneyOf($('tx-nominal')))) + '</b>';
+        var msub = (form.querySelector('#tx-main-body .duiku-subkat-value') || {}).value || '';
+        ms.innerHTML = '<span>🧾 Transaksi 1 · ' + esc($('tx-kategori').value || TYPE_LABEL[curTipe()]) + (msub ? ' › ' + esc(msub) : '') +
+          '<small>' + esc(note || selAccount($('tx-asal')).nama || '-') + ' — ketuk untuk membuka lagi</small></span><b>' +
+          esc(formatRp(moneyOf($('tx-nominal')))) + '</b><span aria-hidden="true">⌄</span>';
         ms.setAttribute('aria-expanded', $('tx-main-body').hidden ? 'false' : 'true');
       }
     }
@@ -24082,6 +24091,8 @@ duikuLock(); renderBerandaUxStrip();
       var c = collectConditional(row);
       var tujuanSel = row.querySelector('.tx-extra-tujuan');
       return Object.assign(c, {
+        tanggal: (row.querySelector('.tx-extra-tgl') || {}).value || '',
+        asalId: selAccount(row.querySelector('.tx-extra-asal')).id,
         nominal: row.querySelector('.tx-extra-nom').value,
         kategori: row.querySelector('.tx-extra-kat').value,
         subkategori: (row.querySelector('.duiku-subkat-value') || {}).value || '',
@@ -24119,7 +24130,7 @@ duikuLock(); renderBerandaUxStrip();
           ' · Nominal ' + esc(formatRp(moneyOf($('tx-nominal')))) +
           (moneyOf($('tx-admin')) ? ' + admin ' + esc(formatRp(moneyOf($('tx-admin')))) : '') + '<br>' +
           'Total ' + (1 + rows.length) + ' transaksi (termasuk admin): <b>' + esc(formatRp(total)) + '</b>' +
-          (rows.length ? '<br>Baris batch memakai jenis, arah, tanggal, dan rekening asal yang sama. Semua tersimpan atomik — satu baris gagal, tidak ada yang tersimpan.' : '');
+          (rows.length ? '<br>Baris batch memakai jenis dan arah yang sama; tanggal dan rekening tiap baris bisa diatur sendiri. Semua tersimpan atomik — satu baris gagal, tidak ada yang tersimpan.' : '');
       }
     }
 
@@ -24212,12 +24223,20 @@ duikuLock(); renderBerandaUxStrip();
         var label = isMain ? '' : 'Baris tambahan: ';
         if (!(nom > 0)) errors.push({ el: nomEl, msg: label + 'nominal harus lebih dari 0.' });
         if (fee < 0) errors.push({ el: admEl, msg: label + 'biaya admin tidak boleh negatif.' });
+        var rowTanggal = tanggal, rowAsal = asal;
+        if (!isMain) {
+          var tglEl = scope.querySelector('.tx-extra-tgl');
+          if (tglEl && tglEl.value) rowTanggal = tglEl.value;
+          if (!validISO(rowTanggal)) errors.push({ el: tglEl, msg: label + 'tanggal transaksi tidak valid.' });
+          var asalSel = scope.querySelector('.tx-extra-asal');
+          if (asalSel) { rowAsal = selAccount(asalSel); if (!rowAsal.nama) errors.push({ el: asalSel, msg: label + 'rekening asal wajib dipilih.' }); }
+        }
         var tx = {
-          tanggal: tanggal, waktu: waktu, tipe: t, arah: a,
+          tanggal: rowTanggal, waktu: waktu, tipe: t, arah: a,
           kategori: t === 'pindah_kas' ? 'Transfer' : (katEl.value || 'Lainnya'),
           subkategori: (t === 'pengeluaran' || t === 'pendapatan')
             ? duikuValidSubcategory(t, katEl.value || 'Lainnya', (scope.querySelector('.duiku-subkat-value') || {}).value || '') : '',
-          rekening_asal: asal.nama, rekening_asal_id: asal.id,
+          rekening_asal: rowAsal.nama, rekening_asal_id: rowAsal.id,
           rekening_tujuan: '', rekening_tujuan_id: '',
           nominal: nom, biaya_admin: fee,
           catatan: noteEl.value.trim(), sumber: 'manual', sync: 'local'
@@ -24226,7 +24245,7 @@ duikuLock(); renderBerandaUxStrip();
           var tujuanSel = isMain ? $('tx-tujuan') : scope.querySelector('.tx-extra-tujuan');
           var tujuan = selAccount(tujuanSel);
           if (!tujuan.nama) errors.push({ el: tujuanSel, msg: label + 'rekening tujuan wajib dipilih.' });
-          else if (tujuan.id && asal.id && tujuan.id === asal.id) errors.push({ el: tujuanSel, msg: label + 'rekening asal dan tujuan tidak boleh sama.' });
+          else if (tujuan.id && rowAsal.id && tujuan.id === rowAsal.id) errors.push({ el: tujuanSel, msg: label + 'rekening asal dan tujuan tidak boleh sama.' });
           tx.rekening_tujuan = tujuan.nama; tx.rekening_tujuan_id = tujuan.id;
           if (!tx.catatan) tx.catatan = 'Pindah kas ke ' + tujuan.nama;
         }
@@ -24252,7 +24271,7 @@ duikuLock(); renderBerandaUxStrip();
             if (!pihak) errors.push({ el: pihakEl, msg: label + 'nama pihak lawan ' + TYPE_LABEL[t].toLowerCase() + ' wajib diisi.' });
             var tempo = tempoEl ? tempoEl.value : '';
             if (tempo && !validISO(tempo)) errors.push({ el: tempoEl, msg: label + 'tanggal jatuh tempo tidak valid.' });
-            if (tempo && validISO(tanggal) && tempo < tanggal) errors.push({ el: tempoEl, msg: label + 'jatuh tempo tidak boleh sebelum tanggal transaksi.' });
+            if (tempo && validISO(rowTanggal) && tempo < rowTanggal) errors.push({ el: tempoEl, msg: label + 'jatuh tempo tidak boleh sebelum tanggal transaksi.' });
             tx.pihak = pihak; tx.counterparty = pihak;
             tx.jatuh_tempo = tempo || ''; tx.due_date = tempo || '';
             tx.is_origination = true; tx.linked_debt_id = '';
@@ -24358,21 +24377,21 @@ duikuLock(); renderBerandaUxStrip();
       '<div class="dtf-banner"><span>Jenis: <b>' + esc(TYPE_LABEL[tipe] || tipe) + '</b>' +
         (arah ? ' · Arah: <b>' + esc((ARAH[tipe] || []).filter(function (x) { return x[0] === arah; }).map(function (x) { return x[1]; })[0] || arah) + '</b>' : '') +
         '</span><span class="dtf-hint" style="margin:0">Jenis/arah tidak diubah di sini agar pasangan ledger tetap aman.</span></div>' +
-      '<div class="dtf-grid2">' +
+      '<div class="dtf-topgrid">' +
         field('Tanggal', '<input id="etx-tgl" name="etx-tgl" class="duiku-input" type="date" value="' + esc(t.tanggal || '') + '" />') +
-        field('Waktu', '<input id="etx-waktu" name="etx-waktu" class="duiku-input" type="time" value="' + esc(t.waktu || '') + '" />') +
+        field(tipe === 'pendapatan' ? 'Rekening penerima' : 'Rekening asal', '<select id="etx-asal" name="etx-asal" class="duiku-input">' + accountOptions(t.rekening_asal_id, t.rekening_asal, t.rekening_asal_id) + '</select>') +
       '</div>' +
       field('Nominal (Rp)', nominalFieldHtml('<input id="etx-nom" name="etx-nom" class="duiku-input dtf-nominal tabular-nums" type="text" inputmode="numeric" autocomplete="off" value="' + esc(fmtMoneyInput(t.nominal)) + '" />', tipe, false)) +
-      '<div class="dtf-grid2">' +
-        field('Kategori', '<select id="etx-kat" name="etx-kat" class="duiku-input">' + catOptions(tipe, t.kategori || categoriesFor(tipe)[0]) + '</select>') +
-        field('Biaya admin (Rp)', '<input id="etx-admin" name="etx-admin" class="duiku-input tabular-nums" type="text" inputmode="numeric" value="' + esc(fmtMoneyInput(t.biaya_admin || 0)) + '" />') +
-      '</div>' +
-      field('Rekening asal / penerima', '<select id="etx-asal" name="etx-asal" class="duiku-input">' + accountOptions(t.rekening_asal_id, t.rekening_asal, t.rekening_asal_id) + '</select>') +
+      field('Kategori utama', '<select id="etx-kat" name="etx-kat" class="duiku-input">' + catOptions(tipe, t.kategori || categoriesFor(tipe)[0]) + '</select>') +
       '<div id="etx-tujuan-wrap"' + (tipe === 'pindah_kas' ? '' : ' hidden') + '>' +
         field('Rekening tujuan (wajib)', '<select id="etx-tujuan" name="etx-tujuan" class="duiku-input">' + accountOptions(t.rekening_tujuan_id, t.rekening_tujuan, t.rekening_tujuan_id) + '</select>') +
       '</div>' +
       metaHtml +
-      field('Catatan / keterangan', '<input id="etx-cat" name="etx-cat" class="duiku-input" type="text" value="' + esc(t.catatan || '') + '" />') +
+      field('Catatan', '<input id="etx-cat" name="etx-cat" class="duiku-input" type="text" placeholder="Opsional" value="' + esc(t.catatan || '') + '" />') +
+      '<div class="dtf-grid2">' +
+        field('Biaya admin (Rp)', '<input id="etx-admin" name="etx-admin" class="duiku-input tabular-nums" type="text" inputmode="numeric" value="' + esc(fmtMoneyInput(t.biaya_admin || 0)) + '" />') +
+        field('Waktu', '<input id="etx-waktu" name="etx-waktu" class="duiku-input" type="time" value="' + esc(t.waktu || '') + '" />') +
+      '</div>' +
       '<div class="dtf-info-wrap">' +
         '<button type="button" id="etx-info-btn" class="dtf-info-btn" aria-expanded="false" aria-controls="etx-info-panel" aria-label="Lihat ringkasan transaksi" title="Ringkasan transaksi">i</button>' +
         '<div id="etx-info-panel" class="dtf-info-panel" role="region" aria-label="Ringkasan transaksi" hidden></div>' +
@@ -26689,7 +26708,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.17.0</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.17.1</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -27914,7 +27933,20 @@ button:hover svg.lucide-database,button:active svg.lucide-database{animation:dui
 .duiku-breakdown-row small{color:var(--text-muted);font-weight:700}
 .duiku-filter-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .duiku-filter-chips::-webkit-scrollbar{display:none}
-@media(prefers-reduced-motion:reduce){.duiku-subchips{animation:none}.duiku-catchip,.duiku-subchip{transition:none}}
+.duiku-catfield{width:100%;display:flex;align-items:center;gap:11px;min-height:52px;padding:12px 15px;border-radius:14px;border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--text-main);font-size:15px;font-weight:700;cursor:pointer;text-align:left;box-sizing:border-box}
+.duiku-catfield .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duiku-catfield .chev{flex:none;color:var(--text-muted)}
+.duiku-catsheet-back{position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.45);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center}
+.duiku-catsheet{background:var(--surface-solid);color:var(--text-main);width:100%;max-height:82dvh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;box-sizing:border-box;animation:duikuSheetUp .32s cubic-bezier(.2,.9,.25,1.12)}
+@keyframes duikuSheetUp{from{transform:translateY(56px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:769px){.duiku-catsheet-back{align-items:center;padding:20px}.duiku-catsheet{max-width:440px;border-radius:24px;max-height:86dvh}}
+.duiku-catsheet .grab{width:44px;height:5px;border-radius:99px;background:var(--border-soft);margin:0 auto 12px}
+.duiku-catsheet h4{margin:0 0 10px;font-size:16px;font-weight:900}
+.duiku-catopt{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px;border:0;background:transparent;color:var(--text-main);border-radius:14px;cursor:pointer;text-align:left;font-size:15px;font-weight:700;box-sizing:border-box}
+.duiku-catopt .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.duiku-catopt.is-on{background:rgba(53,102,155,.12)}
+.duiku-catopt .tick{color:var(--brand-primary,#35669B);font-weight:900}
+@media(prefers-reduced-motion:reduce){.duiku-subchips{animation:none}.duiku-catchip,.duiku-subchip{transition:none}.duiku-catsheet{animation:none}}
 </style>
 <script id="duiku-v2617-js">
 (function(){
@@ -27935,41 +27967,46 @@ function enhanceSelect(sel, opts){
   var wrap=document.createElement('div');wrap.className='duiku-chip-picker';
   var hidden=document.createElement('input');hidden.type='hidden';hidden.className='duiku-subkat-value';
   hidden.value=opts.initSub||'';
-  var searchRow=document.createElement('div');searchRow.className='duiku-catsearch-row';
-  var searchBtn=document.createElement('button');searchBtn.type='button';searchBtn.className='duiku-catsearch-btn';
-  searchBtn.textContent='⌕';searchBtn.setAttribute('aria-label','Cari kategori atau subkategori');
-  var search=document.createElement('input');search.type='search';search.className='duiku-catsearch';
-  search.placeholder='Cari kategori atau subkategori';search.hidden=true;
-  searchRow.appendChild(searchBtn);searchRow.appendChild(search);
-  var catRow=document.createElement('div');catRow.className='duiku-catchips';
+  var fieldBtn=document.createElement('button');fieldBtn.type='button';fieldBtn.className='duiku-catfield';
+  fieldBtn.setAttribute('aria-haspopup','listbox');
   var subRow=document.createElement('div');subRow.className='duiku-subchips';
-  var recentEl=document.createElement('div');recentEl.className='duiku-recent-sub';
-  wrap.appendChild(searchRow);wrap.appendChild(catRow);wrap.appendChild(subRow);wrap.appendChild(recentEl);wrap.appendChild(hidden);
+  wrap.appendChild(fieldBtn);wrap.appendChild(subRow);wrap.appendChild(hidden);
   sel.parentNode.insertBefore(wrap,sel.nextSibling);
   sel.style.display='none';sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
   function type(){return typeOf();}
   function isCatType(){var t=type();return t==='pengeluaran'||t==='pendapatan';}
-  function render(){
-    var t=type(), q=(search.value||'').trim().toLowerCase();
-    var cats=Array.from(sel.options).map(function(o){return o.value;});
-    catRow.innerHTML='';
-    cats.forEach(function(cat){
-      var subs=subsFor(t,cat);
-      if(q&&cat.toLowerCase().indexOf(q)===-1&&!subs.some(function(x){return x.toLowerCase().indexOf(q)!==-1;}))return;
+  function openSheet(){
+    var back=document.createElement('div');back.className='duiku-catsheet-back';
+    var sheet=document.createElement('div');sheet.className='duiku-catsheet';
+    sheet.setAttribute('role','listbox');sheet.setAttribute('aria-label','Kategori utama');
+    sheet.innerHTML='<div class="grab"></div><h4>Kategori Utama</h4>';
+    Array.from(sel.options).forEach(function(o){
+      var cat=o.value;
       var b=document.createElement('button');b.type='button';
-      b.className='duiku-catchip'+(sel.value===cat?' is-on':'');
-      b.innerHTML=escH(iconFor(cat))+' '+escH(cat);
-      b.setAttribute('aria-pressed',String(sel.value===cat));
+      b.className='duiku-catopt'+(sel.value===cat?' is-on':'');
+      b.setAttribute('role','option');b.setAttribute('aria-selected',String(sel.value===cat));
+      b.innerHTML='<span>'+escH(iconFor(cat))+'</span><span class="nm">'+escH(cat)+'</span>'+(sel.value===cat?'<span class="tick">✓</span>':'');
       b.addEventListener('click',function(){
+        close();
         if(sel.value!==cat){sel.value=cat;hidden.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));}
         render();
       });
-      catRow.appendChild(b);
+      sheet.appendChild(b);
     });
+    back.appendChild(sheet);
+    function close(){back.remove();document.removeEventListener('keydown',onKey,true);}
+    function onKey(e){if(e.key==='Escape'){e.stopPropagation();e.stopImmediatePropagation();close();}}
+    back.addEventListener('click',function(e){if(e.target===back)close();});
+    document.addEventListener('keydown',onKey,true);
+    document.body.appendChild(back);
+  }
+  fieldBtn.addEventListener('click',openSheet);
+  function render(){
+    var t=type();
+    fieldBtn.innerHTML='<span>'+escH(iconFor(sel.value))+'</span><span class="nm">'+escH(sel.value||'Pilih kategori')+'</span><span class="chev">⌄</span>';
     subRow.innerHTML='';
     if(isCatType()&&sel.value){
-      var subs=subsFor(t,sel.value).filter(function(x){return !q||x.toLowerCase().indexOf(q)!==-1||sel.value.toLowerCase().indexOf(q)!==-1;});
-      subs.forEach(function(sub,i){
+      subsFor(t,sel.value).forEach(function(sub,i){
         var b=document.createElement('button');b.type='button';
         b.className='duiku-subchip'+(hidden.value===sub?' is-on':'');
         b.textContent=sub;b.style.animationDelay=(i*35)+'ms';
@@ -27988,24 +28025,9 @@ function enhanceSelect(sel, opts){
       });});
       subRow.appendChild(nb);
     }
-    var rec=isCatType()?recentSub(t):null;
-    if(rec&&!(sel.value===rec.cat&&hidden.value===rec.sub)){
-      recentEl.innerHTML='Terakhir dipakai: ';
-      var rb=document.createElement('button');rb.type='button';rb.textContent=rec.cat+' › '+rec.sub;
-      rb.addEventListener('click',function(){
-        sel.value=rec.cat;hidden.value=rec.sub;
-        sel.dispatchEvent(new Event('change',{bubbles:true}));render();
-      });
-      recentEl.appendChild(rb);recentEl.style.display='';
-    }else recentEl.style.display='none';
     wrap.style.display=isCatType()?'':'none';
     sel.style.display=isCatType()?'none':'';
   }
-  searchBtn.addEventListener('click',function(){
-    search.hidden=!search.hidden;
-    if(!search.hidden)search.focus();else{search.value='';render();}
-  });
-  search.addEventListener('input',render);
   sel.addEventListener('change',function(){
     if(hidden.value&&!subsFor(type(),sel.value).includes(hidden.value))hidden.value='';
     render();
