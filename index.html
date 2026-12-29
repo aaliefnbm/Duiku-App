@@ -3800,14 +3800,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.18.0</span>
+              <span>Core Ledger v26.18.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.18.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.18.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4896,7 +4896,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.18.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.18.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4923,7 +4923,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.18.0</span>
+          <span>Core Ledger v26.18.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -28080,6 +28080,18 @@ button:hover svg.lucide-database,button:active svg.lucide-database{animation:dui
 .duiku-breakdown-row span:first-child{min-width:0;overflow-wrap:anywhere}
 .duiku-breakdown-row b{white-space:nowrap}
 .duiku-breakdown-row small{color:var(--text-muted);font-weight:700}
+.duiku-budget-subbreak{margin-top:8px}
+.duiku-budget-subtoggle{width:100%;display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 2px;border:0;background:transparent;color:var(--text-muted);cursor:pointer;font-size:12.5px;font-weight:800;text-align:left;box-sizing:border-box}
+.duiku-budget-subtoggle .sym{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface-soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;transition:transform .3s cubic-bezier(.2,.9,.3,1.15)}
+.duiku-budget-subtoggle .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duiku-budget-subtoggle .hint{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--text-muted)}
+.duiku-budget-subbreak.is-open .duiku-budget-subtoggle .sym{transform:rotate(180deg)}
+.duiku-budget-subdetail{overflow:hidden;max-height:0;opacity:0;transition:max-height .42s cubic-bezier(.2,.9,.3,1.05),opacity .3s}
+.duiku-budget-subbreak.is-open .duiku-budget-subdetail{opacity:1}
+.duiku-budget-subrows{border-top:1px solid var(--border-soft);padding-top:8px;margin-top:2px}
+.duiku-budget-minibar{height:6px;border-radius:99px;background:var(--surface-soft);overflow:hidden;margin:0 0 7px}
+.duiku-budget-minibar i{display:block;height:100%;border-radius:99px;background:var(--brand-primary,#35669B)}
+@media(prefers-reduced-motion:reduce){.duiku-budget-subdetail,.duiku-budget-subtoggle .sym{transition:none}}
 .duiku-filter-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .duiku-filter-chips::-webkit-scrollbar{display:none}
 .duiku-catfield{width:100%;display:flex;align-items:center;gap:11px;min-height:52px;padding:12px 15px;border-radius:14px;border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--text-main);font-size:15px;font-weight:700;cursor:pointer;text-align:left;box-sizing:border-box}
@@ -28374,11 +28386,26 @@ function budgetBreakdowns(){
     var bd=duikuSubcategoryBreakdown(periodTxs(),'pengeluaran',cat).filter(function(x){return x.total>0;});
     if(!bd.length)return;
     var total=bd.reduce(function(s,x){return s+x.total;},0);
-    var div=document.createElement('div');div.className='duiku-breakdown duiku-budget-subbreak';
-    div.innerHTML='<h4>Rincian subkategori</h4>'+bd.map(function(x){
-      var pct=total>0?((x.total/total)*100).toFixed(1).replace('.',','):'0';
-      return '<div class="duiku-breakdown-row"><span>'+escH(x.sub)+'</span><b>'+escH(formatRp(x.total))+' <small>'+pct+'%</small></b></div>';
-    }).join('');
+    var div=document.createElement('div');div.className='duiku-budget-subbreak';
+    var detailId='duiku-budget-sub-'+Math.random().toString(36).slice(2,9);
+    div.innerHTML='<button type="button" class="duiku-budget-subtoggle" aria-expanded="false" aria-controls="'+detailId+'">'+
+      '<span class="sym" aria-hidden="true">⌄</span><span class="lbl">Rincian subkategori</span>'+
+      '<span class="hint">ketuk untuk membuka</span></button>'+
+      '<div class="duiku-budget-subdetail" id="'+detailId+'" aria-hidden="true"><div class="duiku-budget-subrows">'+bd.map(function(x){
+      var pctNum=total>0?((x.total/total)*100):0;
+      var pct=pctNum.toFixed(1).replace('.',',');
+      return '<div class="duiku-breakdown-row"><span>'+escH(x.sub)+'</span><b>'+escH(formatRp(x.total))+' <small>'+pct+'%</small></b></div>'+
+        '<div class="duiku-budget-minibar" aria-hidden="true"><i style="width:'+Math.min(100,Math.max(0,pctNum)).toFixed(1)+'%"></i></div>';
+    }).join('')+'</div></div>';
+    var toggle=div.querySelector('.duiku-budget-subtoggle');
+    var detail=div.querySelector('.duiku-budget-subdetail');
+    toggle.addEventListener('click',function(){
+      var open=div.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+      detail.setAttribute('aria-hidden',open?'false':'true');
+      toggle.querySelector('.hint').textContent=open?'ketuk untuk menutup':'ketuk untuk membuka';
+      detail.style.maxHeight=open?(detail.scrollHeight+'px'):'0px';
+    });
     card.appendChild(div);
   });
 }
