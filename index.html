@@ -1458,7 +1458,7 @@
     .ps-hold .ps-fill{position:absolute;inset:0;width:0;background:var(--brand-primary)}
     .ps-hold span{position:relative;z-index:1}
     .ps-hold.filling{color:#fff}
-    /* v26.16.0 Ganti Password */
+    /* v26.17.0 Ganti Password */
     .cp-pass-wrap{position:relative}
     .cp-pass-wrap .duiku-input{width:100%;padding-right:46px}
     .cp-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1}
@@ -3800,14 +3800,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.16.0</span>
+              <span>Core Ledger v26.17.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.16.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.17.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4896,7 +4896,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.16.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.17.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4923,7 +4923,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.16.0</span>
+          <span>Core Ledger v26.17.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -5457,6 +5457,8 @@
       delete t.id;
       t.tipe = String(t.tipe || '').trim();
       t.arah = String(t.arah || '').trim();
+      t.subkategori = (t.tipe === 'pengeluaran' || t.tipe === 'pendapatan')
+        ? String(t.subkategori || '').trim().slice(0,80) : '';
       if (t.tipe === 'utang' && t.arah === 'terima') t.arah = 'ambil';
       if (t.tipe === 'utang' && !t.arah) t.arah = 'ambil';
       if (t.tipe === 'piutang' && !t.arah) t.arah = 'beri';
@@ -5909,6 +5911,52 @@
       }
     }
 
+    const DUIKU_DEFAULT_SUBCATEGORIES = {
+      pengeluaran: {
+        'Konsumsi': ['Makan di luar','Bahan makanan','Kopi & minuman','Jajanan','Lainnya'],
+        'Transportasi': ['Bensin','Transportasi online','Transportasi umum','Parkir','Tol','Perawatan kendaraan','Lainnya'],
+        'Utilitas': ['Listrik','Air','Internet','Pulsa & data','Lainnya'],
+        'Belanja Rumah': ['Kebutuhan dapur','Kebersihan','Perabot','Elektronik','Lainnya'],
+        'Tagihan & Utilitas': ['Sewa/KPR','Asuransi','Langganan','Pajak','Lainnya'],
+        'Hiburan': ['Film & streaming','Game','Jalan-jalan','Hobi','Lainnya'],
+        'Kesehatan': ['Obat','Dokter & klinik','Vitamin','Olahraga','Lainnya']
+      },
+      pendapatan: {
+        'Gaji': ['Gaji pokok','Tunjangan','Lembur'],
+        'Bonus': ['Bonus tahunan','Insentif'],
+        'Proyek': ['Jasa','Komisi'],
+        'Dividen': ['Dividen saham','Bagi hasil']
+      }
+    };
+    function duikuSeedSubcategories(categories) {
+      const out = { pengeluaran: {}, pendapatan: {} };
+      ['pengeluaran','pendapatan'].forEach(type => {
+        ((categories && categories[type]) || []).forEach(cat => {
+          const defs = DUIKU_DEFAULT_SUBCATEGORIES[type][cat];
+          if (defs && defs.length) out[type][cat] = defs.slice();
+        });
+      });
+      return out;
+    }
+    function duikuCleanSubcategories(raw, categories) {
+      const out = { pengeluaran: {}, pendapatan: {} };
+      if (!raw || typeof raw !== 'object') return out;
+      ['pengeluaran','pendapatan'].forEach(type => {
+        const src = raw[type];
+        if (!src || typeof src !== 'object') return;
+        Object.entries(src).forEach(([cat, list]) => {
+          const name = String(cat || '').trim().slice(0,120);
+          if (!name || !Array.isArray(list)) return;
+          const seen = new Set(); const clean = [];
+          list.forEach(v => {
+            const n = String(v || '').trim().slice(0,80);
+            if (n && !seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); clean.push(n); }
+          });
+          out[type][name] = clean;
+        });
+      });
+      return out;
+    }
     function createEmptyState() {
       const m0 = currentMonthISO;
       return {
@@ -5927,6 +5975,8 @@
           pengeluaran: ['Konsumsi', 'Transportasi', 'Utilitas', 'Split Bill', 'Belanja Rumah', 'Tagihan & Utilitas', 'Investasi', 'Hiburan', 'Kesehatan', 'Lainnya'],
           pendapatan: ['Gaji', 'Proyek', 'Bonus', 'Dividen', 'Lainnya']
         },
+        subcategories: null,
+        subcategoriesSeeded: false,
         budgetPct: { konsumsi: 0.35, utang: 0.25, tabungan: 0.20, investasi: 0.20 },
         budgetFilter: 'all',
         monthlyBudgets: {},
@@ -6005,6 +6055,16 @@
         pengeluaran: cleanCats(srcObj.categories && srcObj.categories.pengeluaran, seedCats.pengeluaran),
         pendapatan: cleanCats(srcObj.categories && srcObj.categories.pendapatan, seedCats.pendapatan)
       };
+      /* v26.17.0 subkategori: state lama (belum ada field) di-seed sekali
+         hanya untuk kategori bernama sama; state yang sudah punya field
+         (termasuk kosong karena dihapus user) dihormati apa adanya. */
+      if (srcObj.subcategories === undefined || srcObj.subcategories === null) {
+        merged.subcategories = duikuSeedSubcategories(merged.categories);
+        merged.subcategoriesSeeded = true;
+      } else {
+        merged.subcategories = duikuCleanSubcategories(srcObj.subcategories, merged.categories);
+        merged.subcategoriesSeeded = true;
+      }
       merged.categoryIcons = {};
       if (srcObj.categoryIcons && typeof srcObj.categoryIcons === 'object') {
         Object.entries(srcObj.categoryIcons).forEach(([cat, val]) => {
@@ -6855,6 +6915,30 @@
         state.categoryIcons = {};
       }
       return (typeof state === 'object' && state && state.categoryIcons) ? state.categoryIcons : {};
+    }
+
+    /* ===== v26.17.0 Kategori & Subkategori ===== */
+    function duikuSubcategoriesFor(type, cat) {
+      const store = (typeof state === 'object' && state && state.subcategories) || {};
+      const list = store[type] && store[type][cat];
+      return Array.isArray(list) ? list.slice() : [];
+    }
+    function duikuValidSubcategory(type, cat, sub) {
+      const n = String(sub || '').trim();
+      if (!n) return '';
+      const hit = duikuSubcategoriesFor(type, cat).find(x => x.toLowerCase() === n.toLowerCase());
+      return hit || '';
+    }
+    function duikuSubcategoryBreakdown(txs, type, cat) {
+      const map = {};
+      (txs || []).forEach(raw => {
+        const t = normalizeTx(raw);
+        if (t.tipe !== type || (t.kategori || 'Lainnya') !== cat) return;
+        const amt = type === 'pendapatan' ? Math.max(0, t.nominal - t.biaya_admin) : t.nominal + t.biaya_admin;
+        const key = String(t.subkategori || '').trim() || '(tanpa subkategori)';
+        map[key] = (map[key] || 0) + amt;
+      });
+      return Object.entries(map).map(([sub,total]) => ({sub,total})).sort((a,b)=>b.total-a.total);
     }
 
 
@@ -8273,7 +8357,7 @@
             <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0" style="background:${bg};">${ic}</div>
             <div class="min-w-0">
               <div class="font-extrabold text-[13px] sm:text-sm truncate">${esc(tx.catatan||tx.kategori||tx.tipe)}${plBadge}</div>
-              <div class="text-xs font-semibold truncate" style="color:var(--text-muted);">${esc(tx.tanggal)} • ${esc(tx.kategori||tx.tipe)}${party}${asset}${compact?'':` • ${esc(tx.rekening_asal||'-')}${tx.rekening_tujuan?' → '+esc(tx.rekening_tujuan):''}`}</div>
+              <div class="text-xs font-semibold truncate" style="color:var(--text-muted);">${esc(tx.tanggal)} • ${esc(tx.kategori||tx.tipe)}${tx.subkategori ? ' · ' + esc(tx.subkategori) : ''}${party}${asset}${compact?'':` • ${esc(tx.rekening_asal||'-')}${tx.rekening_tujuan?' → '+esc(tx.rekening_tujuan):''}`}</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -8315,7 +8399,8 @@
       const roomPanel=document.getElementById('tx-room-panel');
       const q=(state.searchQuery||'').toLowerCase().trim();
       const activeRoom=state.txRoom||'';
-      const matches=t=>!q||`${t.catatan||''} ${t.kategori||''} ${t.rekening_asal||''} ${t.rekening_tujuan||''} ${t.pihak||''} ${t.asset_name||''} ${t.tipe||''}`.toLowerCase().includes(q);
+      const subFilter=window.__duikuSubFilter||null;
+      const matches=t=>(!subFilter||!subFilter.size||subFilter.has((t.kategori||'')+'|'+(t.subkategori||''))||subFilter.has((t.kategori||'')+'|*'))&&(!q||`${t.catatan||''} ${t.kategori||''} ${t.subkategori||''} ${t.rekening_asal||''} ${t.rekening_tujuan||''} ${t.pihak||''} ${t.asset_name||''} ${t.tipe||''}`.toLowerCase().includes(q));
       if(activeRoom){
         const meta=TX_ROOMS.find(r=>r.tipe===activeRoom)||TX_ROOMS[0];
         ovPanel.classList.add('hidden'); roomPanel.classList.remove('hidden');
@@ -8328,7 +8413,7 @@
           .filter(t=>t.tipe===meta.tipe&&matches(t))
           .sort((a,b)=>String(b.tanggal+(b.waktu||'')+(b.created_at||'')).localeCompare(String(a.tanggal+(a.waktu||'')+(a.created_at||''))));
         const pageSize=duikuTxPageSize();
-        const pageKey=`${activeRoom}|${q}`;
+        const pageKey=`${activeRoom}|${q}|${subFilter?Array.from(subFilter).join(','):''}`;
         if(window.__duikuTxPageKey!==pageKey){window.__duikuTxPageKey=pageKey;window.__duikuTxPage=1;}
         const pageCount=Math.max(1,Math.ceil(list.length/pageSize));
         let page=Math.min(Math.max(1,Number(window.__duikuTxPage)||1),pageCount);
@@ -11524,7 +11609,7 @@
               <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 duiku-cat-emoji-box" style="background:${bg};">${ic}</span>
                 <div class="min-w-0 flex-1">
-                  <div class="font-extrabold text-[13px] leading-snug truncate" title="${esc(cat)}">${esc(cat)}</div>
+                  <button type="button" data-toggle-subcat="${type}|${esc(cat)}" class="font-extrabold text-[13px] leading-snug truncate text-left cursor-pointer" style="color:var(--text-primary);" title="Lihat subkategori ${esc(cat)}">${esc(cat)} <span style="color:var(--text-muted);font-weight:700;">›</span></button>
                   <div class="text-[11px] font-bold tabular-nums whitespace-nowrap" style="color:var(--text-muted);">${formatRp(total)}</div>
                 </div>
               </div>
@@ -11537,6 +11622,7 @@
                 </button>
               </div>
             </div>
+            <div class="duiku-subcat-panel" data-subcat-panel="${type}|${esc(cat)}" hidden></div>
           `;
         }).join('');
       };
@@ -11636,6 +11722,10 @@
           if (t.tipe === type && t.kategori === oldName) t.kategori = newName;
         });
 
+        if (state.subcategories && state.subcategories[type] && state.subcategories[type][oldName]) {
+          state.subcategories[type][newName] = state.subcategories[type][oldName];
+          if (newName !== oldName) delete state.subcategories[type][oldName];
+        }
         (state.recurring || []).forEach(r => { if (r.kategori === oldName) { r.kategori = newName; duikuTouch(r); } });
         (state.bills || []).forEach(b => { if (b.kategori === oldName) { b.kategori = newName; duikuTouch(b); } });
         if (state.uiPrefs && state.uiPrefs.lastTx && state.uiPrefs.lastTx.kategori === oldName) state.uiPrefs.lastTx.kategori = newName;
@@ -11705,9 +11795,13 @@
         document.getElementById('del-cat-confirm').addEventListener('click', () => {
           const targetCat = document.getElementById('del-cat-target')?.value || '';
           state.categories[type] = remaining;
+          if (state.subcategories && state.subcategories[type]) delete state.subcategories[type][name];
           if (targetCat) {
             state.transactions.forEach(t => {
-              if (t.tipe === type && t.kategori === name) t.kategori = targetCat;
+              if (t.tipe === type && t.kategori === name) {
+                t.kategori = targetCat;
+                t.subkategori = duikuValidSubcategory(type, targetCat, t.subkategori);
+              }
             });
             if (type === 'pengeluaran' && state.monthlyBudgets) {
               Object.values(state.monthlyBudgets).forEach(b => {
@@ -12719,8 +12813,8 @@
       if (e.target.closest && e.target.closest('#settings-change-password-btn')) { openChangePasswordModal(); return; }
       if (e.target.id === 'settings-sfx-btn') { state.sfxEnabled = state.sfxEnabled === false; saveState(); renderPengaturan(); if (state.sfxEnabled) playDuikuSfx('print'); showToast(state.sfxEnabled ? 'Suara struk diaktifkan' : 'Suara struk dibisukan', 'success'); return; }
       if (e.target.id === 'export-csv-btn') {
-        const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
-        state.transactions.forEach(t => rows.push([t.tx_id,t.tanggal,t.waktu,t.tipe,t.arah||'',t.kategori,t.rekening_asal,t.rekening_tujuan,toIntRp(t.nominal),toIntRp(t.biaya_admin),t.catatan]));
+        const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','subkategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
+        state.transactions.forEach(t => rows.push([t.tx_id,t.tanggal,t.waktu,t.tipe,t.arah||'',t.kategori,t.subkategori||'',t.rekening_asal,t.rekening_tujuan,toIntRp(t.nominal),toIntRp(t.biaya_admin),t.catatan]));
         const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'duiku-transaksi.csv'; a.click();
@@ -14102,7 +14196,7 @@
         tanggal: find(/tanggal|tgl|date|waktu/),
         tipe: find(/^tipe$|^jenis$|^type$|arus|debet|kredit/),
         nominal: find(/nominal|jumlah|amount|harga|total|nilai|rp/),
-        kategori: find(/kategori|category|pos|kelompok/),
+        subkategori: find(/subkategori|sub-kategori|subcategory/), kategori: find(/^(?!.*sub)(kategori|category|pos|kelompok)/),
         rekening_asal: find(/rekening\s*asal|akun|rekening|bank|dompet|wallet|metode|sumber/),
         rekening_tujuan: find(/rekening\s*tujuan|tujuan|target/),
         biaya_admin: find(/admin|fee|biaya\s*transfer/),
@@ -14113,9 +14207,9 @@
     function downloadExcelTemplate() {
       if (!window.XLSX) return showToast('Library Excel belum siap, coba muat ulang halaman', 'error');
       const rows = [
-        { Tanggal: '2026-12-01', Tipe: 'pendapatan', Nominal: 15000000, Kategori: 'Gaji', 'Rekening Asal': 'BCA', 'Rekening Tujuan': '', 'Biaya Admin': 0, Catatan: 'Gaji bulanan' },
-        { Tanggal: '2026-12-02', Tipe: 'pengeluaran', Nominal: 75000, Kategori: 'Konsumsi', 'Rekening Asal': 'Jago - Utama', 'Rekening Tujuan': '', 'Biaya Admin': 0, Catatan: 'Makan siang' },
-        { Tanggal: '2026-12-03', Tipe: 'pindah_kas', Nominal: 2000000, Kategori: 'Transfer', 'Rekening Asal': 'BCA', 'Rekening Tujuan': 'Jago - Tagihan', 'Biaya Admin': 2500, Catatan: 'Alokasi tagihan bulanan' }
+        { Tanggal: '2026-12-01', Tipe: 'pendapatan', Nominal: 15000000, Kategori: 'Gaji', Subkategori: 'Gaji pokok', 'Rekening Asal': 'BCA', 'Rekening Tujuan': '', 'Biaya Admin': 0, Catatan: 'Gaji bulanan' },
+        { Tanggal: '2026-12-02', Tipe: 'pengeluaran', Nominal: 75000, Kategori: 'Konsumsi', Subkategori: 'Makan di luar', 'Rekening Asal': 'Jago - Utama', 'Rekening Tujuan': '', 'Biaya Admin': 0, Catatan: 'Makan siang' },
+        { Tanggal: '2026-12-03', Tipe: 'pindah_kas', Nominal: 2000000, Kategori: 'Transfer', Subkategori: '', 'Rekening Asal': 'BCA', 'Rekening Tujuan': 'Jago - Tagihan', 'Biaya Admin': 2500, Catatan: 'Alokasi tagihan bulanan' }
       ];
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
@@ -14407,6 +14501,7 @@
         ['nominal', 'Nominal / Jumlah *'],
         ['tipe', 'Tipe (Masuk/Keluar/Transfer)'],
         ['kategori', 'Kategori'],
+        ['subkategori', 'Subkategori'],
         ['rekening_asal', 'Rekening Asal / Bank'],
         ['rekening_tujuan', 'Rekening Tujuan (Transfer)'],
         ['biaya_admin', 'Biaya Admin'],
@@ -14475,6 +14570,7 @@
 
         const tipe = st.map.tipe ? mapTxType(row[st.map.tipe], rawAmt) : (rawAmt < 0 ? 'pengeluaran' : 'pengeluaran');
         const kategori = st.map.kategori && String(row[st.map.kategori]).trim() ? String(row[st.map.kategori]).trim() : 'Lainnya';
+        const subkategori = st.map.subkategori ? String(row[st.map.subkategori] || '').trim().slice(0,80) : (row.subkategori ? String(row.subkategori).trim().slice(0,80) : '');
         const rawSrc = st.map.rekening_asal ? String(row[st.map.rekening_asal] || '').trim() : '';
         const rekTujuan = st.map.rekening_tujuan ? String(row[st.map.rekening_tujuan] || '').trim() : '';
         const rekAsal = rawSrc || (rekTujuan ? '' : (state.accounts[0] ? state.accounts[0].nama : 'Uang Tunai'));
@@ -14494,7 +14590,7 @@
 
         parsed.push({
           id: `imp-${Date.now()}-${idx}`,
-          tanggal, tipe, kategori, nominal,
+          tanggal, tipe, kategori, subkategori, nominal,
           biaya_admin: biayaAdmin,
           rekening_asal: rekAsal,
           rekening_tujuan: rekTujuan,
@@ -17341,6 +17437,7 @@
       { icon: 'calendar-days', name: 'Kalender Finansial', goto: 'kalender', apa: 'Tampilan kalender berisi tanggal gajian, tagihan, cicilan, dan tenggat tujuan.', kapan: 'Kalau kamu mau antisipasi pengeluaran penting minggu depan.', tips: 'Pengingat di kalender nggak otomatis motong saldo sebelum kamu benar-benar mencatatnya.' },
       { icon: 'receipt-text', name: 'Tutup Buku (Laba Rugi)', goto: 'laporan', apa: 'Cetak struk ringkasan bulanan/tahunan, tulis target periode berikutnya, dan stempel status tutup buku.', kapan: 'Akhir bulan, langsung dari sudut kanan atas kartu Laba & Rugi.', tips: 'Status tutup buku ikut tersimpan ke sinkronisasi cloud dan tetap bisa dicetak ulang atau diedit.' },
       { icon: 'calendar-range', name: 'Awal Periode', goto: 'pengaturan', apa: 'Penentu kapan periode keuanganmu dimulai, mengikuti tanggal gajian: tanggal 1 (bawaan), 15, 20, 25, tanggal lain 2–28, atau hari kerja terakhir. Pilihan hari kerja terakhir dihitung dari kalender libur Indonesia (libur nasional + cuti bersama), yang juga tampil sebagai penanda merah/oranye di Kalender Finansial.', kapan: 'Saat pertama kali memakai DUIKU’ lewat Profil Kekayaan Awal, atau kapan pun pola gajianmu berubah, lewat Pengaturan → Awal Periode.', tips: 'Mengubahnya butuh konfirmasi geser di HP/tablet atau tekan-tahan di desktop supaya tidak kepencet. Kamu juga memilih: hitung ulang semua periode, atau berlaku mulai periode ini saja. Tanggal transaksi tidak berubah, hanya pengelompokannya.' },
+      { icon: 'layout-grid', name: 'Kategori & Subkategori', goto: 'kategori', apa: 'Kategori utama bisa dirinci dengan subkategori, misalnya Transportasi › Bensin atau Konsumsi › Kopi & minuman. Subkategori umum sudah disediakan dan bisa ditambah, diubah, atau dihapus sendiri di menu Kategori. Saat mencatat, ketuk chip kategori lalu chip subkategorinya; subkategori tidak wajib.', kapan: 'Saat mencatat pengeluaran/pendapatan yang mau dirinci, atau saat melihat rincian di donut Beranda, Anggaran, dan Laporan.', tips: 'Anggaran tetap di kategori utama, subkategori hanya rincian di dalamnya. Menghapus subkategori tidak menghapus transaksi, hanya melepas rincinya. Pindai Struk hanya memilih subkategori yang sudah ada, tidak pernah membuat baru.' },
       { icon: 'key-round', name: 'Ganti Password', goto: 'pengaturan', apa: 'Mengganti password akunmu sendiri setelah masuk, lewat Pengaturan → Ganti Password. Password saat ini diperiksa dulu, lalu Supabase mengganti passwordnya otomatis di server; password lama langsung tidak berlaku. Ada pilihan sekalian mengeluarkan sesi di perangkat lain.', kapan: 'Segera setelah akunmu dibuatkan orang lain, atau kapan pun kamu merasa passwordmu perlu diperbarui.', tips: 'Konfirmasinya geser di HP/tablet atau tekan-tahan di desktop supaya tidak kepencet. Lupa password saat ini? Keluar akun lalu pakai Lupa password di layar masuk, link reset dikirim ke emailmu.' },
       { icon: 'settings', name: 'Pengaturan & Profil', goto: 'pengaturan', apa: 'Tempat ganti nama, avatar, tema terang/gelap, serta backup & restore data.', kapan: 'Saat pertama kali kenalan atau mau amankan file cadangan.', tips: 'Simpan file backup JSON-mu di folder cloud pribadi biar hati tenang.' }
     ];
@@ -17353,6 +17450,7 @@
       { q: 'Bunga utang wajib diisi nggak?', a: 'Nggak wajib kok. Kalau kamu pinjam ke teman atau keluarga tanpa bunga, kosongkan saja (otomatis dihitung 0%).' },
       { q: 'Kalau aku mau ganti HP atau laptop gimana?', a: 'Buka Pengaturan & Profil → ekspor/Backup data jadi file. Lalu buka DUIKU’ di perangkat barumu → pilih Restore/Impor file tersebut. Semua catatanmu langsung pindah dengan rapi.' },
       { q: 'Gajianku bukan tanggal 1, periode keuangannya bisa disesuaikan?', a: 'Bisa banget! Buka Pengaturan → Awal Periode, lalu pilih tanggal mulai yang sesuai gajianmu: tanggal 15, 20, 25, tanggal lain 2–28, atau Hari kerja terakhir kalau gajianmu di akhir bulan dan kadang dimajukan karena tanggal merah. Hari kerja terakhir dihitung otomatis dari kalender libur Indonesia. Setelah memilih, konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop, lalu tentukan apakah riwayat lama dihitung ulang atau aturan baru berlaku mulai periode ini. Pengguna baru juga bisa langsung memilihnya saat mengisi Profil Kekayaan Awal.' },
+      { q: 'Bisa tidak pengeluaran dirinci per subkategori, misalnya bensin dan parkir?', a: 'Bisa! Saat mencatat pengeluaran, ketuk chip kategori utama (misalnya Transportasi), lalu chip subkategorinya muncul di bawahnya (Bensin, Parkir, Tol, dan seterusnya). Subkategori tidak wajib, jadi mencatat tetap cepat. Subkategori bawaan bisa kamu tambah, ubah, atau hapus di menu Kategori. Anggaran tetap dihitung di kategori utama, dan rincian subkategorinya bisa dilihat di donut Beranda, halaman Anggaran, dan Laporan mode rinci.' },
       { q: 'Akunku dibuatkan admin, passwordnya bisa kuganti sendiri?', a: 'Bisa banget, dan memang sebaiknya langsung diganti! Masuk dengan password awal dari admin, lalu buka Pengaturan → Ganti Password. Isi password saat ini (yang dari admin), buat password barumu minimal 6 karakter, lalu konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop. Supabase mengganti passwordnya otomatis di server, password buatan admin langsung tidak berlaku, dan masuk berikutnya memakai password barumu. Kalau mau, sekalian aktifkan pilihan keluar dari perangkat lain.' },
       { q: 'Bisa pakai mode gelap biar mata nggak capek?', a: 'Bisa banget! Tekan tombol tema (ikon bulan/matahari) di bagian atas layar — logo DUIKU’ juga otomatis ikut berubah ke versi Dark Mode.' }
     ];
@@ -18483,8 +18581,8 @@
       if (action === 'import-excel') { if (typeof openExcelImportModal === 'function') openExcelImportModal(); return; }
       if (action === 'dl-template') { if (typeof downloadExcelTemplate === 'function') downloadExcelTemplate(); return; }
       if (action === 'export-csv') {
-        const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
-        state.transactions.forEach(t => rows.push([t.tx_id,t.tanggal,t.waktu,t.tipe,t.arah||'',t.kategori,t.rekening_asal,t.rekening_tujuan,toIntRp(t.nominal),toIntRp(t.biaya_admin),t.catatan]));
+        const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','subkategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
+        state.transactions.forEach(t => rows.push([t.tx_id,t.tanggal,t.waktu,t.tipe,t.arah||'',t.kategori,t.subkategori||'',t.rekening_asal,t.rekening_tujuan,toIntRp(t.nominal),toIntRp(t.biaya_admin),t.catatan]));
         const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'duiku-transaksi.csv'; a.click();
@@ -23776,6 +23874,7 @@ duikuLock(); renderBerandaUxStrip();
       arah: (last.tipe === tipe && ARAH[tipe] && ARAH[tipe].some(function (a) { return a[0] === last.arah; })) ? last.arah : defaultArah(tipe),
       tanggal: now.iso, waktu: now.time, nominal: '', admin: '0', catatan: '',
       kategori: last.tipe === tipe ? (last.kategori || '') : '',
+      subkategori: last.tipe === tipe ? (last.subkategori || '') : '',
       asalId: last.rekening_asal_id || '', tujuanId: last.rekening_tujuan_id || '',
       pihak: last.tipe === tipe ? (last.pihak || '') : '',
       asset_name: last.tipe === tipe ? (last.asset_name || '') : '',
@@ -23833,6 +23932,7 @@ duikuLock(); renderBerandaUxStrip();
       '</form>');
 
     var form = $('tx-form');
+    form.dataset.initSubkategori = init.subkategori || '';
     var rowSeq = 0;
     bindIdMoneyInput($('tx-nominal')); bindIdMoneyInput($('tx-admin'));
     bindNominalTools(form);
@@ -23957,6 +24057,7 @@ duikuLock(); renderBerandaUxStrip();
       var holder = document.createElement('div');
       holder.innerHTML = rowHtml(vals);
       var row = holder.firstElementChild;
+      row.dataset.initSubkategori = (vals && vals.subkategori) || '';
       $('tx-extra-rows').appendChild(row);
       bindIdMoneyInput(row.querySelector('.tx-extra-nom'));
       bindIdMoneyInput(row.querySelector('.tx-extra-admin'));
@@ -23983,6 +24084,7 @@ duikuLock(); renderBerandaUxStrip();
       return Object.assign(c, {
         nominal: row.querySelector('.tx-extra-nom').value,
         kategori: row.querySelector('.tx-extra-kat').value,
+        subkategori: (row.querySelector('.duiku-subkat-value') || {}).value || '',
         catatan: row.querySelector('.tx-extra-note').value,
         admin: row.querySelector('.tx-extra-admin').value,
         tujuanId: tujuanSel ? selAccount(tujuanSel).id : ''
@@ -24032,7 +24134,9 @@ duikuLock(); renderBerandaUxStrip();
         var d = Object.assign(c, {
           tipe: curTipe(), arah: curArah(), tanggal: $('tx-tanggal').value, waktu: $('tx-waktu').value,
           nominal: $('tx-nominal').value, admin: $('tx-admin').value, catatan: $('tx-catatan').value,
-          kategori: $('tx-kategori').value, asalId: selAccount($('tx-asal')).id,
+          kategori: $('tx-kategori').value,
+          subkategori: (form.querySelector('#tx-main-body .duiku-subkat-value') || {}).value || '',
+          asalId: selAccount($('tx-asal')).id,
           tujuanId: selAccount($('tx-tujuan')).id,
           rows: Array.from(form.querySelectorAll('.tx-extra-row')).map(collectRow),
           saved_at: Date.now()
@@ -24111,6 +24215,8 @@ duikuLock(); renderBerandaUxStrip();
         var tx = {
           tanggal: tanggal, waktu: waktu, tipe: t, arah: a,
           kategori: t === 'pindah_kas' ? 'Transfer' : (katEl.value || 'Lainnya'),
+          subkategori: (t === 'pengeluaran' || t === 'pendapatan')
+            ? duikuValidSubcategory(t, katEl.value || 'Lainnya', (scope.querySelector('.duiku-subkat-value') || {}).value || '') : '',
           rekening_asal: asal.nama, rekening_asal_id: asal.id,
           rekening_tujuan: '', rekening_tujuan_id: '',
           nominal: nom, biaya_admin: fee,
@@ -24200,7 +24306,7 @@ duikuLock(); renderBerandaUxStrip();
       var main = txs[0];
       state.uiPrefs = state.uiPrefs || {};
       state.uiPrefs.lastTx = {
-        tipe: t, arah: a, kategori: main.kategori,
+        tipe: t, arah: a, kategori: main.kategori, subkategori: main.subkategori || '',
         rekening_asal_id: main.rekening_asal_id, rekening_tujuan_id: main.rekening_tujuan_id,
         pihak: main.pihak || '', asset_name: main.asset_name || '',
         nominal: main.nominal, updated_at: new Date().toISOString()
@@ -24278,6 +24384,7 @@ duikuLock(); renderBerandaUxStrip();
 
     var form = $('edit-tx-form');
     bindIdMoneyInput($('etx-nom')); bindIdMoneyInput($('etx-admin'));
+    var _etxForm = $('edit-tx-form'); if (_etxForm) { _etxForm.dataset.initSubkategori = t.subkategori || ''; _etxForm.dataset.txTipe = tipe; }
     bindNominalTools(form);
     $('etx-info-btn').addEventListener('click', function () {
       var panel = $('etx-info-panel');
@@ -24344,6 +24451,8 @@ duikuLock(); renderBerandaUxStrip();
         tanggal: tanggal, waktu: $('etx-waktu').value || t.waktu || jakartaParts().time,
         nominal: nom, biaya_admin: fee,
         kategori: tipe === 'pindah_kas' ? 'Transfer' : $('etx-kat').value,
+        subkategori: (tipe === 'pengeluaran' || tipe === 'pendapatan')
+          ? duikuValidSubcategory(tipe, $('etx-kat').value, (document.querySelector('#edit-tx-form .duiku-subkat-value') || {}).value || '') : '',
         rekening_asal: asal.nama, rekening_asal_id: asal.id,
         rekening_tujuan: '', rekening_tujuan_id: '',
         catatan: $('etx-cat').value.trim()
@@ -25165,6 +25274,18 @@ duikuLock(); renderBerandaUxStrip();
       fd.append('image', current.blob, 'struk.jpg');
       fd.append('idempotency_key', current.idempotencyKey);
       fd.append('categories', JSON.stringify(cats));
+      /* v26.17.0: kirim subkategori yang SUDAH ADA agar AI hanya memilih
+         dari daftar ini (subkategori_saran per item); field tambahan ini
+         aman diabaikan Edge Function lama. */
+      var subcats = {};
+      ['pengeluaran','pendapatan'].forEach(function (k) {
+        subcats[k] = {};
+        ((state.categories && state.categories[k]) || []).forEach(function (c) {
+          var subs = (typeof duikuSubcategoriesFor === 'function') ? duikuSubcategoriesFor(k, c) : [];
+          if (subs.length) subcats[k][String(c).slice(0,80)] = subs.slice(0,30).map(function(x){return String(x).slice(0,80);});
+        });
+      });
+      fd.append('subcategories', JSON.stringify(subcats));
       fd.append('accounts', JSON.stringify(accounts));
       return fd;
     }, false).then(function (data) {
@@ -25382,6 +25503,44 @@ duikuLock(); renderBerandaUxStrip();
     if (heuristic) return heuristic;
     return fallbackScanCategory(tipe, [mainCategory, 'Lainnya'], mainCategory);
   }
+  function matchScanSubcategory(tipe, cat, sub) {
+    return (typeof duikuValidSubcategory === 'function') ? duikuValidSubcategory(tipe, cat, sub) : '';
+  }
+  function heuristicItemSubcategory(tipe, itemName, cat) {
+    if (tipe !== 'pengeluaran') return '';
+    var name = ' ' + String(itemName || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+    var rules = [
+      [/( kopi | coffee | latte | cappuccino | espresso | americano | matcha | teh | jus | juice | boba | susu | milk | soda | cola | minuman | es teh | es kopi )/, 'Kopi & minuman'],
+      [/( bensin | pertamax | pertalite | solar | dexlite | spbu | fuel )/, 'Bensin'],
+      [/( parkir | parking )/, 'Parkir'],
+      [/( tol | toll | e toll | etoll )/, 'Tol'],
+      [/( gojek | grab | maxim | ojek | taksi | taxi )/, 'Transportasi online'],
+      [/( kereta | krl | mrt | lrt | bus | transjakarta | angkot )/, 'Transportasi umum'],
+      [/( obat | vitamin | apotek | pharmacy )/, 'Obat'],
+      [/( listrik | pln | token listrik )/, 'Listrik'],
+      [/( internet | wifi | indihome | biznet | myrepublic )/, 'Internet'],
+      [/( pulsa | paket data | kuota )/, 'Pulsa & data']
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(name)) {
+        var hit = matchScanSubcategory(tipe, cat, rules[i][1]);
+        if (hit) return hit;
+      }
+    }
+    return '';
+  }
+  function initialItemSubcategory(tipe, item, cat, learned) {
+    var ai = matchScanSubcategory(tipe, cat, item && (item.subkategori_saran || item.subkategori));
+    if (ai) return ai;
+    var key = merchantKey(item && item.nama);
+    var learnedSubs = learned && learned.item_subcategories && typeof learned.item_subcategories === 'object'
+      ? learned.item_subcategories : null;
+    if (key && learnedSubs) {
+      var fromLearned = matchScanSubcategory(tipe, cat, learnedSubs[key]);
+      if (fromLearned) return fromLearned;
+    }
+    return heuristicItemSubcategory(tipe, item && item.nama, cat);
+  }
   function buildBreakdownRows(result, mapped) {
     var tipe = mapped.tipe;
     var comp = mapped.components;
@@ -25399,8 +25558,10 @@ duikuLock(); renderBerandaUxStrip();
         qty: qty,
         harga_satuan: unit,
         nominal: line,
-        kategori: initialItemCategory(tipe, it, mapped.kategori, mapped.learnedRecord)
+        kategori: initialItemCategory(tipe, it, mapped.kategori, mapped.learnedRecord),
+        subkategori: ''
       });
+      rows[rows.length-1].subkategori = initialItemSubcategory(tipe, it, rows[rows.length-1].kategori, mapped.learnedRecord);
     });
     if (!rows.length) {
       var base = comp.subtotal > 0 ? comp.subtotal : 0;
@@ -25469,7 +25630,7 @@ duikuLock(); renderBerandaUxStrip();
       if (r.kind !== 'item' && r.kind !== 'manual') return;
       var amount = intAmount(r.nominal);
       if (!(amount > 0)) return;
-      var cat = r.kategori || '';
+      var cat = (r.kategori || '') + '|' + (r.subkategori || '');
       if (!itemByCat[cat]) { itemByCat[cat] = 0; order.push(cat); }
       itemByCat[cat] += amount;
     });
@@ -25478,7 +25639,7 @@ duikuLock(); renderBerandaUxStrip();
         if (r.kind === 'diskon') return;
         var amount = intAmount(r.nominal);
         if (!(amount > 0)) return;
-        var cat = r.kategori || '';
+        var cat = (r.kategori || '') + '|' + (r.subkategori || '');
         if (!itemByCat[cat]) { itemByCat[cat] = 0; order.push(cat); }
         itemByCat[cat] += amount;
       });
@@ -25508,21 +25669,25 @@ duikuLock(); renderBerandaUxStrip();
   function groupBreakdown(rows) {
     var alloc = allocateDiscount(rows);
     var groups = [], byCat = {};
-    function ensure(cat) {
-      if (!byCat[cat]) {
-        byCat[cat] = { kategori: cat, gross: 0, diskon: 0, nominal: 0, rows: [] };
-        groups.push(byCat[cat]);
+    function ensure(cat, sub) {
+      var key = cat + '|' + (sub || '');
+      if (!byCat[key]) {
+        byCat[key] = { kategori: cat, subkategori: sub || '', gross: 0, diskon: 0, nominal: 0, rows: [] };
+        groups.push(byCat[key]);
       }
-      return byCat[cat];
+      return byCat[key];
     }
     (rows || []).forEach(function (r) {
       if (r.kind === 'diskon') return;
-      var g = ensure(r.kategori || '');
+      var g = ensure(r.kategori || '', r.subkategori || '');
       g.gross += intAmount(r.nominal);
       g.rows.push(r);
     });
-    Object.keys(alloc.byCategory).forEach(function (cat) {
-      if (alloc.byCategory[cat] > 0) ensure(cat).diskon += alloc.byCategory[cat];
+    Object.keys(alloc.byCategory).forEach(function (key) {
+      if (alloc.byCategory[key] > 0) {
+        var parts = key.split('|');
+        ensure(parts[0], parts[1] || '').diskon += alloc.byCategory[key];
+      }
     });
     groups.forEach(function (g) { g.nominal = g.gross - g.diskon; });
     return { groups: groups, allocation: alloc, total: groups.reduce(function (s, g) { return s + g.nominal; }, 0) };
@@ -25728,7 +25893,9 @@ duikuLock(); renderBerandaUxStrip();
           cats.map(function (c) {
             return '<option value="' + escHtml(c) + '"' + (c === row.kategori ? ' selected' : '') + '>' +
               escHtml(c) + '</option>';
-          }).join('') + '</select></div>') +
+          }).join('') + '</select>' +
+          '<input type="hidden" class="scan-row-subkat" value="' + escHtml(row.subkategori || '') + '" />' +
+          '<div class="duiku-scan-subchips" data-scan-subchips></div></div>') +
       '</div>';
   }
   function readScanRows() {
@@ -25742,7 +25909,9 @@ duikuLock(); renderBerandaUxStrip();
         qty: qty > 0 ? qty : 0,
         harga_satuan: intAmount(row.getAttribute('data-unit-price')),
         nominal: moneyOf(row.querySelector('.scan-row-nom')),
-        kategori: kat ? kat.value : ''
+        kategori: kat ? kat.value : '',
+        subkategori: kat ? matchScanSubcategory($('tx-tipe') ? $('tx-tipe').value : 'pengeluaran', kat.value,
+          (row.querySelector('.scan-row-subkat') || {}).value || '') : ''
       };
     });
   }
@@ -25828,7 +25997,7 @@ duikuLock(); renderBerandaUxStrip();
       if (summary) {
         summary.innerHTML = '<div class="scan-mini-label" style="margin-top:2px">Ringkasan kelompok kategori</div>' +
           (visibleGroups.length ? visibleGroups.map(function (g) {
-            return '<div class="scan-group-line"><span>' + escHtml(g.kategori) +
+            return '<div class="scan-group-line"><span>' + escHtml(g.kategori + (g.subkategori ? ' · ' + g.subkategori : '')) +
               (g.diskon > 0 ? ' <small>(' + escHtml(rp(g.gross)) + ' − diskon ' + escHtml(rp(g.diskon)) + ')</small>' : '') +
               '</span><b>' + escHtml(rp(g.nominal)) + '</b></div>';
           }).join('') : '<p class="scan-sub" style="margin:0">Belum ada kelompok.</p>');
@@ -25837,7 +26006,7 @@ duikuLock(); renderBerandaUxStrip();
       if (allocEl) {
         var allocParts = Object.keys(grouped.allocation.byCategory)
           .filter(function (cat) { return grouped.allocation.byCategory[cat] > 0; })
-          .map(function (cat) { return cat + ' −' + rp(grouped.allocation.byCategory[cat]); });
+          .map(function (cat) { return cat.replace('|',' · ') + ' −' + rp(grouped.allocation.byCategory[cat]); });
         allocEl.textContent = allocParts.length ? 'Alokasi: ' + allocParts.join(' · ') : '';
       }
       var diff = finalTotal - grouped.total;
@@ -25923,6 +26092,8 @@ duikuLock(); renderBerandaUxStrip();
           : matchScanCategory(tipe, copy.kategori) || heuristic ||
           fallbackScanCategory(tipe, [mapped.kategori, 'Lainnya'], mapped.kategori);
       }
+      copy.subkategori = matchScanSubcategory(tipe, copy.kategori, copy.subkategori) ||
+        heuristicItemSubcategory(tipe, copy.nama, copy.kategori);
       return copy;
     });
   }
@@ -26130,7 +26301,7 @@ duikuLock(); renderBerandaUxStrip();
     var groupId = current.scanId || current.idempotencyKey;
     var breakdownMeta = grouped.groups.filter(function (g) { return g.nominal > 0; }).map(function (g) {
       return {
-        kategori: g.kategori, nominal: g.nominal, gross: g.gross, diskon: g.diskon,
+        kategori: g.kategori, subkategori: g.subkategori || '', nominal: g.nominal, gross: g.gross, diskon: g.diskon,
         items: g.rows.map(function (r) {
           return { nama: r.nama, qty: r.qty, nominal: r.nominal, kind: r.kind };
         })
@@ -26139,7 +26310,7 @@ duikuLock(); renderBerandaUxStrip();
     var itemsMeta = rows.map(function (r) {
       return {
         nama: r.nama, qty: r.qty, harga_satuan: r.harga_satuan,
-        total_baris: r.nominal, kategori_saran: r.kategori || null, kind: r.kind
+        total_baris: r.nominal, kategori_saran: r.kategori || null, subkategori_saran: r.subkategori || null, kind: r.kind
       };
     });
     if (tipe === 'pindah_kas') {
@@ -26168,7 +26339,7 @@ duikuLock(); renderBerandaUxStrip();
     var txs = grouped.groups.filter(function (g) { return g.nominal > 0; }).map(function (g) {
       return {
         tanggal: tanggal, waktu: waktu, tipe: tipe, arah: '',
-        kategori: g.kategori,
+        kategori: g.kategori, subkategori: g.subkategori || '',
         rekening_asal: asal.nama, rekening_asal_id: asal.id,
         rekening_tujuan: '', rekening_tujuan_id: '',
         nominal: g.nominal, biaya_admin: 0,
@@ -26271,6 +26442,7 @@ duikuLock(); renderBerandaUxStrip();
     current.finalChoice = {
       tipe: tipe,
       kategori: tipe === 'pindah_kas' ? 'Transfer' : (mainGroup ? mainGroup.kategori : ''),
+      subkategori: mainGroup ? (mainGroup.subkategori || '') : '',
       rekening_asal_id: asal.id,
       rekening_tujuan_id: selectedAccount($('tx-tujuan')).id,
       total: finalTotal,
@@ -26299,13 +26471,15 @@ duikuLock(); renderBerandaUxStrip();
       rows.forEach(function (r) {
         if ((r.kind === 'item' || r.kind === 'manual') && r.nama && matchScanCategory(tipe, r.kategori)) {
           learned.item_categories[merchantKey(r.nama)] = r.kategori;
+          if (!learned.item_subcategories || typeof learned.item_subcategories !== 'object') learned.item_subcategories = {};
+          learned.item_subcategories[merchantKey(r.nama)] = r.subkategori || '';
         }
       });
     }
     state.uiPrefs = state.uiPrefs || {};
     state.uiPrefs.lastTx = {
       tipe: tipe, arah: '',
-      kategori: current.finalChoice.kategori,
+      kategori: current.finalChoice.kategori, subkategori: current.finalChoice.subkategori || '',
       rekening_asal_id: asal.id,
       rekening_tujuan_id: current.finalChoice.rekening_tujuan_id,
       pihak: '', asset_name: '',
@@ -26515,7 +26689,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.16.0</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.17.0</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -27705,6 +27879,455 @@ button:hover svg.lucide-database,button:active svg.lucide-database{animation:dui
 }
 </style>
 <!-- DUIKU V26.14.1 END -->
+<!-- DUIKU V26.17.0 KATEGORI & SUBKATEGORI START -->
+<style id="duiku-v2617-css">
+#tx-kategori-wrap{grid-column:1/-1;min-width:0}
+#tx-kategori-wrap+div{grid-column:1/-1;min-width:0}
+.duiku-chip-picker{min-width:0;max-width:100%}
+.duiku-catchips{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.duiku-catchips::-webkit-scrollbar{display:none}
+.duiku-catchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border-soft);background:transparent;color:var(--text-main);font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.3,1.3),background .18s,border-color .18s;white-space:nowrap}
+.duiku-catchip:active{transform:scale(.94)}
+.duiku-catchip.is-on{background:var(--brand-primary,#35669B);border-color:var(--brand-primary,#35669B);color:#fff;box-shadow:0 6px 16px rgba(53,102,155,.32)}
+.duiku-subchips{display:flex;flex-wrap:wrap;gap:7px;padding:3px 2px 2px;animation:duikuSubIn .32s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes duikuSubIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.duiku-subchip{min-height:40px;padding:7px 13px;border-radius:999px;border:1.5px dashed var(--border-soft);background:var(--surface-soft);color:var(--text-main);font-size:13px;font-weight:700;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.3,1.3),background .18s,border-color .18s}
+.duiku-subchip:active{transform:scale(.94)}
+.duiku-subchip.is-on{background:rgba(53,102,155,.14);border:1.5px solid var(--brand-primary,#35669B);color:var(--brand-primary,#35669B)}
+.duiku-subchip.is-new{border-style:dashed;color:var(--brand-primary,#35669B)}
+.duiku-catsearch-row{display:flex;align-items:center;gap:8px}
+.duiku-catsearch-btn{flex:none;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--border-soft);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:16px}
+.duiku-catsearch{flex:1;min-width:0;min-height:42px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--text-main);padding:8px 14px;font-size:14px}
+.duiku-recent-sub{font-size:12px;font-weight:700;color:var(--text-muted);padding:2px 2px 0}
+.duiku-recent-sub button{border:0;background:transparent;color:var(--brand-primary,#35669B);font-weight:800;cursor:pointer;padding:4px 2px;font-size:12px}
+.duiku-subcat-panel{grid-column:1/-1;border:1px solid var(--border-soft);border-radius:16px;background:var(--surface-soft);padding:10px 12px;margin-top:-4px}
+.duiku-subcat-row{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dashed var(--border-soft);font-size:13px;font-weight:700;color:var(--text-main);min-width:0}
+.duiku-subcat-row:last-of-type{border-bottom:0}
+.duiku-subcat-row .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.duiku-subcat-row .amt{font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+.duiku-icon-btn{width:36px;height:36px;flex:none;border-radius:10px;border:0;background:var(--surface-solid);color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.duiku-breakdown{margin-top:10px;border:1px solid var(--border-soft);border-radius:16px;background:var(--surface-soft);padding:11px 13px}
+.duiku-breakdown h4{margin:0 0 7px;font-size:13px;font-weight:900;color:var(--text-main)}
+.duiku-breakdown-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:12.5px;font-weight:700;color:var(--text-main);min-width:0}
+.duiku-breakdown-row span:first-child{min-width:0;overflow-wrap:anywhere}
+.duiku-breakdown-row b{white-space:nowrap}
+.duiku-breakdown-row small{color:var(--text-muted);font-weight:700}
+.duiku-filter-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.duiku-filter-chips::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){.duiku-subchips{animation:none}.duiku-catchip,.duiku-subchip{transition:none}}
+</style>
+<script id="duiku-v2617-js">
+(function(){
+'use strict';
+function escH(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function subsFor(type,cat){try{return duikuSubcategoriesFor(type,cat);}catch(e){return[];}}
+function iconFor(cat){try{return getCategoryIcon(cat)[0];}catch(e){return '💸';}}
+function recentSub(type){
+  var txs=(state.transactions||[]).filter(function(t){return t.tipe===type&&t.subkategori;});
+  txs.sort(function(a,b){return String(b.tanggal+(b.waktu||'')).localeCompare(String(a.tanggal+(a.waktu||'')));});
+  return txs[0]?{cat:txs[0].kategori,sub:txs[0].subkategori}:null;
+}
+/* ---- chip picker enhancing a category <select> ---- */
+function enhanceSelect(sel, opts){
+  if(!sel||sel.dataset.duikuChip)return;
+  sel.dataset.duikuChip='1';
+  var typeOf=opts.typeOf;
+  var wrap=document.createElement('div');wrap.className='duiku-chip-picker';
+  var hidden=document.createElement('input');hidden.type='hidden';hidden.className='duiku-subkat-value';
+  hidden.value=opts.initSub||'';
+  var searchRow=document.createElement('div');searchRow.className='duiku-catsearch-row';
+  var searchBtn=document.createElement('button');searchBtn.type='button';searchBtn.className='duiku-catsearch-btn';
+  searchBtn.textContent='⌕';searchBtn.setAttribute('aria-label','Cari kategori atau subkategori');
+  var search=document.createElement('input');search.type='search';search.className='duiku-catsearch';
+  search.placeholder='Cari kategori atau subkategori';search.hidden=true;
+  searchRow.appendChild(searchBtn);searchRow.appendChild(search);
+  var catRow=document.createElement('div');catRow.className='duiku-catchips';
+  var subRow=document.createElement('div');subRow.className='duiku-subchips';
+  var recentEl=document.createElement('div');recentEl.className='duiku-recent-sub';
+  wrap.appendChild(searchRow);wrap.appendChild(catRow);wrap.appendChild(subRow);wrap.appendChild(recentEl);wrap.appendChild(hidden);
+  sel.parentNode.insertBefore(wrap,sel.nextSibling);
+  sel.style.display='none';sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
+  function type(){return typeOf();}
+  function isCatType(){var t=type();return t==='pengeluaran'||t==='pendapatan';}
+  function render(){
+    var t=type(), q=(search.value||'').trim().toLowerCase();
+    var cats=Array.from(sel.options).map(function(o){return o.value;});
+    catRow.innerHTML='';
+    cats.forEach(function(cat){
+      var subs=subsFor(t,cat);
+      if(q&&cat.toLowerCase().indexOf(q)===-1&&!subs.some(function(x){return x.toLowerCase().indexOf(q)!==-1;}))return;
+      var b=document.createElement('button');b.type='button';
+      b.className='duiku-catchip'+(sel.value===cat?' is-on':'');
+      b.innerHTML=escH(iconFor(cat))+' '+escH(cat);
+      b.setAttribute('aria-pressed',String(sel.value===cat));
+      b.addEventListener('click',function(){
+        if(sel.value!==cat){sel.value=cat;hidden.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));}
+        render();
+      });
+      catRow.appendChild(b);
+    });
+    subRow.innerHTML='';
+    if(isCatType()&&sel.value){
+      var subs=subsFor(t,sel.value).filter(function(x){return !q||x.toLowerCase().indexOf(q)!==-1||sel.value.toLowerCase().indexOf(q)!==-1;});
+      subs.forEach(function(sub,i){
+        var b=document.createElement('button');b.type='button';
+        b.className='duiku-subchip'+(hidden.value===sub?' is-on':'');
+        b.textContent=sub;b.style.animationDelay=(i*35)+'ms';
+        b.setAttribute('aria-pressed',String(hidden.value===sub));
+        b.addEventListener('click',function(){
+          hidden.value=hidden.value===sub?'':sub;
+          hidden.dispatchEvent(new Event('change',{bubbles:true}));
+          render();
+        });
+        subRow.appendChild(b);
+      });
+      var nb=document.createElement('button');nb.type='button';nb.className='duiku-subchip is-new';nb.textContent='+ Baru';
+      nb.addEventListener('click',function(){addSubcategoryFlow(t,sel.value,function(name){
+        if(name){hidden.value=name;hidden.dispatchEvent(new Event('change',{bubbles:true}));}
+        render();
+      });});
+      subRow.appendChild(nb);
+    }
+    var rec=isCatType()?recentSub(t):null;
+    if(rec&&!(sel.value===rec.cat&&hidden.value===rec.sub)){
+      recentEl.innerHTML='Terakhir dipakai: ';
+      var rb=document.createElement('button');rb.type='button';rb.textContent=rec.cat+' › '+rec.sub;
+      rb.addEventListener('click',function(){
+        sel.value=rec.cat;hidden.value=rec.sub;
+        sel.dispatchEvent(new Event('change',{bubbles:true}));render();
+      });
+      recentEl.appendChild(rb);recentEl.style.display='';
+    }else recentEl.style.display='none';
+    wrap.style.display=isCatType()?'':'none';
+    sel.style.display=isCatType()?'none':'';
+  }
+  searchBtn.addEventListener('click',function(){
+    search.hidden=!search.hidden;
+    if(!search.hidden)search.focus();else{search.value='';render();}
+  });
+  search.addEventListener('input',render);
+  sel.addEventListener('change',function(){
+    if(hidden.value&&!subsFor(type(),sel.value).includes(hidden.value))hidden.value='';
+    render();
+  });
+  wrap._render=render;
+  render();
+  return wrap;
+}
+function ensureStore(type,cat){
+  if(!state.subcategories||typeof state.subcategories!=='object')state.subcategories={pengeluaran:{},pendapatan:{}};
+  if(!state.subcategories[type])state.subcategories[type]={};
+  if(!Array.isArray(state.subcategories[type][cat]))state.subcategories[type][cat]=[];
+  return state.subcategories[type][cat];
+}
+function addSubcategoryFlow(type,cat,done){
+  if(typeof openModal!=='function'){done('');return;}
+  openModal('Subkategori Baru — '+cat,
+    '<form id="duiku-newsub-form" class="flex flex-col gap-3">'+
+    '<label class="text-xs font-extrabold">Nama subkategori di dalam '+escH(cat)+'</label>'+
+    '<input id="duiku-newsub-input" class="duiku-input text-sm font-bold" type="text" maxlength="80" placeholder="mis. Bensin" required />'+
+    '<div class="flex items-center justify-between gap-2 pt-1">'+
+    '<button type="button" id="duiku-newsub-cancel" class="btn-soft text-xs">Batal</button>'+
+    '<button type="submit" class="btn-primary text-xs px-4 py-2">Tambah &amp; Pilih</button></div></form>');
+  var input=document.getElementById('duiku-newsub-input');
+  if(input)input.focus();
+  document.getElementById('duiku-newsub-cancel').addEventListener('click',function(){closeModal();done('');});
+  document.getElementById('duiku-newsub-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=(input.value||'').trim().slice(0,80);
+    if(!name)return;
+    var list=ensureStore(type,cat);
+    var existing=list.find(function(x){return x.toLowerCase()===name.toLowerCase();});
+    if(!existing){list.push(name);existing=name;saveState();}
+    closeModal();done(existing);
+  });
+}
+/* ---- scan row subchips ---- */
+function enhanceScanRow(row){
+  var sel=row.querySelector('.scan-row-kat');
+  var box=row.querySelector('[data-scan-subchips]');
+  var hidden=row.querySelector('.scan-row-subkat');
+  if(!sel||!box||!hidden||box.dataset.done)return;
+  box.dataset.done='1';
+  function render(){
+    var tEl=document.getElementById('tx-tipe');
+    var t=tEl?tEl.value:'pengeluaran';
+    box.innerHTML='';box.className='duiku-subchips';
+    subsFor(t,sel.value).forEach(function(sub){
+      var b=document.createElement('button');b.type='button';
+      b.className='duiku-subchip'+(hidden.value===sub?' is-on':'');b.textContent=sub;
+      b.addEventListener('click',function(){
+        hidden.value=hidden.value===sub?'':sub;
+        hidden.dispatchEvent(new Event('input',{bubbles:true}));
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+  sel.addEventListener('change',function(){
+    var tEl=document.getElementById('tx-tipe');var t=tEl?tEl.value:'pengeluaran';
+    if(hidden.value&&!subsFor(t,sel.value).includes(hidden.value))hidden.value='';
+    render();
+  });
+  render();
+}
+/* ---- kategori page management ---- */
+function periodTxs(){
+  try{return getMonthSummary(getActivePeriodPrefix()).list||[];}catch(e){return state.transactions||[];}
+}
+function renderSubPanel(panel,type,cat){
+  var subs=subsFor(type,cat);
+  var bd={};
+  try{duikuSubcategoryBreakdown(periodTxs(),type,cat).forEach(function(x){bd[x.sub]=x.total;});}catch(e){}
+  panel.innerHTML='<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:4px">SUBKATEGORI '+escH(cat.toUpperCase())+'</div>'+
+    (subs.length?subs.map(function(sub){
+      return '<div class="duiku-subcat-row"><span class="nm">'+escH(sub)+'</span>'+
+      '<span class="amt">'+(bd[sub]?escH(formatRp(bd[sub])):'')+'</span>'+
+      '<button type="button" class="duiku-icon-btn" data-sub-edit="'+escH(type)+'|'+escH(cat)+'|'+escH(sub)+'" aria-label="Ubah subkategori '+escH(sub)+'">✎</button>'+
+      '<button type="button" class="duiku-icon-btn" data-sub-del="'+escH(type)+'|'+escH(cat)+'|'+escH(sub)+'" aria-label="Hapus subkategori '+escH(sub)+'" style="color:var(--semantic-danger)">🗑</button></div>';
+    }).join(''):'<p style="font-size:12px;font-weight:600;color:var(--text-muted);margin:4px 0">Belum ada subkategori.</p>')+
+    '<button type="button" class="duiku-subchip is-new" data-sub-add="'+escH(type)+'|'+escH(cat)+'" style="margin-top:8px">+ Tambah subkategori</button>';
+}
+function slideHoldConfirm(opts){
+  /* opts: title, bodyHtml, confirmLabel, onConfirm — slide phone/tablet, hold desktop */
+  var isDesktop=window.innerWidth>=1024;
+  openModal(opts.title,'<div class="flex flex-col gap-3"><div class="text-xs font-semibold leading-relaxed" style="color:var(--text-primary)">'+opts.bodyHtml+'</div>'+
+    (isDesktop
+      ? '<button type="button" id="duiku-confirm-hold" class="btn-primary text-xs" style="min-height:50px;position:relative;overflow:hidden"><span id="duiku-confirm-fill" style="position:absolute;inset:0;width:0;background:rgba(255,255,255,.35)"></span><span style="position:relative">Tahan untuk '+escH(opts.confirmLabel)+'</span></button>'
+      : '<div id="duiku-confirm-slide" style="position:relative;height:54px;border-radius:999px;background:var(--surface-soft);border:1.5px solid var(--border-soft);overflow:hidden;touch-action:none"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--text-muted);padding-left:42px">Geser untuk '+escH(opts.confirmLabel)+' ›››</div><div id="duiku-confirm-thumb" style="position:absolute;top:4px;left:4px;width:46px;height:44px;border-radius:999px;background:var(--semantic-danger,#b44c45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:grab">›</div></div>')+
+    '<button type="button" id="duiku-confirm-cancel" class="btn-soft text-xs">Batal</button></div>');
+  document.getElementById('duiku-confirm-cancel').addEventListener('click',closeModal);
+  if(isDesktop){
+    var btn=document.getElementById('duiku-confirm-hold'),fill=document.getElementById('duiku-confirm-fill'),raf,start;
+    btn.addEventListener('pointerdown',function(e){e.preventDefault();start=performance.now();
+      var step=function(t){var p=Math.min(1,(t-start)/1200);fill.style.width=(p*100)+'%';
+        if(p>=1){closeModal();opts.onConfirm();return;}raf=requestAnimationFrame(step);};
+      raf=requestAnimationFrame(step);});
+    ['pointerup','pointerleave'].forEach(function(ev){btn.addEventListener(ev,function(){cancelAnimationFrame(raf);fill.style.width='0';});});
+  }else{
+    var slide=document.getElementById('duiku-confirm-slide'),thumb=document.getElementById('duiku-confirm-thumb'),drag=false,dx=0;
+    thumb.addEventListener('pointerdown',function(e){drag=true;dx=e.clientX-thumb.offsetLeft;thumb.setPointerCapture(e.pointerId);});
+    thumb.addEventListener('pointermove',function(e){if(!drag)return;var max=slide.clientWidth-54;
+      var x=Math.max(4,Math.min(4+max,e.clientX-dx));thumb.style.left=x+'px';
+      if(x>=4+max-2){drag=false;closeModal();opts.onConfirm();}});
+    thumb.addEventListener('pointerup',function(){if(!drag)return;drag=false;
+      thumb.style.transition='left .3s';thumb.style.left='4px';
+      setTimeout(function(){thumb.style.transition='';},320);});
+  }
+}
+document.addEventListener('click',function(e){
+  var tog=e.target.closest&&e.target.closest('[data-toggle-subcat]');
+  if(tog){
+    var parts=tog.dataset.toggleSubcat.split('|');var type=parts[0],cat=parts.slice(1).join('|');
+    var panel=document.querySelector('[data-subcat-panel="'+CSS.escape(tog.dataset.toggleSubcat)+'"]');
+    if(panel){panel.hidden=!panel.hidden;if(!panel.hidden)renderSubPanel(panel,type,cat);}
+    return;
+  }
+  var add=e.target.closest&&e.target.closest('[data-sub-add]');
+  if(add){var p2=add.dataset.subAdd.split('|');
+    addSubcategoryFlow(p2[0],p2.slice(1).join('|'),function(){renderKategori();});return;}
+  var ed=e.target.closest&&e.target.closest('[data-sub-edit]');
+  if(ed){
+    var p3=ed.dataset.subEdit.split('|');var type3=p3[0],cat3=p3[1],oldSub=p3.slice(2).join('|');
+    openModal('Ubah Subkategori','<form id="duiku-editsub-form" class="flex flex-col gap-3">'+
+      '<label class="text-xs font-extrabold">Nama baru untuk '+escH(cat3)+' › '+escH(oldSub)+'</label>'+
+      '<input id="duiku-editsub-input" class="duiku-input text-sm font-bold" maxlength="80" value="'+escH(oldSub)+'" required />'+
+      '<p class="text-[11px] font-semibold" style="color:var(--text-muted)">Nama baru berlaku ke semua transaksi yang memakai subkategori ini.</p>'+
+      '<div class="flex items-center justify-between gap-2"><button type="button" id="duiku-editsub-cancel" class="btn-soft text-xs">Batal</button>'+
+      '<button type="submit" class="btn-primary text-xs px-4 py-2">Simpan</button></div></form>');
+    document.getElementById('duiku-editsub-cancel').addEventListener('click',closeModal);
+    document.getElementById('duiku-editsub-form').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var name=(document.getElementById('duiku-editsub-input').value||'').trim().slice(0,80);
+      if(!name)return;
+      var list=ensureStore(type3,cat3);
+      if(name.toLowerCase()!==oldSub.toLowerCase()&&list.some(function(x){return x.toLowerCase()===name.toLowerCase();})){
+        showToast('Subkategori "'+name+'" sudah ada di '+cat3,'warning');return;
+      }
+      var idx=list.indexOf(oldSub);if(idx!==-1)list[idx]=name;
+      (state.transactions||[]).forEach(function(t){
+        if(t.tipe===type3&&t.kategori===cat3&&t.subkategori===oldSub)t.subkategori=name;
+      });
+      saveState();closeModal();renderKategori();
+      showToast('Subkategori diperbarui menjadi "'+name+'"','success');
+    });
+    return;
+  }
+  var del=e.target.closest&&e.target.closest('[data-sub-del]');
+  if(del){
+    var p4=del.dataset.subDel.split('|');var type4=p4[0],cat4=p4[1],sub4=p4.slice(2).join('|');
+    var used=(state.transactions||[]).filter(function(t){return t.tipe===type4&&t.kategori===cat4&&t.subkategori===sub4;}).length;
+    slideHoldConfirm({
+      title:'Hapus Subkategori',
+      bodyHtml:'Yakin menghapus <b>'+escH(cat4)+' › '+escH(sub4)+'</b>?'+
+        (used?' Subkategori ini dipakai pada <b>'+used+' transaksi</b>. Transaksinya tidak hilang dan angkanya tidak berubah, hanya rincian subkategorinya dilepas menjadi '+escH(cat4)+' saja.':''),
+      confirmLabel:'menghapus',
+      onConfirm:function(){
+        var list=ensureStore(type4,cat4);
+        var i=list.indexOf(sub4);if(i!==-1)list.splice(i,1);
+        (state.transactions||[]).forEach(function(t){
+          if(t.tipe===type4&&t.kategori===cat4&&t.subkategori===sub4)t.subkategori='';
+        });
+        saveState();renderKategori();
+        showToast('Subkategori "'+sub4+'" dihapus','info');
+      }
+    });
+    return;
+  }
+});
+/* ---- donut breakdown ---- */
+function donutBreakdown(){
+  var legend=document.getElementById('home-category-legend');
+  if(!legend)return;
+  var sel=window.__duikuDonutSel||'';
+  var box=document.getElementById('duiku-donut-subbreak');
+  if(!sel){if(box)box.remove();return;}
+  var bd=duikuSubcategoryBreakdown(periodTxs(),'pengeluaran',sel).filter(function(x){return x.total>0;});
+  if(!bd.length){if(box)box.remove();return;}
+  var total=bd.reduce(function(s,x){return s+x.total;},0);
+  if(!box){box=document.createElement('div');box.id='duiku-donut-subbreak';box.className='duiku-breakdown';
+    legend.parentNode.insertBefore(box,legend.nextSibling);}
+  box.innerHTML='<h4>Rincian '+escH(sel)+'</h4>'+bd.map(function(x){
+    var pct=total>0?((x.total/total)*100).toFixed(1).replace('.',','):'0';
+    return '<div class="duiku-breakdown-row"><span>'+escH(x.sub)+'</span><b>'+(state.privacyHidden?'••••':escH(formatRp(x.total)))+' <small>'+pct+'%</small></b></div>';
+  }).join('');
+}
+/* ---- budget breakdown ---- */
+function budgetBreakdowns(){
+  var grid=document.getElementById('budget-categories-grid');
+  if(!grid)return;
+  grid.querySelectorAll('[data-edit-budget]').forEach(function(btn){
+    var cat=btn.dataset.editBudget;
+    var card=btn.closest('#budget-categories-grid > *');
+    if(!card||card.querySelector('.duiku-budget-subbreak'))return;
+    var bd=duikuSubcategoryBreakdown(periodTxs(),'pengeluaran',cat).filter(function(x){return x.total>0;});
+    if(!bd.length)return;
+    var total=bd.reduce(function(s,x){return s+x.total;},0);
+    var div=document.createElement('div');div.className='duiku-breakdown duiku-budget-subbreak';
+    div.innerHTML='<h4>Rincian subkategori</h4>'+bd.map(function(x){
+      var pct=total>0?((x.total/total)*100).toFixed(1).replace('.',','):'0';
+      return '<div class="duiku-breakdown-row"><span>'+escH(x.sub)+'</span><b>'+escH(formatRp(x.total))+' <small>'+pct+'%</small></b></div>';
+    }).join('');
+    card.appendChild(div);
+  });
+}
+/* ---- laporan ringkas/rinci ---- */
+var reportMode='ringkas';
+function reportBreakdown(){
+  var box=document.getElementById('report-detail-box');
+  if(!box||state.activeReport!=='laba-rugi')return;
+  if(box.querySelector('#duiku-report-subbreak'))return;
+  var wrap=document.createElement('div');wrap.id='duiku-report-subbreak';wrap.className='duiku-breakdown';
+  function paint(){
+    var txs=periodTxs();
+    var html='<h4>Rincian Subkategori</h4>'+
+      '<div class="duiku-catchips" style="padding-bottom:4px">'+
+      ['ringkas','rinci'].map(function(m){
+        return '<button type="button" class="duiku-catchip'+(reportMode===m?' is-on':'')+'" data-report-mode="'+m+'">'+(m==='ringkas'?'Ringkas':'Rinci')+'</button>';
+      }).join('')+'</div>';
+    if(reportMode==='rinci'){
+      [['pendapatan','Pendapatan'],['pengeluaran','Pengeluaran']].forEach(function(pair){
+        var cats={};
+        txs.forEach(function(t){if(t.tipe===pair[0])cats[t.kategori||'Lainnya']=true;});
+        Object.keys(cats).sort().forEach(function(cat){
+          var bd=duikuSubcategoryBreakdown(txs,pair[0],cat).filter(function(x){return x.total>0;});
+          if(!bd.length)return;
+          var total=bd.reduce(function(s,x){return s+x.total;},0);
+          html+='<div style="margin-top:8px"><div class="duiku-breakdown-row"><span><b>'+escH(pair[1])+' · '+escH(cat)+'</b></span><b>'+escH(formatRp(total))+'</b></div>'+
+            bd.map(function(x){
+              var pct=total>0?((x.total/total)*100).toFixed(1).replace('.',','):'0';
+              return '<div class="duiku-breakdown-row" style="padding-left:14px"><span>'+escH(x.sub)+'</span><b>'+escH(formatRp(x.total))+' <small>'+pct+'%</small></b></div>';
+            }).join('')+'</div>';
+        });
+      });
+    }else{
+      html+='<p style="font-size:12px;font-weight:600;color:var(--text-muted);margin:2px 0">Tampilan ringkas per kategori utama. Ketuk Rinci untuk melihat pecahan subkategorinya.</p>';
+    }
+    wrap.innerHTML=html;
+    wrap.querySelectorAll('[data-report-mode]').forEach(function(b){
+      b.addEventListener('click',function(){reportMode=b.dataset.reportMode;paint();});
+    });
+  }
+  paint();
+  box.appendChild(wrap);
+}
+/* ---- filter riwayat ---- */
+function txFilterChips(){
+  var panel=document.getElementById('tx-room-panel');
+  var list=document.getElementById('tx-room-list');
+  if(!panel||!list||panel.classList.contains('hidden'))return;
+  var room=state.txRoom||'';
+  if(room!=='pengeluaran'&&room!=='pendapatan')return;
+  var existing=document.getElementById('duiku-tx-filter');
+  if(existing&&existing.dataset.room===room)return;
+  if(existing)existing.remove();
+  var wrap=document.createElement('div');wrap.id='duiku-tx-filter';wrap.dataset.room=room;
+  var cats=(state.categories&&state.categories[room])||[];
+  if(!window.__duikuSubFilter)window.__duikuSubFilter=new Set();
+  var sel=window.__duikuSubFilter;
+  var html='<div class="duiku-filter-chips" role="group" aria-label="Saring kategori dan subkategori">';
+  cats.forEach(function(cat){
+    html+='<button type="button" class="duiku-catchip'+(sel.has(cat+'|*')?' is-on':'')+'" data-filter-key="'+escH(cat)+'|*">'+escH(iconFor(cat))+' '+escH(cat)+'</button>';
+    subsFor(room,cat).forEach(function(sub){
+      html+='<button type="button" class="duiku-subchip'+(sel.has(cat+'|'+sub)?' is-on':'')+'" data-filter-key="'+escH(cat)+'|'+escH(sub)+'">'+escH(sub)+'</button>';
+    });
+  });
+  if(sel.size)html+='<button type="button" class="duiku-subchip" data-filter-clear="1">✕ Atur ulang</button>';
+  html+='</div>';
+  wrap.innerHTML=html;
+  panel.insertBefore(wrap,list);
+  wrap.querySelectorAll('[data-filter-key]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.filterKey;
+      if(sel.has(k))sel.delete(k);else sel.add(k);
+      wrap.remove();renderTransaksi();
+    });
+  });
+  var clear=wrap.querySelector('[data-filter-clear]');
+  if(clear)clear.addEventListener('click',function(){sel.clear();wrap.remove();renderTransaksi();});
+}
+/* ---- observer: enhance forms/scan/surfaces as they render ---- */
+function scanDom(){
+  try{
+    var mainSel=document.getElementById('tx-kategori');
+    if(mainSel&&!mainSel.dataset.duikuChip){
+      var form=document.getElementById('tx-form');
+      enhanceSelect(mainSel,{
+        typeOf:function(){var t=document.getElementById('tx-tipe');return t?t.value:'pengeluaran';},
+        initSub:form?form.dataset.initSubkategori||'':''
+      });
+    }
+    document.querySelectorAll('.tx-extra-kat').forEach(function(sel){
+      if(sel.dataset.duikuChip)return;
+      var row=sel.closest('.tx-extra-row');
+      enhanceSelect(sel,{
+        typeOf:function(){var t=document.getElementById('tx-tipe');return t?t.value:'pengeluaran';},
+        initSub:row&&row.dataset.initSubkategori||''
+      });
+    });
+    var editSel=document.getElementById('etx-kat');
+    if(editSel&&!editSel.dataset.duikuChip){
+      var eform=document.getElementById('edit-tx-form');
+      enhanceSelect(editSel,{
+        typeOf:function(){return eform?eform.dataset.txTipe||'pengeluaran':'pengeluaran';},
+        initSub:eform?eform.dataset.initSubkategori||'':''
+      });
+    }
+    document.querySelectorAll('[data-scan-row]').forEach(enhanceScanRow);
+    donutBreakdown();budgetBreakdowns();reportBreakdown();txFilterChips();
+  }catch(e){}
+}
+var pending=false;
+function schedule(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;scanDom();});}
+if(window.MutationObserver){
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+}
+document.addEventListener('click',function(){setTimeout(schedule,60);});
+schedule();
+window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldConfirm:slideHoldConfirm};
+})();
+</script>
+<!-- DUIKU V26.17.0 END -->
 </body>
 
 </html>
