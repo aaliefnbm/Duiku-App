@@ -1435,6 +1435,29 @@
     #month-next-btn:hover svg, [data-month-dir="1"]:hover svg {
       transform: translateX(2.5px);
     }
+
+    /* v26.15.0 Awal Periode */
+    .hidden{display:none!important}
+    .ps-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .ps-chip{border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--text-primary);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+    .ps-chip.on{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--brand-on-primary,#fff)}
+    .ps-info{background:rgba(53,102,155,.09);border:1px solid rgba(53,102,155,.28);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--text-primary)}
+    .ps-opt{display:flex;gap:10px;padding:11px;border-radius:12px;cursor:pointer;border:1.5px solid transparent;width:100%;text-align:left;background:transparent;color:var(--text-primary)}
+    .ps-opt.on{border-color:var(--brand-primary);background:rgba(53,102,155,.08)}
+    .ps-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border-soft);flex:none;margin-top:2px}
+    .ps-opt.on .ps-radio{border-color:var(--brand-primary);background:radial-gradient(circle,var(--brand-primary) 0 5px,transparent 6px)}
+
+    .ps-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .ps-day{height:42px;border-radius:12px;border:1.5px solid var(--border-soft);background:var(--surface-soft);color:var(--text-primary);font-size:14px;font-weight:700;cursor:pointer}
+    .ps-day.on{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--brand-on-primary,#fff)}
+    .ps-slide{position:relative;width:100%;height:58px;border-radius:999px;background:var(--surface-soft);border:1.5px solid var(--border-soft);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+    .ps-track{position:absolute;inset:0;width:0;background:rgba(53,102,155,.20)}
+    .ps-slabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px;font-weight:700;padding-left:42px;pointer-events:none}
+    .ps-thumb{position:absolute;top:5px;left:5px;width:48px;height:46px;border-radius:999px;background:var(--brand-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:grab;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.25);touch-action:none}
+    .ps-hold{position:relative;width:100%;height:56px;border-radius:999px;border:2px solid var(--brand-primary);background:transparent;color:var(--brand-primary);font-size:15px;font-weight:800;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+    .ps-hold .ps-fill{position:absolute;inset:0;width:0;background:var(--brand-primary)}
+    .ps-hold span{position:relative;z-index:1}
+    .ps-hold.filling{color:#fff}
     #header-month-label {
       transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
     }
@@ -3745,14 +3768,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.14.2</span>
+              <span>Core Ledger v26.15.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.14.2 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.15.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4841,7 +4864,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.14.2 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.15.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4868,7 +4891,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.14.2</span>
+          <span>Core Ledger v26.15.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -5041,6 +5064,166 @@
       const [y, m] = ym.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+
+    /* ===== v26.15.0: Awal Periode + Kalender Libur Indonesia =====
+       Aturan periode disimpan sebagai segmen riwayat di state.periodStart.segments:
+       [{fromYm:'YYYY-MM', mode:'day'|'lastWork', day:1..28}].
+       Periode berlabel ym memakai segmen terakhir dengan fromYm <= ym.
+       "Hitung ulang semua" = satu segmen sejak awal. "Berlaku mulai periode ini"
+       = segmen baru mulai label periode berjalan; label sebelumnya tetap aturan lama.
+       Tanpa pengaturan (bawaan) = tanggal 1, identik perilaku lama. */
+    const ID_HOLIDAYS = {
+      // 2026 Libur Nasional
+      '2026-01-01': { name: 'Tahun Baru 2026 Masehi', type: 'libur' },
+      '2026-01-16': { name: 'Isra Mikraj Nabi Muhammad SAW', type: 'libur' },
+      '2026-02-17': { name: 'Tahun Baru Imlek 2577 Kongzili', type: 'libur' },
+      '2026-03-19': { name: 'Hari Suci Nyepi (Saka 1948)', type: 'libur' },
+      '2026-03-21': { name: 'Hari Raya Idulfitri 1447 H', type: 'libur' },
+      '2026-03-22': { name: 'Hari Raya Idulfitri 1447 H', type: 'libur' },
+      '2026-04-03': { name: 'Wafat Yesus Kristus', type: 'libur' },
+      '2026-04-05': { name: 'Kebangkitan Yesus Kristus (Paskah)', type: 'libur' },
+      '2026-05-01': { name: 'Hari Buruh Internasional', type: 'libur' },
+      '2026-05-14': { name: 'Kenaikan Yesus Kristus', type: 'libur' },
+      '2026-05-27': { name: 'Hari Raya Iduladha 1447 H', type: 'libur' },
+      '2026-05-31': { name: 'Hari Raya Waisak 2570 BE', type: 'libur' },
+      '2026-06-01': { name: 'Hari Lahir Pancasila', type: 'libur' },
+      '2026-06-16': { name: '1 Muharam Tahun Baru Islam 1448 H', type: 'libur' },
+      '2026-08-17': { name: 'Proklamasi Kemerdekaan RI', type: 'libur' },
+      '2026-08-25': { name: 'Maulid Nabi Muhammad SAW', type: 'libur' },
+      '2026-12-25': { name: 'Hari Raya Natal', type: 'libur' },
+      // 2026 Cuti Bersama
+      '2026-02-16': { name: 'Cuti Bersama Imlek 2577', type: 'cuti' },
+      '2026-03-18': { name: 'Cuti Bersama Nyepi', type: 'cuti' },
+      '2026-03-20': { name: 'Cuti Bersama Idulfitri 1447 H', type: 'cuti' },
+      '2026-03-23': { name: 'Cuti Bersama Idulfitri 1447 H', type: 'cuti' },
+      '2026-03-24': { name: 'Cuti Bersama Idulfitri 1447 H', type: 'cuti' },
+      '2026-05-15': { name: 'Cuti Bersama Kenaikan Yesus Kristus', type: 'cuti' },
+      '2026-05-28': { name: 'Cuti Bersama Iduladha 1447 H', type: 'cuti' },
+      '2026-12-24': { name: 'Cuti Bersama Natal', type: 'cuti' },
+      // 2027 Libur Nasional
+      '2027-01-01': { name: 'Tahun Baru 2027 Masehi', type: 'libur' },
+      '2027-01-05': { name: 'Isra Mikraj Nabi Muhammad SAW 1448 H', type: 'libur' },
+      '2027-02-06': { name: 'Tahun Baru Imlek 2578 Kongzili', type: 'libur' },
+      '2027-03-08': { name: 'Hari Suci Nyepi (Saka 1949)', type: 'libur' },
+      '2027-03-10': { name: 'Hari Raya Idulfitri 1448 H', type: 'libur' },
+      '2027-03-11': { name: 'Hari Raya Idulfitri 1448 H', type: 'libur' },
+      '2027-03-26': { name: 'Wafat Yesus Kristus', type: 'libur' },
+      '2027-03-28': { name: 'Kebangkitan Yesus Kristus (Paskah)', type: 'libur' },
+      '2027-05-01': { name: 'Hari Buruh Internasional', type: 'libur' },
+      '2027-05-06': { name: 'Kenaikan Yesus Kristus', type: 'libur' },
+      '2027-05-17': { name: 'Hari Raya Iduladha 1448 H', type: 'libur' },
+      '2027-05-20': { name: 'Hari Raya Waisak 2571 BE', type: 'libur' },
+      '2027-06-01': { name: 'Hari Lahir Pancasila', type: 'libur' },
+      '2027-06-06': { name: '1 Muharam Tahun Baru Islam 1449 H', type: 'libur' },
+      '2027-08-15': { name: 'Maulid Nabi Muhammad SAW', type: 'libur' },
+      '2027-08-17': { name: 'Proklamasi Kemerdekaan RI', type: 'libur' },
+      '2027-12-25': { name: 'Hari Raya Natal', type: 'libur' },
+      '2027-12-26': { name: 'Isra Mikraj Nabi Muhammad SAW 1449 H', type: 'libur' },
+      // 2027 Cuti Bersama
+      '2027-02-05': { name: 'Cuti Bersama Imlek 2578', type: 'cuti' },
+      '2027-03-09': { name: 'Cuti Bersama Idulfitri 1448 H', type: 'cuti' },
+      '2027-03-12': { name: 'Cuti Bersama Idulfitri 1448 H', type: 'cuti' },
+      '2027-03-15': { name: 'Cuti Bersama Idulfitri 1448 H', type: 'cuti' },
+      '2027-03-25': { name: 'Cuti Bersama Wafat Yesus Kristus', type: 'cuti' },
+      '2027-05-18': { name: 'Cuti Bersama Iduladha 1448 H', type: 'cuti' },
+      '2027-05-19': { name: 'Cuti Bersama Waisak 2571 BE', type: 'cuti' },
+      '2027-12-24': { name: 'Cuti Bersama Natal', type: 'cuti' }
+    };
+
+    const ID_OBSERVANCES = {
+      '01-10': 'Hari Gerakan Satu Juta Pohon',
+      '03-08': 'Hari Perempuan Internasional',
+      '04-21': 'Hari Kartini',
+      '04-22': 'Hari Bumi',
+      '05-02': 'Hari Pendidikan Nasional',
+      '05-20': 'Hari Kebangkitan Nasional',
+      '06-05': 'Hari Lingkungan Hidup',
+      '07-23': 'Hari Anak Nasional',
+      '08-14': 'Hari Pramuka',
+      '09-21': 'Hari Perdamaian Internasional',
+      '10-01': 'Hari Kesaktian Pancasila',
+      '10-02': 'Hari Batik Nasional',
+      '10-05': 'Hari TNI',
+      '10-28': 'Hari Sumpah Pemuda',
+      '11-10': 'Hari Pahlawan',
+      '11-12': 'Hari Kesehatan Nasional',
+      '11-25': 'Hari Guru Nasional',
+      '12-10': 'Hari HAM',
+      '12-22': 'Hari Ibu'
+    };
+    function getIdHoliday(dateKey) {
+      if (!dateKey) return null;
+      if (ID_HOLIDAYS[dateKey]) return ID_HOLIDAYS[dateKey];
+      const mmdd = String(dateKey).slice(5);
+      if (ID_OBSERVANCES[mmdd]) return { name: ID_OBSERVANCES[mmdd], type: 'peringatan' };
+      return null;
+    }
+    function isWorkingDayISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      if (dow === 0 || dow === 6) return false;
+      const h = ID_HOLIDAYS[iso];
+      return !(h && (h.type === 'libur' || h.type === 'cuti'));
+    }
+    function lastWorkingDayOfMonth(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      let d = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      let iso = `${ym}-${String(d).padStart(2, '0')}`;
+      while (!isWorkingDayISO(iso)) { d--; iso = `${ym}-${String(d).padStart(2, '0')}`; }
+      return iso;
+    }
+    function periodRuleForYm(ym) {
+      const segs = (typeof state === 'object' && state && state.periodStart && Array.isArray(state.periodStart.segments)) ? state.periodStart.segments : [];
+      let rule = { mode: 'day', day: 1 };
+      segs.slice().sort((a, b) => String(a.fromYm).localeCompare(String(b.fromYm))).forEach(sg => {
+        if (String(sg.fromYm || '0000-01') <= ym) rule = { mode: sg.mode === 'lastWork' ? 'lastWork' : 'day', day: Math.min(28, Math.max(1, Number(sg.day) || 1)) };
+      });
+      return rule;
+    }
+    function periodRangeForRule(ym, rule) {
+      const [y, m] = ym.split('-').map(Number);
+      const prevYm = shiftMonth(ym, -1);
+      if (rule.mode === 'lastWork') {
+        const start = lastWorkingDayOfMonth(prevYm);
+        const nextStart = lastWorkingDayOfMonth(ym);
+        const [ny, nm, nd] = nextStart.split('-').map(Number);
+        const endDt = new Date(Date.UTC(ny, nm - 1, nd - 1));
+        const end = endDt.toISOString().slice(0, 10);
+        return { start, end };
+      }
+      const d = Math.min(28, Math.max(1, Number(rule.day) || 1));
+      if (d === 1) {
+        const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        return { start: `${ym}-01`, end: `${ym}-${String(last).padStart(2, '0')}` };
+      }
+      return { start: `${prevYm}-${String(d).padStart(2, '0')}`, end: `${ym}-${String(d - 1).padStart(2, '0')}` };
+    }
+    function periodRange(ym) { return periodRangeForRule(ym, periodRuleForYm(ym)); }
+    function isDefaultPeriodRule(rule) { return rule.mode === 'day' && Number(rule.day) === 1; }
+    function txInPeriod(dateStr, prefix) {
+      const ds = String(dateStr || '');
+      if (!prefix || String(prefix).length === 4) return ds.startsWith(String(prefix || ''));
+      const r = periodRange(prefix);
+      return ds >= r.start && ds <= r.end;
+    }
+    function currentPeriodYm(todayIso) {
+      const t = todayIso || (typeof getJakartaParts === 'function' ? getJakartaParts().iso : todayISO);
+      const ym = t.slice(0, 7);
+      const r = periodRange(ym);
+      if (t >= r.start && t <= r.end) return ym;
+      return t > r.end ? shiftMonth(ym, 1) : ym;
+    }
+    function formatPeriodRange(ym) {
+      const r = periodRange(ym);
+      const mon = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+      const f = iso => `${Number(iso.slice(8, 10))} ${mon[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+      return `${f(r.start)} – ${f(r.end)}`;
+    }
+    function periodRuleLabel(rule) {
+      if (rule.mode === 'lastWork') return 'Hari kerja terakhir';
+      return Number(rule.day) === 1 ? 'Tanggal 1 · bulan kalender' : `Tanggal ${rule.day}`;
     }
 
     function createSeedState() {
@@ -6600,12 +6783,14 @@
     }
 
     function getActivePeriodLabel() {
-      return state.periodMode === 'yearly' ? `Tahun ${getActiveYear()}` : formatMonthLabel(state.selectedMonth);
+      if (state.periodMode === 'yearly') return `Tahun ${getActiveYear()}`;
+      const base = formatMonthLabel(state.selectedMonth);
+      return isDefaultPeriodRule(periodRuleForYm(state.selectedMonth)) ? base : `${base} · ${formatPeriodRange(state.selectedMonth)}`;
     }
 
 
     function getMonthSummary(prefix) {
-      const list = (state.transactions || []).filter(tx => String(tx.tanggal || '').startsWith(prefix)).map(normalizeTx);
+      const list = (state.transactions || []).filter(tx => txInPeriod(tx.tanggal, prefix)).map(normalizeTx);
       let opIncome = 0, opExpense = 0, realizedPL = 0, cashIn = 0, cashOut = 0;
       list.forEach(t => {
         if (t.tipe === 'pendapatan') opIncome += Math.max(0, t.nominal - t.biaya_admin);
@@ -7226,7 +7411,7 @@
       updateSmartHeaderClock();
       const isYr = state.periodMode === 'yearly';
       const headerMonthEl = document.getElementById('header-month-label');
-      if (headerMonthEl) headerMonthEl.textContent = isYr ? `Tahun ${getActiveYear()}` : formatMonthLabel(state.selectedMonth);
+      if (headerMonthEl) { headerMonthEl.textContent = isYr ? `Tahun ${getActiveYear()}` : formatMonthLabel(state.selectedMonth); headerMonthEl.title = getActivePeriodLabel(); }
       const reportMonthEl = document.getElementById('report-month-label');
       if (reportMonthEl) reportMonthEl.textContent = getActivePeriodLabel();
       document.querySelectorAll('[data-period-mode]').forEach(btn => {
@@ -7548,7 +7733,7 @@
       const prefix = getActivePeriodPrefix();
       const items = state.transactions
         .map(normalizeTx)
-        .filter(t => t.tipe === 'pengeluaran' && (t.kategori || 'Lainnya') === catName && String(t.tanggal || '').startsWith(prefix))
+        .filter(t => t.tipe === 'pengeluaran' && (t.kategori || 'Lainnya') === catName && txInPeriod(t.tanggal, prefix))
         .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')));
       const total = items.reduce((s, t) => s + t.nominal + t.biaya_admin, 0);
       const rows = items.map(t => ({
@@ -7668,8 +7853,10 @@
       document.getElementById('home-expense').textContent = formatRp(cur.expense, true);
       /* v26.10.2: di HP label dipendekkan agar tampil penuh satu baris */
       const _hpLabel = window.innerWidth < 640;
-      document.getElementById('home-income-label').textContent = isYr ? (_hpLabel ? 'Masuk Tahun Ini' : 'Pemasukan Tahun Ini') : (_hpLabel ? 'Masuk Bulan Ini' : 'Pemasukan Bulan Ini');
-      document.getElementById('home-expense-label').textContent = isYr ? (_hpLabel ? 'Keluar Tahun Ini' : 'Pengeluaran Tahun Ini') : (_hpLabel ? 'Keluar Bulan Ini' : 'Pengeluaran Bulan Ini');
+      const _perLabel = !isYr && !isDefaultPeriodRule(periodRuleForYm(state.selectedMonth));
+      document.getElementById('home-income-label').textContent = isYr ? (_hpLabel ? 'Masuk Tahun Ini' : 'Pemasukan Tahun Ini') : (_perLabel ? (_hpLabel ? 'Masuk Periode Ini' : 'Pemasukan Periode Ini') : (_hpLabel ? 'Masuk Bulan Ini' : 'Pemasukan Bulan Ini'));
+      document.getElementById('home-expense-label').textContent = isYr ? (_hpLabel ? 'Keluar Tahun Ini' : 'Pengeluaran Tahun Ini') : (_perLabel ? (_hpLabel ? 'Keluar Periode Ini' : 'Pengeluaran Periode Ini') : (_hpLabel ? 'Keluar Bulan Ini' : 'Pengeluaran Bulan Ini'));
+      const _incCard = document.getElementById('home-income-label'); if (_incCard) _incCard.title = getActivePeriodLabel();
       const _homeLvlEl = document.getElementById('home-level-badge');
       _homeLvlEl.innerHTML = `<i data-lucide="award" class="w-3.5 h-3.5"></i> ${lvl.level} — ${esc(lvl.label)}`;
       _homeLvlEl.title = lvl.isUnrated ? lvl.desc : `${lvl.desc} • Dasar pengeluaran: ${formatRp(lvl.monthlyExp, true)}/bln (${lvl.expSource === 'tx' ? 'transaksi aktual' : 'rata-rata profil'})`;
@@ -8181,7 +8368,7 @@
       const map = {};
       state.transactions.forEach(rawTx => {
         const tx = normalizeTx(rawTx);
-        if (tx.tipe === 'pengeluaran' && String(tx.tanggal || '').startsWith(prefix)) {
+        if (tx.tipe === 'pengeluaran' && txInPeriod(tx.tanggal, prefix)) {
           const cat = tx.kategori || 'Lainnya';
           map[cat] = (map[cat] || 0) + tx.nominal + tx.biaya_admin;
         }
@@ -10546,7 +10733,7 @@
         if (!involvesSrc && !involvesDst) return;
 
         // Period filter
-        if (period === 'month' && !String(tx.tanggal || '').startsWith(state.selectedMonth)) return;
+        if (period === 'month' && !txInPeriod(tx.tanggal, state.selectedMonth)) return;
         if (period === 'year' && !String(tx.tanggal || '').startsWith(String(getActiveYear()))) return;
 
         // Use exact same single-source-of-truth ledger delta as computeAccountBalances()
@@ -11578,6 +11765,14 @@
                 <span>Suara Struk</span>
                 <button id="settings-sfx-btn" type="button" class="btn-soft text-xs">${state.sfxEnabled !== false ? '🔊 Aktif → Bisu' : '🔇 Bisu → Aktif'}</button>
               </div>
+              <button id="settings-period-start-btn" type="button" class="w-full pt-2 border-t flex items-center gap-3 text-left cursor-pointer" style="border-color:var(--border-soft); background:transparent; min-height:52px;" aria-haspopup="dialog">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(53,102,155,.12); font-size:18px;" aria-hidden="true">🗓️</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-xs font-bold" style="color:var(--text-primary);">Awal Periode</span>
+                  <span class="block text-[11px] font-semibold" style="color:var(--text-muted);">${esc(periodRuleLabel(periodRuleForYm(currentPeriodYm())))}${isDefaultPeriodRule(periodRuleForYm(currentPeriodYm())) ? '' : ' · ' + esc(formatPeriodRange(currentPeriodYm()))}</span>
+                </span>
+                <span aria-hidden="true" style="color:var(--text-muted); font-size:18px;">›</span>
+              </button>
             </div>
           </div>
         `;
@@ -11765,6 +11960,113 @@
         if (first && typeof first.focus === 'function') first.focus();
       });
       document.getElementById('modal-dirty-drop')?.addEventListener('click', () => closeModal());
+    }
+
+
+    function openPeriodStartModal() {
+      const curYm = currentPeriodYm();
+      const curRule = periodRuleForYm(curYm);
+      const presetDays = [1, 15, 20, 25];
+      let choice = curRule.mode === 'lastWork' ? 'last' : (presetDays.includes(Number(curRule.day)) ? String(curRule.day) : 'custom');
+      let customDay = choice === 'custom' ? Number(curRule.day) : 10;
+      let treatment = 'recalc';
+      const isDesktop = window.innerWidth >= 1024 && window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      const chipsHtml = [['1','Tanggal 1'],['15','Tanggal 15'],['20','Tanggal 20'],['25','Tanggal 25'],['last','Hari kerja terakhir'],['custom','Tanggal lain…']]
+        .map(([v,l]) => `<button type="button" class="ps-chip" data-ps-choice="${v}">${l}</button>`).join('');
+      const confirmHtml = isDesktop
+        ? `<button type="button" class="ps-hold" id="ps-confirm"><span class="ps-fill" id="ps-fill"></span><span id="ps-confirm-label">Tahan untuk menyetujui</span></button>
+           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Tekan dan tahan sampai penuh. Dilepas di tengah = batal, tidak ada yang berubah.</p>`
+        : `<div class="ps-slide" id="ps-slide"><div class="ps-track" id="ps-track"></div><div class="ps-slabel" id="ps-slabel">Geser untuk menyetujui ›››</div><div class="ps-thumb" id="ps-thumb" role="button" aria-label="Geser untuk menyetujui">›</div></div>
+           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Geser sampai ujung untuk menyetujui. Dilepas di tengah = batal, tidak ada yang berubah.</p>`;
+      openModal('Awal Periode', `
+        <div class="flex flex-col gap-3.5">
+          <p class="text-[13px] font-semibold" style="color:var(--text-secondary);">Sesuaikan periode keuangan dengan tanggal gajianmu. Memilih saja belum mengubah apa pun.</p>
+          <div class="ps-chips" id="ps-chips">${chipsHtml}</div>
+          <div id="ps-custom-wrap" class="hidden">
+            <label class="text-xs font-bold block mb-1.5" style="color:var(--text-muted);">Ketuk tanggal awal periode</label>
+            <div class="ps-grid" id="ps-day-grid">${Array.from({length:28},(_,i)=>i+1).map(d=>`<button type="button" class="ps-day" data-ps-day="${d}" aria-label="Tanggal ${d}">${d}</button>`).join('')}</div>
+            <p class="text-[11px] font-semibold mt-1.5 leading-relaxed" style="color:var(--text-muted);">Dibatasi sampai 28 supaya setiap bulan selalu punya tanggal itu. Gajian di atas tanggal 28, pakai pilihan <b>Hari kerja terakhir</b>.</p>
+          </div>
+          <div class="ps-info" id="ps-info" aria-live="polite"></div>
+          <div>
+            <button type="button" class="ps-opt on" data-ps-treatment="recalc"><span class="ps-radio"></span><span><b class="text-sm">Hitung ulang semua periode</b><span class="block text-xs mt-0.5" style="color:var(--text-muted);">Seluruh riwayat dikelompokkan ulang mengikuti aturan baru, perbandingan antarperiode konsisten.</span></span></button>
+            <button type="button" class="ps-opt" data-ps-treatment="fromnow"><span class="ps-radio"></span><span><b class="text-sm">Berlaku mulai periode ini</b><span class="block text-xs mt-0.5" style="color:var(--text-muted);">Periode lama tetap seperti semula, aturan baru hanya untuk periode berjalan dan seterusnya.</span></span></button>
+          </div>
+          ${confirmHtml}
+          <button type="button" id="ps-cancel" class="btn-outline w-full">Batal</button>
+        </div>`);
+      const body = document.getElementById('modal-body');
+      const chosenRule = () => choice === 'last' ? { mode:'lastWork', day:1 } : { mode:'day', day: choice === 'custom' ? customDay : Number(choice) };
+      const renderPs = () => {
+        body.querySelectorAll('[data-ps-choice]').forEach(b => b.classList.toggle('on', b.dataset.psChoice === choice));
+        body.querySelector('#ps-custom-wrap').classList.toggle('hidden', choice !== 'custom');
+        body.querySelectorAll('[data-ps-day]').forEach(b => b.classList.toggle('on', Number(b.dataset.psDay) === customDay));
+        body.querySelectorAll('[data-ps-treatment]').forEach(b => b.classList.toggle('on', b.dataset.psTreatment === treatment));
+        const rule = chosenRule();
+        /* Label periode berjalan menurut aturan baru: cari label yang rentangnya memuat hari ini */
+        const today = getJakartaParts().iso;
+        let lbl = today.slice(0,7);
+        let r = periodRangeForRule(lbl, rule);
+        if (today > r.end) { lbl = shiftMonth(lbl, 1); r = periodRangeForRule(lbl, rule); }
+        const mon = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+        const f = iso => `${Number(iso.slice(8,10))} ${mon[Number(iso.slice(5,7))-1]} ${iso.slice(0,4)}`;
+        const nextLbl = shiftMonth(lbl, 1), nr = periodRangeForRule(nextLbl, rule);
+        body.querySelector('#ps-info').innerHTML =
+          `<b>Setelah diubah:</b> periode berjalan menjadi <b>${f(r.start)} – ${f(r.end)}</b> (${esc(formatMonthLabel(lbl))}), lalu <b>${f(nr.start)} – ${f(nr.end)}</b>, dan seterusnya. ` +
+          `Ringkasan Beranda, anggaran, laporan, perbandingan, dan tutup buku mengikuti rentang ini. ` +
+          `Tanggal transaksi tidak berubah, hanya cara pengelompokannya.` +
+          (rule.mode === 'lastWork' ? `<br>Hari kerja terakhir dihitung dari kalender libur Indonesia, termasuk cuti bersama.` : '') +
+          (treatment === 'fromnow' ? `<br>Periode sebelum ${esc(formatMonthLabel(curYm))} tetap memakai aturan lama.` : '');
+      };
+      body.querySelectorAll('[data-ps-choice]').forEach(b => b.addEventListener('click', () => { choice = b.dataset.psChoice; renderPs(); }));
+      body.querySelectorAll('[data-ps-day]').forEach(b => b.addEventListener('click', () => { customDay = Number(b.dataset.psDay); renderPs(); }));
+      body.querySelectorAll('[data-ps-treatment]').forEach(b => b.addEventListener('click', () => { treatment = b.dataset.psTreatment; renderPs(); }));
+      body.querySelector('#ps-cancel').addEventListener('click', () => closeModal());
+      let applied = false;
+      const applyPs = () => {
+        if (applied) return; applied = true;
+        const rule = chosenRule();
+        if (!state.periodStart || typeof state.periodStart !== 'object') state.periodStart = { segments: [] };
+        if (treatment === 'recalc') {
+          state.periodStart.segments = [{ fromYm: '0000-01', mode: rule.mode, day: rule.day }];
+        } else {
+          const segs = (Array.isArray(state.periodStart.segments) ? state.periodStart.segments : [])
+            .filter(sg => String(sg.fromYm || '0000-01') < curYm);
+          segs.push({ fromYm: curYm, mode: rule.mode, day: rule.day });
+          state.periodStart.segments = segs;
+        }
+        state.selectedMonth = currentPeriodYm();
+        saveState();
+        closeModal();
+        renderCurrentView();
+        showToast(`Awal periode diubah: ${periodRuleLabel(rule)}`, 'success');
+      };
+      if (isDesktop) {
+        const btn = body.querySelector('#ps-confirm'), fill = body.querySelector('#ps-fill'), lab = body.querySelector('#ps-confirm-label');
+        let raf = null, t0 = 0;
+        const step = t => { const p = Math.min(1, (t - t0) / 1200); fill.style.width = (p * 100) + '%'; btn.classList.toggle('filling', p > 0.45);
+          if (p >= 1) { lab.textContent = '✓ Disetujui'; applyPs(); return; } raf = requestAnimationFrame(step); };
+        btn.addEventListener('pointerdown', e => { e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+        const cancelHold = () => { if (applied) return; cancelAnimationFrame(raf); fill.style.width = '0'; btn.classList.remove('filling'); lab.textContent = 'Tahan untuk menyetujui'; };
+        btn.addEventListener('pointerup', cancelHold);
+        btn.addEventListener('pointerleave', cancelHold);
+      } else {
+        const slide = body.querySelector('#ps-slide'), thumb = body.querySelector('#ps-thumb'),
+              track = body.querySelector('#ps-track'), slab = body.querySelector('#ps-slabel');
+        let drag = false, dx = 0;
+        const resetSlide = () => { thumb.style.transition = 'left .3s'; track.style.transition = 'width .3s';
+          thumb.style.left = '5px'; track.style.width = '0'; slab.textContent = 'Geser untuk menyetujui ›››';
+          setTimeout(() => { thumb.style.transition = ''; track.style.transition = ''; }, 320); };
+        thumb.addEventListener('pointerdown', e => { drag = true; dx = e.clientX - thumb.offsetLeft; try { thumb.setPointerCapture(e.pointerId); } catch (_) {} });
+        thumb.addEventListener('pointermove', e => { if (!drag) return;
+          const max = slide.clientWidth - 58;
+          const x = Math.max(5, Math.min(5 + max, e.clientX - dx));
+          thumb.style.left = x + 'px'; track.style.width = (x + 48) + 'px';
+          if (x >= 5 + max - 2) { drag = false; slab.textContent = '✓ Disetujui'; setTimeout(applyPs, 250); } });
+        thumb.addEventListener('pointerup', () => { if (drag) { drag = false; resetSlide(); } });
+        thumb.addEventListener('pointercancel', () => { if (drag) { drag = false; resetSlide(); } });
+      }
+      renderPs();
     }
 
     function openTxModal(defaultType = 'pengeluaran') {
@@ -12221,6 +12523,7 @@
         return;
       }
       if (e.target.id === 'settings-theme-btn') { applyTheme(nextThemeMode(state.theme), true); renderPengaturan(); return; }
+      if (e.target.closest && e.target.closest('#settings-period-start-btn')) { openPeriodStartModal(); return; }
       if (e.target.id === 'settings-sfx-btn') { state.sfxEnabled = state.sfxEnabled === false; saveState(); renderPengaturan(); if (state.sfxEnabled) playDuikuSfx('print'); showToast(state.sfxEnabled ? 'Suara struk diaktifkan' : 'Suara struk dibisukan', 'success'); return; }
       if (e.target.id === 'export-csv-btn') {
         const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
@@ -12510,12 +12813,12 @@
       const activeMonthYm = state.selectedMonth || currentMonthISO;
       const nowParts = getJakartaParts();
       const nowYm = `${nowParts.yr}-${String(nowParts.mo).padStart(2, '0')}`;
-      const isDefaultNow = !isYr && activeMonthYm === nowYm;
+      const isDefaultNow = !isYr && activeMonthYm === currentPeriodYm();
 
       const btn = document.getElementById('period-filter-btn');
       const dot = document.getElementById('period-filter-dot');
       if (btn) {
-        const labelText = isYr ? `Tahun ${activeYear}` : formatMonthLabel(activeMonthYm);
+        const labelText = isYr ? `Tahun ${activeYear}` : (isDefaultPeriodRule(periodRuleForYm(activeMonthYm)) ? formatMonthLabel(activeMonthYm) : `${formatMonthLabel(activeMonthYm)} · ${formatPeriodRange(activeMonthYm)}`);
         btn.title = `Filter Periode: ${labelText}`;
         btn.setAttribute('aria-label', `Filter Periode: ${labelText}`);
       }
@@ -12591,12 +12894,11 @@
 
     document.getElementById('period-reset-btn')?.addEventListener('click', e => {
       e.stopPropagation();
-      const p = getJakartaParts();
-      state.selectedMonth = `${p.yr}-${String(p.mo).padStart(2, '0')}`;
+      state.selectedMonth = currentPeriodYm();
       state.periodMode = 'monthly';
       saveState();
       renderCurrentView();
-      showToast('Kembali ke bulan ini', 'info');
+      showToast('Kembali ke periode ini', 'info');
     });
 
     document.getElementById('notif-btn').addEventListener('click', e => {
@@ -13038,6 +13340,8 @@
         usiaPensiun: Number(state.config.usiaPensiun) || 60,
         pemasukanAvg: toIntRp(state.config.pemasukanAvg || 0),
         pengeluaranAvg: toIntRp(state.config.pengeluaranAvg || 0),
+        periodChoice: (() => { const r = periodRuleForYm(currentPeriodYm()); return r.mode === 'lastWork' ? 'last' : ([1,15,20,25].includes(Number(r.day)) ? String(r.day) : 'custom'); })(),
+        periodCustomDay: (() => { const r = periodRuleForYm(currentPeriodYm()); return r.mode === 'day' && ![1,15,20,25].includes(Number(r.day)) ? Number(r.day) : 10; })(),
         accounts: state.accounts.map(a => ({ ...a })),
         assets: state.assets.map(a => ({ ...a })),
         debts: state.debts.map(d => ({ ...d }))
@@ -13087,6 +13391,10 @@
         seed.userName = onbDraft.userName.trim();
       }
       state = normalizeLoadedState(seed, createSeedState());
+      if (onbDraft && onbDraft.periodChoice && onbDraft.periodChoice !== '1') {
+        state.periodStart = { segments: [{ fromYm: '0000-01', mode: onbDraft.periodChoice === 'last' ? 'lastWork' : 'day', day: onbDraft.periodChoice === 'last' ? 1 : (onbDraft.periodChoice === 'custom' ? Number(onbDraft.periodCustomDay) : Number(onbDraft.periodChoice)) }] };
+        state.selectedMonth = currentPeriodYm();
+      }
       saveState();
       document.getElementById('onboarding-overlay').classList.add('hidden');
       updateReminderBanner();
@@ -13167,8 +13475,24 @@
             <div class="p-3 rounded-2xl text-[11.5px] font-semibold leading-relaxed" style="background: rgba(47,91,255,0.10); border: 1.5px solid rgba(47,91,255,0.25); color:var(--text-main);">
               Klik <b>Pakai Demo &amp; Mulai</b> di bawah untuk langsung membuka dashboard dengan contoh transaksi, anggaran, dan rekening siap pakai. Kamu bisa menghapusnya kapan saja di menu <b>Pengaturan → Kosongkan Data Demo</b>.
             </div>`}
+            <div>
+              <div class="text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">🗓️ Awal Periode keuanganmu</div>
+              <div class="ps-chips" id="onb-period-chips">
+                ${[['1','Tanggal 1'],['15','Tanggal 15'],['20','Tanggal 20'],['25','Tanggal 25'],['last','Hari kerja terakhir'],['custom','Tanggal lain…']].map(([v,l]) => `<button type="button" class="ps-chip ${onbDraft.periodChoice === v ? 'on' : ''}" data-onb-period="${v}">${l}</button>`).join('')}
+              </div>
+              ${onbDraft.periodChoice === 'custom' ? `
+              <div class="ps-grid mt-2" id="onb-day-grid">${Array.from({length:28},(_,i)=>i+1).map(d=>`<button type="button" class="ps-day ${onbDraft.periodCustomDay === d ? 'on' : ''}" data-onb-day="${d}" aria-label="Tanggal ${d}">${d}</button>`).join('')}</div>
+              <p class="text-[11px] font-semibold mt-1.5 leading-relaxed" style="color:var(--text-muted);">Ketuk tanggalnya. Dibatasi sampai 28 supaya setiap bulan selalu punya tanggal itu; gajian di atas 28 pakai <b>Hari kerja terakhir</b>.</p>` : ''}
+              <p class="text-[11px] font-semibold mt-1.5 leading-relaxed" style="color:var(--text-muted);">Sesuaikan dengan tanggal gajianmu. <b>Hari kerja terakhir</b> untuk gajian akhir bulan yang kadang dimajukan karena tanggal merah, dihitung dari kalender libur Indonesia. Boleh dilewati, bawaannya Tanggal 1, dan bisa diubah kapan saja di Pengaturan → Awal Periode.</p>
+            </div>
           </div>
         `;
+        body.querySelectorAll('[data-onb-period]').forEach(btn => {
+          btn.addEventListener('click', () => { onbDraft.periodChoice = btn.dataset.onbPeriod; renderOnbStep(); });
+        });
+        body.querySelectorAll('[data-onb-day]').forEach(btn => {
+          btn.addEventListener('click', () => { onbDraft.periodCustomDay = Number(btn.dataset.onbDay); renderOnbStep(); });
+        });
         body.querySelectorAll('[data-onb-mode]').forEach(btn => {
           btn.addEventListener('click', () => {
             onbUseDemo = btn.dataset.onbMode === 'demo';
@@ -13493,6 +13817,10 @@
         state.assets = onbDraft.assets.map(a => ({ ...a, harga_beli: toIntRp(a.harga_beli), jumlah: Number(a.jumlah) || 0 }));
         state.debts = onbDraft.debts.map(d => ({ ...d, saldo_awal: toIntRp(d.saldo_awal), dibayar: toIntRp(d.dibayar) }));
         state.onboardingCompleted = true;
+        if (onbDraft.periodChoice && onbDraft.periodChoice !== '1') {
+          state.periodStart = { segments: [{ fromYm: '0000-01', mode: onbDraft.periodChoice === 'last' ? 'lastWork' : 'day', day: onbDraft.periodChoice === 'last' ? 1 : (onbDraft.periodChoice === 'custom' ? Number(onbDraft.periodCustomDay) : Number(onbDraft.periodChoice)) }] };
+          state.selectedMonth = currentPeriodYm();
+        }
         saveState();
         document.getElementById('onboarding-overlay').classList.add('hidden');
         updateReminderBanner();
@@ -15176,7 +15504,7 @@
       lbl.textContent = calUI.selectedDate;
       const items = allEvents.filter(e => e.date === calUI.selectedDate);
       cnt.textContent = `${items.length} aktivitas`;
-      /* v26.14.2: chip kategori pengeluaran tanggal ini, warna mengikuti
+      /* v26.15.0: chip kategori pengeluaran tanggal ini, warna mengikuti
          palet + peringkat kategori sebulan yang sama dengan segmen ring. */
       const donutPalette = ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4', '#4E8E8A', '#C27E63', '#A66F89', '#7BA870', '#69788C', '#B8845B'];
       const selMonth = calUI.selectedDate.slice(0, 7);
@@ -15202,11 +15530,13 @@
         const pct = dayCatTotal > 0 ? Math.round((amt / dayCatTotal) * 100) : 0;
         return `<span class="inline-flex items-center gap-1 text-[10.5px] font-extrabold px-2.5 py-1 rounded-full" style="background:${color}; color:${chipTextColor(color)};">${esc(cat)} ${pct}%</span>`;
       }).join('')}</div>` : '';
-      if (!items.length && !catChipsHtml) {
+      const holDetail = getIdHoliday(calUI.selectedDate);
+      const holHtml = holDetail ? `<div class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold" style="background:var(--surface-card); color:${holDetail.type === 'libur' ? '#DC2626' : holDetail.type === 'cuti' ? '#D97706' : 'var(--text-secondary)'};">${holDetail.type === 'libur' ? '🔴' : holDetail.type === 'cuti' ? '🟠' : '✨'} ${esc(holDetail.name)}${holDetail.type === 'cuti' ? ' · Cuti Bersama' : holDetail.type === 'libur' ? ' · Libur Nasional' : ''}</div>` : '';
+      if (!items.length && !catChipsHtml && !holHtml) {
         box.innerHTML = `<div class="text-xs font-semibold text-center py-6 rounded-xl border border-dashed" style="color:var(--text-muted); border-color:var(--border-soft);">Tidak ada jadwal atau transaksi pada tanggal ini.</div>`;
         return;
       }
-      box.innerHTML = catChipsHtml + items.map(e => {
+      box.innerHTML = holHtml + catChipsHtml + items.map(e => {
         const meta = CAL_TYPE_META[e.type] || CAL_TYPE_META.transaksi;
         const amtPrefix = e.direction === 'in' ? '+' : (e.direction === 'out' ? '-' : '');
         const amtColor = e.direction === 'in' ? 'var(--semantic-success)' : (e.direction === 'out' ? 'var(--semantic-danger)' : 'var(--text-primary)');
@@ -15327,14 +15657,17 @@
           const isToday = dIso === todayIso;
           const isSel = dIso === calUI.selectedDate;
           const hasExp = !!dayCatTotals[dIso];
+          const hol = getIdHoliday(dIso);
+          const holDot = hol && hol.type !== 'peringatan' ? `<span aria-hidden="true" style="position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:${hol.type === 'libur' ? '#DC2626' : '#D97706'};"></span>` : '';
           html += `
             <button type="button" data-cal-day="${dIso}" class="h-16 sm:h-20 p-1 sm:p-1.5 rounded-xl border cursor-pointer transition-all relative flex flex-col items-center justify-center gap-0.5"
-              style="background:${isSel ? 'var(--bg-surface-soft)' : 'var(--surface-card)'}; border-color:${isSel ? 'var(--brand-primary)' : (isToday ? 'rgba(53,102,155,0.55)' : 'var(--border-soft)')}; border-width:${isSel ? '2px' : '1px'};" aria-label="Tanggal ${d}${hasExp ? ', ada pengeluaran' : ''}${dayEv.length ? `, ${dayEv.length} peristiwa` : ''}">
+              style="background:${isSel ? 'var(--bg-surface-soft)' : 'var(--surface-card)'}; border-color:${isSel ? 'var(--brand-primary)' : (isToday ? 'rgba(53,102,155,0.55)' : 'var(--border-soft)')}; border-width:${isSel ? '2px' : '1px'};" aria-label="Tanggal ${d}${hol ? ', ' + esc(hol.name) : ''}${hasExp ? ', ada pengeluaran' : ''}${dayEv.length ? `, ${dayEv.length} peristiwa` : ''}">
+              ${holDot}
               ${dayArc(dIso, d, isToday)}
             </button>`;
         }
         html += `</div>`;
-        /* v26.14.2: legenda kategori di bawah kalender dihilangkan (rame);
+        /* v26.15.0: legenda kategori di bawah kalender dihilangkan (rame);
            kategori tampil sebagai chip berwarna di Detail Tanggal. */
         body.innerHTML = html;
       } else if (calUI.mode === 'week') {
@@ -15348,6 +15681,7 @@
             <div data-cal-day="${dIso}" class="p-2.5 rounded-xl border cursor-pointer flex flex-col gap-1.5 min-h-[120px]"
               style="background:${isSel ? 'rgba(53,102,155,0.10)' : 'var(--surface-card)'}; border-color:${isSel ? 'var(--brand-primary)' : 'var(--border-soft)'};">
               <div class="text-[10.5px] font-extrabold" style="color:var(--text-secondary);">${dayNames[i]} <span class="font-black" style="color:var(--text-primary);">${dIso.slice(8)}</span></div>
+              ${(() => { const h = getIdHoliday(dIso); return h ? `<div class="text-[10px] font-bold px-1.5 py-1 rounded-lg" style="color:${h.type === 'libur' ? '#DC2626' : h.type === 'cuti' ? '#D97706' : 'var(--text-secondary)'}; background:var(--surface-soft);">${h.type === 'libur' ? '🔴 ' : h.type === 'cuti' ? '🟠 ' : '✨ '}${esc(h.name)}</div>` : ''; })()}
               ${dayEv.length ? dayEv.slice(0, 4).map(e => {
                 const meta = CAL_TYPE_META[e.type] || CAL_TYPE_META.transaksi;
                 return `<div class="text-[10px] font-bold px-1.5 py-1 rounded-lg truncate" style="color:${meta.color}; background:${meta.bg};">${esc(e.title)}</div>`;
@@ -15893,7 +16227,7 @@
         .filter(d => getDebtRemaining(d) > 0 && d.status_override !== 'uncollectible' && d.jatuh_tempo)
         .sort((a, b) => a.jatuh_tempo.localeCompare(b.jatuh_tempo))[0];
       const paidThisMonth = getDebtPaymentHistory()
-        .filter(t => String(t.tanggal || '').startsWith(curMonth) && (t.tipe === 'utang' || (t.is_interest && t.tipe === 'pengeluaran')))
+        .filter(t => txInPeriod(t.tanggal, currentPeriodYm()) && (t.tipe === 'utang' || (t.is_interest && t.tipe === 'pengeluaran')))
         .reduce((s, t) => s + toIntRp(t.nominal), 0);
 
       // Update main KPIs
@@ -16813,6 +17147,7 @@
       { icon: 'scale', name: 'Kekayaan Bersih', goto: 'net-worth', apa: 'Potret besar kekayaanmu: Total Aset dikurangi Total Utang.', kapan: 'Sebulan sekali cukup banget buat lihat tren pertumbuhanmu.', tips: 'Jangan panik kalau bulan tertentu turun sedikit — yang penting arah jangka panjangnya.' },
       { icon: 'calendar-days', name: 'Kalender Finansial', goto: 'kalender', apa: 'Tampilan kalender berisi tanggal gajian, tagihan, cicilan, dan tenggat tujuan.', kapan: 'Kalau kamu mau antisipasi pengeluaran penting minggu depan.', tips: 'Pengingat di kalender nggak otomatis motong saldo sebelum kamu benar-benar mencatatnya.' },
       { icon: 'receipt-text', name: 'Tutup Buku (Laba Rugi)', goto: 'laporan', apa: 'Cetak struk ringkasan bulanan/tahunan, tulis target periode berikutnya, dan stempel status tutup buku.', kapan: 'Akhir bulan, langsung dari sudut kanan atas kartu Laba & Rugi.', tips: 'Status tutup buku ikut tersimpan ke sinkronisasi cloud dan tetap bisa dicetak ulang atau diedit.' },
+      { icon: 'calendar-range', name: 'Awal Periode', goto: 'pengaturan', apa: 'Penentu kapan periode keuanganmu dimulai, mengikuti tanggal gajian: tanggal 1 (bawaan), 15, 20, 25, tanggal lain 2–28, atau hari kerja terakhir. Pilihan hari kerja terakhir dihitung dari kalender libur Indonesia (libur nasional + cuti bersama), yang juga tampil sebagai penanda merah/oranye di Kalender Finansial.', kapan: 'Saat pertama kali memakai DUIKU’ lewat Profil Kekayaan Awal, atau kapan pun pola gajianmu berubah, lewat Pengaturan → Awal Periode.', tips: 'Mengubahnya butuh konfirmasi geser di HP/tablet atau tekan-tahan di desktop supaya tidak kepencet. Kamu juga memilih: hitung ulang semua periode, atau berlaku mulai periode ini saja. Tanggal transaksi tidak berubah, hanya pengelompokannya.' },
       { icon: 'settings', name: 'Pengaturan & Profil', goto: 'pengaturan', apa: 'Tempat ganti nama, avatar, tema terang/gelap, serta backup & restore data.', kapan: 'Saat pertama kali kenalan atau mau amankan file cadangan.', tips: 'Simpan file backup JSON-mu di folder cloud pribadi biar hati tenang.' }
     ];
 
@@ -16823,6 +17158,7 @@
       { q: 'Aduh, aku salah catat transaksi. Harus gimana?', a: 'Santai aja! Buka menu Transaksi, klik tombol edit atau hapus pada catatan yang salah. DUIKU’ otomatis mengembalikan saldo rekening, utang/piutang, maupun alokasi tujuan yang terhubung.' },
       { q: 'Bunga utang wajib diisi nggak?', a: 'Nggak wajib kok. Kalau kamu pinjam ke teman atau keluarga tanpa bunga, kosongkan saja (otomatis dihitung 0%).' },
       { q: 'Kalau aku mau ganti HP atau laptop gimana?', a: 'Buka Pengaturan & Profil → ekspor/Backup data jadi file. Lalu buka DUIKU’ di perangkat barumu → pilih Restore/Impor file tersebut. Semua catatanmu langsung pindah dengan rapi.' },
+      { q: 'Gajianku bukan tanggal 1, periode keuangannya bisa disesuaikan?', a: 'Bisa banget! Buka Pengaturan → Awal Periode, lalu pilih tanggal mulai yang sesuai gajianmu: tanggal 15, 20, 25, tanggal lain 2–28, atau Hari kerja terakhir kalau gajianmu di akhir bulan dan kadang dimajukan karena tanggal merah. Hari kerja terakhir dihitung otomatis dari kalender libur Indonesia. Setelah memilih, konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop, lalu tentukan apakah riwayat lama dihitung ulang atau aturan baru berlaku mulai periode ini. Pengguna baru juga bisa langsung memilihnya saat mengisi Profil Kekayaan Awal.' },
       { q: 'Bisa pakai mode gelap biar mata nggak capek?', a: 'Bisa banget! Tekan tombol tema (ikon bulan/matahari) di bagian atas layar — logo DUIKU’ juga otomatis ikut berubah ke versi Dark Mode.' }
     ];
 
@@ -19629,7 +19965,7 @@ duikuLock(); renderBerandaUxStrip();
         var label = (typeof getActivePeriodLabel === 'function') ? getActivePeriodLabel() : prefix;
         var d = reportDefinitions(prefix);
         var transferTotal = (state.transactions || [])
-          .filter(function (t) { return String(t.tanggal || '').startsWith(prefix) && t.tipe === 'pindah_kas'; })
+          .filter(function (t) { return txInPeriod(t.tanggal, prefix) && t.tipe === 'pindah_kas'; })
           .reduce(function (s, t) { return s + toIntRp(t.nominal); }, 0);
         box.innerHTML = '<h3 class="font-display font-black text-lg mb-1">💸 Laporan Arus Kas — ' + esc(label) + '</h3>'
           + '<p class="text-[11.5px] font-semibold mb-3" style="color:var(--text-muted);">Mutasi kas likuid nyata (rekening non-kartu-kredit), termasuk utang/piutang, investasi, dan pembayaran kartu kredit. Transfer antar rekening sendiri net hanya fee-nya.</p>'
@@ -19674,7 +20010,7 @@ duikuLock(); renderBerandaUxStrip();
   function paidThisMonthV25() {
     var curMonth = todayIso().slice(0, 7);
     return (state.transactions || []).filter(function (t) {
-      if (!String(t.tanggal || '').startsWith(curMonth)) return false;
+      if (!txInPeriod(t.tanggal, currentPeriodYm())) return false;
       if (t.is_interest) {
         var d = (state.debts || []).find(function (x) { return String(x.id) === String(t.linked_debt_id); });
         return t.tipe === 'pengeluaran' && (!d || d.jenis !== 'Piutang');
@@ -25984,7 +26320,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.14.2</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.15.0</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
@@ -26365,7 +26701,7 @@ duikuLock(); renderBerandaUxStrip();
     renderKalender = function () {
       origRenderKalender.apply(this, arguments);
       calLegend();
-      /* v26.14.2: titik agenda berlaku semua tampilan (dulu HP saja),
+      /* v26.15.0: titik agenda berlaku semua tampilan (dulu HP saja),
          khusus mode Bulanan; swipe bulan tetap khusus HP. */
       if (typeof calUI !== 'undefined' && calUI && calUI.mode !== 'month') return;
       var body = $('cal-main-body');
