@@ -1458,6 +1458,19 @@
     .ps-hold .ps-fill{position:absolute;inset:0;width:0;background:var(--brand-primary)}
     .ps-hold span{position:relative;z-index:1}
     .ps-hold.filling{color:#fff}
+    /* v26.16.0 Ganti Password */
+    .cp-pass-wrap{position:relative}
+    .cp-pass-wrap .duiku-input{width:100%;padding-right:46px}
+    .cp-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1}
+    .cp-msg{border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.55}
+    .cp-msg.err{background:rgba(220,38,38,.10);border:1px solid rgba(220,38,38,.35);color:var(--danger-dark,#b91c1c)}
+    .cp-msg.ok{background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.35);color:var(--success-dark,#15803d)}
+    .cp-toggle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px;border-radius:12px;border:1.5px solid var(--border-soft);background:transparent;color:var(--text-primary);cursor:pointer}
+    .cp-switch{width:44px;height:26px;border-radius:999px;background:var(--surface-soft);border:1.5px solid var(--border-soft);flex:none;position:relative;transition:background .2s}
+    .cp-switch::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--text-muted);transition:left .2s,background .2s}
+    .cp-toggle.on .cp-switch{background:var(--brand-primary);border-color:var(--brand-primary)}
+    .cp-toggle.on .cp-switch::after{left:20px;background:#fff}
+    .cp-busy{opacity:.55;pointer-events:none}
     #header-month-label {
       transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
     }
@@ -3787,14 +3800,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.15.1</span>
+              <span>Core Ledger v26.16.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.15.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.16.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4883,7 +4896,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.15.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.16.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -4910,7 +4923,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.15.1</span>
+          <span>Core Ledger v26.16.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -11792,6 +11805,14 @@
                 </span>
                 <span aria-hidden="true" style="color:var(--text-muted); font-size:18px;">›</span>
               </button>
+              <button id="settings-change-password-btn" type="button" class="w-full pt-2 border-t flex items-center gap-3 text-left cursor-pointer" style="border-color:var(--border-soft); background:transparent; min-height:52px;" aria-haspopup="dialog">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(53,102,155,.12); font-size:18px;" aria-hidden="true">🔑</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-xs font-bold" style="color:var(--text-primary);">Ganti Password</span>
+                  <span class="block text-[11px] font-semibold" style="color:var(--text-muted);">${duikuAuthUser ? 'Untuk akun yang sedang masuk' : 'Masuk akun dulu untuk mengganti password'}</span>
+                </span>
+                <span aria-hidden="true" style="color:var(--text-muted); font-size:18px;">›</span>
+              </button>
             </div>
           </div>
         `;
@@ -12086,6 +12107,158 @@
         thumb.addEventListener('pointercancel', () => { if (drag) { drag = false; resetSlide(); } });
       }
       renderPs();
+    }
+
+    function openChangePasswordModal() {
+      const user = (typeof duikuAuthUser !== 'undefined') ? duikuAuthUser : null;
+      if (!user || !user.email) {
+        openModal('Ganti Password', `
+          <div class="flex flex-col gap-3.5">
+            <div class="ps-info">Ganti password hanya bisa dilakukan saat kamu <b>sudah masuk akun</b>, supaya Supabase tahu akun mana yang passwordnya diganti. Masuk dulu, lalu buka lagi <b>Pengaturan → Ganti Password</b>.</div>
+            <button type="button" id="cp-login-btn" class="btn-primary w-full">Masuk Akun</button>
+            <button type="button" id="cp-cancel" class="btn-outline w-full">Batal</button>
+          </div>`);
+        const b = document.getElementById('modal-body');
+        b.querySelector('#cp-cancel').addEventListener('click', () => closeModal());
+        b.querySelector('#cp-login-btn').addEventListener('click', () => {
+          closeModal();
+          setTimeout(() => { if (typeof openAuthGate === 'function') openAuthGate('login'); }, 220);
+        });
+        return;
+      }
+      const isDesktop = window.innerWidth >= 1024 && window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      const confirmHtml = isDesktop
+        ? `<button type="button" class="ps-hold" id="cp-confirm"><span class="ps-fill" id="cp-fill"></span><span id="cp-confirm-label">Tahan untuk mengganti password</span></button>
+           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Tekan dan tahan sampai penuh. Dilepas di tengah = batal, tidak ada yang berubah.</p>`
+        : `<div class="ps-slide" id="cp-slide"><div class="ps-track" id="cp-track"></div><div class="ps-slabel" id="cp-slabel">Geser untuk mengganti password ›››</div><div class="ps-thumb" id="cp-thumb" role="button" aria-label="Geser untuk mengganti password">›</div></div>
+           <p class="text-[11px] font-semibold text-center" style="color:var(--text-muted);">Geser sampai ujung untuk mengganti. Dilepas di tengah = batal, tidak ada yang berubah.</p>`;
+      const field = (id, label, ac) => `
+        <div>
+          <label class="text-xs font-bold block mb-1.5" style="color:var(--text-muted);" for="${id}">${label}</label>
+          <div class="cp-pass-wrap">
+            <input id="${id}" type="password" autocomplete="${ac}" class="duiku-input text-sm" placeholder="Minimal 6 karakter" />
+            <button type="button" class="cp-eye" data-cp-eye="${id}" aria-label="Tampilkan atau sembunyikan password">👁️</button>
+          </div>
+        </div>`;
+      openModal('Ganti Password', `
+        <div class="flex flex-col gap-3.5" id="cp-wrap">
+          <p class="text-[13px] font-semibold" style="color:var(--text-secondary);">Untuk akun <b>${esc(user.email)}</b>. Password saat ini diperiksa dulu, supaya tidak ada orang lain yang mengganti passwordmu diam-diam.</p>
+          ${field('cp-current', 'Password Saat Ini', 'current-password')}
+          ${field('cp-new', 'Password Baru', 'new-password')}
+          ${field('cp-repeat', 'Ulangi Password Baru', 'new-password')}
+          <button type="button" class="cp-toggle" id="cp-others" aria-pressed="false">
+            <span class="cp-switch" aria-hidden="true"></span>
+            <span><b class="text-sm">Keluar dari perangkat lain</b><span class="block text-xs mt-0.5" style="color:var(--text-muted);">Sesi di HP/laptop lain ikut berakhir. Perangkat ini tetap masuk.</span></span>
+          </button>
+          <div class="ps-info"><b>Setelah diganti:</b> Supabase mengganti passwordmu otomatis di server, tidak perlu diubah manual di mana pun. Password lama langsung tidak berlaku, dan masuk berikutnya memakai password baru.</div>
+          <div id="cp-msg" class="cp-msg err" style="display:none;" aria-live="polite"></div>
+          ${confirmHtml}
+          <button type="button" id="cp-cancel" class="btn-outline w-full">Batal</button>
+        </div>`);
+      const body = document.getElementById('modal-body');
+      const wrap = body.querySelector('#cp-wrap');
+      const msgEl = body.querySelector('#cp-msg');
+      let signOutOthers = false;
+      let busy = false;
+      let done = false;
+      const showMsg = (txt, ok) => {
+        msgEl.textContent = txt;
+        msgEl.className = 'cp-msg ' + (ok ? 'ok' : 'err');
+        msgEl.style.display = 'block';
+      };
+      const clearMsg = () => { msgEl.style.display = 'none'; msgEl.textContent = ''; };
+      body.querySelectorAll('[data-cp-eye]').forEach(btn => btn.addEventListener('click', () => {
+        const inp = body.querySelector('#' + btn.dataset.cpEye);
+        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+      }));
+      const othersBtn = body.querySelector('#cp-others');
+      othersBtn.addEventListener('click', () => {
+        signOutOthers = !signOutOthers;
+        othersBtn.classList.toggle('on', signOutOthers);
+        othersBtn.setAttribute('aria-pressed', String(signOutOthers));
+      });
+      body.querySelector('#cp-cancel').addEventListener('click', () => { if (!busy) closeModal(); });
+      const friendly = (err, stage) => {
+        const m = String((err && err.message) || err || '');
+        if (/invalid login credentials/i.test(m)) return 'Password saat ini salah. Periksa kembali, tidak ada yang berubah.';
+        if (/nonce|reauth/i.test(m)) return 'Supabase meminta verifikasi tambahan untuk ganti password. Keluar akun, lalu pakai "Lupa password" di layar masuk untuk membuat password baru lewat email.';
+        if (/weak|at least|should be/i.test(m)) return 'Password baru terlalu lemah atau terlalu pendek. Pakai minimal 6 karakter, lebih baik campuran huruf dan angka.';
+        if (/same.*password|different from the old/i.test(m)) return 'Password baru harus berbeda dari password saat ini.';
+        if (/session|jwt|token|not authenticated|auth session missing/i.test(m)) return 'Sesi masukmu sudah berakhir. Keluar lalu masuk lagi, kemudian coba ganti password.';
+        if (/rate|too many/i.test(m)) return 'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.';
+        if (/fetch|network|offline/i.test(m)) return 'Koneksi ke Supabase gagal. Periksa internetmu, lalu coba lagi. Password belum berubah.';
+        return (stage === 'verify' ? 'Pemeriksaan password saat ini gagal' : 'Ganti password gagal') + (m ? ': ' + m : '.') + ' Tidak ada yang berubah.';
+      };
+      const applyChange = async () => {
+        if (busy || done) return;
+        clearMsg();
+        const cur = body.querySelector('#cp-current').value;
+        const nw = body.querySelector('#cp-new').value;
+        const rp = body.querySelector('#cp-repeat').value;
+        if (!cur) { showMsg('Isi password saat ini dulu.'); resetGesture(); return; }
+        if (!nw || nw.length < 6) { showMsg('Password baru minimal 6 karakter.'); resetGesture(); return; }
+        if (nw !== rp) { showMsg('Ulangi password baru tidak sama.'); resetGesture(); return; }
+        if (nw === cur) { showMsg('Password baru harus berbeda dari password saat ini.'); resetGesture(); return; }
+        const client = (typeof initSupabaseClient === 'function') ? initSupabaseClient() : duikuSupabaseClient;
+        if (!client || !client.auth) { showMsg('Koneksi Supabase belum siap. Coba lagi sebentar.'); resetGesture(); return; }
+        busy = true;
+        wrap.classList.add('cp-busy');
+        try {
+          const verify = await client.auth.signInWithPassword({ email: user.email, password: cur });
+          if (verify.error) throw verify.error;
+          if (verify.data && verify.data.user) duikuAuthUser = verify.data.user;
+          const res = await client.auth.updateUser({ password: nw });
+          if (res.error) throw res.error;
+          done = true;
+          let othersNote = '';
+          if (signOutOthers) {
+            try {
+              const so = await client.auth.signOut({ scope: 'others' });
+              if (so && so.error) throw so.error;
+              othersNote = ' Perangkat lain sudah dikeluarkan.';
+            } catch (_) {
+              othersNote = ' Tapi mengeluarkan perangkat lain gagal, kamu bisa keluar manual di perangkat itu.';
+            }
+          }
+          body.querySelector('#cp-current').value = '';
+          body.querySelector('#cp-new').value = '';
+          body.querySelector('#cp-repeat').value = '';
+          closeModal();
+          showToast('Password berhasil diganti. Masuk berikutnya pakai password baru.' + othersNote, 'success');
+        } catch (err) {
+          busy = false;
+          wrap.classList.remove('cp-busy');
+          showMsg(friendly(err, 'change'));
+          resetGesture();
+        }
+      };
+      let resetGesture = () => {};
+      if (isDesktop) {
+        const btn = body.querySelector('#cp-confirm'), fill = body.querySelector('#cp-fill'), lab = body.querySelector('#cp-confirm-label');
+        let raf = null, t0 = 0;
+        const step = t => { const p = Math.min(1, (t - t0) / 1200); fill.style.width = (p * 100) + '%'; btn.classList.toggle('filling', p > 0.45);
+          if (p >= 1) { lab.textContent = 'Memproses…'; applyChange(); return; } raf = requestAnimationFrame(step); };
+        btn.addEventListener('pointerdown', e => { if (busy || done) return; e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+        const cancelHold = () => { if (busy || done) return; cancelAnimationFrame(raf); fill.style.width = '0'; btn.classList.remove('filling'); lab.textContent = 'Tahan untuk mengganti password'; };
+        btn.addEventListener('pointerup', cancelHold);
+        btn.addEventListener('pointerleave', cancelHold);
+        resetGesture = () => { cancelAnimationFrame(raf); fill.style.width = '0'; btn.classList.remove('filling'); lab.textContent = 'Tahan untuk mengganti password'; };
+      } else {
+        const slide = body.querySelector('#cp-slide'), thumb = body.querySelector('#cp-thumb'),
+              track = body.querySelector('#cp-track'), slab = body.querySelector('#cp-slabel');
+        let drag = false, dx = 0;
+        resetGesture = () => { thumb.style.transition = 'left .3s'; track.style.transition = 'width .3s';
+          thumb.style.left = '5px'; track.style.width = '0'; slab.textContent = 'Geser untuk mengganti password ›››';
+          setTimeout(() => { thumb.style.transition = ''; track.style.transition = ''; }, 320); };
+        thumb.addEventListener('pointerdown', e => { if (busy || done) return; drag = true; dx = e.clientX - thumb.offsetLeft; try { thumb.setPointerCapture(e.pointerId); } catch (_) {} });
+        thumb.addEventListener('pointermove', e => { if (!drag) return;
+          const max = slide.clientWidth - 58;
+          const x = Math.max(5, Math.min(5 + max, e.clientX - dx));
+          thumb.style.left = x + 'px'; track.style.width = (x + 48) + 'px';
+          if (x >= 5 + max - 2) { drag = false; slab.textContent = 'Memproses…'; setTimeout(applyChange, 200); } });
+        thumb.addEventListener('pointerup', () => { if (drag) { drag = false; resetGesture(); } });
+        thumb.addEventListener('pointercancel', () => { if (drag) { drag = false; resetGesture(); } });
+      }
     }
 
     function openTxModal(defaultType = 'pengeluaran') {
@@ -12543,6 +12716,7 @@
       }
       if (e.target.id === 'settings-theme-btn') { applyTheme(nextThemeMode(state.theme), true); renderPengaturan(); return; }
       if (e.target.closest && e.target.closest('#settings-period-start-btn')) { openPeriodStartModal(); return; }
+      if (e.target.closest && e.target.closest('#settings-change-password-btn')) { openChangePasswordModal(); return; }
       if (e.target.id === 'settings-sfx-btn') { state.sfxEnabled = state.sfxEnabled === false; saveState(); renderPengaturan(); if (state.sfxEnabled) playDuikuSfx('print'); showToast(state.sfxEnabled ? 'Suara struk diaktifkan' : 'Suara struk dibisukan', 'success'); return; }
       if (e.target.id === 'export-csv-btn') {
         const rows = [['tx_id','tanggal','waktu','tipe','arah','kategori','rekening_asal','rekening_tujuan','nominal','biaya_admin','catatan']];
@@ -17167,6 +17341,7 @@
       { icon: 'calendar-days', name: 'Kalender Finansial', goto: 'kalender', apa: 'Tampilan kalender berisi tanggal gajian, tagihan, cicilan, dan tenggat tujuan.', kapan: 'Kalau kamu mau antisipasi pengeluaran penting minggu depan.', tips: 'Pengingat di kalender nggak otomatis motong saldo sebelum kamu benar-benar mencatatnya.' },
       { icon: 'receipt-text', name: 'Tutup Buku (Laba Rugi)', goto: 'laporan', apa: 'Cetak struk ringkasan bulanan/tahunan, tulis target periode berikutnya, dan stempel status tutup buku.', kapan: 'Akhir bulan, langsung dari sudut kanan atas kartu Laba & Rugi.', tips: 'Status tutup buku ikut tersimpan ke sinkronisasi cloud dan tetap bisa dicetak ulang atau diedit.' },
       { icon: 'calendar-range', name: 'Awal Periode', goto: 'pengaturan', apa: 'Penentu kapan periode keuanganmu dimulai, mengikuti tanggal gajian: tanggal 1 (bawaan), 15, 20, 25, tanggal lain 2–28, atau hari kerja terakhir. Pilihan hari kerja terakhir dihitung dari kalender libur Indonesia (libur nasional + cuti bersama), yang juga tampil sebagai penanda merah/oranye di Kalender Finansial.', kapan: 'Saat pertama kali memakai DUIKU’ lewat Profil Kekayaan Awal, atau kapan pun pola gajianmu berubah, lewat Pengaturan → Awal Periode.', tips: 'Mengubahnya butuh konfirmasi geser di HP/tablet atau tekan-tahan di desktop supaya tidak kepencet. Kamu juga memilih: hitung ulang semua periode, atau berlaku mulai periode ini saja. Tanggal transaksi tidak berubah, hanya pengelompokannya.' },
+      { icon: 'key-round', name: 'Ganti Password', goto: 'pengaturan', apa: 'Mengganti password akunmu sendiri setelah masuk, lewat Pengaturan → Ganti Password. Password saat ini diperiksa dulu, lalu Supabase mengganti passwordnya otomatis di server; password lama langsung tidak berlaku. Ada pilihan sekalian mengeluarkan sesi di perangkat lain.', kapan: 'Segera setelah akunmu dibuatkan orang lain, atau kapan pun kamu merasa passwordmu perlu diperbarui.', tips: 'Konfirmasinya geser di HP/tablet atau tekan-tahan di desktop supaya tidak kepencet. Lupa password saat ini? Keluar akun lalu pakai Lupa password di layar masuk, link reset dikirim ke emailmu.' },
       { icon: 'settings', name: 'Pengaturan & Profil', goto: 'pengaturan', apa: 'Tempat ganti nama, avatar, tema terang/gelap, serta backup & restore data.', kapan: 'Saat pertama kali kenalan atau mau amankan file cadangan.', tips: 'Simpan file backup JSON-mu di folder cloud pribadi biar hati tenang.' }
     ];
 
@@ -17178,6 +17353,7 @@
       { q: 'Bunga utang wajib diisi nggak?', a: 'Nggak wajib kok. Kalau kamu pinjam ke teman atau keluarga tanpa bunga, kosongkan saja (otomatis dihitung 0%).' },
       { q: 'Kalau aku mau ganti HP atau laptop gimana?', a: 'Buka Pengaturan & Profil → ekspor/Backup data jadi file. Lalu buka DUIKU’ di perangkat barumu → pilih Restore/Impor file tersebut. Semua catatanmu langsung pindah dengan rapi.' },
       { q: 'Gajianku bukan tanggal 1, periode keuangannya bisa disesuaikan?', a: 'Bisa banget! Buka Pengaturan → Awal Periode, lalu pilih tanggal mulai yang sesuai gajianmu: tanggal 15, 20, 25, tanggal lain 2–28, atau Hari kerja terakhir kalau gajianmu di akhir bulan dan kadang dimajukan karena tanggal merah. Hari kerja terakhir dihitung otomatis dari kalender libur Indonesia. Setelah memilih, konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop, lalu tentukan apakah riwayat lama dihitung ulang atau aturan baru berlaku mulai periode ini. Pengguna baru juga bisa langsung memilihnya saat mengisi Profil Kekayaan Awal.' },
+      { q: 'Akunku dibuatkan admin, passwordnya bisa kuganti sendiri?', a: 'Bisa banget, dan memang sebaiknya langsung diganti! Masuk dengan password awal dari admin, lalu buka Pengaturan → Ganti Password. Isi password saat ini (yang dari admin), buat password barumu minimal 6 karakter, lalu konfirmasi dengan menggeser tombol di HP/tablet atau menekan-tahan di desktop. Supabase mengganti passwordnya otomatis di server, password buatan admin langsung tidak berlaku, dan masuk berikutnya memakai password barumu. Kalau mau, sekalian aktifkan pilihan keluar dari perangkat lain.' },
       { q: 'Bisa pakai mode gelap biar mata nggak capek?', a: 'Bisa banget! Tekan tombol tema (ikon bulan/matahari) di bagian atas layar — logo DUIKU’ juga otomatis ikut berubah ke versi Dark Mode.' }
     ];
 
@@ -26339,7 +26515,7 @@ duikuLock(); renderBerandaUxStrip();
       var agreed = consentValid();
       var learnedCount = ensureScanState().scanMerchants.length;
       card.innerHTML =
-        '<div class="font-display font-black text-base">Pindai Struk AI v26.15.1</div>' +
+        '<div class="font-display font-black text-base">Pindai Struk AI v26.16.0</div>' +
         '<p class="text-xs font-semibold" style="color:var(--text-muted);line-height:1.6">Kuota 25 pindai berhasil per hari untuk pengguna login. Gemini utama, Groq cadangan. Rincian struk dipecah per item/kategori yang sudah ada di fitur Kategori (tidak membuat kategori otomatis) dan foto tidak disimpan sebagai lampiran. ' +
         (agreed ? 'Persetujuan pengiriman foto ke Google/Groq sedang aktif untuk akun ini.'
                 : 'Persetujuan pengiriman foto belum aktif untuk akun ini.') +
