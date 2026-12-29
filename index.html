@@ -277,17 +277,44 @@
     }
 
 
+    /* Banner versi baru PWA (v26.19.4): kecil, di atas dock HP, bisa ditutup. */
+    #duiku-update-banner {
+      position: fixed;
+      left: 12px; right: 12px;
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      z-index: 95;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+      font-family: inherit;
+    }
+    @media (min-width: 1024px) {
+      #duiku-update-banner { bottom: 20px; }
+    }
+
     /* Catat Cepat Centered 360° Orbital Menu (adapted from fms-fab linear() spring physics) */
     #catat-cepat-card {
       position: relative;
       transition: padding 0.35s ease;
+      /* v26.19.4: keadaan tertutup ringkas (sebelumnya kartu besar yang
+         sebagian besar kosong mendorong konten Beranda ke bawah). */
+      padding-top: 14px;
+      padding-bottom: 14px;
     }
     #catat-orbit-stage {
       --duiku-orbit-dur: 620ms;
       --duiku-orbit-spring: linear(0, 0.071, 0.236, 0.436, 0.633, 0.801, 0.93, 1.018, 1.069, 1.092, 1.093, 1.082, 1.065, 1.045, 1.028, 1.013, 1.003, 0.996, 0.992, 0.991, 0.991, 0.993, 0.995, 1);
       position: relative;
       width: 100%;
-      height: 104px;
+      height: 80px;
       display: grid;
       place-items: center;
       transition: height 0.48s var(--duiku-orbit-spring);
@@ -360,7 +387,7 @@
 
     #catat-center-caption {
       text-align: center;
-      margin-top: 6px;
+      margin-top: 2px;
       max-height: 52px;
       opacity: 1;
       overflow: hidden;
@@ -435,7 +462,7 @@
     .duiku-orbit-item[data-slot="4"] { --tx: -109px; --ty: 63px; }
     .duiku-orbit-item[data-slot="5"] { --tx: -109px; --ty: -63px; }
     @media (max-width: 420px) {
-      #catat-orbit-stage { height: 92px; }
+      #catat-orbit-stage { height: 76px; }
       #catat-orbit-stage.is-open { height: 312px; }
       .notebook-toggle-btn { width: 64px; height: 64px; border-radius: 20px; }
       .duiku-orbit-circle { width: 48px; height: 48px; border-radius: 17px; }
@@ -3882,14 +3909,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.3</span>
+              <span>Core Ledger v26.19.4</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.3 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.4 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4976,7 +5003,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.3 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.19.4 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5003,7 +5030,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.3</span>
+          <span>Core Ledger v26.19.4</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -5095,7 +5122,7 @@
   <script>
     // ================== CONSTANTS & DUIKU’ CORE LEDGER SCHEMA ==================
     const STORAGE_KEY = 'duiku_core_state_v4';
-    /* v26.19.3 Nama panggilan persisten: setiap simpan eksplisit diberi
+    /* v26.19.4 Nama panggilan persisten: setiap simpan eksplisit diberi
        timestamp (config.userNameUpdatedAt) + cadangan lokal terpisah, agar
        refresh/reopen/pull cloud lama tidak mengembalikan sapaan ke "Kamu".
        Kandidat dengan timestamp terbaru menang; kosong eksplisit yang lebih
@@ -7475,7 +7502,7 @@
       const clockStr = `${String(p.hr).padStart(2,'0')}:${String(p.min).padStart(2,'0')} WIB`;
 
       const greetEl = document.getElementById('top-greeting');
-      if (greetEl) greetEl.textContent = getGreetingText();
+      if (greetEl) { greetEl.textContent = getGreetingText(); greetEl.title = greetEl.textContent; }
       const msgEl = document.getElementById('daily-financial-msg');
       if (msgEl) msgEl.textContent = getDailyFinancialMessage();
       const dEl = document.getElementById('live-date-label');
@@ -8249,7 +8276,7 @@
       // Recent Transactions
       const q = (state.searchQuery || '').toLowerCase().trim();
       const pfx = getActivePeriodPrefix();
-      let recent = state.transactions.filter(t => (t.tanggal || '').startsWith(pfx)).sort((a, b) => (b.tanggal + b.waktu).localeCompare(a.tanggal + a.waktu));
+      let recent = state.transactions.filter(t => txInPeriod(t.tanggal, pfx)).sort((a, b) => (b.tanggal + b.waktu).localeCompare(a.tanggal + a.waktu));
       if (q) recent = recent.filter(t => `${t.catatan} ${t.kategori} ${t.rekening_asal}`.toLowerCase().includes(q));
       recent = recent.slice(0, 8);
 
@@ -8571,7 +8598,7 @@
       const fee=tx.biaya_admin>0?`<div class="text-[11px] font-semibold text-right" style="color:var(--text-muted);">admin ${formatRp(tx.biaya_admin)}</div>`:'';
       return `
         <div class="duiku-txrow flex items-center justify-between gap-3 p-3 rounded-2xl border" style="background:var(--surface-soft);border-color:var(--border-soft);">
-          <div class="flex items-center gap-3 min-w-0 flex-1" style="flex:1 1 auto;">
+          <div class="flex items-center gap-3 min-w-0 flex-1" style="flex:1 1 140px;">
             <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0" style="background:${bg};">${ic}</div>
             <div class="min-w-0 duiku-txrow-text">
               <div class="font-extrabold text-[13px] sm:text-sm duiku-txrow-name">${esc(tx.catatan||tx.kategori||tx.tipe)}${plBadge}</div>
@@ -8698,6 +8725,16 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    /* Cap waktu per pagu (ym|kategori) agar merge sync menghormati
+       penurunan/penghapusan pagu, bukan menghidupkan nilai lama yang
+       lebih besar. Cap penghapusan tetap disimpan sebagai tombstone. */
+    function duikuStampBudget(ym, cat) {
+      if (!state.monthlyBudgetsUpdatedAt || typeof state.monthlyBudgetsUpdatedAt !== 'object') {
+        state.monthlyBudgetsUpdatedAt = {};
+      }
+      if (!state.monthlyBudgetsUpdatedAt[ym]) state.monthlyBudgetsUpdatedAt[ym] = {};
+      state.monthlyBudgetsUpdatedAt[ym][cat] = new Date().toISOString();
+    }
     function ensureMonthBudgetBucket(ym) {
       if (!state.monthlyBudgets || typeof state.monthlyBudgets !== 'object') state.monthlyBudgets = {};
       if (!state.monthlyBudgets[ym] || typeof state.monthlyBudgets[ym] !== 'object') state.monthlyBudgets[ym] = {};
@@ -8831,9 +8868,9 @@
           </svg>
           <div class="-mt-[74px] text-center pointer-events-none">
             <div class="text-[10.5px] font-extrabold tracking-widest uppercase" style="color: var(--text-secondary);">REALISASI</div>
-            <div class="font-display font-black text-2xl sm:text-[26px] tabular-nums leading-tight mt-0.5" style="color: var(--text-primary);">${formatRp(totalActual)}</div>
+            <div class="font-display font-black text-2xl sm:text-[26px] tabular-nums leading-tight mt-0.5" style="color: var(--text-primary);">${formatRp(totalActual, true)}</div>
             <div class="text-[11.5px] font-bold mt-1" style="color: var(--text-secondary);">
-              <span style="color: ${gaugeColor}; font-weight: 800;">${totalPct.toFixed(1)}%</span> dari rencana ${formatRp(totalPlan)}
+              <span style="color: ${gaugeColor}; font-weight: 800;">${totalPct.toFixed(1)}%</span> dari rencana ${formatRp(totalPlan, true)}
             </div>
           </div>
           <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border" style="background: var(--surface-soft); border-color: var(--border-soft); color: var(--text-secondary);">
@@ -8845,26 +8882,26 @@
 
       const safePerDay = (!isYr && remainingDays > 0) ? Math.floor(Math.max(0, totalSisa) / remainingDays) : 0;
       const fourthLabel = isYr ? 'Rata-rata Aktual / Bulan' : 'Aman / Hari';
-      const fourthVal = isYr ? formatRp(Math.round(totalActual / 12)) : (remainingDays > 0 ? `${formatRp(safePerDay)} / hari` : 'Periode selesai');
+      const fourthVal = isYr ? formatRp(Math.round(totalActual / 12), true) : (remainingDays > 0 ? `${formatRp(safePerDay, true)} / hari` : 'Periode selesai');
 
       document.getElementById('budget-summary-metrics').innerHTML = `
         <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
           <span class="text-xs font-bold" style="color: var(--text-secondary);">${isYr ? 'Rencana Tahunan' : 'Rencana Bulanan'}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: var(--text-primary);">${formatRp(totalPlan)}</span>
+          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: var(--text-primary);">${formatRp(totalPlan, true)}</span>
         </div>
         <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
           <span class="text-xs font-bold" style="color: var(--text-secondary);">${isYr ? 'Aktual Tahunan' : 'Aktual Terpakai'}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: ${totalPct >= 100 ? 'var(--semantic-danger)' : 'var(--brand-primary)'};">${formatRp(totalActual)}</span>
+          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: ${totalPct >= 100 ? 'var(--semantic-danger)' : 'var(--brand-primary)'};">${formatRp(totalActual, true)}</span>
         </div>
         <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: ${totalSisa < 0 ? 'rgba(180,76,69,0.09)' : 'var(--surface-soft)'}; border-color: ${totalSisa < 0 ? 'rgba(180,76,69,0.35)' : 'var(--border-soft)'};">
           <span class="text-xs font-bold" style="color: ${totalSisa < 0 ? 'var(--semantic-danger)' : 'var(--text-secondary)'};">${totalSisa < 0 ? 'Melebihi Rencana' : 'Sisa Anggaran'}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: ${totalSisa < 0 ? 'var(--semantic-danger)' : 'var(--semantic-success)'};">${totalSisa < 0 ? 'Lewat ' : ''}${formatRp(Math.abs(totalSisa))}</span>
+          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: ${totalSisa < 0 ? 'var(--semantic-danger)' : 'var(--semantic-success)'};">${totalSisa < 0 ? 'Lewat ' : ''}${formatRp(Math.abs(totalSisa), true)}</span>
         </div>
         <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
           <span class="text-xs font-bold flex items-center gap-1.5" style="color: var(--text-secondary);"><i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> ${fourthLabel}</span>
           <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: var(--text-primary);">${fourthVal}</span>
         </div>
-        ${totalNoBudgetActual > 0 ? `<div class="rounded-2xl border px-4 py-3 text-xs font-bold sm:col-span-2" style="background:rgba(180,76,69,0.08);border-color:rgba(180,76,69,0.30);color:var(--semantic-danger);">Termasuk ${formatRp(totalNoBudgetActual)} pengeluaran kategori tanpa pagu. Total realisasi anggaran sama dengan total pengeluaran berkategori; biaya admin transfer dicatat terpisah di Laporan.</div>` : ''}
+        ${totalNoBudgetActual > 0 ? `<div class="rounded-2xl border px-4 py-3 text-xs font-bold sm:col-span-2" style="background:rgba(180,76,69,0.08);border-color:rgba(180,76,69,0.30);color:var(--semantic-danger);">Termasuk ${formatRp(totalNoBudgetActual, true)} pengeluaran kategori tanpa pagu. Total realisasi anggaran sama dengan total pengeluaran berkategori; biaya admin transfer dicatat terpisah di Laporan.</div>` : ''}
       `;
 
       // Filter chips styling
@@ -8899,7 +8936,7 @@
                 <div class="min-w-0">
                   <div class="font-extrabold text-sm truncate" style="color: var(--text-primary);">${esc(e.cat)}</div>
                   <div class="text-[11px] font-semibold tabular-nums mt-0.5" style="color: var(--text-secondary);">
-                    ${formatRp(e.actual)} <span style="opacity:0.65;">${e.hasBudget ? '/ ' + formatRp(e.lim) : '• tanpa pagu'}</span>
+                    ${formatRp(e.actual, true)} <span style="opacity:0.65;">${e.hasBudget ? '/ ' + formatRp(e.lim, true) : '• tanpa pagu'}</span>
                   </div>
                 </div>
               </div>
@@ -8921,7 +8958,7 @@
 
             <div class="flex items-center justify-between text-[11.5px] font-bold">
               <span style="color: ${e.isOver || e.noBudget ? 'var(--semantic-danger)' : 'var(--semantic-success)'};">
-                ${e.noBudget ? 'Belum ada pagu untuk kategori ini' : e.isOver ? `Lewat ${formatRp(Math.abs(e.diff))}` : `Tersisa ${formatRp(e.diff)}`}
+                ${e.noBudget ? 'Belum ada pagu untuk kategori ini' : e.isOver ? `Lewat ${formatRp(Math.abs(e.diff), true)}` : `Tersisa ${formatRp(e.diff, true)}`}
               </span>
               ${e.noBudget ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Tanpa pagu</span>` : e.isOver ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Overbudget</span>` : e.isWarn ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--semantic-warning-bg); color:var(--semantic-warning-text);">Hampir habis</span>` : ''}
             </div>
@@ -9072,6 +9109,7 @@
         if (amt <= 0) return showToast('Nominal anggaran harus lebih dari 0', 'error');
         const target = ensureMonthBudgetBucket(ym);
         target[selectedCat] = amt;
+        duikuStampBudget(ym, selectedCat);
         saveState();
         closeModal();
         renderAnggaran();
@@ -9136,6 +9174,7 @@
             bucket['Investasi'] = Math.round(baseIncome * 0.10);
             showToast('Preset 50/10/10/10/20 diterapkan ke bulan ini', 'success');
           }
+          Object.keys(bucket).forEach(c => duikuStampBudget(ym, c));
           saveState();
           closeModal();
           renderAnggaran();
@@ -10173,7 +10212,7 @@
       openModal(`Rincian ${store.title} — ${window._lrDetailData.periodLabel}`, `
         <div class="flex flex-col gap-3">
           <!-- Category Quick Switcher (compact horizontal strip) -->
-          <div class="flex gap-1.5 overflow-x-auto pb-1">${catChips}</div>
+          <div class="flex gap-1.5 overflow-x-auto pb-1 duiku-chip-strip">${catChips}</div>
 
           <!-- Selected Category Header -->
           <div class="rounded-2xl p-3.5 border flex items-center justify-between gap-2" style="background:var(--surface-soft); border-color:var(--border-soft); border-left: 3.5px solid ${color};">
@@ -10272,6 +10311,21 @@
 
         const incGroups = groupByCat('pendapatan');
         const expGroups = groupByCat('pengeluaran');
+        /* Fee pindah kas adalah pengeluaran operasional (sama seperti
+           Definisi Angka/getMonthSummary); pokok transfer tidak dihitung.
+           Ditampilkan sebagai grup sendiri agar total headline, donut,
+           rincian, dan panel definisi selalu sama. */
+        const transferFeeItems = cur.list.map(normalizeTx)
+          .filter(tx => tx.tipe === 'pindah_kas' && tx.biaya_admin > 0)
+          .map(tx => ({ ...tx, effectiveAmt: tx.biaya_admin }));
+        if (transferFeeItems.length) {
+          expGroups.push({
+            cat: 'Biaya Transfer',
+            total: transferFeeItems.reduce((s, tx) => s + tx.effectiveAmt, 0),
+            items: transferFeeItems.sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')))
+          });
+          expGroups.sort((a, b) => b.total - a.total);
+        }
         const incTotal = incGroups.reduce((s, g) => s + g.total, 0);
         const expTotal = expGroups.reduce((s, g) => s + g.total, 0);
         const saving = incTotal - expTotal;
@@ -10334,7 +10388,7 @@
           <div class="flex flex-wrap items-start sm:items-center justify-between gap-2.5 mb-4">
             <div class="min-w-0">
               <h3 class="font-display font-black text-lg">Laba &amp; Rugi — ${periodLabel}</h3>
-              <p class="text-[11.5px] font-semibold" style="color: var(--text-muted);">Hanya arus kas operasional nyata (transfer antar rekening/kantong tidak dihitung). Klik irisan grafik untuk melihat rincian per kategori.</p>
+              <p class="text-[11.5px] font-semibold" style="color: var(--text-muted);">Hanya arus kas operasional nyata (pokok transfer antar rekening/kantong tidak dihitung, fee transfernya masuk pengeluaran). Klik irisan grafik untuk melihat rincian per kategori.</p>
             </div>
             <button id="lr-closing-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold border transition cursor-pointer shrink-0 whitespace-nowrap" style="${_closingRec ? 'background: rgba(16,185,129,0.14); color: var(--semantic-success); border-color: rgba(16,185,129,0.35);' : 'background: var(--surface-solid); color: var(--text-main); border-color: var(--border-soft);'}">
               <i data-lucide="${_closingRec ? 'badge-check' : 'receipt-text'}" class="w-3.5 h-3.5"></i>
@@ -12255,6 +12309,14 @@
     }
 
     let duikuModalBaseline = '';
+    let duikuModalOpener = null;
+    function duikuFocusableIn(container) {
+      if (!container) return [];
+      return [...container.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
+        .filter(el => !el.disabled && el.tabIndex >= 0 && el.type !== 'hidden'
+          && el.getClientRects().length > 0
+          && getComputedStyle(el).visibility !== 'hidden');
+    }
     function serializeModalForm() {
       const bodyEl = document.getElementById('modal-body');
       if (!bodyEl) return '';
@@ -12297,6 +12359,17 @@
       closeModal();
     }
     function openModal(title, html) {
+      const backdropEl = document.getElementById('duiku-modal-backdrop');
+      /* Catat pembuka hanya saat modal benar-benar tertutup; mengganti isi
+         modal yang sudah terbuka (mis. alur pindai) mempertahankan pembuka
+         awal agar fokus kembali ke tempat yang benar. */
+      if (backdropEl && backdropEl.classList.contains('hidden')) {
+        const ae = document.activeElement;
+        duikuModalOpener = (ae && ae !== document.body && !backdropEl.contains(ae)) ? ae : null;
+      }
+      /* Batalkan animasi tutup yang masih berjalan agar modal baru tidak
+         ikut tersembunyi oleh timer penutupan sebelumnya. */
+      if (backdropEl) { clearTimeout(backdropEl._closeTimer); backdropEl.classList.remove('is-closing'); }
       document.getElementById('modal-title').textContent = title;
       const bodyEl = document.getElementById('modal-body');
       bodyEl.innerHTML = html;
@@ -12328,9 +12401,16 @@
       duikuModalBaseline = '';
       m.classList.add('is-closing');
       clearTimeout(m._closeTimer);
+      const opener = duikuModalOpener;
       m._closeTimer = setTimeout(() => {
         m.classList.add('hidden');
         m.classList.remove('is-closing');
+        /* Fokus kembali ke tombol pembuka, kecuali modal lain sudah dibuka
+           (timer ini dibatalkan openModal) atau pembukanya sudah hilang. */
+        if (opener && document.body.contains(opener) && opener.getClientRects().length > 0) {
+          try { opener.focus({ preventScroll: true }); } catch (_) { opener.focus(); }
+        }
+        if (duikuModalOpener === opener) duikuModalOpener = null;
       }, 190);
     }
     if (!window.__duikuModalUXBound) {
@@ -12341,7 +12421,33 @@
         const first = document.querySelector('#modal-body input:not([type="hidden"]), #modal-body select, #modal-body textarea');
         if (first && typeof first.focus === 'function') first.focus();
       });
-      document.getElementById('modal-dirty-drop')?.addEventListener('click', () => closeModal());
+      document.getElementById('modal-dirty-drop')?.addEventListener('click', () => {
+        /* "Buang" pada form transaksi harus benar-benar membuang draft-nya
+           (localStorage + timer simpan yang tertunda), bukan hanya menutup
+           modal lalu draft dipulihkan lagi saat form dibuka berikutnya. */
+        if (document.getElementById('tx-form') && typeof window.__duikuClearTxDraft === 'function') {
+          window.__duikuClearTxDraft();
+        }
+        closeModal();
+      });
+      /* Focus trap: Tab berputar di dalam lapisan teratas (sheet kategori
+         bila terbuka, selain itu modal utama). */
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const sheet = document.querySelector('.duiku-catsheet-back');
+        const modal = document.getElementById('duiku-modal-backdrop');
+        const container = sheet || (modal && !modal.classList.contains('hidden') && !modal.classList.contains('is-closing') ? modal : null);
+        if (!container) return;
+        const items = duikuFocusableIn(container);
+        if (!items.length) { e.preventDefault(); return; }
+        const first = items[0], last = items[items.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !container.contains(active))) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && (active === last || !container.contains(active))) {
+          e.preventDefault(); first.focus();
+        }
+      });
     }
 
 
@@ -12429,6 +12535,7 @@
           segs.push({ fromYm: curYm, mode: rule.mode, day: rule.day });
           state.periodStart.segments = segs;
         }
+        state.periodStart.updatedAt = new Date().toISOString();
         state.selectedMonth = currentPeriodYm();
         saveState();
         closeModal();
@@ -13088,7 +13195,7 @@
           showToast('Pengaturan disimpan & sinkronisasi diperbarui', 'success');
           checkSupabaseAuthAndBoot(true);
         } else {
-          /* v26.19.3: jangan pull cloud setelah simpan (bisa menimpa nama
+          /* v26.19.4: jangan pull cloud setelah simpan (bisa menimpa nama
              yang baru ditulis); unggah perubahan ini sekarang juga. */
           if (duikuAuthUser && duikuSupabaseClient && typeof pushStateToCloudNow === 'function') {
             if (duikuSyncTimer) { clearTimeout(duikuSyncTimer); duikuSyncTimer = null; }
@@ -13595,6 +13702,7 @@
           return showToast(`Belum ada budget di ${formatMonthLabel(prevYm)} untuk disalin`, 'warning');
         }
         state.monthlyBudgets[ym] = { ...prevMap };
+        Object.keys(prevMap).forEach(c => duikuStampBudget(ym, c));
         saveState();
         renderAnggaran();
         showToast(`Budget disalin dari ${formatMonthLabel(prevYm)}`, 'success');
@@ -13610,6 +13718,7 @@
         const cat = delB.dataset.delBudget;
         const bucket = ensureMonthBudgetBucket(state.selectedMonth);
         delete bucket[cat];
+        duikuStampBudget(state.selectedMonth, cat);
         saveState();
         renderAnggaran();
         showToast(`Budget "${cat}" dihapus dari ${formatMonthLabel(state.selectedMonth)}`, 'info');
@@ -18727,9 +18836,79 @@
     }
 
     // Register lightweight PWA Service Worker when served on http/https (GitHub Pages)
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        const hadController = !!navigator.serviceWorker.controller;
+        let updateAccepted = false;
+        let reloading = false;
+        const dismissed = () => {
+          try { return sessionStorage.getItem('duiku_sw_update_dismissed') === '1'; } catch (_) { return false; }
+        };
+        function showUpdateBanner(reg) {
+          if (dismissed() || document.getElementById('duiku-update-banner')) return;
+          const bar = document.createElement('div');
+          bar.id = 'duiku-update-banner';
+          bar.setAttribute('role', 'status');
+          bar.innerHTML =
+            '<div style="flex:1;min-width:0">' +
+              '<b style="display:block;font-size:13.5px;font-weight:900">Versi baru tersedia</b>' +
+              '<span style="display:block;font-size:12px;font-weight:600;color:var(--text-muted)">Ketuk Perbarui untuk memakai versi terbaru DUIKU’.</span>' +
+            '</div>' +
+            '<button type="button" id="duiku-update-apply" style="flex:none;min-height:44px;border:0;border-radius:999px;padding:10px 18px;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:13px;font-weight:900;cursor:pointer">Perbarui</button>' +
+            '<button type="button" id="duiku-update-dismiss" aria-label="Tutup pemberitahuan versi baru" style="flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--text-muted);font-size:18px;font-weight:900;cursor:pointer">×</button>';
+          document.body.appendChild(bar);
+          bar.querySelector('#duiku-update-dismiss').addEventListener('click', () => {
+            try { sessionStorage.setItem('duiku_sw_update_dismissed', '1'); } catch (_) {}
+            bar.remove();
+          });
+          bar.querySelector('#duiku-update-apply').addEventListener('click', () => {
+            updateAccepted = true;
+            bar.remove();
+            const waiting = reg && reg.waiting;
+            if (waiting) {
+              waiting.postMessage({ type: 'SKIP_WAITING' });
+              /* controllerchange memuat ulang; ini cadangan bila terlewat. */
+              setTimeout(() => { if (!reloading) { reloading = true; location.reload(); } }, 1500);
+            } else {
+              /* SW baru sudah aktif (skipWaiting saat install): cukup muat ulang. */
+              reloading = true;
+              location.reload();
+            }
+          });
+        }
+        window.__duikuPwaUpdate = { show: showUpdateBanner };
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (updateAccepted) {
+            if (!reloading) { reloading = true; location.reload(); }
+            return;
+          }
+          /* Versi baru aktif di latar belakang: tawarkan muat ulang, jangan
+             memuat ulang sendiri agar isian pengguna tidak hilang. */
+          if (hadController) {
+            navigator.serviceWorker.getRegistration().then(reg => showUpdateBanner(reg)).catch(() => {});
+          }
+        });
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          if (reg.waiting && navigator.serviceWorker.controller) showUpdateBanner(reg);
+          reg.addEventListener('updatefound', () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner(reg);
+              }
+            });
+          });
+          /* PWA yang lama terbuka tetap memeriksa versi baru saat kembali
+             ke depan (maksimal sekali per 30 menit). */
+          let lastCheck = Date.now();
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible') return;
+            if (Date.now() - lastCheck < 30 * 60 * 1000) return;
+            lastCheck = Date.now();
+            reg.update().catch(() => {});
+          });
+        }).catch(() => {});
       });
     }
 
@@ -19628,17 +19807,51 @@ duikuLock(); renderBerandaUxStrip();
    *    Delete: pindahkan ke kategori pengganti (wajib bila masih dipakai
    *    dan masih ada kategori lain); ikon dihapus; budget digabung.
    * ------------------------------------------------------------------ */
-  function cascadeCategory(type, oldName, newName) {
+  function cascadeCategory(type, oldName, newName, opts) {
     var counts = { tx: 0, budget: 0, recurring: 0, bills: 0, debts: 0 };
+    var isDelete = !!(opts && opts.isDelete);
+    /* Store subkategori ikut nama baru saat rename (union bila tujuan
+       sudah punya daftar); saat hapus, definisi kategori lama dibuang
+       dan subkategori transaksi yang pindah hanya dipertahankan bila
+       memang terdaftar di kategori pengganti (mis. Lainnya). */
+    var subStore = (state.subcategories && state.subcategories[type]
+      && typeof state.subcategories[type] === 'object') ? state.subcategories[type] : null;
+    if (subStore) {
+      if (isDelete) delete subStore[oldName];
+      else if (newName && newName !== oldName && Array.isArray(subStore[oldName])) {
+        var existingSubs = Array.isArray(subStore[newName]) ? subStore[newName] : [];
+        subStore[newName] = existingSubs.concat(subStore[oldName].filter(function (sub) {
+          return !existingSubs.some(function (x) {
+            return String(x).toLowerCase() === String(sub).toLowerCase();
+          });
+        }));
+        delete subStore[oldName];
+      }
+    }
+    var validSubs = (isDelete && newName && subStore && Array.isArray(subStore[newName]))
+      ? subStore[newName] : [];
     (state.transactions || []).forEach(function (t) {
-      if (t.tipe === type && t.kategori === oldName) { t.kategori = newName; touch(t); counts.tx++; }
+      if (t.tipe === type && t.kategori === oldName) {
+        t.kategori = newName;
+        if (isDelete && newName) {
+          var hitSub = validSubs.find(function (x) {
+            return String(x).toLowerCase() === String(t.subkategori || '').trim().toLowerCase();
+          });
+          t.subkategori = hitSub || '';
+        }
+        touch(t); counts.tx++;
+      }
     });
     if (state.monthlyBudgets && typeof state.monthlyBudgets === 'object') {
       Object.keys(state.monthlyBudgets).forEach(function (ym) {
         var bucket = state.monthlyBudgets[ym];
         if (!bucket || !Object.prototype.hasOwnProperty.call(bucket, oldName)) return;
-        if (newName) bucket[newName] = toIntRp(bucket[newName]) + toIntRp(bucket[oldName]);
+        if (newName) {
+          bucket[newName] = toIntRp(bucket[newName]) + toIntRp(bucket[oldName]);
+          if (typeof duikuStampBudget === 'function') duikuStampBudget(ym, newName);
+        }
         delete bucket[oldName];
+        if (typeof duikuStampBudget === 'function') duikuStampBudget(ym, oldName);
         counts.budget++;
       });
     }
@@ -19816,7 +20029,7 @@ duikuLock(); renderBerandaUxStrip();
       var targetEl = document.getElementById('del-cat-target');
       var target = targetEl ? targetEl.value : '';
       state.categories[type] = remaining;
-      cascadeCategory(type, name, target || '');
+      cascadeCategory(type, name, target || '', { isDelete: true });
       saveState(); closeModal(); rerender();
       safeToast(target ? 'Kategori "' + name + '" dihapus & dipindahkan ke "' + target + '"'
         : 'Kategori "' + name + '" dihapus', 'info');
@@ -21620,16 +21833,85 @@ duikuLock(); renderBerandaUxStrip();
       merged.categories[type] = names.length ? names : ['Lainnya'];
     });
     merged.categoryIcons = Object.assign({}, remote.categoryIcons || {}, local.categoryIcons || {});
-    /* Budget: per bulan per kategori ambil yang lebih besar agar tidak
-       ada anggaran yang hilang diam-diam. */
-    merged.monthlyBudgets = clone(remote.monthlyBudgets || {});
-    Object.keys(local.monthlyBudgets || {}).forEach(function (ym) {
-      merged.monthlyBudgets[ym] = merged.monthlyBudgets[ym] || {};
-      Object.keys(local.monthlyBudgets[ym] || {}).forEach(function (cat) {
-        merged.monthlyBudgets[ym][cat] = Math.max(
-          toIntRp(merged.monthlyBudgets[ym][cat]), toIntRp(local.monthlyBudgets[ym][cat]));
+    /* Subkategori: union definisi kedua sisi (tanpa tombstone, sama
+       seperti kategori) agar definisi dari perangkat lain tidak hilang. */
+    merged.subcategories = { pengeluaran: {}, pendapatan: {} };
+    ['pengeluaran', 'pendapatan'].forEach(function (type) {
+      var catsSeen = {};
+      [remote.subcategories, local.subcategories].forEach(function (src) {
+        Object.keys((src && src[type]) || {}).forEach(function (cat) {
+          if (!catsSeen[cat]) { catsSeen[cat] = true; merged.subcategories[type][cat] = []; }
+          ((src[type][cat]) || []).forEach(function (sub) {
+            var name = String(sub || '').trim();
+            if (name && !merged.subcategories[type][cat].some(function (x) {
+              return x.toLowerCase() === name.toLowerCase();
+            })) merged.subcategories[type][cat].push(name);
+          });
+        });
       });
     });
+    merged.subcategoriesSeeded = true;
+    /* Awal Periode: cap waktu terbaru menang; tanpa cap, konfigurasi
+       non-bawaan/kosong tidak boleh tertimpa bawaan sisi lain. */
+    (function () {
+      var lp = (local.periodStart && Array.isArray(local.periodStart.segments)) ? local.periodStart : null;
+      var rp = (remote.periodStart && Array.isArray(remote.periodStart.segments)) ? remote.periodStart : null;
+      var isDefaultSegs = function (segs) {
+        return !segs || !segs.length || (segs.length === 1
+          && segs[0].mode !== 'lastWork' && Number(segs[0].day || 1) === 1);
+      };
+      var lt = Date.parse((lp && lp.updatedAt) || '') || 0;
+      var rt = Date.parse((rp && rp.updatedAt) || '') || 0;
+      if (rp && (!lp || rt > lt || (!lt && !rt && isDefaultSegs(lp.segments) && !isDefaultSegs(rp.segments)))) {
+        merged.periodStart = clone(rp);
+      } else if (lp) merged.periodStart = clone(lp);
+    })();
+    /* Budget: per bulan per kategori, cap waktu ubah terbaru menang
+       (termasuk penurunan & penghapusan pagu). Tanpa cap di kedua sisi
+       (data lama), nilai lokal menang agar penurunan di perangkat ini
+       tidak bangkit lagi jadi nilai cloud yang lebih besar. */
+    merged.monthlyBudgets = {};
+    merged.monthlyBudgetsUpdatedAt = {};
+    (function () {
+      var stampOf = function (src, ym, cat) {
+        var v = src && src.monthlyBudgetsUpdatedAt && src.monthlyBudgetsUpdatedAt[ym]
+          ? src.monthlyBudgetsUpdatedAt[ym][cat] : '';
+        var t = Date.parse(v || '');
+        return isFinite(t) ? t : 0;
+      };
+      var yms = {};
+      [local, remote].forEach(function (src) {
+        Object.keys(src.monthlyBudgets || {}).forEach(function (ym) { yms[ym] = true; });
+        Object.keys(src.monthlyBudgetsUpdatedAt || {}).forEach(function (ym) { yms[ym] = true; });
+      });
+      Object.keys(yms).forEach(function (ym) {
+        var cats = {};
+        [local, remote].forEach(function (src) {
+          Object.keys((src.monthlyBudgets || {})[ym] || {}).forEach(function (c) { cats[c] = true; });
+          Object.keys((src.monthlyBudgetsUpdatedAt || {})[ym] || {}).forEach(function (c) { cats[c] = true; });
+        });
+        Object.keys(cats).forEach(function (cat) {
+          var lHas = !!((local.monthlyBudgets || {})[ym]
+            && Object.prototype.hasOwnProperty.call(local.monthlyBudgets[ym], cat));
+          var rHas = !!((remote.monthlyBudgets || {})[ym]
+            && Object.prototype.hasOwnProperty.call(remote.monthlyBudgets[ym], cat));
+          var lt = stampOf(local, ym, cat), rt = stampOf(remote, ym, cat);
+          var winner;
+          if (lt || rt) winner = lt >= rt ? 'local' : 'remote';
+          else winner = lHas ? 'local' : 'remote';
+          var winHas = winner === 'local' ? lHas : rHas;
+          var winTs = Math.max(lt, rt);
+          if (winTs) {
+            merged.monthlyBudgetsUpdatedAt[ym] = merged.monthlyBudgetsUpdatedAt[ym] || {};
+            merged.monthlyBudgetsUpdatedAt[ym][cat] = new Date(winTs).toISOString();
+          }
+          if (!winHas) return; /* terhapus di sisi pemenang */
+          merged.monthlyBudgets[ym] = merged.monthlyBudgets[ym] || {};
+          merged.monthlyBudgets[ym][cat] = toIntRp(
+            (winner === 'local' ? local : remote).monthlyBudgets[ym][cat]);
+        });
+      });
+    })();
     merged.monthlyClosings = Object.assign({}, remote.monthlyClosings || {}, local.monthlyClosings || {});
     /* Nama panggilan: timestamp simpan terbaru menang (termasuk kosong eksplisit). */
     if (typeof duikuNicknameTs === 'function'
@@ -22575,7 +22857,7 @@ duikuLock(); renderBerandaUxStrip();
   var MAX_IMPORT_BYTES = 10 * 1024 * 1024;      // file Excel/CSV/Sheets
   var MAX_BACKUP_BYTES = 25 * 1024 * 1024;      // file backup JSON
   var MAX_IMPORT_ROWS = 20000;
-  var TEMPLATE_HEADERS = ['Tanggal', 'Tipe', 'Arah', 'Nominal', 'Biaya Admin', 'Kategori',
+  var TEMPLATE_HEADERS = ['Tanggal', 'Tipe', 'Arah', 'Nominal', 'Biaya Admin', 'Kategori', 'Subkategori',
     'Rekening Asal', 'Rekening Tujuan', 'Catatan', 'Pihak', 'Jatuh Tempo', 'Nama Aset', 'Qty', 'ID Eksternal'];
   var TX_TYPES = ['pendapatan', 'pengeluaran', 'pindah_kas', 'piutang', 'utang', 'beli_jual', 'investasi'];
   // Arah kanonis per tipe; '' = harus kosong. Alias diterima lalu dinormalkan.
@@ -22687,14 +22969,14 @@ duikuLock(); renderBerandaUxStrip();
 
   /* ================= template resmi ================= */
   var TEMPLATE_EXAMPLES = [
-    ['2026-12-01', 'pendapatan', '', 15000000, 0, 'Gaji', 'BCA', '', 'CONTOH gaji bulanan - hapus baris contoh', '', '', '', '', 'CONTOH-001'],
-    ['2026-12-02', 'pengeluaran', '', 75000, 0, 'Konsumsi', 'BCA', '', 'CONTOH makan siang', '', '', '', '', 'CONTOH-002'],
-    ['2026-12-03', 'pindah_kas', '', 2000000, 2500, 'Transfer', 'BCA', 'Jago - Tagihan', 'CONTOH alokasi tagihan', '', '', '', '', 'CONTOH-003'],
-    ['2026-12-04', 'utang', 'ambil', 1000000, 0, 'Utang', 'BCA', '', 'CONTOH pinjam dari Budi', 'Budi', '2027-01-04', '', '', 'CONTOH-004'],
-    ['2026-12-20', 'utang', 'bayar', 400000, 0, 'Utang', 'BCA', '', 'CONTOH cicilan ke Budi', 'Budi', '', '', '', 'CONTOH-005'],
-    ['2026-12-05', 'piutang', 'beri', 500000, 0, 'Piutang', 'BCA', '', 'CONTOH pinjamkan ke Andi', 'Andi', '2027-01-05', '', '', 'CONTOH-006'],
-    ['2026-12-06', 'investasi', 'beli', 1500000, 0, 'Investasi', 'BCA', '', 'CONTOH beli emas', '', '', 'Emas Antam', 1, 'CONTOH-007'],
-    ['2026-12-07', 'beli_jual', 'beli', 3000000, 0, 'Beli/Jual', 'BCA', '', 'CONTOH beli sepeda', '', '', 'Sepeda', 1, 'CONTOH-008']
+    ['2026-12-01', 'pendapatan', '', 15000000, 0, 'Gaji', 'Gaji pokok', 'BCA', '', 'CONTOH gaji bulanan - hapus baris contoh', '', '', '', '', 'CONTOH-001'],
+    ['2026-12-02', 'pengeluaran', '', 75000, 0, 'Konsumsi', 'Makan di luar', 'BCA', '', 'CONTOH makan siang', '', '', '', '', 'CONTOH-002'],
+    ['2026-12-03', 'pindah_kas', '', 2000000, 2500, 'Transfer', '', 'BCA', 'Jago - Tagihan', 'CONTOH alokasi tagihan', '', '', '', '', 'CONTOH-003'],
+    ['2026-12-04', 'utang', 'ambil', 1000000, 0, 'Utang', '', 'BCA', '', 'CONTOH pinjam dari Budi', 'Budi', '2027-01-04', '', '', 'CONTOH-004'],
+    ['2026-12-20', 'utang', 'bayar', 400000, 0, 'Utang', '', 'BCA', '', 'CONTOH cicilan ke Budi', 'Budi', '', '', '', 'CONTOH-005'],
+    ['2026-12-05', 'piutang', 'beri', 500000, 0, 'Piutang', '', 'BCA', '', 'CONTOH pinjamkan ke Andi', 'Andi', '2027-01-05', '', '', 'CONTOH-006'],
+    ['2026-12-06', 'investasi', 'beli', 1500000, 0, 'Investasi', '', 'BCA', '', 'CONTOH beli emas', '', '', 'Emas Antam', 1, 'CONTOH-007'],
+    ['2026-12-07', 'beli_jual', 'beli', 3000000, 0, 'Beli/Jual', '', 'BCA', '', 'CONTOH beli sepeda', '', '', 'Sepeda', 1, 'CONTOH-008']
   ];
   var PANDUAN_ROWS = [
     ['Panduan Impor Transaksi DUIKU\u2019', ''],
@@ -22705,6 +22987,7 @@ duikuLock(); renderBerandaUxStrip();
     ['Nominal', 'Wajib, bilangan bulat rupiah lebih dari 0, tanpa tanda minus. Arah/Tipe yang menentukan uang masuk atau keluar. Contoh: 1500000 atau 1.500.000.'],
     ['Biaya Admin', 'Opsional, bilangan bulat rupiah >= 0. Kosong = 0.'],
     ['Kategori', 'Wajib untuk pendapatan & pengeluaran, harus sama dengan kategori yang sudah ada kecuali opsi buat kategori baru dicentang saat impor.'],
+    ['Subkategori', 'Opsional, hanya untuk pendapatan & pengeluaran. Rincian di dalam Kategori (mis. Transportasi > Bensin). Boleh dikosongkan; file lama tanpa kolom ini tetap bisa diimpor.'],
     ['Rekening Asal', 'Wajib untuk semua tipe: rekening sumber (pengeluaran/transfer/beri piutang/beli) atau penerima (pendapatan/ambil utang/terima piutang/jual). Nama harus sama persis dengan rekening aktif, kecuali opsi buat rekening baru dicentang.'],
     ['Rekening Tujuan', 'Hanya untuk pindah_kas, wajib diisi dan tidak boleh sama dengan Rekening Asal. Kosongkan untuk tipe lain.'],
     ['Catatan', 'Opsional, teks bebas.'],
@@ -22724,8 +23007,8 @@ duikuLock(); renderBerandaUxStrip();
     }
     var aoa = [TEMPLATE_HEADERS].concat(TEMPLATE_EXAMPLES);
     var ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [12, 14, 10, 14, 12, 16, 18, 18, 42, 16, 13, 18, 8, 16].map(function (w) { return { wch: w }; });
-    ws['!autoFilter'] = { ref: 'A1:N' + aoa.length };
+    ws['!cols'] = [12, 14, 10, 14, 12, 16, 16, 18, 18, 42, 16, 13, 18, 8, 16].map(function (w) { return { wch: w }; });
+    ws['!autoFilter'] = { ref: 'A1:O' + aoa.length };
     var panduan = XLSX.utils.aoa_to_sheet(PANDUAN_ROWS);
     panduan['!cols'] = [{ wch: 26 }, { wch: 110 }];
     var wb = XLSX.utils.book_new();
@@ -22822,6 +23105,7 @@ duikuLock(); renderBerandaUxStrip();
     nominal: ['nominal', 'jumlah', 'amount', 'nilai'],
     biaya_admin: ['biaya admin', 'admin', 'fee'],
     kategori: ['kategori', 'category'],
+    subkategori: ['subkategori', 'sub kategori', 'subcategory'],
     rekening_asal: ['rekening asal', 'rekening', 'akun', 'bank', 'dompet', 'sumber'],
     rekening_tujuan: ['rekening tujuan', 'tujuan'],
     catatan: ['catatan', 'keterangan', 'deskripsi', 'note', 'memo'],
@@ -22890,6 +23174,7 @@ duikuLock(); renderBerandaUxStrip();
     return [t.tanggal, t.tipe, canonicalArah(t.tipe, t.arah), Math.round(Number(t.nominal) || 0),
       Math.round(Number(t.biaya_admin) || 0),
       _normKey(t.rekening_asal), _normKey(t.rekening_tujuan), _normKey(t.kategori),
+      _normKey(t.subkategori),
       _normKey(t.catatan), _normKey(t.pihak || t.counterparty),
       _normKey(t.asset_name || t.inv_asset_name || t.nama_aset),
       (t.tipe === 'investasi' || t.tipe === 'beli_jual') ? String(Number(t.asset_qty != null ? t.asset_qty : (t.inv_qty != null ? t.inv_qty : t.qty)) || '') : ''
@@ -22997,6 +23282,23 @@ duikuLock(); renderBerandaUxStrip();
         kategori = { pindah_kas: 'Transfer', utang: 'Utang', piutang: 'Piutang', investasi: 'Investasi', beli_jual: 'Beli/Jual' }[tipe] || 'Lainnya';
       }
 
+      /* Subkategori opsional (file lama tanpa kolom ini = kosong).
+         Hanya pendapatan/pengeluaran; nama disamakan kapitalisasinya
+         dengan definisi yang sudah ada bila ditemukan, selebihnya
+         dipertahankan apa adanya agar roundtrip ekspor-impor utuh. */
+      var subkategori = '';
+      if (tipe === 'pendapatan' || tipe === 'pengeluaran') {
+        subkategori = String(raw.subkategori == null ? '' : raw.subkategori).trim().slice(0, 80);
+        if (subkategori) {
+          var defs = (st.subcategories && st.subcategories[tipe]
+            && st.subcategories[tipe][kategori]) || [];
+          var hitDef = defs.find(function (x) { return _normKey(x) === _normKey(subkategori); });
+          if (hitDef) subkategori = hitDef;
+        }
+      } else if (tipe && !_isBlank(raw.subkategori)) {
+        err('Subkategori hanya untuk pendapatan & pengeluaran; kosongkan untuk ' + tipe + '.');
+      }
+
       var pihak = String(raw.pihak == null ? '' : raw.pihak).trim();
       var jatuhTempo = '';
       if (tipe === 'utang' || tipe === 'piutang') {
@@ -23025,7 +23327,7 @@ duikuLock(); renderBerandaUxStrip();
       }
       var tx = {
         tx_id: _newId('tx'), tanggal: tgl.value, waktu: '', tipe: tipe, arah: arah,
-        nominal: nom.value, biaya_admin: fee.value, kategori: kategori,
+        nominal: nom.value, biaya_admin: fee.value, kategori: kategori, subkategori: subkategori,
         rekening_asal: asal ? asal.nama : asalName, rekening_asal_id: asal ? asal.id : '',
         rekening_tujuan: tipe === 'pindah_kas' ? (tujuan ? tujuan.nama : tujuanName) : '',
         rekening_tujuan_id: tipe === 'pindah_kas' && tujuan ? tujuan.id : '',
@@ -23415,7 +23717,7 @@ duikuLock(); renderBerandaUxStrip();
       rows.push([
         t.tanggal || '', t.tipe || '', canonicalArah(t.tipe, t.arah),
         Math.round(Number(t.nominal) || 0), Math.round(Number(t.biaya_admin) || 0),
-        t.kategori || '', t.rekening_asal || '',
+        t.kategori || '', t.subkategori || '', t.rekening_asal || '',
         t.tipe === 'pindah_kas' ? (t.rekening_tujuan || '') : '',
         t.catatan || '', isDebt ? (t.pihak || t.counterparty || '') : '',
         isDebt ? (t.jatuh_tempo || t.due_date || '') : '',
@@ -24303,7 +24605,14 @@ duikuLock(); renderBerandaUxStrip();
       return d;
     } catch (e) { return null; }
   }
-  function clearDraft() { if (window.__duikuScanFormActive) return; try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+  function clearDraft(force) { if (window.__duikuScanFormActive && !force) return; try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+  /* Dipakai tombol "Buang" pada dirty-bar modal: batalkan timer simpan yang
+     tertunda (form masih ada di DOM modal tersembunyi, timer bisa menyimpan
+     ulang draft setelah dibuang) lalu hapus draft dari localStorage. */
+  window.__duikuClearTxDraft = function () {
+    if (typeof window.__duikuCancelTxDraftSave === 'function') window.__duikuCancelTxDraftSave();
+    clearDraft(true);
+  };
 
   openTxModal = function (defaultType) {
     var explicit = arguments.length > 0 && TYPE_LABEL[defaultType];
@@ -24518,9 +24827,32 @@ duikuLock(); renderBerandaUxStrip();
         if (wasOpen) expandOnly(null);
         refreshRowSummaries(); updateSummary(); saveDraftSoon();
       });
+      /* Ringkasan yang baru diciutkan oleh baris ini (Transaksi 1 saat
+         menambah tx2, tx2 saat menambah tx3, dst.) */
+      var prevSummary = null;
+      if (focus) {
+        if (!$('tx-main-body').hidden) prevSummary = $('tx-main-summary');
+        else {
+          var openRow = form.querySelector('.tx-extra-row:not(.is-collapsed)');
+          if (openRow && openRow !== row) prevSummary = openRow.querySelector('.tx-row-summary');
+        }
+      }
       expandOnly(row);
       updateSummary();
-      if (focus) { var n2 = row.querySelector('.tx-extra-nom'); n2.focus(); }
+      if (focus) {
+        var n2 = row.querySelector('.tx-extra-nom');
+        try { n2.focus({ preventScroll: true }); } catch (e) { n2.focus(); }
+        /* Pastikan ringkasan yang baru ciut terlihat; block:'nearest' tidak
+           menggeser layar bila ringkasan itu sudah tampak. */
+        if (prevSummary && !prevSummary.hidden) {
+          var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          requestAnimationFrame(function () {
+            if (document.body.contains(prevSummary)) {
+              prevSummary.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+            }
+          });
+        }
+      }
       return row;
     }
     function collectRow(row) {
@@ -24549,9 +24881,18 @@ duikuLock(); renderBerandaUxStrip();
     }
     function updateSummary() {
       var rows = Array.from(form.querySelectorAll('.tx-extra-row'));
-      var total = moneyOf($('tx-nominal')) + moneyOf($('tx-admin'));
-      rows.forEach(function (r) { total += moneyOf(r.querySelector('.tx-extra-nom')) + moneyOf(r.querySelector('.tx-extra-admin')); });
-      $('tx-batch-count').textContent = 'Total ' + (1 + rows.length) + ' transaksi (termasuk admin)';
+      /* Pendapatan: yang diterima kas = nominal - admin (sama seperti
+         saldo); tipe lain total keluar = nominal + admin. */
+      var isIncome = curTipe() === 'pendapatan';
+      var rowTotal = function (nom, adm) {
+        return isIncome ? Math.max(0, nom - adm) : nom + adm;
+      };
+      var total = rowTotal(moneyOf($('tx-nominal')), moneyOf($('tx-admin')));
+      rows.forEach(function (r) {
+        total += rowTotal(moneyOf(r.querySelector('.tx-extra-nom')), moneyOf(r.querySelector('.tx-extra-admin')));
+      });
+      var totalLabel = isIncome ? 'bersih setelah admin' : 'termasuk admin';
+      $('tx-batch-count').textContent = 'Total ' + (1 + rows.length) + ' transaksi (' + totalLabel + ')';
       $('tx-batch-total').textContent = formatRp(total);
       $('tx-submit-btn').textContent = rows.length ? 'Simpan ' + (1 + rows.length) + ' Transaksi' : 'Simpan';
       refreshRowSummaries();
@@ -24565,13 +24906,14 @@ duikuLock(); renderBerandaUxStrip();
           'Kategori ' + esc(curTipe() === 'pindah_kas' ? 'Transfer' : ($('tx-kategori').value || '-')) +
           ' · Nominal ' + esc(formatRp(moneyOf($('tx-nominal')))) +
           (moneyOf($('tx-admin')) ? ' + admin ' + esc(formatRp(moneyOf($('tx-admin')))) : '') + '<br>' +
-          'Total ' + (1 + rows.length) + ' transaksi (termasuk admin): <b>' + esc(formatRp(total)) + '</b>' +
+          'Total ' + (1 + rows.length) + ' transaksi (' + totalLabel + '): <b>' + esc(formatRp(total)) + '</b>' +
           (rows.length ? '<br>Baris batch memakai jenis dan arah yang sama; tanggal dan rekening tiap baris bisa diatur sendiri. Semua tersimpan atomik — satu baris gagal, tidak ada yang tersimpan.' : '');
       }
     }
 
     /* ----- draft ----- */
     var draftTimer = null;
+    window.__duikuCancelTxDraftSave = function () { clearTimeout(draftTimer); };
     function saveDraftSoon() {
       if (window.__duikuScanFormActive) return;
       clearTimeout(draftTimer);
@@ -24605,7 +24947,13 @@ duikuLock(); renderBerandaUxStrip();
     updateSummary();
     var discardBtn = $('tx-draft-discard');
     if (discardBtn) discardBtn.addEventListener('click', function () {
-      clearDraft(); skipDraftOnce = true; openTxModal(tipe);
+      /* Buang draft sungguhan: batalkan simpan tertunda, hapus localStorage,
+         lalu buka form bersih dengan jenis transaksi yang sedang tampil. */
+      clearTimeout(draftTimer);
+      clearDraft(true);
+      skipDraftOnce = true;
+      openTxModal(curTipe());
+      if (typeof showToast === 'function') showToast('Draft dibuang. Form dimulai dari bersih.', 'info');
     });
     $('tx-tipe').addEventListener('change', function () {
       var t = curTipe();
@@ -25094,6 +25442,9 @@ duikuLock(); renderBerandaUxStrip();
   maybePushSentinel();
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    /* Sheet kategori terbuka di atas form: Escape hanya menutup sheet itu
+       (handler sheet sendiri yang menutupnya), form di bawahnya tetap. */
+    if (document.querySelector('.duiku-catsheet-back')) return;
     if (layers.length) {
       e.preventDefault(); e.stopPropagation();
       suppressPop = false;
@@ -25349,15 +25700,17 @@ duikuLock(); renderBerandaUxStrip();
   /* ---------- pencarian transaksi (kartu/bottom sheet) ---------- */
   function txMatchesQuery(t, q) {
     if (!q) return true;
-    var hay = [t.catatan, t.kategori, t.rekening_asal, t.rekening_tujuan, t.pihak,
+    var hay = [t.catatan, t.kategori, t.subkategori, t.rekening_asal, t.rekening_tujuan, t.pihak,
       t.asset_name, t.tipe, t.scan_merchant].join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
   function searchResults(query) {
     var q = String(query || '').toLowerCase().trim();
-    var pfx = typeof getActivePeriodPrefix === 'function' ? getActivePeriodPrefix() : '';
+    /* Semua waktu, konsisten dengan riwayat di ruang Transaksi (yang juga
+       tidak disaring periode); sebelumnya pencarian ini hanya periode aktif
+       sehingga transaksi lama terasa "tidak ketemu". */
     return (state.transactions || []).slice()
-      .filter(function (t) { return (!pfx || String(t.tanggal || '').indexOf(pfx) === 0) && txMatchesQuery(t, q); })
+      .filter(function (t) { return txMatchesQuery(t, q); })
       .sort(function (a, b) {
         return String(b.tanggal + (b.waktu || '')).localeCompare(String(a.tanggal + (a.waktu || '')));
       });
@@ -25368,11 +25721,12 @@ duikuLock(); renderBerandaUxStrip();
       '<div style="display:flex;flex-direction:column;gap:12px">' +
       '<div style="position:relative">' +
       '<input id="duiku-search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" ' +
-      'placeholder="Cari catatan, kategori, rekening…" aria-label="Cari transaksi" ' +
+      'placeholder="Cari catatan, kategori, subkategori, rekening…" aria-label="Cari transaksi" ' +
       'class="duiku-input" style="width:100%;min-height:52px;font-size:16px;padding:12px 52px 12px 16px;border-radius:16px" value="' + escHtml(current) + '" />' +
       '<button type="button" id="duiku-search-clear" aria-label="Hapus pencarian" title="Hapus pencarian" ' +
       'hidden style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--text-muted);font-size:18px;font-weight:900">×</button>' +
       '</div>' +
+      '<p class="scan-sub" style="margin:0">Mencari di <b>semua waktu</b>, sama seperti riwayat di ruang Transaksi.</p>' +
       '<p id="duiku-search-count" class="scan-sub" aria-live="polite" style="margin:0"></p>' +
       '<div id="duiku-search-results" class="duiku-search-results"></div>' +
       '<div style="display:flex;gap:8px">' +
@@ -25391,10 +25745,10 @@ duikuLock(); renderBerandaUxStrip();
       var list = searchResults(q);
       var shown = list.slice(0, 30);
       countEl.textContent = q.trim()
-        ? list.length + ' transaksi cocok pada periode aktif' + (list.length > shown.length ? ' · menampilkan 30 teratas' : '')
-        : 'Transaksi terbaru pada periode aktif — ketik untuk mencari.';
+        ? list.length + ' transaksi cocok · semua waktu' + (list.length > shown.length ? ' · menampilkan 30 teratas' : '')
+        : 'Transaksi terbaru · semua waktu — ketik untuk mencari.';
       if (!shown.length) {
-        resultsEl.innerHTML = '<p class="scan-sub" style="text-align:center;padding:22px 8px;margin:0">Tidak ada transaksi yang cocok. Coba kata lain atau ganti periode di header.</p>';
+        resultsEl.innerHTML = '<p class="scan-sub" style="text-align:center;padding:22px 8px;margin:0">Tidak ada transaksi yang cocok di semua waktu. Coba kata lain.</p>';
         return;
       }
       resultsEl.innerHTML = shown.map(function (t) {
@@ -25406,7 +25760,7 @@ duikuLock(); renderBerandaUxStrip();
         var color = dir === 'in' ? 'var(--semantic-success,#3d7339)' : 'var(--text-main)';
         return '<button type="button" class="duiku-search-row" data-search-tx="' + escHtml(t.tx_id || t.id || '') + '">' +
           '<span class="sr-main"><span class="sr-title">' + escHtml(t.catatan || t.kategori || 'Transaksi') + '</span>' +
-          '<span class="sr-meta">' + escHtml((t.tanggal || '') + ' · ' + (t.kategori || '-') + ' · ' + (t.rekening_asal || '-') +
+          '<span class="sr-meta">' + escHtml((t.tanggal || '') + ' · ' + (t.kategori || '-') + (t.subkategori ? ' › ' + t.subkategori : '') + ' · ' + (t.rekening_asal || '-') +
             (t.rekening_tujuan ? ' → ' + t.rekening_tujuan : '')) + '</span></span>' +
           '<span class="sr-amt" style="color:' + color + '">' + sign + escHtml(rp(gross)) + '</span></button>';
       }).join('');
@@ -27843,11 +28197,10 @@ duikuLock(); renderBerandaUxStrip();
     });
   }
 
-  /* 7. Legenda donut: catat pilihan agar tersinkron setelah modal ditutup */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('#home-category-legend [data-open-cat-receipt]');
-    if (b) window.__duikuDonutSel = b.getAttribute('data-open-cat-receipt');
-  }, true);
+  /* 7. Legenda donut: satu klik = satu aksi, yaitu membuka modal struk
+     kategori (handler data-open-cat-receipt). Pilihan irisan/panel rincian
+     subkategori hanya berubah lewat ketuk irisan donut, agar klik legenda
+     tidak sekaligus membuka panel di belakang modal. */
 
   /* 10. Menu dropdown HP: panel selalu di dalam layar (jarak aman 12px) */
   function placeMenu(root) {
@@ -27954,7 +28307,7 @@ duikuLock(); renderBerandaUxStrip();
       if (!el) return;
       if (!isPhone()) { el.style.fontSize = ''; return; }
       var len = (el.textContent || '').trim().length;
-      el.style.fontSize = len <= 12 ? '' : len <= 15 ? '13px' : len <= 18 ? '12px' : '11px';
+      el.style.fontSize = len <= 12 ? '' : len <= 14 ? '13px' : len <= 16 ? '11.5px' : len <= 18 ? '10.5px' : '9.5px';
     });
   }
   ['home-income', 'home-expense'].forEach(function (id) {
@@ -28594,8 +28947,9 @@ function enhanceSelect(sel, opts){
       sheet.appendChild(b);
     });
     back.appendChild(sheet);
-    function close(){back.remove();document.removeEventListener('keydown',onKey,true);}
-    function onKey(e){if(e.key==='Escape'){e.stopPropagation();e.stopImmediatePropagation();close();}}
+    function close(){back.remove();document.removeEventListener('keydown',onKey,true);
+      if(fieldBtn&&document.body.contains(fieldBtn)){try{fieldBtn.focus({preventScroll:true});}catch(_){fieldBtn.focus();}}}
+    function onKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();close();}}
     back.addEventListener('click',function(e){if(e.target===back)close();});
     document.addEventListener('keydown',onKey,true);
     document.body.appendChild(back);
@@ -29022,6 +29376,103 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
 </script>
 <!-- DUIKU V26.17.0 END -->
 
+
+<!-- DUIKU GROUP C UI/CSS POLISH START -->
+<style id="duiku-groupc-css">
+/* 1a. Sapaan: nama panggilan panjang ellipsis rapi, tidak terpotong mentah */
+#duiku-greeting-block>div{min-width:0;flex:1 1 auto}
+#top-greeting{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.truncate{min-width:0}
+#home-level-badge{min-width:0}
+#home-level-badge svg{flex:none}
+@media(max-width:639px){
+  #home-level-badge{max-width:min(185px,54vw)}
+  /* 1b. KPI setengah kartu: nominal besar mengecil halus (clamp), tidak ellipsis */
+  .duiku-rek-kpis>div,.utang-kpi-grid>div,#goals-content section.grid>div,#utang-sub-stats>div{min-width:0}
+  #rek-kpi-liquid,#aset-kpi-total,#aset-kpi-inv,#aset-kpi-goods,
+  #utang-kpi-debt,#utang-kpi-receivable,#utang-kpi-paid,#utang-kpi-net,
+  #goals-content .garden-card .font-display.truncate{
+    font-size:clamp(12.5px,3.8vw,18px);white-space:nowrap;overflow:visible;
+    text-overflow:clip;letter-spacing:-.01em}
+  #pf-kpi-modal,#pf-kpi-market,#pf-kpi-unrealized,#pf-kpi-realized,
+  #nw-kpi-assets,#nw-kpi-inv,#nw-kpi-cash,#nw-kpi-debt,
+  #aset-val-modal,#aset-val-market,#aset-val-unrealized,#aset-val-realized{
+    font-size:clamp(11.5px,3.4vw,14px);white-space:nowrap;letter-spacing:-.01em}
+  #utang-sub-stats .font-display{white-space:nowrap;font-size:clamp(12px,3.6vw,16px)}
+  /* 1c. Beranda: saldo hero + kartu Masuk/Keluar muat nominal stres */
+  #home-net-balance{font-size:clamp(23px,7.8vw,30px);white-space:nowrap}
+  #home-income-card,#home-expense-card{padding-left:12px;padding-right:12px}
+  #home-income-card>div,#home-expense-card>div{gap:8px}
+  #home-income-card>div>div:first-child,#home-expense-card>div>div:first-child{width:28px;height:28px}
+  #home-income,#home-expense{letter-spacing:-.02em}
+  #home-income-label,#home-expense-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .duiku-rek-phone-summary-total{font-size:clamp(20px,6.4vw,26px);white-space:nowrap;overflow:visible;overflow-wrap:normal;letter-spacing:-.01em}
+  #tx-room-total{white-space:nowrap;font-size:clamp(12px,3.6vw,18px);letter-spacing:-.01em}
+  #budget-summary-metrics>div{min-width:0}
+  #budget-summary-metrics>div>span:first-child{min-width:0}
+  #budget-summary-metrics .font-display{white-space:nowrap;font-size:clamp(13px,4.2vw,16px);letter-spacing:-.01em}
+  /* 1d. Baris transaksi: judul tidak lagi terjepit nominal besar;
+         nominal+menu turun ke baris sendiri rata kanan bila tidak muat */
+  .duiku-txrow{flex-wrap:wrap}
+  .duiku-txrow>div:first-child{flex:1 1 140px;min-width:0}
+  .duiku-txrow>div:last-child{margin-left:auto}
+  .duiku-txrow-name,.duiku-txrow-meta{overflow-wrap:break-word;word-break:normal;
+    display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .duiku-txrow-name{-webkit-line-clamp:3}
+  .duiku-txrow-meta{-webkit-line-clamp:2}
+  /* 1e. Akordeon/panel kantong: nama pecah per kata, bukan di tengah kata */
+  .duiku-acc-main{flex:1;min-width:0}
+  .duiku-acc-title{flex:1;min-width:0}
+  .duiku-acc-name,.duiku-account-name,.duiku-pocket-text b,.duiku-pocket-text small,
+  .duiku-pocket-panel-head b,.duiku-home-category-name,.duiku-stack-inst{
+    overflow-wrap:break-word;word-break:normal}
+  .duiku-acc-total span{white-space:nowrap;font-size:clamp(12px,3.6vw,14px);letter-spacing:-.01em}
+  button[data-open-receipt]>div:first-child>div:first-child{width:56px!important}
+  button[data-open-receipt]>div:first-child>div:last-child>div:first-child{flex-wrap:wrap}
+  button[data-open-receipt]>div:last-child{flex-wrap:wrap;gap:4px 8px}
+  button[data-open-receipt]>div:last-child>span{white-space:nowrap}
+  .duiku-pocket-amount b{font-size:clamp(11px,3.4vw,13px);letter-spacing:-.01em}
+  .duiku-pocket-amount small{white-space:normal}
+  .duiku-pocket-panel-total b{font-size:clamp(13px,4vw,17px);letter-spacing:-.01em}
+  .duiku-home-category-legend>button{min-width:0}
+  .duiku-home-category-value{font-size:11px}
+}
+/* 2. Affordance geser chip/tab: tepi kanan memudar, chip terpotong terbaca bisa digeser.
+      padding-right membuat chip terakhir bisa digeser keluar dari zona fade. */
+.duiku-catchips,.duiku-filter-chips,.duiku-filter-cats,.duiku-stack-chips,
+#cal-filter-chips,#goal-tabs,#utang-tab-bar,#panduan-tabs,.duiku-chip-strip{
+  padding-right:28px;scroll-padding-right:28px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 28px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 28px),transparent 100%)}
+/* 3. FAB kopi: label mengembang ke atas sebagai pil kecil, bukan melebar menimpa konten.
+      pointer-events:none pada label agar ketukan tembus ke konten di bawahnya. */
+#kopi-fab .kopi-label{position:absolute;right:2px;bottom:calc(100% + 10px);max-width:none;
+  padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#b45309,#92400e);
+  box-shadow:0 10px 24px rgba(146,64,14,.42);font-size:13px;pointer-events:none;
+  opacity:0;transform:translateY(8px) scale(.82);transform-origin:bottom right;
+  transition:opacity .38s ease,transform .45s cubic-bezier(.2,.9,.3,1.25)}
+#kopi-fab.expanded .kopi-label{max-width:none;padding:9px 14px;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#kopi-fab .kopi-label{transition:none}}
+/* 4. Target sentuh >=40px di tablet/desktop (pointer kasar sudah ditangani aturan lama) */
+@media(min-width:768px){
+  .btn-primary,.btn-soft,.sub-pill{min-height:40px}
+  #toggle-privacy-btn{width:40px;height:40px;margin:-9px -9px -9px -13px}
+  #live-date-btn,#period-reset-btn,[data-period-mode],#notif-mark-read-btn,
+  #mini-cal-today,#cal-today-btn,[data-budget-filter],[data-cal-mode],
+  [data-rek-mode],[data-hub-tab],[data-goal-tab],[data-guide-tab],[data-debt-tab],
+  #cal-filter-chips button,.pf-chip,.duiku-donut-reset{min-height:40px}
+  #mini-cal-prev,#mini-cal-next,#banner-dismiss-onb-btn{width:40px;height:40px}
+  .duiku-menu-row-btn{width:40px;height:40px}
+  .duiku-icon-btn{width:40px;height:40px}
+  .duiku-filter-subs .duiku-subchip{min-height:40px}
+  .duiku-home-category-legend>button{min-height:40px!important}
+  [data-goal-detail],[data-goal-alloc],[data-goal-withdraw],[data-goal-restore],[data-goal-delete]{min-height:40px}
+  [data-goal-edit],[data-goal-complete],[data-goal-archive],
+  .duiku-filter-reset button,.duiku-recent-sub button,#quick-history-link{
+    display:inline-flex;align-items:center;min-height:40px;padding-top:4px;padding-bottom:4px}
+}
+</style>
+<!-- DUIKU GROUP C UI/CSS POLISH END -->
   <button id="kopi-fab" type="button" aria-label="Traktir Kopi Kreatornya" aria-haspopup="dialog">
     <span class="kopi-spark a" aria-hidden="true">✨</span><span class="kopi-spark b" aria-hidden="true">🤎</span>
     <span class="kopi-cup" aria-hidden="true">☕<span class="kopi-steam"></span><span class="kopi-steam s2"></span></span>
@@ -29035,7 +29486,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
       clearTimeout(t1);clearTimeout(t2);fab.classList.remove('expanded');
       if(document.body.dataset.activeView==='pengaturan'){
         t1=setTimeout(function(){fab.classList.add('expanded');},700);
-        t2=setTimeout(function(){fab.classList.remove('expanded');},4200);
+        t2=setTimeout(function(){fab.classList.remove('expanded');},3000);
       }
     }
     new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-active-view']});
