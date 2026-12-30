@@ -3909,14 +3909,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.5</span>
+              <span>Core Ledger v26.19.6</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.5 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.6 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5003,7 +5003,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.5 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.19.6 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5030,7 +5030,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.5</span>
+          <span>Core Ledger v26.19.6</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -6316,6 +6316,14 @@
         out.institution = cleanString(out.institution, 160) || (out.jenis === 'Tunai' ? 'Tunai' : (out.jenis === 'Tabungan Target' ? 'Tabungan Target' : name));
         out.account_number = cleanString(out.account_number, 80);
         out.purpose = cleanString(out.purpose, 60) || (out.jenis === 'Kartu Kredit' ? 'kredit' : (out.jenis === 'Tabungan Target' ? 'tujuan' : 'operasional'));
+        out.purpose_custom = cleanString(out.purpose_custom, 40).replace(/\s+/g, ' ').trim();
+        if (!['operasional','tagihan','dana_darurat','tujuan','kredit','custom'].includes(out.purpose)) {
+          // Impor lama: nilai fungsi bebas dipertahankan sebagai fungsi buatan sendiri.
+          if (!out.purpose_custom) out.purpose_custom = out.purpose.slice(0, 40);
+          out.purpose = 'custom';
+        }
+        if (out.purpose === 'custom' && !out.purpose_custom) out.purpose = 'operasional';
+        if (out.purpose !== 'custom') out.purpose_custom = '';
         out.saldo_awal = toIntRp(out.saldo_awal);
         out.target_saldo = Math.max(0, toIntRp(out.target_saldo));
         out.archived = !!out.archived;
@@ -7199,15 +7207,71 @@
       return s.length > 4 ? `•••• ${s.slice(-4)}` : s;
     }
 
-    function getPurposeLabel(p) {
-      const map = {
-        operasional: 'Operasional',
-        tagihan: 'Tagihan',
-        dana_darurat: 'Dana Darurat',
-        tujuan: 'Tujuan',
-        kredit: 'Kartu Kredit'
-      };
-      return map[p] || 'Operasional';
+    const PURPOSE_BUILTIN = {
+      operasional: 'Operasional',
+      tagihan: 'Tagihan',
+      dana_darurat: 'Dana Darurat',
+      tujuan: 'Tabungan Tujuan',
+      kredit: 'Kartu Kredit'
+    };
+    const PURPOSE_CUSTOM_NEW = '__custom_new__';
+    function cleanPurposeCustom(v) {
+      return String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    }
+    function getPurposeLabel(p, acc) {
+      if (p === 'custom') return cleanPurposeCustom(acc && acc.purpose_custom) || 'Buatan Sendiri';
+      if (PURPOSE_BUILTIN[p]) return p === 'tujuan' ? 'Tujuan' : PURPOSE_BUILTIN[p];
+      // Nilai lama/impor yang tidak dikenal diperlakukan sebagai label buatan sendiri.
+      return cleanPurposeCustom(p) || 'Operasional';
+    }
+    function knownCustomPurposes() {
+      const seen = new Map();
+      (state.accounts || []).forEach(a => {
+        const label = cleanPurposeCustom(a && a.purpose_custom);
+        if (a && a.purpose === 'custom' && label) seen.set(label.toLowerCase(), label);
+      });
+      return [...seen.values()].sort((a, b) => a.localeCompare(b, 'id'));
+    }
+    function purposeOptionsHtml(currentPurpose, currentCustom) {
+      const curCustom = currentPurpose === 'custom' ? cleanPurposeCustom(currentCustom) : '';
+      const customs = knownCustomPurposes();
+      if (curCustom && !customs.some(x => x.toLowerCase() === curCustom.toLowerCase())) customs.push(curCustom);
+      let html = Object.entries(PURPOSE_BUILTIN).map(([val, label]) =>
+        `<option value="${val}"${currentPurpose === val ? ' selected' : ''}>${label}</option>`).join('');
+      html += customs.map(label =>
+        `<option value="custom:${esc(label)}"${curCustom && label.toLowerCase() === curCustom.toLowerCase() ? ' selected' : ''}>${esc(label)}</option>`).join('');
+      html += `<option value="${PURPOSE_CUSTOM_NEW}">✏️ Buat sendiri…</option>`;
+      return html;
+    }
+    function purposeCustomInputHtml(id) {
+      return `<div id="${id}-wrap" class="hidden mt-2">
+        <input id="${id}" type="text" maxlength="40" placeholder="Contoh: Pendidikan Anak" autocomplete="off" class="duiku-input text-xs w-full" />
+        <p class="text-[10px] font-semibold mt-1" style="color:var(--text-muted);">Nama fungsi buatanmu, maks. 40 karakter. Nanti muncul lagi sebagai pilihan.</p>
+      </div>`;
+    }
+    function syncPurposeCustomUI(selectEl, focusInput) {
+      if (!selectEl || !selectEl.id) return;
+      const wrap = document.getElementById(selectEl.id + '-custom-wrap');
+      const input = document.getElementById(selectEl.id + '-custom');
+      const show = selectEl.value === PURPOSE_CUSTOM_NEW;
+      if (wrap) wrap.classList.toggle('hidden', !show);
+      if (show && focusInput && input) setTimeout(() => input.focus(), 30);
+    }
+    function resolvePurposeSelection(selectEl) {
+      const raw = selectEl ? String(selectEl.value || 'operasional') : 'operasional';
+      if (raw === PURPOSE_CUSTOM_NEW) {
+        const input = document.getElementById(selectEl.id + '-custom');
+        const label = cleanPurposeCustom(input && input.value);
+        if (!label) return { error: 'Isi nama fungsi kantong buatanmu dulu ya' };
+        const builtin = Object.entries(PURPOSE_BUILTIN).find(([, l]) => l.toLowerCase() === label.toLowerCase());
+        if (builtin) return { purpose: builtin[0], purpose_custom: '' };
+        return { purpose: 'custom', purpose_custom: label };
+      }
+      if (raw.startsWith('custom:')) {
+        const label = cleanPurposeCustom(raw.slice(7));
+        if (label) return { purpose: 'custom', purpose_custom: label };
+      }
+      return { purpose: PURPOSE_BUILTIN[raw] ? raw : 'operasional', purpose_custom: '' };
     }
 
 
@@ -7298,7 +7362,7 @@
         const needle = q.trim().toLowerCase();
         const groups = {};
         accounts.forEach(a => {
-          const hay = `${a.nama} ${a.institution || ''} ${a.jenis || ''} ${a.purpose || ''}`.toLowerCase();
+          const hay = `${a.nama} ${a.institution || ''} ${a.jenis || ''} ${a.purpose || ''} ${a.purpose_custom || ''}`.toLowerCase();
           if (needle && !hay.includes(needle)) return;
           const inst = a.institution || a.nama;
           if (!groups[inst]) groups[inst] = [];
@@ -8500,7 +8564,7 @@
       if (resetBtn) resetBtn.onclick = resetDonut;
       const centerBtn = document.getElementById('home-donut-center');
       if (centerBtn) centerBtn.onclick = resetDonut;
-      /* v26.19.5: satu jalur pilih untuk irisan donut DAN baris legenda.
+      /* v26.19.6: satu jalur pilih untuk irisan donut DAN baris legenda.
          Ketuk pertama memilih kategori (rincian subkategori tampil di
          bawah legenda); ketuk kategori yang sama lagi membuka struk. */
       const selectDonut = (idx) => {
@@ -11143,7 +11207,7 @@
       const bal = toIntRp(ws.balances[acc.nama]);
       const masked = maskAccountNumber(acc.account_number);
       const rawNum = String(acc.account_number || '').trim();
-      const pLabel = getPurposeLabel(acc.purpose);
+      const pLabel = getPurposeLabel(acc.purpose, acc);
 
       // Filter transactions involving this account (either as source or destination)
       let items = [];
@@ -11394,7 +11458,7 @@
         const target = toIntRp(a.target_saldo);
         const pctRaw = target > 0 ? Math.round((Math.max(0, bal) / target) * 100) : null;
         const pctBar = pctRaw == null ? 0 : Math.max(0, Math.min(100, pctRaw));
-        const typeLabel = [getPurposeLabel(a.purpose), a.jenis].filter((v,i,arr) => v && arr.indexOf(v) === i).join(' • ');
+        const typeLabel = [getPurposeLabel(a.purpose, a), a.jenis].filter((v,i,arr) => v && arr.indexOf(v) === i).join(' • ');
         const [c1] = colorFor(activeInst + a.nama);
         const isSel = selected && a.nama === selected.nama;
         return `
@@ -11528,7 +11592,7 @@
         grid.innerHTML = state.accounts.map(a => {
           const bal = toIntRp(ws.balances[a.nama]);
           const masked = maskAccountNumber(a.account_number);
-          const pLabel = getPurposeLabel(a.purpose);
+          const pLabel = getPurposeLabel(a.purpose, a);
           const isLocked = a.purpose === 'dana_darurat' || a.purpose === 'tujuan';
           return `
             <button type="button" data-open-receipt="${esc(a.nama)}" class="duiku-card-interactive text-left rounded-2xl border p-3.5 flex flex-col gap-2.5 cursor-pointer" style="background:var(--surface-soft); border-color:var(--border-soft);">
@@ -11566,7 +11630,7 @@
             const bal = toIntRp(ws.balances[a.nama]);
             const pct = a.target_saldo > 0 ? Math.min(100, Math.round((Math.max(0, bal) / a.target_saldo) * 100)) : 0;
             const masked = maskAccountNumber(a.account_number);
-            const pLabel = getPurposeLabel(a.purpose);
+            const pLabel = getPurposeLabel(a.purpose, a);
             const isLocked = a.purpose === 'dana_darurat' || a.purpose === 'tujuan';
             return `
               <button type="button" data-open-receipt="${esc(a.nama)}" class="duiku-card-interactive text-left p-3.5 rounded-2xl border flex flex-col gap-2.5 cursor-pointer" style="background:var(--surface-solid); border-color:var(--border-soft);">
@@ -13782,13 +13846,8 @@
             </div>
             <div>
               <label class="text-xs font-bold block mb-1">Fungsi Kantong</label>
-              <select id="a-purpose" class="duiku-input text-xs">
-                <option value="operasional">Operasional</option>
-                <option value="tagihan">Tagihan</option>
-                <option value="dana_darurat">Dana Darurat</option>
-                <option value="tujuan">Tabungan Tujuan</option>
-                <option value="kredit">Kartu Kredit</option>
-              </select>
+              <select id="a-purpose" class="duiku-input text-xs">${purposeOptionsHtml('operasional', '')}</select>
+              ${purposeCustomInputHtml('a-purpose-custom')}
             </div>
           </div>
           ${buildCardSkinPickerHtml('a-skin', '')}
@@ -13846,8 +13905,9 @@
         }
         if (aPurpEl) {
           if (val === 'Kartu Kredit') aPurpEl.value = 'kredit';
-          else if (val === 'Tabungan Target' && aPurpEl.value !== 'dana_darurat') aPurpEl.value = 'tujuan';
+          else if (val === 'Tabungan Target' && !['dana_darurat','custom'].includes(aPurpEl.value) && !String(aPurpEl.value).startsWith('custom:') && aPurpEl.value !== PURPOSE_CUSTOM_NEW) aPurpEl.value = 'tujuan';
           else if (aPurpEl.value === 'kredit') aPurpEl.value = 'operasional';
+          syncPurposeCustomUI(aPurpEl, false);
         }
       };
       if (aPillWrap) {
@@ -13858,6 +13918,7 @@
       if (aJenisEl && aPurpEl) {
         aJenisEl.addEventListener('change', () => syncAccJenisUI(aJenisEl.value));
         aPurpEl.addEventListener('change', () => {
+          syncPurposeCustomUI(aPurpEl, true);
           if (aPurpEl.value === 'kredit') syncAccJenisUI('Kartu Kredit');
           else if ((aPurpEl.value === 'dana_darurat' || aPurpEl.value === 'tujuan') && aJenisEl.value === 'Bank') syncAccJenisUI('Tabungan Target');
           else if (aJenisEl.value === 'Kartu Kredit') syncAccJenisUI('Bank');
@@ -13865,7 +13926,9 @@
       }
       document.getElementById('acc-form').addEventListener('submit', ev => {
         ev.preventDefault();
-        const purpose = document.getElementById('a-purpose').value;
+        const purposeSel = resolvePurposeSelection(document.getElementById('a-purpose'));
+        if (purposeSel.error) return showToast(purposeSel.error, 'error');
+        const purpose = purposeSel.purpose;
         const jenis = document.getElementById('a-jenis')?.value || 'Bank';
         const nama = document.getElementById('a-nama').value.trim();
         if (!nama) return showToast('Nama rekening wajib diisi', 'error');
@@ -13879,6 +13942,7 @@
           account_number: document.getElementById('a-num').value.trim(),
           jenis,
           purpose,
+          purpose_custom: purposeSel.purpose_custom,
           saldo_awal: saldoAwal,
           target_saldo: Math.max(0, toIntRp(document.getElementById('a-target').value)),
           credit_limit: jenis === 'Kartu Kredit' ? Math.max(0, toIntRp(document.getElementById('a-credit-limit')?.value)) : 0,
@@ -14290,13 +14354,8 @@
                   </div>
                   <div>
                     <label class="text-[11px] font-bold block mb-1">Fungsi Kantong</label>
-                    <select id="onb-a-purpose" class="duiku-input text-xs">
-                      <option value="operasional">Operasional</option>
-                      <option value="tagihan">Tagihan</option>
-                      <option value="dana_darurat">Dana Darurat</option>
-                      <option value="tujuan">Tabungan Tujuan</option>
-                      <option value="kredit">Kartu Kredit</option>
-                    </select>
+                    <select id="onb-a-purpose" class="duiku-input text-xs">${purposeOptionsHtml('operasional', '')}</select>
+                    ${purposeCustomInputHtml('onb-a-purpose-custom')}
                   </div>
                 </div>
                 ${buildCardSkinPickerHtml('onb-a-skin', '')}
@@ -14342,18 +14401,22 @@
             if (nEl) nEl.placeholder = ({ 'Bank':'Contoh: Jago Utama', 'E-Wallet':'Contoh: GoPay Harian', 'Tunai':'Contoh: Uang Dompet', 'Tabungan Target':'Contoh: Dana Darurat', 'Kartu Kredit':'Contoh: CC Utama' })[val] || 'Nama rekening';
             if (pEl) {
               if (val === 'Kartu Kredit') pEl.value = 'kredit';
-              else if (val === 'Tabungan Target' && pEl.value !== 'dana_darurat') pEl.value = 'tujuan';
+              else if (val === 'Tabungan Target' && pEl.value !== 'dana_darurat' && !String(pEl.value).startsWith('custom:') && pEl.value !== PURPOSE_CUSTOM_NEW) pEl.value = 'tujuan';
               else if (pEl.value === 'kredit') pEl.value = 'operasional';
+              syncPurposeCustomUI(pEl, false);
             }
           };
           if (pw) pw.querySelectorAll('.duiku-jenis-pill').forEach(p => p.addEventListener('click', () => syncOnbJenis(p.dataset.jenisVal || 'Bank')));
           if (pEl) pEl.addEventListener('change', () => {
+            syncPurposeCustomUI(pEl, true);
             if (pEl.value === 'kredit') syncOnbJenis('Kartu Kredit');
             else if ((pEl.value === 'dana_darurat' || pEl.value === 'tujuan') && jEl.value === 'Bank') syncOnbJenis('Tabungan Target');
             else if (jEl.value === 'Kartu Kredit') syncOnbJenis('Bank');
           });
           if (awalEl) awalEl.addEventListener('input', e => { e.target.value = formatInputRp(parseInputRp(e.target.value)); });
           document.getElementById('onb-save-add-acc')?.addEventListener('click', () => {
+            const purposeSel = resolvePurposeSelection(pEl);
+            if (purposeSel.error) return showToast(purposeSel.error, 'error');
             const inst = (iEl?.value || '').trim();
             const nama = (nEl?.value || '').trim() || inst;
             if (!nama) return showToast('Isi nama rekening terlebih dahulu', 'warning');
@@ -14363,7 +14426,8 @@
               nama,
               account_number: (document.getElementById('onb-a-num')?.value || '').trim(),
               jenis: jEl?.value || 'Bank',
-              purpose: pEl?.value || 'operasional',
+              purpose: purposeSel.purpose,
+              purpose_custom: purposeSel.purpose_custom,
               saldo_awal: parseInputRp(awalEl?.value || '0'),
               target_saldo: toIntRp(document.getElementById('onb-a-target')?.value || 10000000),
               card_skin: (document.getElementById('onb-a-skin')?.value || '')
@@ -15333,13 +15397,8 @@
             </div>
             <div>
               <label class="text-xs font-extrabold">Fungsi Kantong</label>
-              <select id="eacc-purpose" class="duiku-input mt-1 text-xs">
-                <option value="operasional" ${(a.purpose || 'operasional') === 'operasional' ? 'selected' : ''}>Operasional</option>
-                <option value="tagihan" ${a.purpose === 'tagihan' ? 'selected' : ''}>Tagihan</option>
-                <option value="dana_darurat" ${a.purpose === 'dana_darurat' ? 'selected' : ''}>Dana Darurat</option>
-                <option value="tujuan" ${a.purpose === 'tujuan' ? 'selected' : ''}>Tabungan Tujuan</option>
-                <option value="kredit" ${a.purpose === 'kredit' ? 'selected' : ''}>Kartu Kredit</option>
-              </select>
+              <select id="eacc-purpose" class="duiku-input mt-1 text-xs">${purposeOptionsHtml(a.purpose || 'operasional', a.purpose_custom || '')}</select>
+              ${purposeCustomInputHtml('eacc-purpose-custom')}
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -15360,10 +15419,12 @@
       if (eJenisEl && ePurpEl) {
         eJenisEl.addEventListener('change', () => {
           if (eJenisEl.value === 'Kartu Kredit') ePurpEl.value = 'kredit';
-          else if (eJenisEl.value === 'Tabungan Target' && ePurpEl.value !== 'dana_darurat') ePurpEl.value = 'tujuan';
+          else if (eJenisEl.value === 'Tabungan Target' && ePurpEl.value !== 'dana_darurat' && !String(ePurpEl.value).startsWith('custom:') && ePurpEl.value !== PURPOSE_CUSTOM_NEW) ePurpEl.value = 'tujuan';
           else if (ePurpEl.value === 'kredit') ePurpEl.value = 'operasional';
+          syncPurposeCustomUI(ePurpEl, false);
         });
         ePurpEl.addEventListener('change', () => {
+          syncPurposeCustomUI(ePurpEl, true);
           if (ePurpEl.value === 'kredit') eJenisEl.value = 'Kartu Kredit';
           else if ((ePurpEl.value === 'dana_darurat' || ePurpEl.value === 'tujuan') && eJenisEl.value === 'Bank') eJenisEl.value = 'Tabungan Target';
           else if (eJenisEl.value === 'Kartu Kredit') eJenisEl.value = 'Bank';
@@ -15380,7 +15441,10 @@
         a.institution = document.getElementById('eacc-inst').value.trim() || newName;
         a.nama = newName;
         a.jenis = document.getElementById('eacc-jenis')?.value || a.jenis || 'Bank';
-        a.purpose = document.getElementById('eacc-purpose')?.value || a.purpose || 'operasional';
+        const purposeSel = resolvePurposeSelection(document.getElementById('eacc-purpose'));
+        if (purposeSel.error) return showToast(purposeSel.error, 'error');
+        a.purpose = purposeSel.purpose;
+        a.purpose_custom = purposeSel.purpose_custom;
         a.account_number = document.getElementById('eacc-num').value.trim();
         a.saldo_awal = toIntRp(document.getElementById('eacc-awal').value);
         a.target_saldo = toIntRp(document.getElementById('eacc-target').value);
@@ -20104,9 +20168,8 @@ duikuLock(); renderBerandaUxStrip();
       + ['Bank', 'E-Wallet', 'Tunai', 'Tabungan Target', 'Kartu Kredit'].map(function (t) { return opt(t, t, jenis); }).join('')
       + '</select></div>'
       + '<div><label class="text-xs font-extrabold">Fungsi Kantong</label><select id="' + prefix + '-purpose" class="duiku-input mt-1 text-xs">'
-      + opt('operasional', 'Operasional', purpose) + opt('tagihan', 'Tagihan', purpose)
-      + opt('dana_darurat', 'Dana Darurat', purpose) + opt('tujuan', 'Tabungan Tujuan', purpose)
-      + opt('kredit', 'Kartu Kredit', purpose) + '</select></div></div>'
+      + purposeOptionsHtml(purpose, a.purpose_custom || '') + '</select>'
+      + purposeCustomInputHtml(prefix + '-purpose-custom') + '</div></div>'
       + '<div class="grid grid-cols-2 gap-2.5">'
       + '<div><label class="text-xs font-extrabold">No. Rekening / E-Wallet</label><input id="' + prefix + '-num" type="text" class="duiku-input mt-1 text-xs" value="' + esc(a.account_number || '') + '" /></div>'
       + '<div><label class="text-xs font-extrabold">Saldo Awal (Rp)</label><input id="' + prefix + '-awal" type="number" class="duiku-input mt-1 text-xs" value="' + toIntRp(a.saldo_awal) + '" />'
@@ -20137,11 +20200,13 @@ duikuLock(); renderBerandaUxStrip();
     }
     jenisEl.addEventListener('change', function () {
       if (jenisEl.value === 'Kartu Kredit') purpEl.value = 'kredit';
-      else if (jenisEl.value === 'Tabungan Target' && purpEl.value !== 'dana_darurat') purpEl.value = 'tujuan';
+      else if (jenisEl.value === 'Tabungan Target' && purpEl.value !== 'dana_darurat' && String(purpEl.value).indexOf('custom:') !== 0 && purpEl.value !== PURPOSE_CUSTOM_NEW) purpEl.value = 'tujuan';
       else if (purpEl.value === 'kredit') purpEl.value = 'operasional';
+      syncPurposeCustomUI(purpEl, false);
       syncCC();
     });
     purpEl.addEventListener('change', function () {
+      syncPurposeCustomUI(purpEl, true);
       if (purpEl.value === 'kredit') jenisEl.value = 'Kartu Kredit';
       else if ((purpEl.value === 'dana_darurat' || purpEl.value === 'tujuan') && jenisEl.value === 'Bank') jenisEl.value = 'Tabungan Target';
       else if (jenisEl.value === 'Kartu Kredit') jenisEl.value = 'Bank';
@@ -20159,8 +20224,11 @@ duikuLock(); renderBerandaUxStrip();
       });
       if (dup) return safeToast('Rekening "' + nama + '" sudah ada (termasuk yang diarsipkan)', 'error');
       var jenis = val('jenis') || 'Bank';
-      var purpose = val('purpose') || 'operasional';
-      if (jenis === 'Kartu Kredit') purpose = 'kredit';
+      var purposeSel = resolvePurposeSelection(purpEl);
+      if (purposeSel.error) return safeToast(purposeSel.error, 'error');
+      var purpose = purposeSel.purpose;
+      var purposeCustom = purposeSel.purpose_custom;
+      if (jenis === 'Kartu Kredit') { purpose = 'kredit'; purposeCustom = ''; }
       if (purpose === 'kredit') jenis = 'Kartu Kredit';
       var cc = jenis === 'Kartu Kredit';
       var day = function (id) {
@@ -20172,6 +20240,7 @@ duikuLock(); renderBerandaUxStrip();
         nama: nama,
         jenis: jenis,
         purpose: purpose,
+        purpose_custom: purposeCustom,
         account_number: String(val('num')).trim(),
         saldo_awal: toIntRp(val('awal')),
         target_saldo: Math.max(0, toIntRp(val('target'))),
@@ -28208,7 +28277,7 @@ duikuLock(); renderBerandaUxStrip();
     });
   }
 
-  /* 7. Legenda donut (v26.19.5): ketuk baris legenda memilih kategori dan
+  /* 7. Legenda donut (v26.19.6): ketuk baris legenda memilih kategori dan
      menampilkan rincian subkategori, sama seperti ketuk irisan; ketuk lagi
      kategori yang sama membuka modal struk. */
 
