@@ -3909,14 +3909,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.7</span>
+              <span>Core Ledger v26.19.8</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.7 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.8 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5003,7 +5003,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.7 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.19.8 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5030,7 +5030,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.7</span>
+          <span>Core Ledger v26.19.8</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -6334,18 +6334,35 @@
         return out;
       });
       const accountByName = new Map(merged.accounts.map(a => [a.nama.toLowerCase(), a]));
+      const staleRefPlaceholderById = new Map();
       const ensureAccountRef = (name, id) => {
         let acc = id ? merged.accounts.find(a => String(a.id) === String(id)) : null;
-        if (!acc && name) acc = accountByName.get(String(name).trim().toLowerCase()) || null;
+        if (acc) return acc;
+        /* Record ber-id yang rekeningnya sudah tidak ada adalah riwayat
+           rekening LAMA. Jangan tempelkan ke rekening baru yang kebetulan
+           bernama sama: itu membuat rekening baru bersih terlihat sudah
+           bertransaksi dan tidak bisa dihapus permanen. Riwayat lama
+           diparkir di arsip migrasi terpisah. */
+        if (id && staleRefPlaceholderById.has(String(id))) return staleRefPlaceholderById.get(String(id));
+        if (!id && name) acc = accountByName.get(String(name).trim().toLowerCase()) || null;
         if (!acc && name) {
+          let placeholderName = cleanString(name, 160);
+          if (accountByName.has(placeholderName.toLowerCase())) {
+            placeholderName = cleanString(name, 140) + ' (riwayat lama)';
+            let n = 2;
+            while (accountByName.has(placeholderName.toLowerCase())) {
+              placeholderName = cleanString(name, 136) + ' (riwayat lama ' + n + ')'; n++;
+            }
+          }
           acc = {
-            id: uniqueId({}, 'rek-migrasi', accountIds), nama: cleanString(name, 160),
+            id: uniqueId({}, 'rek-migrasi', accountIds), nama: placeholderName,
             institution: 'Migrasi', account_number: '', jenis: 'Bank', purpose: 'operasional',
             saldo_awal: 0, target_saldo: 0, archived: true, migration_placeholder: true,
             credit_limit: 0, statement_day: 0, due_day: 0, updated_at: duikuNowIso()
           };
           merged.accounts.push(acc);
           accountByName.set(acc.nama.toLowerCase(), acc);
+          if (id) staleRefPlaceholderById.set(String(id), acc);
           warnings.push(`Rekening "${acc.nama}" dibuat sebagai arsip migrasi karena dirujuk riwayat lama.`);
         }
         return acc;
@@ -13971,6 +13988,7 @@
           credit_limit: jenis === 'Kartu Kredit' ? Math.max(0, toIntRp(document.getElementById('a-credit-limit')?.value)) : 0,
           statement_day: jenis === 'Kartu Kredit' ? Math.max(0, Math.min(31, Number(document.getElementById('a-statement-day')?.value) || 0)) : 0,
           due_day: jenis === 'Kartu Kredit' ? Math.max(0, Math.min(31, Number(document.getElementById('a-due-day')?.value) || 0)) : 0,
+          goal_migration_done: jenis === 'Tabungan Target',
           card_skin: (document.getElementById('a-skin')?.value || '')
         });
         saveState(); closeModal(); renderCurrentView(); showToast('Rekening / kantong berhasil ditambahkan', 'success');
@@ -14453,6 +14471,7 @@
               purpose_custom: purposeSel.purpose_custom,
               saldo_awal: parseInputRp(awalEl?.value || '0'),
               target_saldo: toIntRp(document.getElementById('onb-a-target')?.value || 10000000),
+              goal_migration_done: (jEl?.value || 'Bank') === 'Tabungan Target',
               card_skin: (document.getElementById('onb-a-skin')?.value || '')
             });
             onbShowAddAccForm = false;
@@ -19020,14 +19039,19 @@
             });
           });
           /* PWA yang lama terbuka tetap memeriksa versi baru saat kembali
-             ke depan (maksimal sekali per 30 menit). */
+             ke depan dan berkala selama terbuka (maksimal sekali per menit). */
           let lastCheck = Date.now();
-          document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState !== 'visible') return;
-            if (Date.now() - lastCheck < 30 * 60 * 1000) return;
+          const checkForUpdate = () => {
+            if (Date.now() - lastCheck < 60 * 1000) return;
             lastCheck = Date.now();
             reg.update().catch(() => {});
+          };
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkForUpdate();
           });
+          setInterval(() => {
+            if (document.visibilityState === 'visible') checkForUpdate();
+          }, 15 * 60 * 1000);
         }).catch(() => {});
       });
     }
@@ -20168,8 +20192,13 @@ duikuLock(); renderBerandaUxStrip();
   function accountRefs(acc) {
     var id = String(acc.id), name = acc.nama;
     var hit = function (rec, idKeys, nameKeys) {
-      return idKeys.some(function (k) { return rec[k] && String(rec[k]) === id; })
-        || nameKeys.some(function (k) { return rec[k] === name; });
+      /* Pasangan id+nama dinilai per sisi: bila record sudah punya id
+         rekening, nama lama yang kebetulan sama dengan rekening baru
+         tidak boleh memblokir hapus. Nama hanya dipakai untuk record
+         lama yang memang belum punya id di sisi itu. */
+      return idKeys.some(function (k, i) {
+        return rec[k] ? String(rec[k]) === id : rec[nameKeys[i]] === name;
+      });
     };
     return {
       tx: (state.transactions || []).filter(function (t) {
@@ -20227,8 +20256,9 @@ duikuLock(); renderBerandaUxStrip();
       + '<div><label class="text-xs font-extrabold">Target Saldo (Rp)</label><input id="' + prefix + '-target" type="number" min="0" class="duiku-input mt-1 text-xs" value="' + toIntRp(a.target_saldo) + '" /></div>'
       + '<label class="flex items-center gap-2 text-xs font-bold pb-2"><input id="' + prefix + '-archived" type="checkbox" class="w-4 h-4"' + (a.archived ? ' checked' : '') + ' /> Arsipkan (sembunyikan dari pilihan baru)</label></div>'
       + skin
-      + '<div class="flex justify-between gap-2 pt-1"><button type="button" id="' + prefix + '-cancel" class="btn-soft text-xs">Batal</button>'
-      + '<button type="submit" class="btn-primary text-xs px-4 py-2">' + (isNew ? 'Simpan Rekening' : 'Simpan Perubahan') + '</button></div></form>';
+      + '<div class="flex flex-wrap justify-between gap-2 pt-1"><span class="flex gap-2"><button type="button" id="' + prefix + '-cancel" class="btn-soft text-xs">Batal</button>'
+      + (isNew ? '' : '<button type="button" id="' + prefix + '-delete" class="btn-soft text-xs" style="color:var(--semantic-danger);">Hapus Rekening</button>')
+      + '</span><button type="submit" class="btn-primary text-xs px-4 py-2">' + (isNew ? 'Simpan Rekening' : 'Simpan Perubahan') + '</button></div></form>';
   }
   function bindAccountForm(prefix, existing) {
     try {
@@ -20259,6 +20289,10 @@ duikuLock(); renderBerandaUxStrip();
     });
     syncCC();
     document.getElementById(prefix + '-cancel').addEventListener('click', closeModal);
+    var delAccBtn = document.getElementById(prefix + '-delete');
+    if (delAccBtn && existing) delAccBtn.addEventListener('click', function () {
+      confirmDeleteAccount(existing.nama);
+    });
     document.getElementById(prefix + '-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var val = function (id) { var el = document.getElementById(prefix + '-' + id); return el ? el.value : ''; };
@@ -20352,7 +20386,8 @@ duikuLock(); renderBerandaUxStrip();
     var canDelete = refTotal === 0;
     var refText = refTotal
       ? 'Masih dirujuk: ' + [refs.tx && refs.tx + ' transaksi', refs.debts && refs.debts + ' utang/piutang',
-          refs.goals && refs.goals + ' tujuan', refs.recurring && refs.recurring + ' jadwal berulang',
+          refs.goals && refs.goals + ' tujuan', refs.goalActivities && refs.goalActivities + ' aktivitas tujuan',
+          refs.recurring && refs.recurring + ' jadwal berulang',
           refs.bills && refs.bills + ' tagihan'].filter(Boolean).join(', ')
         + '. Menghapusnya akan memutus riwayat, jadi pilihan aman adalah <b>arsip</b>: saldo & kekayaan tetap dihitung, tetapi rekening tidak muncul untuk transaksi baru.'
       : (bal !== 0
