@@ -3912,14 +3912,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.20.1</span>
+              <span>Core Ledger v26.20.2</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.20.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.20.2 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4764,7 +4764,7 @@
           </div>
         </section>
 
-        <!-- Phone-only Utang & Piutang (v26.20.1 preview v3) -->
+        <!-- Phone-only Utang & Piutang (v26.20.2 preview v3) -->
         <section id="utang-phone-root" class="duiku-debt-phone" aria-label="Utang dan Piutang"></section>
 
         <!-- Dynamic Tab Body -->
@@ -5009,7 +5009,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.20.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.20.2 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5036,7 +5036,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.20.1</span>
+          <span>Core Ledger v26.20.2</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -29782,7 +29782,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   })();
   </script>
 
-<!-- DUIKU v26.20.1 UTANG PIUTANG PHONE START -->
+<!-- DUIKU v26.20.2 UTANG PIUTANG PHONE START -->
 <style>
 .duiku-debt-phone{display:none}
 .duiku-debt-info-inline{width:22px;height:22px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:12px;font-weight:900;cursor:pointer;vertical-align:middle}
@@ -29792,13 +29792,14 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
 @media(max-width:767px){
   #view-utang .utang-desktop-head,#view-utang #utang-tab-body{display:none!important}
   .duiku-debt-phone{display:block;color:var(--text-primary)}
-  .dp-head{display:flex;align-items:flex-start;gap:10px;padding:2px 2px 14px}
-  .dp-title-row{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-  .dp-title-row h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:900}
+  .dp-head{display:flex;align-items:center;gap:8px;padding:2px 2px 14px;min-height:44px}
+  .dp-title-row{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:44px}
+  .dp-title-row h2{font-size:22px;line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:0;display:flex;align-items:center;min-height:44px}
   .dp-info{flex:none;width:28px!important;height:28px!important;min-width:28px!important;min-height:0!important;flex:0 0 28px!important;padding:0!important;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:14px;font-weight:900;cursor:pointer;display:inline-grid;place-items:center}
-  .dp-eye,.dp-add{flex:none;width:44px;height:44px;border-radius:14px;cursor:pointer;font-size:19px}
-  .dp-eye{border:1px solid var(--border-soft);background:var(--surface-card);color:var(--text-primary)}
-  .dp-add{border:0;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:24px;box-shadow:var(--shadow-pop)}
+  .dp-eye,.dp-add{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:14px;cursor:pointer;padding:0;margin:0;display:grid;place-items:center;line-height:1}
+  .dp-eye{border:1px solid var(--border-soft);background:var(--surface-card);color:var(--text-secondary)}
+  .dp-eye svg{width:22px;height:22px;display:block;stroke-width:2}
+  .dp-add{border:0;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:24px;font-weight:500;box-shadow:var(--shadow-pop)}
   .dp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .dp-kpi{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:20px;padding:16px;min-width:0;box-shadow:var(--shadow-card)}
   .dp-kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -30006,9 +30007,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
     var next=sortedActive(all.filter(function(d){return isActive(d)&&d.jatuh_tempo;}))[0];
     var nextLate=next&&getDebtStatusInfo(next,todayIso).key==='overdue';
     root.innerHTML=
-      '<div class="dp-head"><div class="dp-title-row"><h2>Utang &amp; Piutang</h2>'
-      +'<button type="button" class="dp-info" data-debt-info="modul" aria-label="Tentang modul ini">i</button></div>'
-      +'<button type="button" class="dp-eye" data-dp-eye aria-label="Mode privasi nominal" aria-pressed="'+(!!state.privacyHidden)+'">'+(state.privacyHidden?'🙈':'👁')+'</button>'
+      '<div class="dp-head"><div class="dp-title-row"><h2>Utang &amp; Piutang</h2></div>'
+      +'<button type="button" class="dp-info" data-debt-info="modul" aria-label="Tentang modul ini">i</button>'
+      +'<button type="button" class="dp-eye" data-dp-eye aria-label="Mode privasi nominal" aria-pressed="'+(!!state.privacyHidden)+'">'+(state.privacyHidden?'<i data-lucide="eye-off" aria-hidden="true"></i>':'<i data-lucide="eye" aria-hidden="true"></i>')+'</button>'
       +'<button type="button" class="dp-add" data-dp-add aria-label="Tambah utang atau piutang">+</button></div>'
       +'<section class="dp-kpis">'
       +'<div class="dp-kpi"><div class="dp-kpi-top"><small>Total Utang</small><button type="button" class="dp-info" data-debt-info="utang" aria-label="Penjelasan total utang">i</button></div><b class="dp-red">'+money(totalDebtSisa)+'</b><span>'+activeDebts.length+' catatan aktif</span></div>'
@@ -30159,7 +30160,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.20.1 UTANG PIUTANG PHONE END -->
+<!-- DUIKU v26.20.2 UTANG PIUTANG PHONE END -->
 
 </body>
 
