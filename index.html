@@ -135,6 +135,7 @@
       --danger-dark: var(--semantic-danger);
       --bg-cloud: var(--bg-canvas);
       --surface: rgba(246, 248, 251, 0.95);
+      --surface-card: #FFFFFF;
       --surface-solid: var(--bg-surface);
       --surface-soft: var(--bg-surface-soft);
       --surface-hover: #E1E8F2;
@@ -174,6 +175,7 @@
       --danger-dark: var(--semantic-danger);
       --bg-cloud: var(--bg-canvas);
       --surface: rgba(22, 34, 53, 0.92);
+      --surface-card: #1A2A42;
       --surface-solid: var(--bg-surface);
       --surface-soft: var(--bg-surface-soft);
       --surface-hover: #253856;
@@ -2264,6 +2266,7 @@
       --danger-dark: #E04F4F;
       --bg-cloud: #0B0F14;
       --surface: #0F1733;
+      --surface-card: #121E42;
       --surface-solid: #0E1630;
       --surface-soft: rgba(18, 28, 66, 0.88);
       --surface-hover: rgba(47, 91, 255, 0.24);
@@ -3909,14 +3912,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.20.0</span>
+              <span>Core Ledger v26.20.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.20.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.20.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4761,7 +4764,7 @@
           </div>
         </section>
 
-        <!-- Phone-only Utang & Piutang (v26.20.0 preview v3) -->
+        <!-- Phone-only Utang & Piutang (v26.20.1 preview v3) -->
         <section id="utang-phone-root" class="duiku-debt-phone" aria-label="Utang dan Piutang"></section>
 
         <!-- Dynamic Tab Body -->
@@ -5006,7 +5009,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.20.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.20.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5033,7 +5036,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.20.0</span>
+          <span>Core Ledger v26.20.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -29779,7 +29782,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   })();
   </script>
 
-<!-- DUIKU v26.20.0 UTANG PIUTANG PHONE START -->
+<!-- DUIKU v26.20.1 UTANG PIUTANG PHONE START -->
 <style>
 .duiku-debt-phone{display:none}
 .duiku-debt-info-inline{width:22px;height:22px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:12px;font-weight:900;cursor:pointer;vertical-align:middle}
@@ -29797,16 +29800,16 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   .dp-eye{border:1px solid var(--border-soft);background:var(--surface-card);color:var(--text-primary)}
   .dp-add{border:0;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:24px;box-shadow:var(--shadow-pop)}
   .dp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .dp-kpi{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:20px;padding:16px;min-width:0}
+  .dp-kpi{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:20px;padding:16px;min-width:0;box-shadow:var(--shadow-card)}
   .dp-kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .dp-kpi small{font-size:12px;color:var(--text-secondary);font-weight:700;line-height:1.3}
   .dp-kpi b{display:block;font-size:20px;line-height:1.2;margin-top:6px;letter-spacing:-.01em;white-space:nowrap}
   .dp-kpi span{font-size:12px;color:var(--text-muted);line-height:1.35}
   .dp-red{color:var(--semantic-danger)}.dp-blue{color:var(--brand-primary)}.dp-green{color:var(--semantic-success)}
-  .dp-due{margin-top:12px;width:100%;border:1px solid rgba(217,155,38,.45);background:rgba(217,155,38,.10);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;min-height:52px;color:var(--text-primary)}
+  .dp-due{margin-top:12px;width:100%;border:1px solid rgba(217,155,38,.45);background:var(--semantic-warning-bg);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;min-height:52px;color:var(--text-primary)}
   .dp-due b{font-size:13.5px;line-height:1.3;display:block}.dp-due small{font-size:12px;color:var(--text-secondary);display:block;margin-top:2px}
   .dp-due .dp-go{margin-left:auto;font-size:20px;color:var(--text-muted)}
-  .dp-summary{margin-top:12px;background:var(--surface-card);border:1px solid var(--border-soft);border-radius:18px;overflow:hidden}
+  .dp-summary{margin-top:12px;background:var(--surface-card);border:1px solid var(--border-soft);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-card)}
   .dp-sum-head{width:100%;border:0;background:none;padding:14px 16px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--text-primary);cursor:pointer;min-height:48px;text-align:left}
   .dp-sum-head .dp-netmini{color:var(--text-muted);font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dp-chev{margin-left:auto;transition:transform .25s;color:var(--text-muted);flex:none}
@@ -29829,7 +29832,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   .dp-filters button{flex:none;border:1px solid var(--border-soft);background:var(--surface-card);border-radius:99px;padding:9px 13px;font-size:12.5px;font-weight:800;color:var(--text-secondary);cursor:pointer;min-height:44px}
   .dp-filters button.on{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
   .dp-sort{font-size:12px;color:var(--text-muted);margin:8px 2px 12px}
-  .dp-card{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:22px;margin-bottom:12px}
+  .dp-card{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:22px;margin-bottom:12px;box-shadow:var(--shadow-card)}
   .dp-card-head{width:100%;border:0;background:none;text-align:left;padding:16px;display:flex;gap:12px;cursor:pointer;align-items:flex-start;color:var(--text-primary);min-height:44px}
   .dp-avatar{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:rgba(180,76,69,.10)}
   .dp-avatar.recv{background:rgba(53,102,155,.12)}
@@ -29840,6 +29843,8 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   .dp-tagrow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
   .dp-tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(217,155,38,.16);color:#92400e;white-space:nowrap}
   html[data-theme="dark"] .dp-tag,html[data-theme="pro"] .dp-tag{color:#f2c14e}
+  html[data-theme="pro"] .dp-due{background:#26300F}
+  html[data-theme="pro"] .dp-blue{color:#8FB0FF}
   .dp-tag.acc{background:var(--surface-soft);color:var(--text-secondary)}
   .dp-status{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px}
   .dp-status.late{background:rgba(180,76,69,.14);color:var(--semantic-danger)}
@@ -30154,7 +30159,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.20.0 UTANG PIUTANG PHONE END -->
+<!-- DUIKU v26.20.1 UTANG PIUTANG PHONE END -->
 
 </body>
 
