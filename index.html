@@ -3909,14 +3909,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.9</span>
+              <span>Core Ledger v26.20.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.9 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.20.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4700,7 +4700,7 @@
       <!-- ================= VIEW 6C: UTANG & PIUTANG MANAGEMENT CENTER (PART 6) ================= -->
       <main id="view-utang" class="hidden view-enter flex flex-col gap-4">
         <!-- Header & Primary Actions -->
-        <section class="garden-card p-5 sm:p-6 flex flex-col gap-4">
+        <section class="garden-card p-5 sm:p-6 flex flex-col gap-4 utang-desktop-head">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 class="font-display font-black text-xl sm:text-2xl flex items-center gap-2">
@@ -4760,6 +4760,9 @@
             <button type="button" data-debt-tab="simulate" class="px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors">Simulasi &amp; Analisis</button>
           </div>
         </section>
+
+        <!-- Phone-only Utang & Piutang (v26.20.0 preview v3) -->
+        <section id="utang-phone-root" class="duiku-debt-phone" aria-label="Utang dan Piutang"></section>
 
         <!-- Dynamic Tab Body -->
         <section id="utang-tab-body" class="flex flex-col gap-4"></section>
@@ -5003,7 +5006,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.9 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.20.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5030,7 +5033,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.9</span>
+          <span>Core Ledger v26.20.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -17028,6 +17031,10 @@
 
     function renderUtang() {
       if (!Array.isArray(state.debts)) state.debts = [];
+      if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches && typeof renderUtangPhone === 'function') {
+        renderUtangPhone();
+        return;
+      }
       const todayIso = getJakartaParts().iso;
       const curMonth = todayIso.slice(0, 7);
       const debts = state.debts.filter(d => d.jenis !== 'Piutang');
@@ -17456,7 +17463,7 @@
               </div>
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">Rekening Terkait</label>
+              <label class="block text-[11px] font-extrabold mb-1.5" style="color:var(--text-secondary);">Rekening Terkait <button type="button" data-debt-info="tambah" aria-label="Penjelasan rekening terkait" class="duiku-debt-info-inline">i</button></label>
               <select id="p6-rekening" name="rekening" class="duiku-input w-full text-xs">${accOpts}</select>
               <div id="p6-rekening-help" class="text-[10.5px] font-semibold mt-1.5 leading-relaxed" style="color:var(--text-muted);"></div>
             </div>
@@ -17588,9 +17595,7 @@
       const syncNoAccount = () => {
         const none = !rekSel || rekSel.value === '__none__';
         if (rekHelp) rekHelp.textContent = none
-          ? (isPiutang
-            ? 'Tidak ada mutasi dana keluar yang dicatat. Pengembalian nanti tetap memilih rekening tujuan.'
-            : 'Tidak ada uang masuk ke rekening mana pun. Sisa kewajiban tetap dipantau dan mengurangi kekayaan bersih; saat membayar cicilan, kamu memilih rekening sumber pembayaran.')
+          ? 'Tanpa mutasi masuk. Ketuk i untuk penjelasan.'
           : '';
         if (syncLedger) {
           if (none) syncLedger.checked = false;
@@ -17621,6 +17626,11 @@
             <div>
               <label class="block text-xs font-bold mb-1">Pokok (Rp, maks ${formatRp(sisa)})</label>
               <input name="principal" type="number" min="0" max="${sisa}" required class="duiku-input w-full text-xs tabular-nums" value="${defaultPrin}" />
+              <div class="duiku-debt-quick" role="group" aria-label="Nominal cepat">
+                <button type="button" data-debt-quick="full" data-debt-quick-value="${defaultPrin}">${toIntRp(d.nominal_cicilan || 0) > 0 && mode !== 'full' ? 'Cicilan penuh' : 'Sisa penuh'}</button>
+                <button type="button" data-debt-quick="half" data-debt-quick-value="${Math.round(defaultPrin / 2)}">Setengah</button>
+                <button type="button" data-debt-quick="other">Nominal lain</button>
+              </div>
             </div>
             <div>
               <label class="block text-xs font-bold mb-1">Bunga (Rp, opsional)</label>
@@ -29768,6 +29778,384 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
     fab.addEventListener('click',function(){ if(typeof openTraktirKopiModal==='function') openTraktirKopiModal(); });
   })();
   </script>
+
+<!-- DUIKU v26.20.0 UTANG PIUTANG PHONE START -->
+<style>
+.duiku-debt-phone{display:none}
+.duiku-debt-info-inline{width:22px;height:22px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:12px;font-weight:900;cursor:pointer;vertical-align:middle}
+.duiku-debt-quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:9px}
+.duiku-debt-quick button{min-height:44px;border:1px solid var(--border-soft);background:var(--surface-soft);border-radius:12px;font-size:12.5px;font-weight:800;color:var(--text-secondary);cursor:pointer;padding:6px}
+.duiku-debt-quick button.on{background:var(--bg-surface-soft);border-color:var(--brand-primary);color:var(--brand-primary)}
+@media(max-width:767px){
+  #view-utang .utang-desktop-head,#view-utang #utang-tab-body{display:none!important}
+  .duiku-debt-phone{display:block;color:var(--text-primary)}
+  .dp-head{display:flex;align-items:flex-start;gap:10px;padding:2px 2px 14px}
+  .dp-title-row{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+  .dp-title-row h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:900}
+  .dp-info{flex:none;width:28px!important;height:28px!important;min-width:28px!important;min-height:0!important;flex:0 0 28px!important;padding:0!important;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:14px;font-weight:900;cursor:pointer;display:inline-grid;place-items:center}
+  .dp-eye,.dp-add{flex:none;width:44px;height:44px;border-radius:14px;cursor:pointer;font-size:19px}
+  .dp-eye{border:1px solid var(--border-soft);background:var(--surface-card);color:var(--text-primary)}
+  .dp-add{border:0;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:24px;box-shadow:var(--shadow-pop)}
+  .dp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dp-kpi{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:20px;padding:16px;min-width:0}
+  .dp-kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .dp-kpi small{font-size:12px;color:var(--text-secondary);font-weight:700;line-height:1.3}
+  .dp-kpi b{display:block;font-size:20px;line-height:1.2;margin-top:6px;letter-spacing:-.01em;white-space:nowrap}
+  .dp-kpi span{font-size:12px;color:var(--text-muted);line-height:1.35}
+  .dp-red{color:var(--semantic-danger)}.dp-blue{color:var(--brand-primary)}.dp-green{color:var(--semantic-success)}
+  .dp-due{margin-top:12px;width:100%;border:1px solid rgba(217,155,38,.45);background:rgba(217,155,38,.10);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;min-height:52px;color:var(--text-primary)}
+  .dp-due b{font-size:13.5px;line-height:1.3;display:block}.dp-due small{font-size:12px;color:var(--text-secondary);display:block;margin-top:2px}
+  .dp-due .dp-go{margin-left:auto;font-size:20px;color:var(--text-muted)}
+  .dp-summary{margin-top:12px;background:var(--surface-card);border:1px solid var(--border-soft);border-radius:18px;overflow:hidden}
+  .dp-sum-head{width:100%;border:0;background:none;padding:14px 16px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--text-primary);cursor:pointer;min-height:48px;text-align:left}
+  .dp-sum-head .dp-netmini{color:var(--text-muted);font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dp-chev{margin-left:auto;transition:transform .25s;color:var(--text-muted);flex:none}
+  .dp-summary.open .dp-chev{transform:rotate(180deg)}
+  .dp-sum-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .dp-summary.open .dp-sum-body{grid-template-rows:1fr}
+  .dp-sum-inner{overflow:hidden;min-height:0}
+  .dp-sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:4px 16px 14px;font-size:13.5px;line-height:1.35}
+  .dp-sum-grid small{color:var(--text-muted);display:block;font-size:12px;margin-bottom:3px}
+  .dp-journey{padding:0 16px 16px;font-size:13px;color:var(--text-secondary);line-height:1.4}
+  .dp-bar{height:8px;background:var(--surface-soft);border-radius:99px;overflow:hidden;margin-top:7px}
+  .dp-bar i{display:block;height:100%;background:var(--semantic-success);border-radius:99px;transition:width .4s}
+  .dp-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--surface-soft);padding:5px;border-radius:16px;margin:16px 0 14px}
+  .dp-tabs button{border:0;background:transparent;padding:10px 2px;border-radius:12px;font-size:13.5px;font-weight:800;color:var(--text-secondary);cursor:pointer;min-height:44px}
+  .dp-tabs button.on{background:var(--surface-card);color:var(--text-primary);box-shadow:0 2px 8px rgba(22,35,58,.12)}
+  .dp-tabs em{font-style:normal;background:var(--surface-soft);border-radius:99px;padding:1px 7px;font-size:11px;margin-left:3px}
+  .dp-search{width:100%;min-height:48px;border:1px solid var(--border-soft);border-radius:15px;padding:0 14px;font-size:16px;background:var(--surface-card);color:var(--text-primary)}
+  .dp-filters{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+  .dp-filters::-webkit-scrollbar{display:none}
+  .dp-filters button{flex:none;border:1px solid var(--border-soft);background:var(--surface-card);border-radius:99px;padding:9px 13px;font-size:12.5px;font-weight:800;color:var(--text-secondary);cursor:pointer;min-height:44px}
+  .dp-filters button.on{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
+  .dp-sort{font-size:12px;color:var(--text-muted);margin:8px 2px 12px}
+  .dp-card{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:22px;margin-bottom:12px}
+  .dp-card-head{width:100%;border:0;background:none;text-align:left;padding:16px;display:flex;gap:12px;cursor:pointer;align-items:flex-start;color:var(--text-primary);min-height:44px}
+  .dp-avatar{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:rgba(180,76,69,.10)}
+  .dp-avatar.recv{background:rgba(53,102,155,.12)}
+  .dp-main{flex:1;min-width:0}
+  .dp-name{font-size:15.5px;font-weight:800;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+  .dp-meta{font-size:12.5px;color:var(--text-muted);margin-top:5px;line-height:1.45;display:block}
+  .dp-amount{font-size:16px;font-weight:900;white-space:nowrap}
+  .dp-tagrow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .dp-tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(217,155,38,.16);color:#92400e;white-space:nowrap}
+  html[data-theme="dark"] .dp-tag,html[data-theme="pro"] .dp-tag{color:#f2c14e}
+  .dp-tag.acc{background:var(--surface-soft);color:var(--text-secondary)}
+  .dp-status{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px}
+  .dp-status.late{background:rgba(180,76,69,.14);color:var(--semantic-danger)}
+  .dp-status.soon{background:rgba(217,155,38,.16);color:#92400e}
+  .dp-ring{flex:none;width:44px;height:44px}
+  .dp-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .dp-card.open .dp-detail{grid-template-rows:1fr}
+  .dp-detail-in{overflow:hidden;min-height:0;padding:0 16px}
+  .dp-card.open .dp-detail-in{padding-bottom:16px}
+  .dp-detail-box{border-top:1px dashed var(--border-soft);padding-top:14px}
+  .dp-rows{font-size:13.5px;line-height:1.4;display:grid;gap:9px;color:var(--text-secondary)}
+  .dp-rows div{display:flex;justify-content:space-between;gap:12px}
+  .dp-rows b{color:var(--text-primary);white-space:nowrap;text-align:right}
+  .dp-actions{display:flex;gap:8px;margin-top:16px;position:relative}
+  .dp-pay{flex:1;border:0;border-radius:14px;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-weight:800;font-size:14.5px;min-height:48px;cursor:pointer;padding:0 10px}
+  .dp-pay.recv{background:var(--semantic-success)}
+  .dp-hist{border:1px solid var(--border-soft);background:var(--surface-card);border-radius:14px;padding:0 14px;font-weight:800;font-size:13.5px;color:var(--text-secondary);min-height:48px;cursor:pointer}
+  .dp-dots{width:48px;height:48px;flex:none;border:1px solid var(--border-soft);background:var(--surface-card);border-radius:14px;font-size:18px;cursor:pointer;color:var(--text-secondary)}
+  .dp-menu{position:absolute;right:0;bottom:56px;background:var(--surface-card);border:1px solid var(--border-soft);border-radius:14px;box-shadow:0 14px 34px rgba(22,35,58,.18);padding:6px;display:none;z-index:30;min-width:190px}
+  .dp-menu.show{display:block}
+  .dp-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;font-size:13.5px;cursor:pointer;min-height:44px;color:var(--text-primary)}
+  .dp-menu .danger{color:var(--semantic-danger)}
+  .dp-empty{text-align:center;color:var(--text-muted);font-size:13px;line-height:1.5;padding:26px 16px;background:var(--surface-card);border:1px dashed var(--border-soft);border-radius:20px}
+  .mob-nav-btn{flex-direction:column;gap:2px;height:54px;padding:5px 4px}
+  .mob-nav-btn span{max-width:68px;opacity:1;margin-left:0;font-size:10.5px;line-height:1}
+  .mob-nav-btn.active,.mob-nav-btn[aria-current="page"]{flex-grow:1.35}
+  .mob-nav-btn.active span,.mob-nav-btn[aria-current="page"] span{max-width:68px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.dp-sum-body,.dp-detail,.dp-chev,.dp-bar i{transition:none!important}}
+</style>
+<script>
+(function(){
+  var UI={tab:'all',status:'all',query:'',summaryOpen:false,openId:null,menuId:null};
+  var MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var INFO={
+    modul:['Utang & Piutang','Pantau sisa utang dan piutang, cicilan, serta jatuh tempo dalam satu layar. Ketuk kartu untuk membuka rincian dan mencatat pembayaran. Catatan yang sudah lunas tidak lagi tampil di daftar agar layar lega; riwayat transaksinya tetap tersimpan dan bisa dilihat di Transaksi.'],
+    utang:['Total Utang','Jumlah seluruh sisa utang aktif yang masih harus dibayar. Nominal ini berkurang setiap pembayaran pokok dicatat.'],
+    piutang:['Total Piutang','Jumlah uangmu yang masih berada di pihak lain dan belum kembali. Nominal ini berkurang setiap pengembalian dicatat.'],
+    perjalanan:['Perjalanan bebas utang','Persentase pinjaman awal yang sudah terbayar, termasuk catatan yang sudah lunas. Semakin besar persennya, semakin dekat kamu ke bebas utang.'],
+    tanpa:['Tanpa rekening · kutanggung','Kewajiban ini tidak masuk ke rekening mana pun, misalnya utang orang tua yang kamu tanggung. Tidak ada uang masuk yang dicatat; sisa utang tetap terpantau sampai lunas, dan rekening sumber dipilih saat kamu membayar.'],
+    bayar:['Cara pembayaran dicatat','Pembayaran pokok mengurangi saldo rekening sumber dan sisa utang, tanpa tercatat dobel sebagai pengeluaran biasa. Bunga atau denda, bila ada, dicatat terpisah sebagai biaya.'],
+    tambah:['Rekening terkait','Bila utang berasal dari uang yang masuk ke rekening, pilih rekening itu. Bila kewajiban tidak pernah masuk rekeningmu, pilih “Tidak memilih rekening — kewajiban yang kutanggung”: tidak ada mutasi masuk, sisa tetap dipantau, dan rekening sumber dipilih saat membayar. Untuk piutang tanpa rekening, tidak ada mutasi keluar dan pengembalian nanti memilih rekening tujuan.']
+  };
+  function isPaidOff(d){return toIntRp(d.saldo_awal)>0 && getDebtRemaining(d)===0 && d.status_override!=='uncollectible';}
+  function isActive(d){return getDebtRemaining(d)>0 && d.status_override!=='uncollectible';}
+  function money(n){return state.privacyHidden?'Rp••••••':formatRp(n);}
+  function signed(n){return state.privacyHidden?'Rp••••••':((n<0?'−':n>0?'+':'')+formatRp(Math.abs(n)));}
+  function dateLabel(iso){
+    if(!iso||iso.length<10)return '-';
+    var y=iso.slice(0,4),m=parseInt(iso.slice(5,7),10),d=parseInt(iso.slice(8,10),10);
+    return d+' '+(MONTHS[m-1]||'')+' '+y;
+  }
+  function monthLabel(ym){
+    if(!ym||ym.length<7)return ym||'-';
+    return (MONTHS[parseInt(ym.slice(5,7),10)-1]||'')+' '+ym.slice(0,4);
+  }
+  function ring(pct,color){
+    var c=2*Math.PI*17;
+    return '<svg class="dp-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="var(--surface-soft)" stroke-width="5"/><circle cx="22" cy="22" r="17" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct/100))+'" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-primary)">'+pct+'%</text></svg>';
+  }
+  function sortedActive(list){
+    return list.slice().sort(function(a,b){
+      var da=a.jatuh_tempo||'9999-12-31',db=b.jatuh_tempo||'9999-12-31';
+      return da.localeCompare(db)||String(a.pihak||'').localeCompare(String(b.pihak||''));
+    });
+  }
+  function cardHtml(d,idx,todayIso){
+    var isRec=d.jenis==='Piutang';
+    var awal=toIntRp(d.saldo_awal),bayar=toIntRp(d.dibayar),sisa=getDebtRemaining(d);
+    var pct=awal>0?Math.min(100,Math.round(bayar/awal*100)):0;
+    var st=getDebtStatusInfo(d,todayIso);
+    var open=UI.openId===String(d.id)||(UI.openId===null&&idx===0);
+    var noAcc=!!(d.obligation_borne||d.no_related_account||!d.rekening);
+    var cicilan=toIntRp(d.nominal_cicilan||0);
+    var meta=[];
+    if(cicilan>0)meta.push('Cicilan '+money(Math.min(cicilan,sisa))+'/bln');
+    if(d.jatuh_tempo)meta.push('Jatuh tempo '+dateLabel(d.jatuh_tempo));
+    if(!meta.length)meta.push(esc(d.kategori||d.jenis));
+    var est='';
+    if(cicilan>0&&sisa>0){
+      var months=Math.ceil(sisa/cicilan);
+      est=months+'× cicilan lagi';
+    }
+    var rows='';
+    rows+='<div><span>'+(isRec?'Sisa piutang':'Sisa utang')+'</span><b>'+money(sisa)+'</b></div>';
+    rows+='<div><span>'+(isRec?'Sudah kembali':'Sudah dibayar')+'</span><b>'+money(bayar)+'</b></div>';
+    if(cicilan>0)rows+='<div><span>Cicilan berikutnya</span><b>'+money(Math.min(cicilan,sisa))+'</b></div>';
+    if(d.jatuh_tempo)rows+='<div><span>Jatuh tempo</span><b>'+dateLabel(d.jatuh_tempo)+'</b></div>';
+    if(est)rows+='<div><span>Perkiraan</span><b>'+est+'</b></div>';
+    if(Number(d.bunga_persen)>0)rows+='<div><span>Bunga</span><b>'+esc(d.bunga_persen)+'% / tahun</b></div>';
+    var statusChip='';
+    if(st.key==='overdue')statusChip='<span class="dp-status late">'+esc(st.label)+'</span>';
+    else if(st.key==='today'||st.key==='soon')statusChip='<span class="dp-status soon">'+esc(st.label)+'</span>';
+    else if(st.key==='partial')statusChip='<span class="dp-status soon">Dibayar sebagian</span>';
+    return '<article class="dp-card'+(open?' open':'')+'" data-dp-card="'+esc(d.id)+'">'
+      +'<button type="button" class="dp-card-head" data-dp-toggle="'+esc(d.id)+'" aria-expanded="'+open+'">'
+      +'<span class="dp-avatar'+(isRec?' recv':'')+'" aria-hidden="true">'+(isRec?'🧑':(d.kategori==='Kartu Kredit'?'💳':d.kategori==='Pinjaman Keluarga'?'🏠':'🤝'))+'</span>'
+      +'<span class="dp-main"><span class="dp-name">'+esc(d.pihak)+'</span>'
+      +'<span class="dp-meta">Sisa <span class="dp-amount '+(isRec?'dp-blue':'dp-red')+'">'+money(sisa)+'</span><br>'+meta.join(' · ')+'</span>'
+      +'<span class="dp-tagrow">'+(noAcc
+          ?'<span class="dp-tag">'+(isRec?'Tanpa rekening':'Tanpa rekening · kutanggung')+'</span><span class="dp-info" data-debt-info="tanpa" role="button" tabindex="0" aria-label="Penjelasan tanpa rekening" style="width:24px;height:24px;font-size:12px">i</span>'
+          :'<span class="dp-tag acc">'+esc(d.rekening)+'</span>')
+      +statusChip+'</span></span>'
+      +ring(pct,isRec?'var(--brand-primary)':'var(--semantic-danger)')
+      +'</button>'
+      +'<div class="dp-detail"><div class="dp-detail-in"><div class="dp-detail-box">'
+      +'<div class="dp-bar" style="margin:0 0 11px"><i style="width:'+pct+'%;background:'+(isRec?'var(--brand-primary)':'var(--semantic-success)')+'"></i></div>'
+      +'<div class="dp-rows">'+rows+'</div>'
+      +'<div class="dp-actions">'
+      +'<button type="button" class="dp-pay'+(isRec?' recv':'')+'" data-debt-pay="'+esc(d.id)+'" data-pay-mode="partial">'+(isRec?'Catat pengembalian':'Bayar cicilan')+'</button>'
+      +'<button type="button" class="dp-hist" data-debt-detail="'+esc(d.id)+'">Riwayat</button>'
+      +'<button type="button" class="dp-dots" data-dp-menu="'+esc(d.id)+'" aria-label="Aksi lain" aria-expanded="'+(UI.menuId===String(d.id))+'">•••</button>'
+      +'<span class="dp-menu'+(UI.menuId===String(d.id)?' show':'')+'">'
+      +'<button type="button" data-debt-edit="'+esc(d.id)+'">✏️ Edit catatan</button>'
+      +'<button type="button" data-dp-remind="'+esc(d.id)+'">🔔 Ingatkan saya</button>'
+      +'<button type="button" data-dp-receipt="'+esc(d.id)+'">📄 Lihat kwitansi</button>'
+      +(isRec?'<button type="button" data-debt-writeoff="'+esc(d.id)+'">Hapusbuku</button>':'')
+      +'<button type="button" class="danger" data-dp-delete="'+esc(d.id)+'">🗑 Hapus catatan</button>'
+      +'</span></div>'
+      +'</div></div></div></article>';
+  }
+  function listHtml(){
+    var todayIso=getJakartaParts().iso;
+    var active=sortedActive((state.debts||[]).filter(isActive));
+    var shown=active.filter(function(d){
+      if(UI.tab==='debt'&&d.jenis==='Piutang')return false;
+      if(UI.tab==='recv'&&d.jenis!=='Piutang')return false;
+      if(UI.status==='late'&&getDebtStatusInfo(d,todayIso).key!=='overdue')return false;
+      if(UI.query){
+        var hay=(String(d.pihak||'')+' '+String(d.kategori||'')+' '+String(d.catatan||'')).toLowerCase();
+        if(hay.indexOf(UI.query)<0)return false;
+      }
+      return true;
+    });
+    if(!shown.length){
+      return '<div class="dp-empty">Tidak ada catatan aktif yang cocok.<br>Catatan lunas tidak ditampilkan di sini; riwayatnya tetap ada di Transaksi.</div>';
+    }
+    return shown.map(function(d,i){return cardHtml(d,i,todayIso);}).join('');
+  }
+  window.renderUtangPhone=function(){
+    var root=document.getElementById('utang-phone-root');
+    if(!root)return;
+    var todayIso=getJakartaParts().iso;
+    var all=state.debts||[];
+    var debts=all.filter(function(d){return d.jenis!=='Piutang';});
+    var recs=all.filter(function(d){return d.jenis==='Piutang';});
+    var activeDebts=debts.filter(isActive),activeRecs=recs.filter(isActive);
+    var totalDebtSisa=debts.reduce(function(s,d){return s+getDebtRemaining(d);},0);
+    var totalRecSisa=recs.reduce(function(s,d){return s+getDebtRemaining(d);},0);
+    var totalInit=debts.reduce(function(s,d){return s+toIntRp(d.saldo_awal);},0);
+    var totalPaid=debts.reduce(function(s,d){return s+toIntRp(d.dibayar);},0);
+    var paidOff=all.filter(isPaidOff).length;
+    var net=totalRecSisa-totalDebtSisa;
+    var journey=totalInit>0?Math.min(100,Math.round(totalPaid/totalInit*100)):100;
+    var interestPaid=(state.transactions||[]).filter(function(t){return t.is_interest;}).reduce(function(s,t){return s+toIntRp(t.nominal);},0);
+    var cicilanBulan=activeDebts.reduce(function(s,d){return s+Math.min(toIntRp(d.nominal_cicilan||0),getDebtRemaining(d));},0);
+    var sim=runDebtPayoffSimulation(debts,Math.max(500000,cicilanBulan||1000000),'snowball');
+    var bebas=totalDebtSisa===0?'Sudah bebas utang':(sim.canPay?monthLabel(sim.payoffDate):'Tingkatkan cicilan');
+    var next=sortedActive(all.filter(function(d){return isActive(d)&&d.jatuh_tempo;}))[0];
+    var nextLate=next&&getDebtStatusInfo(next,todayIso).key==='overdue';
+    root.innerHTML=
+      '<div class="dp-head"><div class="dp-title-row"><h2>Utang &amp; Piutang</h2>'
+      +'<button type="button" class="dp-info" data-debt-info="modul" aria-label="Tentang modul ini">i</button></div>'
+      +'<button type="button" class="dp-eye" data-dp-eye aria-label="Mode privasi nominal" aria-pressed="'+(!!state.privacyHidden)+'">'+(state.privacyHidden?'🙈':'👁')+'</button>'
+      +'<button type="button" class="dp-add" data-dp-add aria-label="Tambah utang atau piutang">+</button></div>'
+      +'<section class="dp-kpis">'
+      +'<div class="dp-kpi"><div class="dp-kpi-top"><small>Total Utang</small><button type="button" class="dp-info" data-debt-info="utang" aria-label="Penjelasan total utang">i</button></div><b class="dp-red">'+money(totalDebtSisa)+'</b><span>'+activeDebts.length+' catatan aktif</span></div>'
+      +'<div class="dp-kpi"><div class="dp-kpi-top"><small>Total Piutang</small><button type="button" class="dp-info" data-debt-info="piutang" aria-label="Penjelasan total piutang">i</button></div><b class="dp-blue">'+money(totalRecSisa)+'</b><span>'+activeRecs.length+' catatan aktif</span></div>'
+      +'</section>'
+      +(next?'<button type="button" class="dp-due" data-dp-due="'+esc(next.id)+'"><span style="font-size:20px" aria-hidden="true">⏰</span><span><b>'+(nextLate?'Terlambat · ':'Jatuh tempo terdekat · ')+esc(next.pihak)+'</b><small>'+dateLabel(next.jatuh_tempo)+' · sisa '+money(getDebtRemaining(next))+'</small></span><span class="dp-go" aria-hidden="true">›</span></button>':'')
+      +'<section class="dp-summary'+(UI.summaryOpen?' open':'')+'">'
+      +'<button type="button" class="dp-sum-head" data-dp-summary aria-expanded="'+UI.summaryOpen+'">Ringkasan <span class="dp-netmini">· bersih '+signed(net)+'</span><span class="dp-chev" aria-hidden="true">⌄</span></button>'
+      +'<div class="dp-sum-body"><div class="dp-sum-inner"><div class="dp-sum-grid">'
+      +'<div><small>Sudah dibayar</small><b class="dp-green">'+money(totalPaid)+'</b></div>'
+      +'<div><small>Posisi bersih</small><b class="'+(net<0?'dp-red':'dp-green')+'">'+signed(net)+'</b></div>'
+      +'<div><small>Jatuh tempo terdekat</small><b>'+(next?dateLabel(next.jatuh_tempo):'Tidak ada')+'</b></div>'
+      +'<div><small>Cicilan bulan ini</small><b>'+money(cicilanBulan)+'</b></div>'
+      +'<div><small>Perkiraan bebas utang</small><b>'+esc(bebas)+'</b></div>'
+      +'<div><small>Total bunga dibayar</small><b>'+money(interestPaid)+'</b></div>'
+      +'<div><small>Catatan lunas</small><b>'+paidOff+' · riwayat tetap ada</b></div>'
+      +'</div>'
+      +'<div class="dp-journey">🌱 Perjalanan bebas utang · <b class="dp-green">'+journey+'%</b> '
+      +'<button type="button" class="dp-info" data-debt-info="perjalanan" aria-label="Penjelasan perjalanan bebas utang" style="width:24px;height:24px;font-size:12px">i</button>'
+      +'<div class="dp-bar"><i style="width:'+journey+'%"></i></div></div>'
+      +'</div></div></section>'
+      +'<nav class="dp-tabs" role="tablist" aria-label="Jenis catatan">'
+      +'<button type="button" data-dp-tab="all" class="'+(UI.tab==='all'?'on':'')+'">Semua<em>'+(activeDebts.length+activeRecs.length)+'</em></button>'
+      +'<button type="button" data-dp-tab="debt" class="'+(UI.tab==='debt'?'on':'')+'">Utang<em>'+activeDebts.length+'</em></button>'
+      +'<button type="button" data-dp-tab="recv" class="'+(UI.tab==='recv'?'on':'')+'">Piutang<em>'+activeRecs.length+'</em></button>'
+      +'</nav>'
+      +'<input class="dp-search" id="dp-search" type="search" placeholder="Cari nama pihak…" aria-label="Cari nama pihak" value="'+esc(UI.query)+'">'
+      +'<div class="dp-filters" role="group" aria-label="Filter status">'
+      +'<button type="button" data-dp-status="all" class="'+(UI.status==='all'?'on':'')+'">Semua status</button>'
+      +'<button type="button" data-dp-status="unpaid" class="'+(UI.status==='unpaid'?'on':'')+'">Belum lunas</button>'
+      +'<button type="button" data-dp-status="late" class="'+(UI.status==='late'?'on':'')+'">Terlambat</button>'
+      +'</div>'
+      +'<div class="dp-sort">Urutan: belum lunas &amp; jatuh tempo terdekat dulu · yang lunas hilang dari daftar</div>'
+      +'<div id="dp-list">'+listHtml()+'</div>';
+    if(window.lucide)lucide.createIcons();
+  };
+  function refreshList(){
+    var el=document.getElementById('dp-list');
+    if(el)el.innerHTML=listHtml();
+  }
+  document.addEventListener('input',function(e){
+    if(e.target&&e.target.id==='dp-search'){
+      UI.query=String(e.target.value||'').trim().toLowerCase();
+      refreshList();
+    }
+  });
+  document.addEventListener('click',function(e){
+    var info=e.target.closest('[data-debt-info]');
+    if(info){
+      e.preventDefault();e.stopPropagation();
+      var d=INFO[info.dataset.debtInfo];
+      if(d&&typeof openModal==='function'){
+        openModal(d[0],'<p class="text-sm leading-relaxed" style="color:var(--text-secondary)">'+esc(d[1])+'</p><button type="button" onclick="closeModal()" class="btn-primary text-xs w-full py-2.5 mt-4">Mengerti</button>');
+      }
+      return;
+    }
+    var quick=e.target.closest('[data-debt-quick]');
+    if(quick){
+      var form=quick.closest('form');
+      var input=form?form.querySelector('input[name="principal"]'):null;
+      if(input){
+        if(quick.dataset.debtQuick==='other'){input.focus();input.select();}
+        else input.value=quick.dataset.debtQuickValue||input.value;
+        form.querySelectorAll('[data-debt-quick]').forEach(function(b){b.classList.toggle('on',b===quick);});
+      }
+      return;
+    }
+    if(e.target.closest('[data-dp-eye]')){
+      state.privacyHidden=!state.privacyHidden;
+      saveState();renderUtang();
+      return;
+    }
+    if(e.target.closest('[data-dp-add]')){
+      openModal('Tambah catatan','<div class="flex flex-col gap-2.5">'
+        +'<button type="button" data-dp-add-kind="Utang" class="btn-soft text-sm w-full py-3 font-extrabold" style="color:var(--semantic-danger)">Tambah Utang</button>'
+        +'<button type="button" data-dp-add-kind="Piutang" class="btn-primary text-sm w-full py-3 font-extrabold">Tambah Piutang</button>'
+        +'<button type="button" onclick="closeModal()" class="btn-soft text-xs w-full py-2.5">Batal</button></div>');
+      return;
+    }
+    var addKind=e.target.closest('[data-dp-add-kind]');
+    if(addKind){closeModal();openDebtFormModal(addKind.dataset.dpAddKind);return;}
+    if(e.target.closest('[data-dp-summary]')){UI.summaryOpen=!UI.summaryOpen;renderUtang();return;}
+    var tab=e.target.closest('[data-dp-tab]');
+    if(tab){UI.tab=tab.dataset.dpTab;UI.menuId=null;renderUtang();return;}
+    var status=e.target.closest('[data-dp-status]');
+    if(status){UI.status=status.dataset.dpStatus;UI.menuId=null;renderUtang();return;}
+    var due=e.target.closest('[data-dp-due]');
+    if(due){
+      UI.tab='all';UI.status='all';UI.query='';UI.openId=String(due.dataset.dpDue);UI.menuId=null;
+      renderUtang();
+      var card=document.querySelector('[data-dp-card="'+CSS.escape(UI.openId)+'"]');
+      if(card)card.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    var menu=e.target.closest('[data-dp-menu]');
+    if(menu){
+      e.stopPropagation();
+      var mid=String(menu.dataset.dpMenu);
+      UI.menuId=UI.menuId===mid?null:mid;
+      refreshList();
+      return;
+    }
+    var remind=e.target.closest('[data-dp-remind]');
+    if(remind){
+      var rd=(state.debts||[]).find(function(x){return String(x.id)===String(remind.dataset.dpRemind);});
+      UI.menuId=null;refreshList();
+      if(rd){
+        var txt=rd.jenis==='Piutang'
+          ?'Halo '+rd.pihak+', izin mengingatkan terkait pinjaman sebesar '+formatRp(getDebtRemaining(rd))+' yang jatuh tempo pada '+(rd.jatuh_tempo||'-')+'. Terima kasih!'
+          :'Pengingat pribadi: kewajiban kepada '+rd.pihak+' sisa '+formatRp(getDebtRemaining(rd))+', jatuh tempo '+(rd.jatuh_tempo||'-')+'.';
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){showToast('Pesan pengingat disalin','success');}).catch(function(){showToast('Gagal menyalin pesan','error');});
+        }else showToast('Pesan pengingat siap disalin manual','info');
+      }
+      return;
+    }
+    var receipt=e.target.closest('[data-dp-receipt]');
+    if(receipt){
+      var hist=getDebtPaymentHistory(receipt.dataset.dpReceipt);
+      UI.menuId=null;refreshList();
+      if(hist.length)openDebtReceiptModal(hist[0].tx_id);
+      else showToast('Belum ada transaksi untuk kwitansi.','info');
+      return;
+    }
+    var del=e.target.closest('[data-dp-delete]');
+    if(del){
+      var dd=(state.debts||[]).find(function(x){return String(x.id)===String(del.dataset.dpDelete);});
+      UI.menuId=null;
+      if(dd&&confirm('Hapus catatan '+dd.jenis+' "'+dd.pihak+'"? Riwayat transaksi di Core Ledger tetap tercatat.')){
+        state.debts=state.debts.filter(function(x){return String(x.id)!==String(dd.id);});
+        if(typeof duikuMarkDeleted==='function')duikuMarkDeleted('debts',dd.id);
+        saveState();renderCurrentView();
+        showToast('Catatan '+dd.jenis+' dihapus','info');
+      }else refreshList();
+      return;
+    }
+    var toggle=e.target.closest('[data-dp-toggle]');
+    if(toggle){
+      if(e.target.closest('[data-debt-info]'))return;
+      var tid=String(toggle.dataset.dpToggle);
+      var currentlyOpen=UI.openId===tid||(UI.openId===null&&toggle.closest('.dp-card')&&toggle.closest('.dp-card').classList.contains('open'));
+      UI.openId=currentlyOpen?'__none__':tid;
+      UI.menuId=null;
+      refreshList();
+      return;
+    }
+    if(UI.menuId&&!e.target.closest('.dp-menu')){UI.menuId=null;refreshList();}
+  });
+})();
+</script>
+<!-- DUIKU v26.20.0 UTANG PIUTANG PHONE END -->
+
 </body>
 
 </html>
