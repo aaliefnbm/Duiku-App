@@ -2832,7 +2832,7 @@
     }
   
 
-    /* === DUIKU v26.23.0 Tambah/Edit Tujuan form — phone only (<=767px) ===
+    /* === DUIKU v26.23.1 Tambah/Edit Tujuan form — phone only (<=767px) ===
        Screenshot fix: cramped 3-col row, truncated selects (Rekening Sumber,
        Frekuensi "Bulana", warna "#..", Kaitkan Aset), save buttons cut off.
        Stack fields, max 2 cols, readable selects, sticky save, balanced type.
@@ -4024,14 +4024,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.23.0</span>
+              <span>Core Ledger v26.23.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.23.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.23.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4519,7 +4519,7 @@
 
       <!-- ================= VIEW 4: TUJUAN ================= -->
       <main id="view-tujuan" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Tujuan Keuangan (v26.23.0 preview) -->
+        <!-- Phone-only Tujuan Keuangan (v26.23.1 preview) -->
         <section id="tujuan-phone-root" class="duiku-tujuan-phone" aria-label="Tujuan Keuangan"></section>
         <section class="garden-card p-5 sm:p-6 flex flex-col gap-4 tujuan-desktop-block">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -4549,7 +4549,7 @@
 
       <!-- ================= VIEW 5: LAPORAN ================= -->
       <main id="view-laporan" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Laporan & Wealth Checker (v26.23.0) -->
+        <!-- Phone-only Laporan & Wealth Checker (v26.23.1) -->
         <section id="laporan-phone-root" class="duiku-laporan-phone" aria-label="Laporan dan Wealth Checker"></section>
         <section class="garden-card p-5 sm:p-6 flex flex-col gap-5 lp-desktop-main">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -4689,7 +4689,7 @@
 
       <!-- ================= VIEW 6B: ASET ================= -->
       <main id="view-aset" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Aset & Investasi (v26.23.0 preview) -->
+        <!-- Phone-only Aset & Investasi (v26.23.1 preview) -->
         <section id="aset-phone-root" class="duiku-aset-phone" aria-label="Aset dan Investasi"></section>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 aset-desktop-block">
           <div class="garden-card p-4">
@@ -4882,7 +4882,7 @@
           </div>
         </section>
 
-        <!-- Phone-only Utang & Piutang (v26.23.0 preview v3) -->
+        <!-- Phone-only Utang & Piutang (v26.23.1 preview v3) -->
         <section id="utang-phone-root" class="duiku-debt-phone" aria-label="Utang dan Piutang"></section>
 
         <!-- Dynamic Tab Body -->
@@ -5127,7 +5127,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.23.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.23.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5154,7 +5154,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.23.0</span>
+          <span>Core Ledger v26.23.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -10619,7 +10619,7 @@
         };
 
         const incPalette = ['#5E8C54', '#4B86A6', '#7BA870', '#6B9CC2', '#95B988', '#3F728F', '#86B4AA', '#649273', '#9AB4D2', '#4D7E5C'];
-        const expPalette = ['#B4655E', '#5D84A3', '#6E8E5A', '#C89B54', '#7C6E9C', '#4E8E8A', '#C27E63', '#69788C', '#A66F89', '#8EA466', '#4A7296', '#B8845B', '#7A99A8', '#99646A', '#62917D', '#B0A05E'];
+        const expPalette = ['#B4655E', '#5D84A3', '#6E8E5A', '#B07F3A', '#7C6E9C', '#4E8E8A', '#C27E63', '#69788C', '#A66F89', '#8EA466', '#4A7296', '#B8845B', '#7A99A8', '#99646A', '#62917D', '#B0A05E'];
 
         const savingStatus = saving < 0
           ? { label: 'Defisit', color: 'var(--semantic-danger)', bg: 'rgba(180,76,69,0.12)' }
@@ -10778,8 +10778,9 @@
 
         // Render compact interactive organic Donut charts (click any slice -> paginated detail modal!)
         if (window.Chart) {
-          const isDark = document.documentElement.dataset.theme === 'dark';
-          const ringBorder = isDark ? '#162235' : '#F6F8FB';
+          const lrTheme = document.documentElement.dataset.theme;
+          const isDark = lrTheme === 'dark' || lrTheme === 'pro';
+          const ringBorder = lrTheme === 'pro' ? '#121E42' : (lrTheme === 'dark' ? '#1A2A42' : '#FFFFFF');
 
           const buildOrganicDonut = (canvasId, kindKey, groups, total, palette, subId, valId) => {
             const cvs = document.getElementById(canvasId);
@@ -11190,20 +11191,27 @@
             const ctxSim = document.getElementById('level-sim-chart');
             if (ctxSim && typeof Chart !== 'undefined') {
               if (window._levelSimChart) window._levelSimChart.destroy();
+              const palS = getChartPalette();
+              const lineS = state.theme === 'pro' ? '#8FB0FF' : (state.theme === 'dark' ? '#5B93CC' : '#35669B');
+              const fillS = state.theme === 'pro' ? 'rgba(143,176,255,0.18)' : (state.theme === 'dark' ? 'rgba(91,147,204,0.20)' : 'rgba(53,102,155,0.14)');
+              const actualS = (state.theme === 'dark' || state.theme === 'pro') ? '#94A3B8' : '#64748B';
               window._levelSimChart = new Chart(ctxSim, {
                 type: 'line',
                 data: {
                   labels,
                   datasets: [
-                    { label: 'Simulasi Net Worth', data: simArr, borderColor: '#35669B', backgroundColor: 'rgba(53,102,155,0.16)', fill: true, tension: 0.35, pointRadius: 0 },
-                    { label: 'Posisi Aktual', data: baseArr, borderColor: '#94A3B8', borderDash: [5, 5], fill: false, pointRadius: 0 }
+                    { label: 'Simulasi Net Worth', data: simArr, borderColor: lineS, borderWidth: 2, backgroundColor: fillS, fill: true, tension: 0.35, pointRadius: 0 },
+                    { label: 'Posisi Aktual', data: baseArr, borderColor: actualS, borderWidth: 2, borderDash: [5, 5], fill: false, pointRadius: 0 }
                   ]
                 },
                 options: {
                   responsive: true,
                   maintainAspectRatio: false,
-                  plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
-                  scales: { y: { ticks: { callback: v => formatShortRp(v), font: { size: 9 } } }, x: { ticks: { maxTicksLimit: 6, font: { size: 9 } } } }
+                  plugins: { legend: { labels: { boxWidth: 10, color: palS.text, font: { size: 11, weight: '700' } } } },
+                  scales: {
+                    y: { grid: { color: palS.grid }, ticks: { color: palS.text, callback: v => formatShortRp(v), font: { size: 11 } } },
+                    x: { grid: { display: false }, ticks: { color: palS.text, maxTicksLimit: 6, font: { size: 11 } } }
+                  }
                 }
               });
             }
@@ -11257,9 +11265,10 @@
         },
         options: {
           responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { boxWidth: 10, color: pal.text, font: { size: 11, weight: '700' } } } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: pal.text } },
-            y: { grid: { color: pal.grid }, ticks: { color: pal.text, callback: v => formatShortRp(v) } }
+            x: { grid: { display: false }, ticks: { color: pal.text, font: { size: 11 } } },
+            y: { grid: { color: pal.grid }, ticks: { color: pal.text, font: { size: 11 }, callback: v => formatShortRp(v) } }
           }
         }
       });
@@ -11276,7 +11285,7 @@
           labels: entries.length ? entries.map(e => e[0]) : ['Kosong'],
           datasets: [{ data: entries.length ? entries.map(e => e[1]) : [1], backgroundColor: ['#4B7DB3', '#6BA065', '#E0BE64', '#DA857F', '#8EB4D8', '#9B8EC4'], borderWidth: 0 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '62%' }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { labels: { boxWidth: 10, color: pal.text, font: { size: 11, weight: '700' } } } } }
       });
     }
 
@@ -16245,18 +16254,24 @@
           const ctxF = document.getElementById('smart-forecast-chart');
           if (ctxF && typeof Chart !== 'undefined') {
             if (window._smartForecastChart) window._smartForecastChart.destroy();
+            const palF = getChartPalette();
+            const lineF = state.theme === 'pro' ? '#8FB0FF' : (state.theme === 'dark' ? '#5B93CC' : '#35669B');
+            const fillF = state.theme === 'pro' ? 'rgba(143,176,255,0.18)' : (state.theme === 'dark' ? 'rgba(91,147,204,0.20)' : 'rgba(53,102,155,0.14)');
             window._smartForecastChart = new Chart(ctxF, {
               type: 'line',
               data: {
                 labels: fc.series.map(s => s.label),
                 datasets: [
-                  { label: 'Saldo Proyeksi', data: fc.series.map(s => s.projected), borderColor: '#35669B', borderDash: [5, 4], backgroundColor: 'var(--bg-surface-soft)', fill: true, tension: 0.25, pointRadius: 0 }
+                  { label: 'Saldo Proyeksi', data: fc.series.map(s => s.projected), borderColor: lineF, borderWidth: 2, borderDash: [5, 4], backgroundColor: fillF, fill: true, tension: 0.25, pointRadius: 0 }
                 ]
               },
               options: {
                 responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
-                scales: { y: { ticks: { callback: v => formatShortRp(v), font: { size: 9 } } }, x: { ticks: { maxTicksLimit: 8, font: { size: 9 } } } }
+                plugins: { legend: { labels: { boxWidth: 10, color: palF.text, font: { size: 11, weight: '700' } } } },
+                scales: {
+                  y: { grid: { color: palF.grid }, ticks: { color: palF.text, callback: v => formatShortRp(v), font: { size: 11 } } },
+                  x: { grid: { display: false }, ticks: { color: palF.text, maxTicksLimit: 8, font: { size: 11 } } }
+                }
               }
             });
           }
@@ -16851,7 +16866,7 @@
               responsive: true,
               maintainAspectRatio: false,
               cutout: '62%',
-              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11, weight: 'bold' } } } }
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, color: getChartPalette().text, font: { size: 11, weight: 'bold' } } } }
             }
           });
         }
@@ -16878,6 +16893,9 @@
           let cum = 0;
           const cumVals = months.map(m => (cum += byMonth[m]));
           if (pfGrowthChart) pfGrowthChart.destroy();
+          const palG = getChartPalette();
+          const lineG = state.theme === 'pro' ? '#8FB0FF' : (state.theme === 'dark' ? '#5B93CC' : '#35669B');
+          const fillG = state.theme === 'pro' ? 'rgba(143,176,255,0.18)' : (state.theme === 'dark' ? 'rgba(91,147,204,0.20)' : 'rgba(53,102,155,0.14)');
           pfGrowthChart = new Chart(growthCanvas, {
             type: 'line',
             data: {
@@ -16885,8 +16903,9 @@
               datasets: [{
                 label: 'Arus Modal Kumulatif (Rp)',
                 data: cumVals,
-                borderColor: '#35669b',
-                backgroundColor: 'var(--bg-surface-soft)',
+                borderColor: lineG,
+                borderWidth: 2,
+                backgroundColor: fillG,
                 fill: true,
                 tension: 0.3,
                 pointRadius: 4,
@@ -16896,7 +16915,10 @@
               responsive: true,
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
-              scales: { y: { ticks: { callback: v => formatRp(v) } } }
+              scales: {
+                y: { grid: { color: palG.grid }, ticks: { color: palG.text, font: { size: 11 }, callback: v => formatShortRp(v) } },
+                x: { grid: { display: false }, ticks: { color: palG.text, font: { size: 11 } } }
+              }
             }
           });
         }
@@ -28215,7 +28237,7 @@ duikuLock(); renderBerandaUxStrip();
 
   /* ================= LAPORAN ================= */
   var VALID_REPORTS = ['laba-rugi', 'arus-kas', 'level', 'smart-hub', 'alokasi', 'tren-komposisi', 'kekayaan'];
-  var COMP_PALETTE = ['#B4655E', '#5D84A3', '#6E8E5A', '#C89B54', '#7C6E9C', '#4E8E8A', '#C27E63', '#69788C'];
+  var COMP_PALETTE = ['#B4655E', '#5D84A3', '#6E8E5A', '#B07F3A', '#7C6E9C', '#4E8E8A', '#C27E63', '#69788C'];
   var compSelected = '';
 
   function reportYear() {
@@ -28355,9 +28377,10 @@ duikuLock(); renderBerandaUxStrip();
         },
         options: {
           responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { boxWidth: 10, color: pal.text, font: { size: 11, weight: '700' } } } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: pal.text } },
-            y: { grid: { color: pal.grid }, ticks: { color: pal.text, callback: function (v) { return formatShortRp(v); } } }
+            x: { grid: { display: false }, ticks: { color: pal.text, font: { size: 11 } } },
+            y: { grid: { color: pal.grid }, ticks: { color: pal.text, font: { size: 11 }, callback: function (v) { return formatShortRp(v); } } }
           }
         }
       });
@@ -29939,7 +29962,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   })();
   </script>
 
-<!-- DUIKU v26.23.0 UTANG PIUTANG PHONE START -->
+<!-- DUIKU v26.23.1 UTANG PIUTANG PHONE START -->
 <style>
 .duiku-debt-phone{display:none}
 .duiku-debt-info-inline{width:22px;height:22px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:12px;font-weight:900;cursor:pointer;vertical-align:middle}
@@ -30317,9 +30340,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.23.0 UTANG PIUTANG PHONE END -->
+<!-- DUIKU v26.23.1 UTANG PIUTANG PHONE END -->
 
-<!-- DUIKU v26.23.0 ASET INVESTASI PHONE START -->
+<!-- DUIKU v26.23.1 ASET INVESTASI PHONE START -->
 <style>
 .duiku-aset-phone{display:none}
 .ap-fab{display:none}
@@ -30843,9 +30866,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.23.0 ASET INVESTASI PHONE END -->
+<!-- DUIKU v26.23.1 ASET INVESTASI PHONE END -->
 
-<!-- DUIKU v26.23.0 TUJUAN KEUANGAN PHONE START -->
+<!-- DUIKU v26.23.1 TUJUAN KEUANGAN PHONE START -->
 <style>
 .duiku-tujuan-phone{display:none}
 .gp-fab{display:none}
@@ -31515,10 +31538,10 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.23.0 TUJUAN KEUANGAN PHONE END -->
+<!-- DUIKU v26.23.1 TUJUAN KEUANGAN PHONE END -->
 
 
-<!-- DUIKU v26.23.0 ACCOUNT PICKER PHONE START -->
+<!-- DUIKU v26.23.1 ACCOUNT PICKER PHONE START -->
 <style id="duiku-accsheet-css">
 .duiku-accfield{display:none}
 @media(max-width:767px){
@@ -31815,9 +31838,9 @@ try{new MutationObserver(queueScan).observe(document.documentElement,{childList:
 window.duikuEnhanceAccountSelects=scan;
 })();
 </script>
-<!-- DUIKU v26.23.0 ACCOUNT PICKER PHONE END -->
+<!-- DUIKU v26.23.1 ACCOUNT PICKER PHONE END -->
 
-<!-- DUIKU v26.23.0 LAPORAN WEALTH CHECKER PHONE START -->
+<!-- DUIKU v26.23.1 LAPORAN WEALTH CHECKER PHONE START -->
 <style>
 .duiku-laporan-phone{display:none}
 @media(max-width:767px){
@@ -31857,6 +31880,9 @@ window.duikuEnhanceAccountSelects=scan;
   .lp-green{color:var(--semantic-success)}.lp-red{color:var(--semantic-danger)}.lp-blue{color:var(--brand-primary)}
   html[data-theme="pro"] .lp-blue{color:#8FB0FF}
   .lp-note{font-size:12.5px;color:var(--text-muted);line-height:1.55;margin:14px 4px 0}
+  #view-laporan.lp-page .duiku-laporan-phone{padding-bottom:0}
+  #view-laporan.lp-page .lp-month{margin-bottom:0}
+  #view-laporan.lp-page[data-lp-page="smart-hub"] .lp-head,#view-laporan.lp-page[data-lp-page="level"] .lp-head{padding-bottom:0}
   /* Halaman fitur: isi existing tampil di bawah kepala halaman HP */
   #view-laporan.lp-page .lp-desktop-main{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
   #view-laporan.lp-page .lp-desktop-main>div:first-child,#view-laporan.lp-page .lp-desktop-main>div:nth-child(2){display:none!important}
@@ -32074,7 +32100,7 @@ window.duikuEnhanceAccountSelects=scan;
   }catch(e){}
 })();
 </script>
-<!-- DUIKU v26.23.0 LAPORAN WEALTH CHECKER PHONE END -->
+<!-- DUIKU v26.23.1 LAPORAN WEALTH CHECKER PHONE END -->
 
 </body>
 
