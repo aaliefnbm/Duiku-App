@@ -3909,14 +3909,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.19.8</span>
+              <span>Core Ledger v26.19.9</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.8 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.19.9 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5003,7 +5003,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.19.8 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.19.9 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5030,7 +5030,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.19.8</span>
+          <span>Core Ledger v26.19.9</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -6422,7 +6422,7 @@
         if (out.kategori === 'Kartu Kredit' && !out.linked_account_id) {
           const ccAcc = merged.accounts.find(a => (a.jenis === 'Kartu Kredit' || a.purpose === 'kredit')
             && a.nama.toLowerCase() === out.pihak.toLowerCase());
-          if (ccAcc) { out.linked_account_id = ccAcc.id; out.linked_account_name = ccAcc.nama; }
+          if (ccAcc) { out.linked_account_id = ccAcc.id; out.linked_account_name = ccAcc.nama; out.linked_account_auto = true; }
         }
         return out;
       });
@@ -20189,6 +20189,32 @@ duikuLock(); renderBerandaUxStrip();
    *      Arsip tidak mengubah saldo/kekayaan, hanya menyembunyikan dari
    *      pilihan transaksi baru. Tombstone hanya untuk hapus sungguhan.
    * ------------------------------------------------------------------ */
+  /* Catatan utang Kartu Kredit yang hanya tertaut ke rekening kartu
+     (ditautkan otomatis saat normalisasi karena pihak = nama kartu)
+     adalah cangkang duplikat kewajiban kartu, bukan riwayat utang
+     terpisah. Bila belum ada transaksi terkait utang itu, cangkang ini
+     tidak boleh memblokir hapus permanen rekening bersih; ia ikut
+     dihapus bersama rekeningnya. Utang dengan transaksi terkait
+     (dana masuk/pembayaran/bunga) tetap rujukan nyata. */
+  function isAutoCcDebtShell(acc, d) {
+    if (!acc || !d || d.jenis === 'Piutang') return false;
+    if (!/kartu kredit/i.test(String(d.kategori || ''))) return false;
+    var linked = d.linked_account_id
+      ? String(d.linked_account_id) === String(acc.id)
+      : d.linked_account_name === acc.nama;
+    if (!linked) return false;
+    var funding = d.rekening_id
+      ? String(d.rekening_id) === String(acc.id)
+      : d.rekening === acc.nama;
+    if (funding) return false;
+    var pihakSama = String(d.pihak || '').trim().toLowerCase()
+      === String(acc.nama || '').trim().toLowerCase();
+    if (!isCC(acc) && !pihakSama && !d.linked_account_auto) return false;
+    if ((state.transactions || []).some(function (t) {
+      return String(t.linked_debt_id || '') === String(d.id);
+    })) return false;
+    return true;
+  }
   function accountRefs(acc) {
     var id = String(acc.id), name = acc.nama;
     var hit = function (rec, idKeys, nameKeys) {
@@ -20205,8 +20231,12 @@ duikuLock(); renderBerandaUxStrip();
         return hit(t, ['rekening_asal_id', 'rekening_tujuan_id'], ['rekening_asal', 'rekening_tujuan']);
       }).length,
       debts: (state.debts || []).filter(function (d) {
-        return hit(d, ['rekening_id', 'linked_account_id'], ['rekening', 'linked_account_name']);
+        return !isAutoCcDebtShell(acc, d)
+          && hit(d, ['rekening_id', 'linked_account_id'], ['rekening', 'linked_account_name']);
       }).length,
+      debtShells: (state.debts || []).filter(function (d) {
+        return isAutoCcDebtShell(acc, d);
+      }),
       goals: (state.goals || []).filter(function (g) {
         return hit(g, ['linked_account_id'], ['linked_account'])
           || (g.plan && hit(g.plan, ['rekening_sumber_id'], ['rekening_sumber']));
@@ -20384,6 +20414,14 @@ duikuLock(); renderBerandaUxStrip();
     var refTotal = refs.tx + refs.debts + refs.goals + refs.goalActivities + refs.recurring + refs.bills;
     var bal = toIntRp(balances()[a.id]);
     var canDelete = refTotal === 0;
+    var shellSisa = (refs.debtShells || []).reduce(function (sum, d) {
+      return sum + Math.max(0, toIntRp(d.saldo_awal) - toIntRp(d.dibayar));
+    }, 0);
+    var shellText = (canDelete && refs.debtShells && refs.debtShells.length)
+      ? ' ' + refs.debtShells.length + ' catatan utang kartu kredit yang tertaut otomatis ke rekening ini'
+        + ' (tanpa riwayat transaksi, sisa tercatat <b>' + formatRp(shellSisa) + '</b>) ikut dihapus permanen'
+        + ' agar tidak tertinggal sebagai utang yatim. Arsipkan bila catatan itu sebenarnya masih nyata.'
+      : '';
     var refText = refTotal
       ? 'Masih dirujuk: ' + [refs.tx && refs.tx + ' transaksi', refs.debts && refs.debts + ' utang/piutang',
           refs.goals && refs.goals + ' tujuan', refs.goalActivities && refs.goalActivities + ' aktivitas tujuan',
@@ -20391,8 +20429,8 @@ duikuLock(); renderBerandaUxStrip();
           refs.bills && refs.bills + ' tagihan'].filter(Boolean).join(', ')
         + '. Menghapusnya akan memutus riwayat, jadi pilihan aman adalah <b>arsip</b>: saldo & kekayaan tetap dihitung, tetapi rekening tidak muncul untuk transaksi baru.'
       : (bal !== 0
-        ? 'Belum ada transaksi atau data lain yang merujuk rekening ini, jadi boleh dihapus permanen. Saldo awalnya <b>' + formatRp(bal) + '</b>; menghapusnya akan mengubah total kekayaan sebesar saldo itu. Arsipkan bila saldo ini sebenarnya masih nyata.'
-        : 'Rekening ini belum punya transaksi, tidak dirujuk data lain, dan saldonya nol, jadi aman dihapus permanen.');
+        ? ((refs.debtShells && refs.debtShells.length) ? 'Belum ada transaksi yang merujuk rekening ini, jadi boleh dihapus permanen.' : 'Belum ada transaksi atau data lain yang merujuk rekening ini, jadi boleh dihapus permanen.') + ' Saldo awalnya <b>' + formatRp(bal) + '</b>; menghapusnya akan mengubah total kekayaan sebesar saldo itu. Arsipkan bila saldo ini sebenarnya masih nyata.'
+        : ((refs.debtShells && refs.debtShells.length) ? 'Rekening ini belum punya transaksi dan saldonya nol, jadi boleh dihapus permanen.' : 'Rekening ini belum punya transaksi, tidak dirujuk data lain, dan saldonya nol, jadi aman dihapus permanen.')) + shellText;
     openModal((canDelete ? 'Hapus' : 'Arsipkan') + ' Rekening',
       '<div class="flex flex-col gap-3"><p class="text-xs font-semibold leading-relaxed">Rekening <b>'
       + esc(a.nama) + '</b>' + (a.archived ? ' (sudah diarsipkan)' : '') + '. ' + refText + '</p>'
@@ -20418,6 +20456,12 @@ duikuLock(); renderBerandaUxStrip();
     });
     var delBtn = document.getElementById('dacc-ok');
     if (delBtn) delBtn.addEventListener('click', function () {
+      (refs.debtShells || []).forEach(function (d) { markDeleted('debts', d.id); });
+      if (refs.debtShells && refs.debtShells.length) {
+        var shellIds = {};
+        refs.debtShells.forEach(function (d) { shellIds[String(d.id)] = true; });
+        state.debts = (state.debts || []).filter(function (d) { return !shellIds[String(d.id)]; });
+      }
       state.accounts = state.accounts.filter(function (x) { return String(x.id) !== String(a.id); });
       markDeleted('accounts', a.id);
       saveState(); closeModal(); rerender();
