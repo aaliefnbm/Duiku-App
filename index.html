@@ -2835,7 +2835,7 @@
     }
   
 
-    /* === DUIKU v26.23.3 Tambah/Edit Tujuan form — phone only (<=767px) ===
+    /* === DUIKU v26.23.4 Tambah/Edit Tujuan form — phone only (<=767px) ===
        Screenshot fix: cramped 3-col row, truncated selects (Rekening Sumber,
        Frekuensi "Bulana", warna "#..", Kaitkan Aset), save buttons cut off.
        Stack fields, max 2 cols, readable selects, sticky save, balanced type.
@@ -4027,14 +4027,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.23.3</span>
+              <span>Core Ledger v26.23.4</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.23.3 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.23.4 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4522,7 +4522,7 @@
 
       <!-- ================= VIEW 4: TUJUAN ================= -->
       <main id="view-tujuan" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Tujuan Keuangan (v26.23.3 preview) -->
+        <!-- Phone-only Tujuan Keuangan (v26.23.4 preview) -->
         <section id="tujuan-phone-root" class="duiku-tujuan-phone" aria-label="Tujuan Keuangan"></section>
         <section class="garden-card p-5 sm:p-6 flex flex-col gap-4 tujuan-desktop-block">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -4552,7 +4552,7 @@
 
       <!-- ================= VIEW 5: LAPORAN ================= -->
       <main id="view-laporan" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Laporan & Wealth Checker (v26.23.3) -->
+        <!-- Phone-only Laporan & Wealth Checker (v26.23.4) -->
         <section id="laporan-phone-root" class="duiku-laporan-phone" aria-label="Laporan dan Wealth Checker"></section>
         <section class="garden-card p-5 sm:p-6 flex flex-col gap-5 lp-desktop-main">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -4692,7 +4692,7 @@
 
       <!-- ================= VIEW 6B: ASET ================= -->
       <main id="view-aset" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Aset & Investasi (v26.23.3 preview) -->
+        <!-- Phone-only Aset & Investasi (v26.23.4 preview) -->
         <section id="aset-phone-root" class="duiku-aset-phone" aria-label="Aset dan Investasi"></section>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 aset-desktop-block">
           <div class="garden-card p-4">
@@ -4885,7 +4885,7 @@
           </div>
         </section>
 
-        <!-- Phone-only Utang & Piutang (v26.23.3 preview v3) -->
+        <!-- Phone-only Utang & Piutang (v26.23.4 preview v3) -->
         <section id="utang-phone-root" class="duiku-debt-phone" aria-label="Utang dan Piutang"></section>
 
         <!-- Dynamic Tab Body -->
@@ -5130,7 +5130,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.23.3 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.23.4 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5157,7 +5157,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.23.3</span>
+          <span>Core Ledger v26.23.4</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -16104,95 +16104,163 @@
       return { insights, recs, curLabel, prevLabel };
     }
 
-    function openAddRecurringModal() {
-      const accOpts = (state.accounts || []).map(a => `<option value="${esc(a.nama)}">${esc(a.nama)}</option>`).join('');
+    function openAddRecurringModal(editId) {
+      const editing = editId ? (state.recurring || []).find(r => String(r.id) === String(editId)) : null;
+      if (editId && !editing) return showToast('Jadwal berulang tidak ditemukan', 'error');
+      const selAccName = editing ? (editing.rekening || '') : '';
+      const accOpts = (state.accounts || [])
+        .filter(a => !a.archived || a.nama === selAccName)
+        .map(a => `<option value="${esc(a.nama)}" data-account-id="${esc(a.id)}" ${a.nama === selAccName ? 'selected' : ''}>${esc(a.nama)}${a.archived ? ' [Arsip]' : ''}</option>`).join('');
       const getRecCats = (tp) => (tp === 'pendapatan' ? (state.categories.pendapatan || []) : (state.categories.pengeluaran || []));
-      const cats = getRecCats('pengeluaran');
-      const catOpts = cats.map(c => `<option value="${esc(c)}">${esc(formatCategoryOptionLabel(c))}</option>`).join('');
-      openModal('Tambah Transaksi Berulang', `
-        <form id="rec-form" class="space-y-3">
-          <div><label class="text-xs font-bold block mb-1">Nama Jadwal</label><input id="rec-nama" type="text" placeholder="mis. Gaji Bulanan / Internet" class="duiku-input text-xs" required /></div>
+      const curTipe = editing ? (editing.tipe || 'pengeluaran') : 'pengeluaran';
+      const cats = Array.from(new Set([...getRecCats(curTipe), ...(editing && editing.kategori ? [editing.kategori] : [])]));
+      const catOpts = cats.map(c => `<option value="${esc(c)}" ${editing && c === editing.kategori ? 'selected' : ''}>${esc(formatCategoryOptionLabel(c))}</option>`).join('');
+      openModal(editing ? 'Edit Jadwal Berulang' : 'Tambah Transaksi Berulang', `
+        <form id="${editing ? 'edit-rec-form' : 'rec-form'}" class="space-y-3">
+          ${editing ? `<p class="text-[11.5px] font-semibold leading-relaxed px-3 py-2 rounded-xl" style="background:var(--surface-soft); color:var(--text-secondary);">Ini mengubah <b>seluruh jadwal berulang</b>, bukan satu tanggal saja. Transaksi yang sudah tercatat tidak berubah.</p>` : ''}
+          <div><label class="text-xs font-bold block mb-1">Nama Jadwal</label><input id="rec-nama" type="text" placeholder="mis. Gaji Bulanan / Internet" class="duiku-input text-xs" value="${esc(editing ? editing.nama || '' : '')}" required /></div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-bold block mb-1">Jenis</label><select id="rec-tipe" class="duiku-input text-xs"><option value="pengeluaran">Pengeluaran</option><option value="pendapatan">Pendapatan</option></select></div>
-            <div><label class="text-xs font-bold block mb-1">Nominal (Rp)</label><input id="rec-nom" type="text" inputmode="decimal" placeholder="500.000" class="duiku-input text-xs font-bold tabular-nums" required /></div>
+            <div><label class="text-xs font-bold block mb-1">Jenis</label><select id="rec-tipe" class="duiku-input text-xs"><option value="pengeluaran" ${curTipe === 'pengeluaran' ? 'selected' : ''}>Pengeluaran</option><option value="pendapatan" ${curTipe === 'pendapatan' ? 'selected' : ''}>Pendapatan</option></select></div>
+            <div><label class="text-xs font-bold block mb-1">Nominal (Rp)</label><input id="rec-nom" type="text" inputmode="decimal" placeholder="500.000" class="duiku-input text-xs font-bold tabular-nums" value="${editing ? formatIdNumber(toIntRp(editing.nominal), 0) : ''}" required /></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div><label class="text-xs font-bold block mb-1">Kategori</label><select id="rec-kat" class="duiku-input text-xs">${catOpts}</select></div>
-            <div><label class="text-xs font-bold block mb-1">Frekuensi</label><select id="rec-freq" class="duiku-input text-xs"><option value="bulanan">Bulanan</option><option value="mingguan">Mingguan</option><option value="tahunan">Tahunan</option></select></div>
+            <div><label class="text-xs font-bold block mb-1">Frekuensi</label><select id="rec-freq" class="duiku-input text-xs">${['bulanan', 'mingguan', 'tahunan'].map(f => `<option value="${f}" ${editing && (editing.frekuensi || 'bulanan') === f ? 'selected' : ''}>${f[0].toUpperCase() + f.slice(1)}</option>`).join('')}</select></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-bold block mb-1">Tanggal Mulai</label><input id="rec-date" type="date" value="${getJakartaParts().iso}" class="duiku-input text-xs" required /></div>
+            <div><label class="text-xs font-bold block mb-1">Tanggal Mulai</label><input id="rec-date" type="date" value="${esc(editing ? editing.tanggal_mulai || getJakartaParts().iso : getJakartaParts().iso)}" class="duiku-input text-xs" required /></div>
             <div><label class="text-xs font-bold block mb-1">Rekening</label><select id="rec-acc" class="duiku-input text-xs">${accOpts}</select></div>
           </div>
-          <button type="submit" class="btn-primary w-full text-xs">Simpan Jadwal Berulang</button>
+          ${editing ? `<label class="flex items-center gap-2.5 text-xs font-bold px-3 py-2.5 rounded-xl cursor-pointer" style="background:var(--surface-soft);"><input id="rec-aktif" type="checkbox" ${editing.aktif ? 'checked' : ''} class="w-4 h-4" /> Jadwal aktif</label>` : ''}
+          <button type="submit" class="btn-primary w-full text-xs" style="min-height:44px;">${editing ? 'Simpan Perubahan Jadwal' : 'Simpan Jadwal Berulang'}</button>
         </form>
       `);
       bindIdMoneyInput(document.getElementById('rec-nom'));
       document.getElementById('rec-tipe')?.addEventListener('change', ev => {
-        const list = getRecCats(ev.target.value);
+        const list = Array.from(new Set([...getRecCats(ev.target.value), ...(editing && editing.kategori ? [editing.kategori] : [])]));
         const sel = document.getElementById('rec-kat');
-        if (sel) sel.innerHTML = list.map(c => `<option value="${esc(c)}">${esc(formatCategoryOptionLabel(c))}</option>`).join('');
+        if (sel) sel.innerHTML = list.map(c => `<option value="${esc(c)}" ${editing && c === editing.kategori ? 'selected' : ''}>${esc(formatCategoryOptionLabel(c))}</option>`).join('');
       });
-      document.getElementById('rec-form').addEventListener('submit', ev => {
+      const formEl = document.getElementById(editing ? 'edit-rec-form' : 'rec-form');
+      formEl.addEventListener('submit', ev => {
         ev.preventDefault();
+        const nama = document.getElementById('rec-nama').value.trim();
         const nom = Math.round(parseIdNumber(document.getElementById('rec-nom').value));
         const dt = document.getElementById('rec-date').value;
+        if (!nama) return showToast('Nama jadwal wajib diisi', 'error');
         if (!isValidISODate(dt)) return showToast('Tanggal mulai tidak valid', 'error');
         if (nom <= 0) return showToast('Nominal harus lebih dari 0', 'error');
+        const accSel = document.getElementById('rec-acc');
+        const accId = accSel.selectedOptions[0]?.dataset.accountId || '';
+        const acc = (state.accounts || []).find(a => String(a.id) === String(accId)) || (state.accounts || []).find(a => a.nama === accSel.value);
+        if (!acc) return showToast('Pilih rekening jadwal berulang', 'error');
+        if (editing) {
+          Object.assign(editing, {
+            nama,
+            tipe: document.getElementById('rec-tipe').value,
+            nominal: nom,
+            kategori: document.getElementById('rec-kat').value,
+            frekuensi: document.getElementById('rec-freq').value,
+            tanggal_mulai: dt,
+            dayOfMonth: Number(dt.slice(8)) || 1,
+            rekening: acc.nama,
+            rekening_id: acc.id,
+            aktif: document.getElementById('rec-aktif')?.checked !== false
+          });
+          duikuTouch(editing);
+          saveState(); closeModal(); renderCurrentView();
+          showToast('Jadwal berulang diperbarui', 'success');
+          if (editing.aktif && typeof processDueRecurring === 'function') {
+            setTimeout(() => { try { processDueRecurring(); renderCurrentView(); } catch (_) {} }, 60);
+          }
+          return;
+        }
         if (!Array.isArray(state.recurring)) state.recurring = [];
-        state.recurring.push({
+        const rule = {
           id: 'rec-' + Date.now(),
-          nama: document.getElementById('rec-nama').value.trim(),
+          nama,
           tipe: document.getElementById('rec-tipe').value,
           nominal: nom,
           kategori: document.getElementById('rec-kat').value,
           frekuensi: document.getElementById('rec-freq').value,
           tanggal_mulai: dt,
           dayOfMonth: Number(dt.slice(8)) || 1,
-          rekening: document.getElementById('rec-acc').value,
+          rekening: acc.nama,
+          rekening_id: acc.id,
           aktif: true,
           last_posted_key: ''
-        });
+        };
+        duikuTouch(rule);
+        state.recurring.push(rule);
         saveState(); closeModal(); renderSmartHub(); showToast('Transaksi berulang disimpan', 'success');
       });
     }
 
-    function openAddBillModal() {
-      const accOpts = (state.accounts || []).map(a => `<option value="${esc(a.nama)}">${esc(a.nama)}</option>`).join('');
-      const cats = [...(state.categories.pengeluaran || [])];
-      const catOpts = cats.map(c => `<option value="${esc(c)}">${esc(formatCategoryOptionLabel(c))}</option>`).join('');
-      openModal('Tambah Pengingat Tagihan', `
-        <form id="bill-form" class="space-y-3">
-          <div><label class="text-xs font-bold block mb-1">Nama Tagihan</label><input id="bill-nama" type="text" placeholder="mis. Listrik PLN / WiFi" class="duiku-input text-xs" required /></div>
+    function openAddBillModal(editId) {
+      const editing = editId ? (state.bills || []).find(b => String(b.id) === String(editId)) : null;
+      if (editId && !editing) return showToast('Pengingat tagihan tidak ditemukan', 'error');
+      const selAccName = editing ? (editing.rekening || '') : '';
+      const accOpts = (state.accounts || [])
+        .filter(a => !a.archived || a.nama === selAccName)
+        .map(a => `<option value="${esc(a.nama)}" data-account-id="${esc(a.id)}" ${a.nama === selAccName ? 'selected' : ''}>${esc(a.nama)}${a.archived ? ' [Arsip]' : ''}</option>`).join('');
+      const cats = Array.from(new Set([...(state.categories.pengeluaran || []), ...(editing && editing.kategori ? [editing.kategori] : [])]));
+      const catOpts = cats.map(c => `<option value="${esc(c)}" ${editing && c === editing.kategori ? 'selected' : ''}>${esc(formatCategoryOptionLabel(c))}</option>`).join('');
+      openModal(editing ? 'Edit Pengingat Tagihan' : 'Tambah Pengingat Tagihan', `
+        <form id="${editing ? 'edit-bill-form' : 'bill-form'}" class="space-y-3">
+          ${editing && editing.status === 'paid' ? `<p class="text-[11.5px] font-semibold leading-relaxed px-3 py-2 rounded-xl" style="background:var(--surface-soft); color:var(--text-secondary);">Tagihan ini sudah <b>lunas</b>. Mengubah pengingat tidak mengubah transaksi pembayaran yang sudah tercatat.</p>` : ''}
+          <div><label class="text-xs font-bold block mb-1">Nama Tagihan</label><input id="bill-nama" type="text" placeholder="mis. Listrik PLN / WiFi" class="duiku-input text-xs" value="${esc(editing ? editing.nama || '' : '')}" required /></div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-bold block mb-1">Nominal (Rp)</label><input id="bill-nom" type="text" inputmode="decimal" placeholder="350.000" class="duiku-input text-xs font-bold tabular-nums" required /></div>
-            <div><label class="text-xs font-bold block mb-1">Jatuh Tempo</label><input id="bill-due" type="date" value="${getJakartaParts().iso}" class="duiku-input text-xs" required /></div>
+            <div><label class="text-xs font-bold block mb-1">Nominal (Rp)</label><input id="bill-nom" type="text" inputmode="decimal" placeholder="350.000" class="duiku-input text-xs font-bold tabular-nums" value="${editing ? formatIdNumber(toIntRp(editing.nominal), 0) : ''}" required /></div>
+            <div><label class="text-xs font-bold block mb-1">Jatuh Tempo</label><input id="bill-due" type="date" value="${esc(editing ? editing.due_date || getJakartaParts().iso : getJakartaParts().iso)}" class="duiku-input text-xs" required /></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div><label class="text-xs font-bold block mb-1">Kategori</label><select id="bill-kat" class="duiku-input text-xs">${catOpts}</select></div>
             <div><label class="text-xs font-bold block mb-1">Rekening</label><select id="bill-acc" class="duiku-input text-xs">${accOpts}</select></div>
           </div>
-          <button type="submit" class="btn-primary w-full text-xs">Simpan Tagihan</button>
+          <button type="submit" class="btn-primary w-full text-xs" style="min-height:44px;">${editing ? 'Simpan Perubahan Tagihan' : 'Simpan Tagihan'}</button>
         </form>
       `);
       bindIdMoneyInput(document.getElementById('bill-nom'));
-      document.getElementById('bill-form').addEventListener('submit', ev => {
+      const formEl = document.getElementById(editing ? 'edit-bill-form' : 'bill-form');
+      formEl.addEventListener('submit', ev => {
         ev.preventDefault();
+        const nama = document.getElementById('bill-nama').value.trim();
         const nom = Math.round(parseIdNumber(document.getElementById('bill-nom').value));
         const due = document.getElementById('bill-due').value;
+        if (!nama) return showToast('Nama tagihan wajib diisi', 'error');
         if (!isValidISODate(due)) return showToast('Tanggal jatuh tempo tidak valid', 'error');
         if (nom <= 0) return showToast('Nominal harus lebih dari 0', 'error');
+        const accSel = document.getElementById('bill-acc');
+        const accId = accSel.selectedOptions[0]?.dataset.accountId || '';
+        const acc = (state.accounts || []).find(a => String(a.id) === String(accId)) || (state.accounts || []).find(a => a.nama === accSel.value);
+        if (editing) {
+          Object.assign(editing, {
+            nama,
+            nominal: nom,
+            kategori: document.getElementById('bill-kat').value,
+            due_date: due,
+            rekening: acc ? acc.nama : '',
+            rekening_id: acc ? acc.id : ''
+          });
+          duikuTouch(editing);
+          saveState(); closeModal(); renderCurrentView();
+          showToast('Pengingat tagihan diperbarui', 'success');
+          return;
+        }
         if (!Array.isArray(state.bills)) state.bills = [];
-        state.bills.push({
+        const bill = {
           id: 'bill-' + Date.now(),
-          nama: document.getElementById('bill-nama').value.trim(),
+          nama,
           nominal: nom,
           kategori: document.getElementById('bill-kat').value,
           due_date: due,
-          rekening: document.getElementById('bill-acc').value,
+          rekening: acc ? acc.nama : '',
+          rekening_id: acc ? acc.id : '',
           status: 'unpaid',
           paid_tx_id: ''
-        });
+        };
+        duikuTouch(bill);
+        state.bills.push(bill);
         saveState(); closeModal(); renderSmartHub(); showToast('Pengingat tagihan ditambahkan', 'success');
       });
     }
@@ -16296,6 +16364,7 @@
                     <div class="text-[10.5px] font-semibold mt-0.5" style="color:var(--text-muted);">${r.tipe === 'pendapatan' ? '+' : '−'}${formatRp(r.nominal)} • ${esc(r.rekening)}</div>
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-cal-edit-rec="${esc(r.id)}" class="text-[10px] font-bold px-2 py-1 rounded-lg cursor-pointer" style="background:var(--surface-solid); color:var(--brand-primary); min-height:32px;">Edit</button>
                     <button type="button" data-toggle-rec="${esc(r.id)}" class="text-[10px] font-bold px-2 py-1 rounded-lg cursor-pointer" style="background:${r.aktif ? 'rgba(61,115,57,0.14)' : 'var(--surface-solid)'}; color:${r.aktif ? 'var(--semantic-success)' : 'var(--text-muted)'};">${r.aktif ? 'Aktif' : 'Nonaktif'}</button>
                     <button type="button" data-del-rec="${esc(r.id)}" class="w-6 h-6 rounded-lg inline-flex items-center justify-center cursor-pointer" style="background:rgba(180,76,69,0.10); color:var(--semantic-danger);"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
                   </div>
@@ -16319,6 +16388,7 @@
                       </div>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-cal-edit-bill="${esc(b.id)}" class="text-[10px] font-bold px-2 py-1 rounded-lg cursor-pointer" style="background:var(--surface-solid); color:var(--brand-primary); min-height:32px;">Edit</button>
                       ${b.status !== 'paid' ? `<button type="button" data-pay-bill="${esc(b.id)}" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg cursor-pointer" style="background:var(--brand-primary); color:var(--brand-on-primary);">Bayar</button>` : ''}
                       <button type="button" data-del-bill="${esc(b.id)}" class="w-6 h-6 rounded-lg inline-flex items-center justify-center cursor-pointer" style="background:rgba(180,76,69,0.10); color:var(--semantic-danger);"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
                     </div>
@@ -16434,7 +16504,7 @@
               amount: toIntRp(r.nominal),
               direction: r.tipe === 'pendapatan' ? 'in' : 'out',
               sub: `${r.frekuensi || 'bulanan'} • ${r.rekening || '-'}`,
-              source: 'recurring',
+              source: 'recurring', sourceId: r.id,
             });
           }
         });
@@ -16456,7 +16526,7 @@
           statusBg: st.bg,
           billId: b.id,
           isPaid: b.status === 'paid',
-          source: 'bill',
+          source: 'bill', sourceId: b.id,
         });
       });
 
@@ -16489,12 +16559,50 @@
           amount: toIntRp(t.nominal),
           direction: t.tipe === 'pendapatan' ? 'in' : (t.tipe === 'pengeluaran' ? 'out' : 'neutral'),
           sub: `${t.kategori || t.tipe} • ${t.rekening_asal || '-'}`,
-          source: 'tx',
+          source: 'tx', sourceId: t.tx_id,
         });
       });
 
       events.sort((a, b) => a.date.localeCompare(b.date) || b.amount - a.amount);
       return events;
+    }
+
+    /* v26.23.4: aksi agenda Kalender dibedakan menurut sumbernya.
+       Tagihan -> edit/hapus pengingat; jadwal berulang -> edit/hapus
+       seluruh jadwal; transaksi aktual -> edit/hapus transaksi (saldo
+       ikut berubah). Item turunan (tujuan/utang/kartu kredit) tidak
+       diberi hapus palsu, hanya jalan ke modul asalnya. */
+    function calEventActionsHtml(e) {
+      const btn = 'flex-1 text-[11.5px] font-extrabold px-3 rounded-xl cursor-pointer inline-flex items-center justify-center gap-1.5';
+      const editStyle = 'min-height:44px; background:var(--surface-soft); color:var(--brand-primary); border:1px solid var(--border-soft);';
+      const delStyle = 'min-height:44px; background:rgba(180,76,69,0.10); color:var(--semantic-danger); border:1px solid rgba(180,76,69,0.25);';
+      const wrap = inner => `<div class="flex flex-wrap gap-2 pt-2 mt-1 border-t" style="border-color:var(--border-soft);">${inner}</div>`;
+      if (e.source === 'bill' && e.sourceId) {
+        return wrap(
+          `<button type="button" data-cal-edit-bill="${esc(e.sourceId)}" class="${btn}" style="${editStyle}" aria-label="Edit tagihan ${esc(e.title)}"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit tagihan</button>`
+          + `<button type="button" data-cal-del-bill="${esc(e.sourceId)}" class="${btn}" style="${delStyle}" aria-label="Hapus tagihan ${esc(e.title)}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Hapus</button>`);
+      }
+      if (e.source === 'recurring' && e.sourceId) {
+        return wrap(
+          `<button type="button" data-cal-edit-rec="${esc(e.sourceId)}" class="${btn}" style="${editStyle}" aria-label="Edit jadwal berulang ${esc(e.title)}"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit jadwal</button>`
+          + `<button type="button" data-cal-del-rec="${esc(e.sourceId)}" class="${btn}" style="${delStyle}" aria-label="Hapus jadwal berulang ${esc(e.title)}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Hapus jadwal</button>`);
+      }
+      if (e.source === 'tx' && e.sourceId) {
+        return wrap(
+          `<button type="button" data-edit-tx="${esc(e.sourceId)}" class="${btn}" style="${editStyle}" aria-label="Edit transaksi ${esc(e.title)}"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit transaksi</button>`
+          + `<button type="button" data-cal-del-tx="${esc(e.sourceId)}" class="${btn}" style="${delStyle}" aria-label="Hapus transaksi ${esc(e.title)}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Hapus</button>`);
+      }
+      const derived = {
+        'goal': ['tujuan', 'Tujuan Keuangan'],
+        'goal-plan': ['tujuan', 'Tujuan Keuangan'],
+        'debt': ['utang', 'Utang & Piutang'],
+        'debt-installment': ['utang', 'Utang & Piutang'],
+        'credit-card': ['rekening', 'Rekening & Kantong']
+      }[e.source];
+      if (derived) {
+        return wrap(`<button type="button" data-cal-goto="${derived[0]}" class="${btn}" style="${editStyle}">Kelola di ${derived[1]}</button>`);
+      }
+      return '';
     }
 
     function renderCalSelectedDetail(allEvents) {
@@ -16549,6 +16657,7 @@
             </div>
             <div class="text-xs font-bold leading-snug" style="color:var(--text-primary);">${esc(e.title)}</div>
             <div class="text-[10.5px] font-semibold" style="color:${e.statusColor || 'var(--text-muted)'};">${esc(e.sub)}</div>
+            ${calEventActionsHtml(e)}
           </div>`;
       }).join('');
     }
@@ -16709,16 +16818,19 @@
             const amtPrefix = e.direction === 'in' ? '+' : (e.direction === 'out' ? '-' : '');
             const amtColor = e.direction === 'in' ? 'var(--semantic-success)' : (e.direction === 'out' ? 'var(--semantic-danger)' : 'var(--text-primary)');
             return `
-              <button type="button" data-cal-day="${e.date}" class="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-left cursor-pointer" style="background:var(--surface-card); border-color:var(--border-soft);">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full shrink-0" style="color:${meta.color}; background:${meta.bg};">${meta.label}</span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold truncate" style="color:var(--text-primary);">${esc(e.title)}</div>
-                    <div class="text-[10.5px] font-semibold" style="color:var(--text-muted);">${e.date} • ${esc(e.sub)}</div>
-                  </div>
-                </div>
-                <div class="text-xs font-black tabular-nums shrink-0" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount) : '-'}</div>
-              </button>`;
+              <div class="p-3 rounded-xl border flex flex-col gap-1" style="background:var(--surface-card); border-color:var(--border-soft);">
+                <button type="button" data-cal-day="${e.date}" class="flex flex-wrap items-center justify-between gap-2 text-left cursor-pointer w-full" style="min-height:44px;">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full shrink-0" style="color:${meta.color}; background:${meta.bg};">${meta.label}</span>
+                    <span class="min-w-0">
+                      <span class="block text-xs font-bold truncate" style="color:var(--text-primary);">${esc(e.title)}</span>
+                      <span class="block text-[10.5px] font-semibold" style="color:var(--text-muted);">${e.date} • ${esc(e.sub)}</span>
+                    </span>
+                  </span>
+                  <span class="text-xs font-black tabular-nums shrink-0" style="color:${amtColor};">${e.amount > 0 ? amtPrefix + formatRp(e.amount) : '-'}</span>
+                </button>
+                ${calEventActionsHtml(e)}
+              </div>`;
           }).join('')}</div>` + (agendaPhone && agendaPages > 1 ? `
             <div class="flex items-center justify-between gap-2 mt-3">
               <button type="button" data-cal-agenda-page="prev" class="btn-soft text-xs px-4 py-2.5 font-extrabold" ${calUI.agendaPage <= 0 ? 'disabled style="opacity:.45;"' : ''}>← Sebelumnya</button>
@@ -21803,7 +21915,7 @@ duikuLock(); renderBerandaUxStrip();
           title: r.nama, amount: toIntRp(r.nominal),
           direction: r.tipe === 'pendapatan' ? 'in' : 'out',
           sub: (r.frekuensi || 'bulanan') + ' • ' + (r.rekening || '-') + ' • terjadwal',
-          source: 'recurring'
+          source: 'recurring', sourceId: r.id
         });
       });
     });
@@ -21815,7 +21927,7 @@ duikuLock(); renderBerandaUxStrip();
         id: 'bill-' + b.id, date: b.due_date, type: 'tagihan', title: b.nama,
         amount: toIntRp(b.nominal), direction: 'out', sub: st.label,
         statusColor: st.color, statusBg: st.bg, billId: b.id,
-        isPaid: b.status === 'paid', source: 'bill'
+        isPaid: b.status === 'paid', source: 'bill', sourceId: b.id
       });
     });
     /* 3. Goal: tenggat + rencana setoran bulanan. */
@@ -21905,7 +22017,7 @@ duikuLock(); renderBerandaUxStrip();
         amount: toIntRp(t.nominal), direction: dir,
         sub: (t.kategori || t.tipe) + ' • ' + (t.rekening_asal || '-')
           + (t.recurring_id ? ' • berulang tercatat' : ''),
-        source: 'tx'
+        source: 'tx', sourceId: t.tx_id
       });
     });
     events.sort(function (a, b) {
@@ -29965,7 +30077,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   })();
   </script>
 
-<!-- DUIKU v26.23.3 UTANG PIUTANG PHONE START -->
+<!-- DUIKU v26.23.4 UTANG PIUTANG PHONE START -->
 <style>
 .duiku-debt-phone{display:none}
 .duiku-debt-info-inline{width:22px;height:22px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:12px;font-weight:900;cursor:pointer;vertical-align:middle}
@@ -30343,9 +30455,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.23.3 UTANG PIUTANG PHONE END -->
+<!-- DUIKU v26.23.4 UTANG PIUTANG PHONE END -->
 
-<!-- DUIKU v26.23.3 ASET INVESTASI PHONE START -->
+<!-- DUIKU v26.23.4 ASET INVESTASI PHONE START -->
 <style>
 .duiku-aset-phone{display:none}
 .ap-fab{display:none}
@@ -30869,9 +30981,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.23.3 ASET INVESTASI PHONE END -->
+<!-- DUIKU v26.23.4 ASET INVESTASI PHONE END -->
 
-<!-- DUIKU v26.23.3 TUJUAN KEUANGAN PHONE START -->
+<!-- DUIKU v26.23.4 TUJUAN KEUANGAN PHONE START -->
 <style>
 .duiku-tujuan-phone{display:none}
 .gp-fab{display:none}
@@ -31541,10 +31653,10 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.23.3 TUJUAN KEUANGAN PHONE END -->
+<!-- DUIKU v26.23.4 TUJUAN KEUANGAN PHONE END -->
 
 
-<!-- DUIKU v26.23.3 ACCOUNT PICKER PHONE START -->
+<!-- DUIKU v26.23.4 ACCOUNT PICKER PHONE START -->
 <style id="duiku-accsheet-css">
 .duiku-accfield{display:none}
 @media(max-width:767px){
@@ -31559,7 +31671,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   .duiku-accfield .bal small{display:block;font-size:10.5px;font-weight:800;color:var(--text-muted)}
   .duiku-accfield .chev{flex:none;color:var(--text-muted);font-size:18px;line-height:1}
   .duiku-accfield[disabled]{opacity:.55;cursor:default}
-  /* v26.23.3: sel rekening di grid/baris form HP selalu selebar penuh.
+  /* v26.23.4: sel rekening di grid/baris form HP selalu selebar penuh.
      Sebelumnya di grid 2 kolom (mis. Kategori | Rekening pada Tambah
      Pengingat Tagihan) tombol berisi lencana+nama+saldo terjepit di
      kolom sempit sampai nama tampil vertikal per huruf. */
@@ -31858,9 +31970,9 @@ try{new MutationObserver(queueScan).observe(document.documentElement,{childList:
 window.duikuEnhanceAccountSelects=scan;
 })();
 </script>
-<!-- DUIKU v26.23.3 ACCOUNT PICKER PHONE END -->
+<!-- DUIKU v26.23.4 ACCOUNT PICKER PHONE END -->
 
-<!-- DUIKU v26.23.3 LAPORAN WEALTH CHECKER PHONE START -->
+<!-- DUIKU v26.23.4 LAPORAN WEALTH CHECKER PHONE START -->
 <style>
 .duiku-laporan-phone{display:none}
 @media(max-width:767px){
@@ -32123,7 +32235,106 @@ window.duikuEnhanceAccountSelects=scan;
   }catch(e){}
 })();
 </script>
-<!-- DUIKU v26.23.3 LAPORAN WEALTH CHECKER PHONE END -->
+<!-- DUIKU v26.23.4 LAPORAN WEALTH CHECKER PHONE END -->
+
+<!-- DUIKU v26.23.4 KALENDER AGENDA EDIT HAPUS START -->
+<script>
+(function () {
+  if (window.__duikuCalAgendaCrudInstalled) return;
+  window.__duikuCalAgendaCrudInstalled = true;
+  window.openEditBillModal = function (id) { openAddBillModal(id); };
+  window.openEditRecurringModal = function (id) { openAddRecurringModal(id); };
+
+  function confirmCalDelete(title, bodyHtml, onOk) {
+    openModal(title,
+      '<div class="flex flex-col gap-3">'
+      + '<p class="text-xs font-semibold leading-relaxed" style="color:var(--text-secondary);">' + bodyHtml + '</p>'
+      + '<div class="flex flex-wrap justify-between gap-2 pt-2 border-t" style="border-color:var(--border-soft);">'
+      + '<button type="button" id="cal-del-cancel" class="btn-soft text-xs" style="min-height:44px;">Batal</button>'
+      + '<button type="button" id="cal-del-ok" class="text-xs font-extrabold px-4 rounded-xl text-white cursor-pointer" style="min-height:44px; background:var(--semantic-danger);">Ya, hapus</button>'
+      + '</div></div>');
+    document.getElementById('cal-del-cancel').addEventListener('click', closeModal);
+    document.getElementById('cal-del-ok').addEventListener('click', function () { onOk(); });
+  }
+
+  function deleteBillAgenda(id) {
+    var bill = (state.bills || []).find(function (b) { return String(b.id) === String(id); });
+    if (!bill) return showToast('Pengingat tagihan tidak ditemukan', 'error');
+    var paid = bill.status === 'paid';
+    confirmCalDelete('Hapus Pengingat Tagihan',
+      'Yakin menghapus pengingat tagihan <b>' + esc(bill.nama) + '</b> (' + formatRp(bill.nominal) + ', jatuh tempo ' + esc(bill.due_date || '-') + ')?'
+      + (paid
+        ? ' Tagihan ini sudah lunas: <b>transaksi pembayarannya tetap ada</b> di riwayat, hanya pengingatnya yang hilang.'
+        : ' Ini hanya pengingat, <b>saldo tidak berubah</b>.'),
+      function () {
+        (state.transactions || []).forEach(function (t) {
+          if (String(t.linked_bill_id || '') === String(bill.id)) {
+            delete t.linked_bill_id;
+            if (typeof duikuTouch === 'function') duikuTouch(t);
+          }
+        });
+        state.bills = (state.bills || []).filter(function (b) { return String(b.id) !== String(bill.id); });
+        if (typeof duikuMarkDeleted === 'function') duikuMarkDeleted('bills', bill.id);
+        saveState(); closeModal(); renderCurrentView();
+        showToast('Pengingat tagihan "' + bill.nama + '" dihapus', 'info');
+      });
+  }
+
+  function deleteRecurringAgenda(id) {
+    var rule = (state.recurring || []).find(function (r) { return String(r.id) === String(id); });
+    if (!rule) return showToast('Jadwal berulang tidak ditemukan', 'error');
+    confirmCalDelete('Hapus Jadwal Berulang',
+      'Yakin menghapus jadwal berulang <b>' + esc(rule.nama) + '</b> (' + esc(rule.frekuensi || 'bulanan') + ', ' + formatRp(rule.nominal) + ')?'
+      + ' Semua kemunculan berikutnya di kalender ikut hilang. <b>Transaksi yang sudah tercatat tetap ada</b> dan saldo tidak berubah.',
+      function () {
+        state.recurring = (state.recurring || []).filter(function (r) { return String(r.id) !== String(rule.id); });
+        if (typeof duikuMarkDeleted === 'function') duikuMarkDeleted('recurring', rule.id);
+        saveState(); closeModal(); renderCurrentView();
+        showToast('Jadwal berulang "' + rule.nama + '" dihapus', 'info');
+      });
+  }
+
+  function deleteTxAgenda(id) {
+    var tx = (state.transactions || []).find(function (t) { return String(t.tx_id || t.id) === String(id); });
+    if (!tx) return showToast('Transaksi tidak ditemukan', 'error');
+    confirmCalDelete('Hapus Transaksi',
+      'Yakin menghapus transaksi <b>' + esc(tx.catatan || tx.kategori || tx.tipe) + '</b> (' + formatRp(tx.nominal) + ', ' + esc(tx.tanggal || '-') + ')?'
+      + ' Ini transaksi aktual: <b>dampak saldo/aset/utang/tujuan terkait akan dikembalikan</b>.'
+      + (tx.linked_bill_id ? ' Tagihan terkait kembali berstatus belum lunas.' : '')
+      + (tx.recurring_id ? ' Jadwal berulangnya sendiri tidak ikut terhapus.' : ''),
+      function () {
+        var res = (typeof deleteTransactionWithSnapshot === 'function')
+          ? deleteTransactionWithSnapshot(tx.tx_id || tx.id)
+          : { ok: false, error: 'Fungsi hapus transaksi tidak tersedia.' };
+        if (!res.ok) { showToast(res.error || 'Transaksi tidak dapat dihapus', 'error'); return; }
+        closeModal(); renderCurrentView();
+        showToast('Transaksi dihapus & dampak saldo/aset dikembalikan', 'info');
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var editBill = t.closest('[data-cal-edit-bill]');
+    if (editBill) { e.preventDefault(); e.stopPropagation(); openAddBillModal(editBill.getAttribute('data-cal-edit-bill')); return; }
+    var editRec = t.closest('[data-cal-edit-rec]');
+    if (editRec) { e.preventDefault(); e.stopPropagation(); openAddRecurringModal(editRec.getAttribute('data-cal-edit-rec')); return; }
+    var delBill = t.closest('[data-cal-del-bill]');
+    if (delBill) { e.preventDefault(); e.stopPropagation(); deleteBillAgenda(delBill.getAttribute('data-cal-del-bill')); return; }
+    var delRec = t.closest('[data-cal-del-rec]');
+    if (delRec) { e.preventDefault(); e.stopPropagation(); deleteRecurringAgenda(delRec.getAttribute('data-cal-del-rec')); return; }
+    var delTx = t.closest('[data-cal-del-tx]');
+    if (delTx) { e.preventDefault(); e.stopPropagation(); deleteTxAgenda(delTx.getAttribute('data-cal-del-tx')); return; }
+    var go = t.closest('[data-cal-goto]');
+    if (go) {
+      e.preventDefault(); e.stopPropagation();
+      if (typeof switchView === 'function') switchView(go.getAttribute('data-cal-goto'));
+      return;
+    }
+  }, true);
+})();
+</script>
+<!-- DUIKU v26.23.4 KALENDER AGENDA EDIT HAPUS END -->
 
 </body>
 
