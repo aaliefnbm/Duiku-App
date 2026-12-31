@@ -2832,7 +2832,7 @@
     }
   
 
-    /* === DUIKU v26.22.3 Tambah/Edit Tujuan form — phone only (<=767px) ===
+    /* === DUIKU v26.23.0 Tambah/Edit Tujuan form — phone only (<=767px) ===
        Screenshot fix: cramped 3-col row, truncated selects (Rekening Sumber,
        Frekuensi "Bulana", warna "#..", Kaitkan Aset), save buttons cut off.
        Stack fields, max 2 cols, readable selects, sticky save, balanced type.
@@ -4024,14 +4024,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.22.3</span>
+              <span>Core Ledger v26.23.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.22.3 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.23.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4519,7 +4519,7 @@
 
       <!-- ================= VIEW 4: TUJUAN ================= -->
       <main id="view-tujuan" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Tujuan Keuangan (v26.22.3 preview) -->
+        <!-- Phone-only Tujuan Keuangan (v26.23.0 preview) -->
         <section id="tujuan-phone-root" class="duiku-tujuan-phone" aria-label="Tujuan Keuangan"></section>
         <section class="garden-card p-5 sm:p-6 flex flex-col gap-4 tujuan-desktop-block">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -4549,7 +4549,9 @@
 
       <!-- ================= VIEW 5: LAPORAN ================= -->
       <main id="view-laporan" class="hidden view-enter flex flex-col gap-4">
-        <section class="garden-card p-5 sm:p-6 flex flex-col gap-5">
+        <!-- Phone-only Laporan & Wealth Checker (v26.23.0) -->
+        <section id="laporan-phone-root" class="duiku-laporan-phone" aria-label="Laporan dan Wealth Checker"></section>
+        <section class="garden-card p-5 sm:p-6 flex flex-col gap-5 lp-desktop-main">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-display font-black text-xl">Laporan &amp; Wealth Checker 📈</h2>
@@ -4687,7 +4689,7 @@
 
       <!-- ================= VIEW 6B: ASET ================= -->
       <main id="view-aset" class="hidden view-enter flex flex-col gap-4">
-        <!-- Phone-only Aset & Investasi (v26.22.3 preview) -->
+        <!-- Phone-only Aset & Investasi (v26.23.0 preview) -->
         <section id="aset-phone-root" class="duiku-aset-phone" aria-label="Aset dan Investasi"></section>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 aset-desktop-block">
           <div class="garden-card p-4">
@@ -4880,7 +4882,7 @@
           </div>
         </section>
 
-        <!-- Phone-only Utang & Piutang (v26.22.3 preview v3) -->
+        <!-- Phone-only Utang & Piutang (v26.23.0 preview v3) -->
         <section id="utang-phone-root" class="duiku-debt-phone" aria-label="Utang dan Piutang"></section>
 
         <!-- Dynamic Tab Body -->
@@ -5125,7 +5127,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.22.3 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.23.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5152,7 +5154,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.22.3</span>
+          <span>Core Ledger v26.23.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -29937,7 +29939,7 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   })();
   </script>
 
-<!-- DUIKU v26.22.3 UTANG PIUTANG PHONE START -->
+<!-- DUIKU v26.23.0 UTANG PIUTANG PHONE START -->
 <style>
 .duiku-debt-phone{display:none}
 .duiku-debt-info-inline{width:22px;height:22px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:12px;font-weight:900;cursor:pointer;vertical-align:middle}
@@ -30315,9 +30317,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.22.3 UTANG PIUTANG PHONE END -->
+<!-- DUIKU v26.23.0 UTANG PIUTANG PHONE END -->
 
-<!-- DUIKU v26.22.3 ASET INVESTASI PHONE START -->
+<!-- DUIKU v26.23.0 ASET INVESTASI PHONE START -->
 <style>
 .duiku-aset-phone{display:none}
 .ap-fab{display:none}
@@ -30841,9 +30843,9 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.22.3 ASET INVESTASI PHONE END -->
+<!-- DUIKU v26.23.0 ASET INVESTASI PHONE END -->
 
-<!-- DUIKU v26.22.3 TUJUAN KEUANGAN PHONE START -->
+<!-- DUIKU v26.23.0 TUJUAN KEUANGAN PHONE START -->
 <style>
 .duiku-tujuan-phone{display:none}
 .gp-fab{display:none}
@@ -31513,10 +31515,10 @@ window.__duikuV2617Test={enhanceSelect:enhanceSelect,scanDom:scanDom,slideHoldCo
   });
 })();
 </script>
-<!-- DUIKU v26.22.3 TUJUAN KEUANGAN PHONE END -->
+<!-- DUIKU v26.23.0 TUJUAN KEUANGAN PHONE END -->
 
 
-<!-- DUIKU v26.22.3 ACCOUNT PICKER PHONE START -->
+<!-- DUIKU v26.23.0 ACCOUNT PICKER PHONE START -->
 <style id="duiku-accsheet-css">
 .duiku-accfield{display:none}
 @media(max-width:767px){
@@ -31813,7 +31815,266 @@ try{new MutationObserver(queueScan).observe(document.documentElement,{childList:
 window.duikuEnhanceAccountSelects=scan;
 })();
 </script>
-<!-- DUIKU v26.22.3 ACCOUNT PICKER PHONE END -->
+<!-- DUIKU v26.23.0 ACCOUNT PICKER PHONE END -->
+
+<!-- DUIKU v26.23.0 LAPORAN WEALTH CHECKER PHONE START -->
+<style>
+.duiku-laporan-phone{display:none}
+@media(max-width:767px){
+  .duiku-laporan-phone{display:block;color:var(--text-primary);padding-bottom:96px}
+  #view-laporan.lp-hub .lp-desktop-main,#view-laporan.lp-hub #smart-hub-section,#view-laporan.lp-hub #report-charts-grid{display:none!important}
+  #view-laporan.lp-page[data-lp-page="smart-hub"] .lp-desktop-main{display:none!important}
+  #view-laporan.lp-page:not([data-lp-page="tren-komposisi"]) #report-charts-grid{display:none!important}
+  .lp-head{display:flex;align-items:center;gap:8px;padding:2px 2px 12px;min-height:44px}
+  .lp-head h2{font-size:22px;line-height:1.12;letter-spacing:-.02em;font-weight:900;margin:0;flex:1;min-width:0}
+  .lp-head .lp-sub{display:block;font-size:12.5px;font-weight:650;color:var(--text-muted);letter-spacing:0;margin-top:2px}
+  .lp-info{flex:none;width:28px!important;height:28px!important;min-width:28px!important;min-height:0!important;flex:0 0 28px!important;padding:0!important;border:0;border-radius:50%;background:var(--surface-soft);color:var(--text-secondary);font-size:14px;font-weight:900;cursor:pointer;display:inline-grid;place-items:center;font-family:inherit}
+  .lp-eye,.lp-back{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:14px;cursor:pointer;padding:0;margin:0;display:grid;place-items:center;line-height:1;border:1px solid var(--border-soft);background:var(--surface-card);color:var(--text-secondary);font-family:inherit}
+  .lp-eye svg,.lp-back svg{width:22px;height:22px;display:block}
+  .lp-month{display:flex;align-items:center;gap:6px;margin:0 2px 12px}
+  .lp-month button{border:1px solid var(--border-soft);background:var(--surface-card);border-radius:12px;min-width:44px;min-height:44px;padding:0 14px;font-size:15px;font-weight:800;color:var(--text-primary);cursor:pointer;font-family:inherit}
+  .lp-month .lp-month-lbl{flex:1;text-align:center;font-size:14px}
+  .lp-surface{background:var(--surface-card);border:1px solid var(--border-soft);border-radius:22px;box-shadow:var(--shadow-card);overflow:hidden}
+  .lp-hero{padding:16px;display:flex;align-items:center;gap:14px}
+  .lp-ring{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand-primary) calc(var(--p)*1%),var(--surface-soft) 0)}
+  .lp-ring i{width:54px;height:54px;border-radius:50%;background:var(--surface-card);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;color:var(--brand-primary)}
+  html[data-theme="pro"] .lp-ring i{color:#8FB0FF}
+  .lp-hero small{font-size:12px;color:var(--text-secondary);font-weight:700;line-height:1.35;display:block}
+  .lp-hero b{display:block;font-size:min(20px,5.4vw);margin:3px 0;letter-spacing:-.01em;white-space:nowrap}
+  .lp-hero span{font-size:12.5px;color:var(--text-muted);line-height:1.45;display:block}
+  .lp-group{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:18px 4px 8px}
+  .lp-feat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:14px 16px;cursor:pointer;min-height:68px;color:var(--text-primary);font-family:inherit}
+  .lp-feat+.lp-feat{border-top:1px solid var(--border-soft)}
+  .lp-feat:active{background:var(--bg-surface-soft)}
+  .lp-ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;background:var(--surface-soft)}
+  .lp-tx{flex:1;min-width:0}
+  .lp-tx b{display:block;font-size:15.5px;line-height:1.25}
+  .lp-tx span{display:block;font-size:12.5px;color:var(--text-muted);margin-top:2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lp-val{text-align:right;flex:none}
+  .lp-val b{display:block;font-size:14.5px;white-space:nowrap}
+  .lp-val span{display:block;font-size:11.5px;color:var(--text-muted);margin-top:2px}
+  .lp-chev{color:var(--text-muted);font-size:20px;flex:none;line-height:1}
+  .lp-green{color:var(--semantic-success)}.lp-red{color:var(--semantic-danger)}.lp-blue{color:var(--brand-primary)}
+  html[data-theme="pro"] .lp-blue{color:#8FB0FF}
+  .lp-note{font-size:12.5px;color:var(--text-muted);line-height:1.55;margin:14px 4px 0}
+  /* Halaman fitur: isi existing tampil di bawah kepala halaman HP */
+  #view-laporan.lp-page .lp-desktop-main{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+  #view-laporan.lp-page .lp-desktop-main>div:first-child,#view-laporan.lp-page .lp-desktop-main>div:nth-child(2){display:none!important}
+  #view-laporan.lp-page #report-detail-box{background:var(--surface-card)!important;border:1px solid var(--border-soft);border-radius:22px;box-shadow:var(--shadow-card);padding:16px!important;font-size:13.5px;line-height:1.5}
+  #view-laporan.lp-page #report-detail-box>h3,#view-laporan.lp-page #report-detail-box>h3+p,#view-laporan.lp-page #report-detail-box>div:first-child>div:first-child>h3,#view-laporan.lp-page #report-detail-box>div:first-child>div:first-child>h3+p{display:none}
+  #view-laporan.lp-page #report-detail-box .text-\[9\.5px\],#view-laporan.lp-page #report-detail-box .text-\[10px\],#view-laporan.lp-page #report-detail-box .text-\[10\.5px\],#view-laporan.lp-page #report-detail-box .text-\[11px\]{font-size:11.5px!important;line-height:1.5!important}
+  #view-laporan.lp-page #smart-hub-section{background:var(--surface-card)!important;border:1px solid var(--border-soft);border-radius:22px;box-shadow:var(--shadow-card);padding:16px!important}
+  #view-laporan.lp-page #smart-hub-section>div:first-child>div:first-child{display:none!important}
+  #view-laporan.lp-page #smart-hub-section>div:first-child{border-bottom:0!important;padding-bottom:0!important;margin-bottom:12px!important}
+  #view-laporan.lp-page [data-hub-tab]{min-height:44px;flex:1;font-size:12.5px!important}
+  #view-laporan.lp-page #report-charts-grid{gap:12px}
+  #view-laporan.lp-page #report-charts-grid>section{background:var(--surface-card)!important;border:1px solid var(--border-soft);border-radius:22px;box-shadow:var(--shadow-card);padding:16px!important}
+  #view-laporan.lp-page .v268-trend-month{cursor:pointer;min-height:44px}
+  #view-laporan.lp-page .v268-trend-month.lp-on{outline:2px solid var(--brand-primary);outline-offset:-2px}
+  .lp-alloc{margin-top:14px}
+  .lp-alloc-row{padding:12px 16px;border-top:1px solid var(--border-soft)}
+  .lp-alloc-row:first-child{border-top:0}
+  .lp-alloc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:750}
+  .lp-alloc-top b{font-size:16px;white-space:nowrap}
+  .lp-alloc-row small{color:var(--text-muted);font-size:12.5px;display:block;margin-top:2px}
+  .lp-alloc-row input[type=range]{width:100%;accent-color:var(--brand-primary);height:44px;cursor:pointer;margin:0}
+  @media(prefers-reduced-motion:reduce){.duiku-laporan-phone *{transition:none!important;animation:none!important}}
+}
+</style>
+<script>
+(function(){
+  var UI={page:null};
+  var INFO={
+    hub:['Laporan & Wealth Checker','Semua laporan dihitung real-time dari transaksimu. Pemilih bulan berlaku untuk Laba & Rugi dan Arus Kas; Tren & Komposisi memakai tahun dari bulan terpilih. Ketuk satu fitur untuk membuka halamannya sendiri, jadi tidak ada isi panjang bertumpuk.'],
+    'laba-rugi':['Laba & Rugi','Selisih pendapatan dan pengeluaran operasional pada periode terpilih. Pindah kas antar rekening sendiri tidak dihitung, supaya surplusmu tidak menggelembung. Mode Ringkas/Rinci, rincian kategori, dan Tutup Buku ada di halaman ini.'],
+    'arus-kas':['Arus Kas','Semua uang yang benar-benar bergerak masuk dan keluar dari rekeningmu, termasuk bayar cicilan dan piutang kembali. Pindah kas ditampilkan terpisah karena itu uangmu sendiri yang berpindah tempat, bukan pendapatan atau pengeluaran.'],
+    level:['Level 0–6','Level perjalanan finansial dari kekayaan bersih dibanding pengeluaran bulananmu, ditambah Health Score dari dana darurat, rasio utang, dan konsistensi menabung. Perjalanan Level, Next Challenge & Simulator, Kebebasan Finansial, Achievement, dan Ubah Profil ada di halaman ini. Ini penyemangat, bukan vonis.'],
+    'smart-hub':['Smart Insights','Analisis otomatis dari pola transaksimu, proyeksi saldo 30/60/90 hari dari transaksi berulang dan tagihan, serta pengelolaan jadwal rutin dan pengingat tagihan. Proyeksi tidak mengubah saldo aktual.'],
+    'tren-komposisi':['Tren & Komposisi','Pemasukan dan pengeluaran operasional per bulan selama satu tahun, plus komposisi pengeluaran per kategori. Ketuk bulan atau irisan/baris kategori untuk rinciannya.'],
+    alokasi:['Alokasi Gaji','Pembagian pendapatan ke porsi-porsimu. Geser slidernya, nominal ikut berubah dan total selalu 100%. Ini panduan porsi, bukan pemindahan uang otomatis.']
+  };
+  var FEATS=[
+    {group:'Cashflow & Profitabilitas'},
+    {key:'laba-rugi',icon:'📊',name:'Laba & Rugi',desc:'Surplus & tutup buku'},
+    {key:'arus-kas',icon:'💸',name:'Arus Kas',desc:'Masuk, keluar, pindah kas'},
+    {group:'Level & Smart Insights'},
+    {key:'level',icon:'🏆',name:'Level 0–6',desc:'Tantangan & pencapaian'},
+    {key:'smart-hub',icon:'✨',name:'Smart Insights',desc:'Proyeksi, rutin & tagihan'},
+    {group:'Analisis Tahunan'},
+    {key:'tren-komposisi',icon:'📈',name:'Tren & Komposisi',desc:'12 bulan & komposisi'},
+    {key:'alokasi',icon:'🎯',name:'Alokasi Gaji',desc:'Atur porsi gajimu'}
+  ];
+  function isPhone(){return window.matchMedia('(max-width:767px)').matches;}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function money(n){return state.privacyHidden?'Rp••••••':formatRp(n);}
+  function signed(n){return state.privacyHidden?'Rp••••••':((n<0?'−':n>0?'+':'')+formatRp(Math.abs(n)));}
+  function short(n){return state.privacyHidden?'Rp••••••':((n<0?'−':n>0?'+':'')+'Rp '+formatShortRp(Math.abs(n)));}
+  function eyeBtn(){return '<button type="button" class="lp-eye" data-lp-eye aria-label="Mode privasi nominal" aria-pressed="'+(!!state.privacyHidden)+'"><i data-lucide="'+(state.privacyHidden?'eye-off':'eye')+'" aria-hidden="true"></i></button>';}
+  function monthRow(){
+    return '<div class="lp-month"><button type="button" data-lp-month="-1" aria-label="Bulan sebelumnya">‹</button>'
+      +'<button type="button" class="lp-month-lbl" data-lp-month="0" aria-label="Pilih bulan dan tahun">'+esc(getActivePeriodLabel())+'</button>'
+      +'<button type="button" data-lp-month="1" aria-label="Bulan berikutnya">›</button></div>';
+  }
+  function allocShares(){
+    var entries=Object.entries(state.budgetPct||{});
+    var total=entries.reduce(function(s,e){return s+Math.abs(Number(e[1])||0);},0);
+    if(!entries.length||total<=0)return [];
+    var shares=entries.map(function(e){return {k:e[0],p:Math.round(Math.abs(Number(e[1])||0)/total*100)};});
+    var diff=100-shares.reduce(function(s,x){return s+x.p;},0);
+    if(shares.length)shares[0].p+=diff;
+    return shares;
+  }
+  function hubValues(){
+    var v={};
+    try{
+      var ws=computeWealthSummary(),lvl=getWealthLevel(ws.netWorth),hs=computeFinancialHealthScore();
+      var cur=getMonthSummary(getActivePeriodPrefix());
+      v.netWorth=ws.netWorth;v.levelNum=(lvl&&typeof lvl.num==='number')?lvl.num:0;v.levelLabel=lvl?lvl.label:'';
+      v.health=hs?hs.total:0;v.surplus=cur.net;v.cashIn=cur.cashIn;
+      var year=String(state.selectedMonth||'').slice(0,4),yi=0,ye=0;
+      for(var m=1;m<=12;m++){var s=getMonthSummary(year+'-'+String(m).padStart(2,'0'));yi+=s.opIncome;ye+=s.opExpense;}
+      v.yearNet=yi-ye;v.year=year;
+      try{v.insights=computeFinancialInsights().insights.length;}catch(e){v.insights=0;}
+      v.alloc=allocShares().map(function(x){return x.p;}).join('·');
+    }catch(e){}
+    return v;
+  }
+  function featVal(key,v){
+    if(key==='laba-rugi')return '<b class="'+(v.surplus>=0?'lp-green':'lp-red')+'">'+short(v.surplus||0)+'</b><span>surplus</span>';
+    if(key==='arus-kas')return '<b>'+short(v.cashIn||0).replace(/^\+/,'')+'</b><span>masuk</span>';
+    if(key==='level')return '<b>Level '+(v.levelNum||0)+'</b><span>'+(v.health||0)+'/100</span>';
+    if(key==='smart-hub')return '<b>'+(v.insights||0)+' insight</b><span>untukmu</span>';
+    if(key==='tren-komposisi')return '<b class="'+(v.yearNet>=0?'lp-green':'lp-red')+'">'+short(v.yearNet||0)+'</b><span>'+esc(v.year||'')+'</span>';
+    if(key==='alokasi')return '<b>'+esc(v.alloc||'—')+'</b><span>porsi %</span>';
+    return '';
+  }
+  function renderHub(root){
+    var v=hubValues();
+    var html='<div class="lp-head"><h2>Laporan &amp; Wealth Checker</h2>'
+      +'<button type="button" class="lp-info" data-lp-info="hub" aria-label="Penjelasan laporan">i</button>'+eyeBtn()+'</div>'
+      +monthRow()
+      +'<div class="lp-surface"><div class="lp-hero"><div class="lp-ring" style="--p:'+Math.max(0,Math.min(100,v.health||0))+'"><i>Lv '+(v.levelNum||0)+'</i></div>'
+      +'<div><small>Kekayaan bersih · Health Score '+(v.health||0)+'/100'+(v.levelLabel?' · '+esc(v.levelLabel):'')+'</small><b>'+money(v.netWorth||0)+'</b>'
+      +'<span>Surplus periode ini '+signed(v.surplus||0)+'. Ketuk fitur di bawah untuk halamannya sendiri.</span></div></div></div>';
+    var open=false;
+    FEATS.forEach(function(f){
+      if(f.group){if(open)html+='</div>';html+='<div class="lp-group">'+esc(f.group)+'</div><div class="lp-surface">';open=true;return;}
+      html+='<button type="button" class="lp-feat" data-lp-open="'+f.key+'"><span class="lp-ic" aria-hidden="true">'+f.icon+'</span>'
+        +'<span class="lp-tx"><b>'+esc(f.name)+'</b><span>'+esc(f.desc)+'</span></span>'
+        +'<span class="lp-val">'+featVal(f.key,v)+'</span><span class="lp-chev" aria-hidden="true">›</span></button>';
+    });
+    if(open)html+='</div>';
+    html+='<p class="lp-note">Enam fitur, enam halaman. Penjelasan panjang ada di ikon i tiap halaman.</p>';
+    root.innerHTML=html;
+  }
+  function renderPageHead(root){
+    var f=FEATS.filter(function(x){return x.key===UI.page;})[0]||{name:'Laporan',desc:''};
+    var sub=(UI.page==='laba-rugi'||UI.page==='arus-kas'||UI.page==='alokasi')?getActivePeriodLabel()
+      :(UI.page==='tren-komposisi'?'Tahun '+String(state.selectedMonth||'').slice(0,4):f.desc);
+    root.innerHTML='<div class="lp-head"><button type="button" class="lp-back" data-lp-back aria-label="Kembali ke daftar laporan"><i data-lucide="chevron-left" aria-hidden="true"></i></button>'
+      +'<h2>'+esc(f.name)+'<span class="lp-sub">'+esc(sub)+'</span></h2>'
+      +'<button type="button" class="lp-info" data-lp-info="'+UI.page+'" aria-label="Penjelasan '+esc(f.name)+'">i</button>'+eyeBtn()+'</div>'
+      +((UI.page==='laba-rugi'||UI.page==='arus-kas'||UI.page==='alokasi'||UI.page==='tren-komposisi')?monthRow():'');
+  }
+  function injectAllocSliders(){
+    var box=document.getElementById('report-detail-box');
+    if(!box||box.querySelector('.lp-alloc'))return;
+    var shares=allocShares();if(!shares.length)return;
+    var cur=getMonthSummary(getActivePeriodPrefix());
+    var base=cur.income>0?cur.income:(Number(state.config&&state.config.pemasukanAvg)||0);
+    var wrap=document.createElement('div');
+    wrap.className='lp-surface lp-alloc';
+    wrap.innerHTML=shares.map(function(x,i){
+      return '<div class="lp-alloc-row"><div class="lp-alloc-top"><span>'+esc(x.k)+'</span><b data-lp-alloc-pct="'+i+'">'+x.p+'%</b></div>'
+        +'<small data-lp-alloc-amt="'+i+'">'+money(base*x.p/100)+' / bulan</small>'
+        +'<input type="range" min="0" max="90" value="'+x.p+'" data-lp-alloc="'+i+'" aria-label="Porsi '+esc(x.k)+'"></div>';
+    }).join('')+'<p class="lp-note" style="margin:0;padding:12px 16px">Total selalu 100%. Menaikkan satu porsi menurunkan porsi lain secara proporsional.</p>';
+    box.appendChild(wrap);
+    wrap.querySelectorAll('[data-lp-alloc]').forEach(function(inp){
+      inp.addEventListener('input',function(){
+        var i=Number(inp.dataset.lpAlloc),val=Number(inp.value)||0,rest=100-val;
+        var others=shares.reduce(function(s,x,j){return j===i?s:s+x.p;},0)||1;
+        shares=shares.map(function(x,j){return {k:x.k,p:j===i?val:Math.round(x.p/others*rest)};});
+        var diff=100-shares.reduce(function(s,x){return s+x.p;},0);
+        shares[(i+1)%shares.length].p+=diff;
+        shares.forEach(function(x,j){
+          var p=wrap.querySelector('[data-lp-alloc-pct="'+j+'"]'),a=wrap.querySelector('[data-lp-alloc-amt="'+j+'"]'),r=wrap.querySelector('[data-lp-alloc="'+j+'"]');
+          if(p)p.textContent=x.p+'%';if(a)a.textContent=money(base*x.p/100)+' / bulan';if(r&&j!==i)r.value=x.p;
+          state.budgetPct[x.k]=x.p;
+        });
+        saveState();
+      });
+      inp.addEventListener('change',function(){renderLaporan();});
+    });
+  }
+  function renderPhone(){
+    var view=document.getElementById('view-laporan'),root=document.getElementById('laporan-phone-root');
+    if(!view||!root)return;
+    if(!isPhone()){view.classList.remove('lp-hub','lp-page');view.removeAttribute('data-lp-page');root.innerHTML='';return;}
+    if(UI.page){
+      view.classList.remove('lp-hub');view.classList.add('lp-page');view.setAttribute('data-lp-page',UI.page);
+      renderPageHead(root);
+      if(UI.page==='alokasi')injectAllocSliders();
+    }else{
+      view.classList.add('lp-hub');view.classList.remove('lp-page');view.removeAttribute('data-lp-page');
+      renderHub(root);
+    }
+    if(window.lucide)lucide.createIcons({nodes:[root]});
+  }
+  function openPage(key){
+    UI.page=key;state.activeReport=key;saveState();renderLaporan();
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  document.addEventListener('click',function(e){
+    var navRep=e.target.closest&&e.target.closest('[data-nav-report]');
+    if(navRep){UI.page=navRep.dataset.navReport;return;}
+    if(e.target.closest&&e.target.closest('#home-level-badge')){UI.page='level';return;}
+    if(e.target.closest&&e.target.closest('[data-goto="laporan"]')){UI.page=null;return;}
+  },true);
+  document.addEventListener('click',function(e){
+    if(!isPhone())return;
+    var open=e.target.closest('[data-lp-open]');
+    if(open){openPage(open.dataset.lpOpen);return;}
+    if(e.target.closest('[data-lp-back]')){UI.page=null;renderPhone();window.scrollTo({top:0,behavior:'auto'});return;}
+    var info=e.target.closest('[data-lp-info]');
+    if(info){
+      var d=INFO[info.dataset.lpInfo]||INFO.hub;
+      openModal(d[0],'<p style="font-size:14px;line-height:1.65;color:var(--text-secondary)">'+esc(d[1])+'</p>'
+        +'<button type="button" onclick="closeModal()" class="btn-primary text-xs w-full py-2.5 mt-4">Mengerti</button>');
+      return;
+    }
+    if(e.target.closest('[data-lp-eye]')){
+      state.privacyHidden=!state.privacyHidden;saveState();renderLaporan();return;
+    }
+    var mo=e.target.closest('[data-lp-month]');
+    if(mo){
+      var d2=mo.dataset.lpMonth;
+      var target=document.getElementById(d2==='0'?'report-month-label':(d2==='-1'?'report-month-prev':'report-month-next'));
+      if(target)target.click();
+      return;
+    }
+    var tm=e.target.closest('#view-laporan.lp-page .v268-trend-month');
+    if(tm){
+      document.querySelectorAll('#view-laporan .v268-trend-month.lp-on').forEach(function(x){x.classList.remove('lp-on');});
+      tm.classList.add('lp-on');
+      if(typeof showToast==='function')showToast(tm.textContent.replace(/\s+/g,' ').trim(),'success');
+    }
+  });
+  if(typeof renderLaporan==='function'){
+    var origRenderLaporanPhone=renderLaporan;
+    renderLaporan=function(){
+      try{return origRenderLaporanPhone.apply(this,arguments);}
+      finally{renderPhone();}
+    };
+  }
+  try{
+    window.matchMedia('(max-width:767px)').addEventListener('change',function(){
+      if(state.activeView==='laporan')renderLaporan();else renderPhone();
+    });
+  }catch(e){}
+})();
+</script>
+<!-- DUIKU v26.23.0 LAPORAN WEALTH CHECKER PHONE END -->
 
 </body>
 
