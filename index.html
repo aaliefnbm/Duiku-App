@@ -4130,14 +4130,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.26.0</span>
+              <span>Core Ledger v26.26.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.26.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.26.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5246,7 +5246,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.26.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.26.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5273,7 +5273,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.26.0</span>
+          <span>Core Ledger v26.26.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -32518,8 +32518,9 @@ window.duikuEnhanceAccountSelects=scan;
  #view-kalender .cal-period-nav button{min-height:44px;min-width:44px}
  #cal-period-title{min-width:0!important;font-size:14px;white-space:nowrap}
  #cal-today-btn{padding:8px 12px!important;font-size:12px!important;white-space:nowrap}
- #cal-filter-chips{flex-wrap:wrap!important;overflow:visible!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important;gap:7px}
- #cal-filter-chips button{flex:0 1 auto;min-height:40px;padding:8px 11px;font-size:12px}
+ #cal-filter-chips{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;padding:0 44px 2px 0!important;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%)}
+ #cal-filter-chips::-webkit-scrollbar{display:none}
+ #view-kalender #cal-filter-chips button{flex:0 0 auto;min-height:34px!important;height:34px;padding:0 13px;font-size:13px!important;white-space:nowrap;scroll-snap-align:start}
  .cal-v268-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;font-weight:800;color:var(--text-secondary)}
  .cal-v268-legend span{display:inline-flex;align-items:center;gap:5px}
  .cal-v268-legend i{width:9px;height:9px;border-radius:999px;display:inline-block}
