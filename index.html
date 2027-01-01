@@ -4130,14 +4130,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.27.3</span>
+              <span>Core Ledger v26.27.4</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.27.3 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.27.4 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5246,7 +5246,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.27.3 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.27.4 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5273,7 +5273,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.27.3</span>
+          <span>Core Ledger v26.27.4</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -32537,9 +32537,9 @@ window.duikuEnhanceAccountSelects=scan;
  #view-kalender *{transition:none!important;animation:none!important}
 }
 </style>
-<!-- DUIKU v26.27.3 CHAT CATAT START -->
+<!-- DUIKU v26.27.4 CHAT CATAT START -->
 <script>
-/* DUIKU' v26.27.3 — Chat Catat.
+/* DUIKU' v26.27.4 — Chat Catat.
    Symbol chat kecil di sudut kiri kartu Catat Cepat membuka halaman chat
    khusus. User mengetik satu baris berisi beberapa transaksi; DUIKU
    memecahnya, membaca nominal (2rb/2k = Rp2.000), menebak kategori dari
@@ -32706,7 +32706,31 @@ window.duikuEnhanceAccountSelects=scan;
     '.cc-picker-opt.is-on{background:rgba(53,102,155,.12)}',
     '.cc-picker-opt .tick{flex:none;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:13px;font-weight:900}',
     '.cc-picker-empty{padding:18px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--text-muted)}',
-    '@media(prefers-reduced-motion:reduce){#chat-catat-open .cc-face,.cc-icon-btn,.cc-send,.cc-pick,.cc-seg button,.cc-picker{transition:none;animation:none}}'
+    '.cc-picker{max-height:min(520px,calc(var(--cc-vh,100dvh) - 120px))}',
+    '@media(min-width:768px){.cc-picker.is-cat{max-width:560px}}',
+    '.cc-picker .grab{cursor:grab;touch-action:none;padding:4px 40px;margin-bottom:6px}',
+    '.cc-picker-sec{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--text-muted);margin:13px 4px 7px}',
+    '.cc-picker-chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}',
+    '.cc-picker-chips::-webkit-scrollbar{display:none}',
+    '.cc-picker-chip{flex:0 0 auto;min-height:38px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface-solid);color:var(--brand-primary);font:inherit;font-size:13px;font-weight:850;cursor:pointer;white-space:nowrap;transition:transform .14s}',
+    '.cc-picker-chip:active{transform:scale(.95)}',
+    '.cc-picker-chip.is-on{background:var(--brand-primary);border-color:transparent;color:var(--brand-on-primary,#fff)}',
+    '.cc-picker-opt .dot.av{border-radius:999px;color:#fff;font-weight:900;font-size:13px;width:36px;height:36px}',
+    '.cc-picker-opt .star{flex:none;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:var(--text-muted);font-size:19px;cursor:pointer;opacity:.55}',
+    '.cc-picker-opt .star.is-on{color:#e79a12;opacity:1}',
+    '.cc-picker-opt.is-focus{outline:2px solid var(--brand-primary);outline-offset:-2px}',
+    '.cc-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:2px}',
+    '.cc-cat-cell{position:relative;border:2px solid transparent;background:var(--surface-soft);color:var(--text-main);border-radius:16px;padding:13px 5px 11px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:800;line-height:1.3;min-height:86px;transition:transform .14s}',
+    '.cc-cat-cell:active{transform:scale(.96)}',
+    '.cc-cat-cell .dot{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 7px;border-radius:999px;background:var(--surface-solid);font-size:17px}',
+    '.cc-cat-cell.is-on{background:rgba(53,102,155,.13);border-color:var(--brand-primary)}',
+    '.cc-cat-cell.is-focus{outline:2px solid var(--brand-primary);outline-offset:2px}',
+    '.cc-cat-cell .tick{position:absolute;top:6px;right:6px;width:21px;height:21px;border-radius:999px;display:grid;place-items:center;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:11px;font-weight:900}',
+    '.cc-picker-hint{flex:none;text-align:center;font-size:11.5px;font-weight:750;color:var(--text-muted);padding:8px 4px 0}',
+    '.cc-undo-toast{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:10px;background:var(--text-main);color:var(--surface-solid);border-radius:15px;padding:12px 15px;font-size:13px;font-weight:800;box-shadow:0 12px 30px rgba(15,23,42,.28);animation:ccPickerUp .25s}',
+    '.cc-undo-toast span{flex:1;min-width:0}',
+    '.cc-undo-toast button{border:0;background:transparent;color:#7fd4e0;font:inherit;font-weight:900;cursor:pointer;padding:6px}',
+    '@media(prefers-reduced-motion:reduce){#chat-catat-open .cc-face,.cc-icon-btn,.cc-send,.cc-pick,.cc-seg button,.cc-picker,.cc-picker-chip,.cc-cat-cell{transition:none;animation:none}}'
   ].join('\n');
   var styleEl = document.createElement('style');
   styleEl.id = 'duiku-chat-catat-v2627-css';
@@ -32720,6 +32744,8 @@ window.duikuEnhanceAccountSelects=scan;
     var s = state.uiPrefs.chatCatat;
     if (!Array.isArray(s.history)) s.history = [];
     if (!s.habits || typeof s.habits !== 'object' || Array.isArray(s.habits)) s.habits = {};
+    if (!Array.isArray(s.favAccounts)) s.favAccounts = [];
+    if (!Array.isArray(s.recentAccounts)) s.recentAccounts = [];
     return s;
   }
   function persist() { if (typeof saveState === 'function') { try { saveState(); } catch (e) {} } }
@@ -33448,7 +33474,7 @@ window.duikuEnhanceAccountSelects=scan;
         subcategoriesFor(item.tipe, item.kategori).map(function (c) { return { value: c, label: c, icon: '›' }; }));
     }
     return activeAccounts().map(function (a) {
-      return { value: String(a.id), label: a.nama, icon: '◉', meta: [a.institution, a.jenis].filter(Boolean).join(' · ') };
+      return { value: String(a.id), label: a.nama, icon: '◉', meta: [a.institution, a.jenis].filter(Boolean).join(' · '), group: accGroup(a) };
     });
   }
   function pickerSelected(field, item) {
@@ -33456,9 +33482,79 @@ window.duikuEnhanceAccountSelects=scan;
     if (field === 'subkategori') return item.subkategori || '';
     return String(item.rekening_asal_id || '');
   }
+  var pickerKeyHandler = null;
   function closePicker() {
     pickerState = null;
+    if (pickerKeyHandler) { document.removeEventListener('keydown', pickerKeyHandler, true); pickerKeyHandler = null; }
     if (pickerBack) { pickerBack.classList.remove('is-open'); pickerBack.innerHTML = ''; }
+  }
+  var AV_COLORS = ['#0d7484','#35669b','#7a4b9e','#b44c45','#3d7339','#c26a1b','#2e6f6a','#8a4b2a'];
+  function avColor(label) {
+    var h = 0, t = String(label || '?');
+    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+    return AV_COLORS[h % AV_COLORS.length];
+  }
+  function initialOf(label) {
+    var w = String(label || '?').trim().split(/\s+/);
+    return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase();
+  }
+  function accGroup(a) {
+    var j = String((a && a.jenis) || '').toLowerCase();
+    if (j.indexOf('tunai') !== -1 || j.indexOf('cash') !== -1) return 'Tunai';
+    if (j.indexOf('wallet') !== -1 || j.indexOf('e-money') !== -1 || j.indexOf('emoney') !== -1) return 'E-Wallet';
+    if (j.indexOf('kredit') !== -1) return 'Kartu Kredit';
+    return 'Bank';
+  }
+  function favIds() { return store().favAccounts.map(String); }
+  function recentIds() {
+    var ids = store().recentAccounts.map(String);
+    var last = (state.uiPrefs && state.uiPrefs.lastTx) || {};
+    if (last.rekening_asal_id && ids.indexOf(String(last.rekening_asal_id)) === -1) ids.unshift(String(last.rekening_asal_id));
+    (state.transactions || []).slice().sort(function (a, b) {
+      return String(b.tanggal || '').localeCompare(String(a.tanggal || ''));
+    }).forEach(function (t) {
+      var id = String(t.rekening_asal_id || '');
+      if (id && ids.indexOf(id) === -1 && ids.length < 6) ids.push(id);
+    });
+    return ids;
+  }
+  function noteRecentAccount(id) {
+    if (!id) return;
+    var s = store();
+    s.recentAccounts = [String(id)].concat(s.recentAccounts.map(String).filter(function (x) { return x !== String(id); })).slice(0, 6);
+    persist();
+  }
+  var undoToastTimer = null;
+  function showUndoToast(text, onUndo) {
+    var old = page && page.querySelector('.cc-undo-toast');
+    if (old) old.remove();
+    if (!page) return;
+    var el = document.createElement('div');
+    el.className = 'cc-undo-toast';
+    el.innerHTML = '<span>' + escHtml(text) + '</span><button type="button">Urungkan</button>';
+    page.appendChild(el);
+    clearTimeout(undoToastTimer);
+    undoToastTimer = setTimeout(function () { el.remove(); }, 5000);
+    el.querySelector('button').addEventListener('click', function () {
+      clearTimeout(undoToastTimer); el.remove(); onUndo();
+    });
+  }
+  function choosePickerValue(value) {
+    if (!pickerState || !editState) return;
+    var field = pickerState.field, idx = pickerState.idx, prev = pickerState.selected;
+    var item = editState.items[idx];
+    var prevSub = item ? item.subkategori : '';
+    closePicker();
+    if (field === 'rekening') noteRecentAccount(value);
+    applyValue(idx, field, value, true);
+    if (String(prev) !== String(value)) {
+      var labels = { kategori: 'Kategori', subkategori: 'Subkategori', rekening: 'Rekening' };
+      showUndoToast(labels[field] + ' diganti.', function () {
+        if (!editState || !editState.items[idx]) return;
+        applyValue(idx, field, prev, true);
+        if (field === 'kategori') editState.items[idx].subkategori = prevSub, renderEditSheet();
+      });
+    }
   }
   function openPicker(field, idx) {
     if (!editState || !pickerBack) return;
@@ -33468,22 +33564,62 @@ window.duikuEnhanceAccountSelects=scan;
     syncViewportHeight();
     var titles = { kategori: 'Pilih kategori', subkategori: 'Pilih subkategori', rekening: 'Pilih rekening' };
     var opts = pickerOptions(field, item);
-    pickerState = { field: field, idx: idx, options: opts, selected: pickerSelected(field, item), query: '' };
+    pickerState = { field: field, idx: idx, options: opts, selected: pickerSelected(field, item), query: '', focusIdx: -1 };
     pickerBack.innerHTML =
-      '<div class="cc-picker" role="dialog" aria-modal="true" aria-label="' + escHtml(titles[field]) + '">' +
-        '<div class="grab"></div>' +
+      '<div class="cc-picker' + (field === 'kategori' ? ' is-cat' : '') + '" role="dialog" aria-modal="true" aria-label="' + escHtml(titles[field]) + '">' +
+        '<div class="grab" data-cc-grab aria-hidden="true"></div>' +
         '<div class="cc-picker-head"><h4>' + escHtml(titles[field]) + '</h4>' +
           '<button type="button" class="cc-picker-close" data-cc-picker-close aria-label="Tutup pilihan">✕</button></div>' +
-        (opts.length > 7 ? '<input class="cc-picker-search" type="search" placeholder="Cari…" aria-label="Cari pilihan" autocomplete="off">' : '') +
+        (opts.length > 7 ? '<input class="cc-picker-search" type="search" placeholder="⌕  Cari ' + (field === 'rekening' ? 'rekening' : field) + '…" aria-label="Cari pilihan" autocomplete="off">' : '') +
         '<div class="cc-picker-list" role="listbox"></div>' +
+        (field === 'rekening' ? '<div class="cc-picker-hint">Ketuk = langsung terpilih · ☆ sematkan favorit</div>' : '') +
       '</div>';
     pickerBack.classList.add('is-open');
     pickerBack.querySelector('[data-cc-picker-close]').addEventListener('click', closePicker);
     var search = pickerBack.querySelector('.cc-picker-search');
     if (search) {
       search.addEventListener('focus', function () { syncViewportHeight(); });
-      search.addEventListener('input', function () { pickerState.query = search.value; renderPickerList(); });
+      search.addEventListener('input', function () { pickerState.query = search.value; pickerState.focusIdx = -1; renderPickerList(); });
     }
+    /* Geser turun pada pegangan untuk menutup (HP). */
+    var grab = pickerBack.querySelector('[data-cc-grab]'), pickerEl = pickerBack.querySelector('.cc-picker');
+    var startY = null;
+    grab.addEventListener('pointerdown', function (e) { startY = e.clientY; try { grab.setPointerCapture(e.pointerId); } catch (err) {} });
+    grab.addEventListener('pointermove', function (e) {
+      if (startY == null) return;
+      var dy = Math.max(0, e.clientY - startY);
+      pickerEl.style.transform = 'translateY(' + dy + 'px)';
+    });
+    function endDrag(e) {
+      if (startY == null) return;
+      var dy = e.clientY - startY; startY = null;
+      pickerEl.style.transform = '';
+      if (dy > 70) closePicker();
+    }
+    grab.addEventListener('pointerup', endDrag);
+    grab.addEventListener('pointercancel', endDrag);
+    /* Navigasi keyboard: ↑ ↓ Enter Esc */
+    if (pickerKeyHandler) document.removeEventListener('keydown', pickerKeyHandler, true);
+    pickerKeyHandler = function (e) {
+      if (!pickerState) return;
+      var cells = Array.prototype.slice.call(pickerBack.querySelectorAll('[data-cc-opt]'));
+      if (!cells.length) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePicker(); return; }
+      var cols = pickerState.field === 'kategori' ? 3 : 1;
+      var step = e.key === 'ArrowDown' ? cols : e.key === 'ArrowUp' ? -cols :
+        e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (step) {
+        e.preventDefault();
+        pickerState.focusIdx = Math.min(cells.length - 1, Math.max(0,
+          (pickerState.focusIdx < 0 ? cells.findIndex(function (c) { return c.classList.contains('is-on'); }) : pickerState.focusIdx) + step));
+        cells.forEach(function (c, i) { c.classList.toggle('is-focus', i === pickerState.focusIdx); });
+        cells[pickerState.focusIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && pickerState.focusIdx >= 0 && document.activeElement !== search) {
+        e.preventDefault();
+        choosePickerValue(cells[pickerState.focusIdx].getAttribute('data-cc-opt'));
+      }
+    };
+    document.addEventListener('keydown', pickerKeyHandler, true);
     renderPickerList(true);
   }
   function renderPickerList(scrollSelected) {
@@ -33494,25 +33630,105 @@ window.duikuEnhanceAccountSelects=scan;
     var shown = pickerState.options.filter(function (o) {
       return !q || o.label.toLowerCase().indexOf(q) !== -1 || String(o.meta || '').toLowerCase().indexOf(q) !== -1;
     });
-    list.innerHTML = shown.length ? shown.map(function (o) {
-      var on = String(o.value) === String(pickerState.selected);
-      return '<button type="button" class="cc-picker-opt' + (on ? ' is-on' : '') + '" role="option" aria-selected="' + on +
-        '" data-cc-opt="' + escHtml(o.value) + '"><span class="dot">' + escHtml(o.icon || '•') + '</span>' +
-        '<span class="nm">' + escHtml(o.label) + (o.meta ? '<span class="meta">' + escHtml(o.meta) + '</span>' : '') + '</span>' +
-        (on ? '<span class="tick">✓</span>' : '') + '</button>';
-    }).join('') : '<div class="cc-picker-empty">' +
-      (pickerState.options.length ? 'Tidak ketemu. Coba kata lain ya.' : 'Belum ada pilihan di sini.') + '</div>';
+    var field = pickerState.field, html = '';
+    if (!shown.length) {
+      html = '<div class="cc-picker-empty">' + (pickerState.options.length
+        ? 'Tidak ketemu. <button type="button" class="cc-picker-chip" data-cc-clear-search>Hapus pencarian</button>'
+        : 'Belum ada pilihan di sini.') + '</div>';
+    } else if (field === 'kategori') {
+      html = '<div class="cc-cat-grid">' + shown.map(function (o) {
+        var on = String(o.value) === String(pickerState.selected);
+        return '<button type="button" class="cc-cat-cell' + (on ? ' is-on' : '') + '" role="option" aria-selected="' + on +
+          '" data-cc-opt="' + escHtml(o.value) + '"><span class="dot">' + escHtml(o.icon || '•') + '</span>' +
+          escHtml(o.label) + (on ? '<span class="tick">✓</span>' : '') + '</button>';
+      }).join('') + '</div>';
+      /* Subkategori kategori terpilih sebagai chip di tempat yang sama. */
+      var item = editState && editState.items[pickerState.idx];
+      var subs = item ? subcategoriesFor(item.tipe, pickerState.selected) : [];
+      if (subs.length && !q) {
+        html += '<div class="cc-picker-sec">SUBKATEGORI · ' + escHtml(String(pickerState.selected || '').toUpperCase()) + '</div>' +
+          '<div class="cc-picker-chips">' +
+          '<button type="button" class="cc-picker-chip' + (!item.subkategori ? ' is-on' : '') + '" data-cc-sub="">(tanpa subkategori)</button>' +
+          subs.map(function (sub) {
+            return '<button type="button" class="cc-picker-chip' + (item.subkategori === sub ? ' is-on' : '') +
+              '" data-cc-sub="' + escHtml(sub) + '">' + escHtml(sub) + '</button>';
+          }).join('') + '</div>';
+      }
+    } else if (field === 'rekening') {
+      var favs = favIds();
+      var byId = {};
+      shown.forEach(function (o) { byId[String(o.value)] = o; });
+      if (!q) {
+        var recent = recentIds().map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 4);
+        if (recent.length) {
+          html += '<div class="cc-picker-sec">TERAKHIR DIPAKAI</div><div class="cc-picker-chips">' +
+            recent.map(function (o) {
+              var on = String(o.value) === String(pickerState.selected);
+              return '<button type="button" class="cc-picker-chip' + (on ? ' is-on' : '') + '" data-cc-opt="' + escHtml(o.value) + '">' + escHtml(o.label) + '</button>';
+            }).join('') + '</div>';
+        }
+        var favShown = favs.map(function (id) { return byId[id]; }).filter(Boolean);
+        if (favShown.length) {
+          html += '<div class="cc-picker-sec">★ FAVORIT</div>' + favShown.map(function (o) { return accRowHtml(o, true); }).join('');
+        }
+      }
+      ['Tunai', 'Bank', 'E-Wallet', 'Kartu Kredit'].forEach(function (g) {
+        var rows = shown.filter(function (o) { return o.group === g; });
+        if (!rows.length) return;
+        html += '<div class="cc-picker-sec">' + g.toUpperCase() + '</div>' +
+          rows.map(function (o) { return accRowHtml(o, favs.indexOf(String(o.value)) !== -1); }).join('');
+      });
+    } else {
+      html = shown.map(function (o) {
+        var on = String(o.value) === String(pickerState.selected);
+        return '<button type="button" class="cc-picker-opt' + (on ? ' is-on' : '') + '" role="option" aria-selected="' + on +
+          '" data-cc-opt="' + escHtml(o.value) + '"><span class="dot">' + escHtml(o.icon || '•') + '</span>' +
+          '<span class="nm">' + escHtml(o.label) + '</span>' + (on ? '<span class="tick">✓</span>' : '') + '</button>';
+      }).join('');
+    }
+    list.innerHTML = html;
     list.querySelectorAll('[data-cc-opt]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var field = pickerState.field, idx = pickerState.idx, value = btn.getAttribute('data-cc-opt');
-        closePicker();
-        applyValue(idx, field, value, true);
+      btn.addEventListener('click', function () { choosePickerValue(btn.getAttribute('data-cc-opt')); });
+    });
+    list.querySelectorAll('[data-cc-star]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = String(btn.getAttribute('data-cc-star')), s = store();
+        var i = s.favAccounts.map(String).indexOf(id);
+        if (i === -1) s.favAccounts.unshift(id); else s.favAccounts.splice(i, 1);
+        persist(); renderPickerList();
       });
     });
-    if (scrollSelected) {
-      var on = list.querySelector('.cc-picker-opt.is-on');
+    list.querySelectorAll('[data-cc-sub]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = pickerState.idx, prev = editState.items[idx].subkategori, value = btn.getAttribute('data-cc-sub');
+        closePicker();
+        applyValue(idx, 'subkategori', value, true);
+        if (prev !== value) showUndoToast('Subkategori diganti.', function () {
+          if (editState && editState.items[idx]) applyValue(idx, 'subkategori', prev, true);
+        });
+      });
+    });
+    var clear = list.querySelector('[data-cc-clear-search]');
+    if (clear) clear.addEventListener('click', function () {
+      var search = pickerBack.querySelector('.cc-picker-search');
+      if (search) search.value = '';
+      pickerState.query = ''; renderPickerList();
+    });
+    if (scrollSelected && field !== 'rekening') {
+      var on = list.querySelector('.cc-picker-opt.is-on, .cc-cat-cell.is-on');
       if (on) list.scrollTop = Math.max(0, on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2);
     }
+  }
+  function accRowHtml(o, isFav) {
+    var on = String(o.value) === String(pickerState.selected);
+    return '<div class="cc-picker-opt' + (on ? ' is-on' : '') + '" role="option" aria-selected="' + on +
+      '" data-cc-opt="' + escHtml(o.value) + '" tabindex="0" style="cursor:pointer">' +
+      '<span class="dot av" style="background:' + avColor(o.label) + '">' + escHtml(initialOf(o.label)) + '</span>' +
+      '<span class="nm">' + escHtml(o.label) + (o.meta ? '<span class="meta">' + escHtml(o.meta) + '</span>' : '') + '</span>' +
+      (on ? '<span class="tick">✓</span>' : '') +
+      '<button type="button" class="star' + (isFav ? ' is-on' : '') + '" data-cc-star="' + escHtml(o.value) +
+      '" aria-label="' + (isFav ? 'Lepas favorit ' : 'Sematkan favorit ') + escHtml(o.label) + '">' + (isFav ? '★' : '☆') + '</button></div>';
   }
   function renderEditSheet(focusField) {
     var sheet = sheetEl();
@@ -33802,7 +34018,7 @@ window.duikuEnhanceAccountSelects=scan;
   }, true);
 
   window.DUIKU_CHAT_CATAT = {
-    version: '26.27.3',
+    version: '26.27.4',
     openChat: openChat,
     closeChat: closeChat,
     parseMessage: parseMessage,
@@ -33813,7 +34029,7 @@ window.duikuEnhanceAccountSelects=scan;
   };
 })();
 </script>
-<!-- DUIKU v26.27.3 CHAT CATAT END -->
+<!-- DUIKU v26.27.4 CHAT CATAT END -->
 </body>
 
 </html>
