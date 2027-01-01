@@ -4130,14 +4130,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.27.1</span>
+              <span>Core Ledger v26.27.2</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.27.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.27.2 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5246,7 +5246,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.27.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.27.2 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5273,7 +5273,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.27.1</span>
+          <span>Core Ledger v26.27.2</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -20163,9 +20163,9 @@ duikuLock(); renderBerandaUxStrip();
    GOALS / ACCOUNT-ASSET-CATEGORY-DEBT-REPORT
    ----------------------------------------------------------------------------
    Cara pakai: tempel isi file ini di <script> terakhir, tepat sebelum
-   <!-- DUIKU v26.27.1 CHAT CATAT START -->
+   <!-- DUIKU v26.27.2 CHAT CATAT START -->
 <script>
-/* DUIKU' v26.27.1 — Chat Catat.
+/* DUIKU' v26.27.2 — Chat Catat.
    Symbol chat kecil di sudut kiri kartu Catat Cepat membuka halaman chat
    khusus. User mengetik satu baris berisi beberapa transaksi; DUIKU
    memecahnya, membaca nominal (2rb/2k = Rp2.000), menebak kategori dari
@@ -20303,7 +20303,36 @@ duikuLock(); renderBerandaUxStrip();
     '.cc-hist-row{width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--border-soft);background:var(--surface-soft);color:var(--text-main);cursor:pointer}',
     '.cc-hist-row b{display:block;font-size:13.5px;overflow-wrap:anywhere}',
     '.cc-hist-row span{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-top:2px}',
-    '@media(prefers-reduced-motion:reduce){#chat-catat-open .cc-face,.cc-icon-btn,.cc-send{transition:none}}'
+    '.cc-pick{width:100%;min-height:50px;display:flex;align-items:center;gap:9px;padding:11px 13px;border:1.5px solid var(--border-soft);border-radius:14px;background:var(--surface-solid);color:var(--text-main);font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-align:left;box-sizing:border-box;min-width:0;transition:transform .16s cubic-bezier(.2,.9,.3,1.3),border-color .16s}',
+    '.cc-pick:active{transform:scale(.98)}',
+    '.cc-pick .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.cc-pick .chev{flex:none;color:var(--text-muted);font-size:13px;transition:transform .2s}',
+    '.cc-pick.is-empty .nm{color:var(--text-muted);font-weight:700}',
+    '.cc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1.5px solid var(--border-soft);border-radius:14px;background:var(--surface-soft)}',
+    '.cc-seg button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--text-muted);font:inherit;font-size:13.5px;font-weight:900;cursor:pointer;transition:transform .16s cubic-bezier(.2,.9,.3,1.3),background .16s,color .16s}',
+    '.cc-seg button:active{transform:scale(.96)}',
+    '.cc-seg button.is-on{background:var(--brand-primary);color:var(--brand-on-primary,#fff);box-shadow:0 5px 14px rgba(53,102,155,.28)}',
+    '.cc-picker-back{position:absolute;inset:0;z-index:8;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center}',
+    '.cc-picker-back.is-open{display:flex}',
+    '@media(min-width:768px){.cc-picker-back{align-items:center;padding:20px}}',
+    '.cc-picker{width:100%;max-width:460px;max-height:min(560px,calc(var(--cc-vh,100dvh) - 72px));display:flex;flex-direction:column;background:var(--surface-solid);color:var(--text-main);border-radius:22px 22px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;animation:ccPickerUp .28s cubic-bezier(.2,.9,.25,1.12)}',
+    '@media(min-width:768px){.cc-picker{border-radius:22px}}',
+    '@keyframes ccPickerUp{from{transform:translateY(42px);opacity:.4}to{transform:none;opacity:1}}',
+    '.cc-picker .grab{flex:none;width:42px;height:5px;border-radius:99px;background:var(--border-soft);margin:0 auto 10px}',
+    '.cc-picker-head{flex:none;display:flex;align-items:center;gap:10px;margin-bottom:9px}',
+    '.cc-picker-head h4{flex:1;margin:0;font-size:15px;font-weight:900;min-width:0}',
+    '.cc-picker-close{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--surface-soft);color:var(--text-muted);font-size:15px;font-weight:900;cursor:pointer}',
+    '.cc-picker-search{flex:none;width:100%;min-height:44px;font-size:16px;font-weight:700;font-family:inherit;padding:9px 13px;border:1.5px solid var(--border-soft);border-radius:999px;background:var(--surface-soft);color:var(--text-main);box-sizing:border-box;margin-bottom:8px}',
+    '.cc-picker-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px}',
+    '.cc-picker-opt{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 11px;border:0;border-radius:13px;background:transparent;color:var(--text-main);font:inherit;font-size:14.5px;font-weight:750;cursor:pointer;text-align:left;box-sizing:border-box;transition:transform .14s,background .14s}',
+    '.cc-picker-opt:active{transform:scale(.985)}',
+    '.cc-picker-opt .dot{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface-soft);font-size:14px}',
+    '.cc-picker-opt .nm{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}',
+    '.cc-picker-opt .meta{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:1px}',
+    '.cc-picker-opt.is-on{background:rgba(53,102,155,.12)}',
+    '.cc-picker-opt .tick{flex:none;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--brand-primary);color:var(--brand-on-primary,#fff);font-size:13px;font-weight:900}',
+    '.cc-picker-empty{padding:18px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--text-muted)}',
+    '@media(prefers-reduced-motion:reduce){#chat-catat-open .cc-face,.cc-icon-btn,.cc-send,.cc-pick,.cc-seg button,.cc-picker{transition:none;animation:none}}'
   ].join('\n');
   var styleEl = document.createElement('style');
   styleEl.id = 'duiku-chat-catat-v2627-css';
@@ -20692,7 +20721,7 @@ duikuLock(); renderBerandaUxStrip();
   }
 
   /* ---------- halaman chat ---------- */
-  var page = null, msgsEl = null, inputEl = null, sheetBack = null;
+  var page = null, msgsEl = null, inputEl = null, sheetBack = null, pickerBack = null, pickerState = null;
   var draft = null; /* {id, text, sent, items, status, txIds} */
   var editState = null; /* {items, openIndex} */
   var lastFocus = null;
@@ -20721,11 +20750,14 @@ duikuLock(); renderBerandaUxStrip();
           '<button type="button" class="cc-send" id="cc-send" aria-label="Kirim"><i data-lucide="send-horizontal"></i></button>' +
         '</div>' +
         '<div class="cc-sheet-back" id="cc-sheet-back"><div class="cc-sheet" role="dialog" aria-modal="true" aria-label="Ubah dulu"></div></div>' +
+        '<div class="cc-picker-back" id="cc-picker-back"></div>' +
       '</div>';
     document.body.appendChild(page);
     msgsEl = $('cc-msgs');
     inputEl = $('cc-input');
     sheetBack = $('cc-sheet-back');
+    pickerBack = $('cc-picker-back');
+    pickerBack.addEventListener('click', function (e) { if (e.target === pickerBack) closePicker(); });
     $('cc-back').addEventListener('click', function () { closeChat(false); });
     $('cc-history-btn').addEventListener('click', openHistory);
     $('cc-send').addEventListener('click', sendCurrent);
@@ -20744,7 +20776,8 @@ duikuLock(); renderBerandaUxStrip();
     page.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         e.preventDefault(); e.stopPropagation();
-        if (sheetBack.classList.contains('is-open')) closeSheet();
+        if (pickerBack && pickerBack.classList.contains('is-open')) closePicker();
+        else if (sheetBack.classList.contains('is-open')) closeSheet();
         else closeChat(false);
       }
     }, true);
@@ -20979,6 +21012,7 @@ duikuLock(); renderBerandaUxStrip();
 
   /* ---------- Ubah dulu: kartu minimalis, klik keluar rincian ---------- */
   function closeSheet() {
+    closePicker();
     if (sheetBack) sheetBack.classList.remove('is-open');
     editState = null;
   }
@@ -20994,17 +21028,17 @@ duikuLock(); renderBerandaUxStrip();
     sheetBack.classList.add('is-open');
     syncViewportHeight();
   }
-  function optionsHtml(values, selected) {
-    return values.map(function (v) {
-      return '<option value="' + escHtml(v) + '"' + (v === selected ? ' selected' : '') + '>' + escHtml(v) + '</option>';
-    }).join('');
+  function catIcon(name) {
+    try { var ic = getCategoryIcon(name); return (ic && ic[0]) || '•'; } catch (e) { return '•'; }
+  }
+  function pickBtn(field, idx, label, empty) {
+    return '<button type="button" class="cc-pick' + (empty ? ' is-empty' : '') + '" data-cc-pick="' + field + '" data-cc-i="' + idx +
+      '" aria-haspopup="listbox"><span class="nm">' + escHtml(label) + '</span><span class="chev">⌄</span></button>';
   }
   function editCardHtml(item, idx) {
     var open = editState.openIndex === idx;
     var sign = item.tipe === 'pendapatan' ? '+ ' : '− ';
-    var cats = categoriesFor(item.tipe);
-    var subs = subcategoriesFor(item.tipe, item.kategori);
-    var accounts = activeAccounts();
+    var acc = activeAccounts().filter(function (a) { return String(a.id) === String(item.rekening_asal_id); })[0];
     return '<div class="cc-card' + (open ? ' is-open' : '') + '" data-cc-card="' + idx + '">' +
       '<button type="button" class="cc-card-head" data-cc-toggle="' + idx + '" aria-expanded="' + open + '">' +
         '<span class="cc-item-main"><span class="cc-item-name">' + escHtml(item.nama || 'Transaksi') + '</span>' +
@@ -21018,23 +21052,93 @@ duikuLock(); renderBerandaUxStrip();
           '<div class="cc-field"><label>Nominal (Rp)</label><input data-cc-f="nominal" data-cc-i="' + idx + '" type="text" inputmode="numeric" value="' + (item.nominal ? item.nominal.toLocaleString('id-ID') : '') + '" placeholder="18.000" autocomplete="off"></div>' +
           '<div class="cc-field"><label>Tanggal</label><input data-cc-f="tanggal" data-cc-i="' + idx + '" type="date" value="' + escHtml(item.tanggal) + '"></div>' +
         '</div>' +
+        '<div class="cc-field"><label>Tipe</label><div class="cc-seg" role="group" aria-label="Tipe transaksi">' +
+          '<button type="button" data-cc-tipe="pengeluaran" data-cc-i="' + idx + '" class="' + (item.tipe === 'pengeluaran' ? 'is-on' : '') + '" aria-pressed="' + (item.tipe === 'pengeluaran') + '">Pengeluaran</button>' +
+          '<button type="button" data-cc-tipe="pendapatan" data-cc-i="' + idx + '" class="' + (item.tipe === 'pendapatan' ? 'is-on' : '') + '" aria-pressed="' + (item.tipe === 'pendapatan') + '">Pemasukan</button>' +
+        '</div></div>' +
         '<div class="cc-grid2">' +
-          '<div class="cc-field"><label>Tipe</label><select data-cc-f="tipe" data-cc-i="' + idx + '">' +
-            '<option value="pengeluaran"' + (item.tipe === 'pengeluaran' ? ' selected' : '') + '>Pengeluaran</option>' +
-            '<option value="pendapatan"' + (item.tipe === 'pendapatan' ? ' selected' : '') + '>Pemasukan</option></select></div>' +
-          '<div class="cc-field"><label>Kategori</label><select data-cc-f="kategori" data-cc-i="' + idx + '">' +
-            (cats.length ? optionsHtml(cats, item.kategori) : '<option value="">Belum ada kategori</option>') + '</select></div>' +
+          '<div class="cc-field"><label>Kategori</label>' + pickBtn('kategori', idx, item.kategori || 'Pilih kategori', !item.kategori) + '</div>' +
+          '<div class="cc-field"><label>Subkategori</label>' + pickBtn('subkategori', idx, item.subkategori || '(tanpa subkategori)', !item.subkategori) + '</div>' +
         '</div>' +
-        '<div class="cc-grid2">' +
-          '<div class="cc-field"><label>Subkategori</label><select data-cc-f="subkategori" data-cc-i="' + idx + '">' +
-            '<option value="">(tanpa subkategori)</option>' + optionsHtml(subs, item.subkategori) + '</select></div>' +
-          '<div class="cc-field"><label>Rekening</label><select data-cc-f="rekening" data-cc-i="' + idx + '">' +
-            (accounts.length ? accounts.map(function (a) {
-              return '<option value="' + escHtml(a.id) + '"' + (String(a.id) === String(item.rekening_asal_id) ? ' selected' : '') + '>' + escHtml(a.nama) + '</option>';
-            }).join('') : '<option value="">Belum ada rekening</option>') + '</select></div>' +
-        '</div>' +
+        '<div class="cc-field"><label>Rekening</label>' + pickBtn('rekening', idx, acc ? acc.nama : 'Pilih rekening', !acc) + '</div>' +
         '<button type="button" class="cc-del-row" data-cc-del="' + idx + '">Hapus baris ini</button>' +
       '</div></div>';
+  }
+  /* ---------- picker kecil: kategori / subkategori / rekening ---------- */
+  function pickerOptions(field, item) {
+    if (field === 'kategori') {
+      return categoriesFor(item.tipe).map(function (c) { return { value: c, label: c, icon: catIcon(c) }; });
+    }
+    if (field === 'subkategori') {
+      return [{ value: '', label: '(tanpa subkategori)', icon: '—' }].concat(
+        subcategoriesFor(item.tipe, item.kategori).map(function (c) { return { value: c, label: c, icon: '›' }; }));
+    }
+    return activeAccounts().map(function (a) {
+      return { value: String(a.id), label: a.nama, icon: '◉', meta: [a.institution, a.jenis].filter(Boolean).join(' · ') };
+    });
+  }
+  function pickerSelected(field, item) {
+    if (field === 'kategori') return item.kategori || '';
+    if (field === 'subkategori') return item.subkategori || '';
+    return String(item.rekening_asal_id || '');
+  }
+  function closePicker() {
+    pickerState = null;
+    if (pickerBack) { pickerBack.classList.remove('is-open'); pickerBack.innerHTML = ''; }
+  }
+  function openPicker(field, idx) {
+    if (!editState || !pickerBack) return;
+    var item = editState.items[idx];
+    if (!item) return;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    syncViewportHeight();
+    var titles = { kategori: 'Pilih kategori', subkategori: 'Pilih subkategori', rekening: 'Pilih rekening' };
+    var opts = pickerOptions(field, item);
+    pickerState = { field: field, idx: idx, options: opts, selected: pickerSelected(field, item), query: '' };
+    pickerBack.innerHTML =
+      '<div class="cc-picker" role="dialog" aria-modal="true" aria-label="' + escHtml(titles[field]) + '">' +
+        '<div class="grab"></div>' +
+        '<div class="cc-picker-head"><h4>' + escHtml(titles[field]) + '</h4>' +
+          '<button type="button" class="cc-picker-close" data-cc-picker-close aria-label="Tutup pilihan">✕</button></div>' +
+        (opts.length > 7 ? '<input class="cc-picker-search" type="search" placeholder="Cari…" aria-label="Cari pilihan" autocomplete="off">' : '') +
+        '<div class="cc-picker-list" role="listbox"></div>' +
+      '</div>';
+    pickerBack.classList.add('is-open');
+    pickerBack.querySelector('[data-cc-picker-close]').addEventListener('click', closePicker);
+    var search = pickerBack.querySelector('.cc-picker-search');
+    if (search) {
+      search.addEventListener('focus', function () { syncViewportHeight(); });
+      search.addEventListener('input', function () { pickerState.query = search.value; renderPickerList(); });
+    }
+    renderPickerList(true);
+  }
+  function renderPickerList(scrollSelected) {
+    if (!pickerState || !pickerBack) return;
+    var list = pickerBack.querySelector('.cc-picker-list');
+    if (!list) return;
+    var q = String(pickerState.query || '').trim().toLowerCase();
+    var shown = pickerState.options.filter(function (o) {
+      return !q || o.label.toLowerCase().indexOf(q) !== -1 || String(o.meta || '').toLowerCase().indexOf(q) !== -1;
+    });
+    list.innerHTML = shown.length ? shown.map(function (o) {
+      var on = String(o.value) === String(pickerState.selected);
+      return '<button type="button" class="cc-picker-opt' + (on ? ' is-on' : '') + '" role="option" aria-selected="' + on +
+        '" data-cc-opt="' + escHtml(o.value) + '"><span class="dot">' + escHtml(o.icon || '•') + '</span>' +
+        '<span class="nm">' + escHtml(o.label) + (o.meta ? '<span class="meta">' + escHtml(o.meta) + '</span>' : '') + '</span>' +
+        (on ? '<span class="tick">✓</span>' : '') + '</button>';
+    }).join('') : '<div class="cc-picker-empty">' +
+      (pickerState.options.length ? 'Tidak ketemu. Coba kata lain ya.' : 'Belum ada pilihan di sini.') + '</div>';
+    list.querySelectorAll('[data-cc-opt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var field = pickerState.field, idx = pickerState.idx, value = btn.getAttribute('data-cc-opt');
+        closePicker();
+        applyValue(idx, field, value, true);
+      });
+    });
+    if (scrollSelected) {
+      var on = list.querySelector('.cc-picker-opt.is-on');
+      if (on) list.scrollTop = Math.max(0, on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2);
+    }
   }
   function renderEditSheet(focusField) {
     var sheet = sheetEl();
@@ -21109,6 +21213,16 @@ duikuLock(); renderBerandaUxStrip();
         renderEditSheet();
       });
     });
+    sheet.querySelectorAll('[data-cc-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openPicker(btn.getAttribute('data-cc-pick'), Number(btn.getAttribute('data-cc-i')));
+      });
+    });
+    sheet.querySelectorAll('[data-cc-tipe]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyValue(Number(btn.getAttribute('data-cc-i')), 'tipe', btn.getAttribute('data-cc-tipe'), true);
+      });
+    });
     sheet.querySelectorAll('[data-cc-f]').forEach(function (el) {
       el.addEventListener('focus', function () { scrollFieldIntoView(el); });
       el.addEventListener('change', function () { applyField(el, true); });
@@ -21122,31 +21236,37 @@ duikuLock(); renderBerandaUxStrip();
     });
   }
   function applyField(el, rerender) {
+    applyValue(Number(el.getAttribute('data-cc-i')), el.getAttribute('data-cc-f'), el.value, rerender);
+  }
+  function applyValue(idx, field, value, rerender) {
     if (!editState) return;
-    var idx = Number(el.getAttribute('data-cc-i'));
-    var field = el.getAttribute('data-cc-f');
     var item = editState.items[idx];
     if (!item) return;
-    if (field === 'nama') item.nama = el.value.slice(0, 120);
-    else if (field === 'nominal') item.nominal = Math.max(0, Math.round(Number(String(el.value).replace(/[^0-9]/g, '')) || 0));
-    else if (field === 'tanggal') item.tanggal = el.value;
+    if (field === 'nama') item.nama = String(value).slice(0, 120);
+    else if (field === 'nominal') item.nominal = Math.max(0, Math.round(Number(String(value).replace(/[^0-9]/g, '')) || 0));
+    else if (field === 'tanggal') item.tanggal = value;
     else if (field === 'tipe') {
-      item.tipe = el.value;
+      item.tipe = value;
       if (!matchCategory(item.tipe, item.kategori)) item.kategori = fallbackCategory(item.tipe, ['Lainnya']);
       item.subkategori = matchSubcategory(item.tipe, item.kategori, item.subkategori);
     }
     else if (field === 'kategori') {
-      item.kategori = el.value;
+      item.kategori = value;
       item.subkategori = matchSubcategory(item.tipe, item.kategori, item.subkategori);
     }
-    else if (field === 'subkategori') item.subkategori = el.value;
+    else if (field === 'subkategori') item.subkategori = value;
     else if (field === 'rekening') {
-      var acc = activeAccounts().filter(function (a) { return String(a.id) === String(el.value); })[0];
+      var acc = activeAccounts().filter(function (a) { return String(a.id) === String(value); })[0];
       item.rekening_asal_id = acc ? acc.id : '';
       item.rekening_asal = acc ? acc.nama : '';
     }
-    if (rerender && (field === 'tipe' || field === 'kategori' || field === 'tanggal')) {
-      renderEditSheet('[data-cc-f="' + field + '"][data-cc-i="' + idx + '"]');
+    if (rerender && (field === 'tipe' || field === 'kategori' || field === 'subkategori' || field === 'rekening' || field === 'tanggal')) {
+      var focusSel = field === 'tipe'
+        ? '[data-cc-tipe="' + item.tipe + '"][data-cc-i="' + idx + '"]'
+        : (field === 'tanggal'
+          ? '[data-cc-f="tanggal"][data-cc-i="' + idx + '"]'
+          : '[data-cc-pick="' + field + '"][data-cc-i="' + idx + '"]');
+      renderEditSheet(focusSel);
     } else {
       var t = totals(editState.items);
       var totalEl = sheetEl() && sheetEl().querySelector('.cc-sheet-total');
@@ -21319,7 +21439,7 @@ duikuLock(); renderBerandaUxStrip();
   };
 })();
 </script>
-<!-- DUIKU v26.27.1 CHAT CATAT END -->
+<!-- DUIKU v26.27.2 CHAT CATAT END -->
 
 </body> (setelah script utama + script PIN/UX). File ini TIDAK mengubah
    index.html dan memakai helper existing (state, saveState, esc, formatRp,
