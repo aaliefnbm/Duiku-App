@@ -4130,14 +4130,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.27.0</span>
+              <span>Core Ledger v26.27.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.27.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.27.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5246,7 +5246,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.27.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.27.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5273,7 +5273,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.27.0</span>
+          <span>Core Ledger v26.27.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -20163,9 +20163,9 @@ duikuLock(); renderBerandaUxStrip();
    GOALS / ACCOUNT-ASSET-CATEGORY-DEBT-REPORT
    ----------------------------------------------------------------------------
    Cara pakai: tempel isi file ini di <script> terakhir, tepat sebelum
-   <!-- DUIKU v26.27.0 CHAT CATAT START -->
+   <!-- DUIKU v26.27.1 CHAT CATAT START -->
 <script>
-/* DUIKU' v26.27.0 — Chat Catat.
+/* DUIKU' v26.27.1 — Chat Catat.
    Symbol chat kecil di sudut kiri kartu Catat Cepat membuka halaman chat
    khusus. User mengetik satu baris berisi beberapa transaksi; DUIKU
    memecahnya, membaca nominal (2rb/2k = Rp2.000), menebak kategori dari
@@ -20238,7 +20238,8 @@ duikuLock(); renderBerandaUxStrip();
     '.cc-icon-btn svg{width:19px;height:19px}',
     '.cc-icon-btn:active{transform:scale(.94)}',
     '.cc-icon-btn.is-rec{background:rgba(180,76,69,.14);color:var(--semantic-danger,#b44c45);border-color:rgba(180,76,69,.45)}',
-    '.cc-msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:10px}',
+    '.cc-msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 14px;display:flex;flex-direction:column;gap:10px}',
+    '.cc-msgs>*{flex:none}',
     '.cc-row{display:flex}',
     '.cc-row.me{justify-content:flex-end}',
     '.cc-bubble{max-width:min(88%,560px);padding:11px 13px;border-radius:18px;font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}',
@@ -20271,12 +20272,14 @@ duikuLock(); renderBerandaUxStrip();
     '.cc-sheet-back{position:absolute;inset:0;z-index:5;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center}',
     '.cc-sheet-back.is-open{display:flex}',
     '@media(min-width:768px){.cc-sheet-back{align-items:center;padding:20px}}',
-    '.cc-sheet{width:100%;max-width:620px;max-height:calc(var(--cc-vh,100dvh) - 24px);display:flex;flex-direction:column;background:var(--surface-solid);border-radius:24px 24px 0 0;overflow:hidden}',
+    '.cc-sheet{width:100%;max-width:620px;height:calc(var(--cc-vh,100dvh) - 12px);max-height:calc(var(--cc-vh,100dvh) - 12px);display:flex;flex-direction:column;background:var(--surface-solid);border-radius:24px 24px 0 0;overflow:hidden}',
+    '@media(min-width:768px){.cc-sheet{height:auto;max-height:calc(var(--cc-vh,100dvh) - 40px)}}',
     '@media(min-width:768px){.cc-sheet{border-radius:24px}}',
-    '.cc-sheet-head{padding:16px 18px 10px;border-bottom:1px solid var(--border-soft)}',
+    '.cc-sheet-head{flex:none;padding:16px 18px 10px;border-bottom:1px solid var(--border-soft)}',
     '.cc-sheet-head h3{margin:0;font-size:16px;font-weight:900}',
     '.cc-sheet-head p{margin:3px 0 0;font-size:12.5px;font-weight:600;color:var(--text-muted)}',
-    '.cc-sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;display:flex;flex-direction:column;gap:10px}',
+    '.cc-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px 16px;display:flex;flex-direction:column;gap:10px}',
+    '.cc-sheet-body>*{flex:none}',
     '.cc-date-pills{display:flex;gap:8px}',
     '.cc-date-pills button{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--border-soft);background:var(--surface-soft);color:var(--text-main);font-size:13px;font-weight:900;cursor:pointer}',
     '.cc-date-pills button.is-on{background:var(--brand-primary);color:var(--brand-on-primary,#fff);border-color:transparent}',
@@ -20293,7 +20296,7 @@ duikuLock(); renderBerandaUxStrip();
     '.cc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
     '@media(max-width:430px){.cc-grid2{grid-template-columns:1fr}}',
     '.cc-del-row{min-height:46px;border-radius:14px;border:0;background:rgba(180,76,69,.10);color:var(--semantic-danger,#b44c45);font-size:13.5px;font-weight:900;cursor:pointer}',
-    '.cc-sheet-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border-soft);background:var(--surface-solid)}',
+    '.cc-sheet-foot{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border-soft);background:var(--surface-solid)}',
     '.cc-sheet-total{font-size:13.5px;font-weight:900;margin-bottom:10px}',
     '.cc-sheet-foot .cc-actions{margin-top:0}',
     '.cc-sheet-foot .cc-actions button{flex:1}',
@@ -21036,6 +21039,8 @@ duikuLock(); renderBerandaUxStrip();
   function renderEditSheet(focusField) {
     var sheet = sheetEl();
     if (!sheet || !editState) return;
+    var prevBody = sheet.querySelector('.cc-sheet-body');
+    var prevScroll = prevBody ? prevBody.scrollTop : 0;
     var t = totals(editState.items);
     var today = jakartaNow().iso, yesterday = shiftISO(today, -1);
     var allToday = editState.items.length && editState.items.every(function (it) { return it.tanggal === today; });
@@ -21059,6 +21064,8 @@ duikuLock(); renderBerandaUxStrip();
         '</div>' +
       '</div>';
     bindEditSheet(sheet);
+    var newBody = sheet.querySelector('.cc-sheet-body');
+    if (newBody && prevScroll) newBody.scrollTop = prevScroll;
     if (focusField) {
       var el = sheet.querySelector(focusField);
       if (el) setTimeout(function () { el.focus(); scrollFieldIntoView(el); }, 30);
@@ -21069,7 +21076,13 @@ duikuLock(); renderBerandaUxStrip();
        lalu field digulir ke tengah area yang benar-benar terlihat. */
     syncViewportHeight();
     setTimeout(function () {
-      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+      var body = el.closest ? el.closest('.cc-sheet-body') : null;
+      if (body) {
+        var br = body.getBoundingClientRect(), er = el.getBoundingClientRect();
+        body.scrollTop += (er.top - br.top) - Math.max(8, (br.height - er.height) / 2);
+      } else {
+        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+      }
     }, 60);
   }
   function bindEditSheet(sheet) {
@@ -21295,7 +21308,7 @@ duikuLock(); renderBerandaUxStrip();
   }, true);
 
   window.DUIKU_CHAT_CATAT = {
-    version: '26.27.0',
+    version: '26.27.1',
     openChat: openChat,
     closeChat: closeChat,
     parseMessage: parseMessage,
@@ -21306,7 +21319,7 @@ duikuLock(); renderBerandaUxStrip();
   };
 })();
 </script>
-<!-- DUIKU v26.27.0 CHAT CATAT END -->
+<!-- DUIKU v26.27.1 CHAT CATAT END -->
 
 </body> (setelah script utama + script PIN/UX). File ini TIDAK mengubah
    index.html dan memakai helper existing (state, saveState, esc, formatRp,
