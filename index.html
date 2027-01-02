@@ -4130,14 +4130,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.28.0</span>
+              <span>Core Ledger v26.28.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.28.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.28.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5246,7 +5246,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.28.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.28.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5273,7 +5273,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.28.0</span>
+          <span>Core Ledger v26.28.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -6796,7 +6796,7 @@
       return empty;
     }
 
-    /* ===== v26.28.0 QC HP #1-2: cache render per halaman + memo hitungan keuangan =====
+    /* ===== v26.28.1 QC HP #1-2: cache render per halaman + memo hitungan keuangan =====
        Setiap saveState() menaikkan versi data; identitas objek state ikut
        menjadi kunci agar penggantian state (cloud/impor/reset/rollback)
        selalu menggugurkan cache. Tampilan tidak berubah. */
@@ -9515,7 +9515,7 @@
           .map(([cat, actual]) => ({ cat, lim: 0, actual: toIntRp(actual), hasBudget: false }))
       ].map(e => {
         const pct = e.lim > 0 ? (e.actual / e.lim) * 100 : (e.actual > 0 ? 100 : 0);
-        return { ...e, pct, diff: e.lim - e.actual, isOver: e.hasBudget && e.actual > e.lim, isWarn: e.hasBudget && pct >= 80 && e.actual <= e.lim, noBudget: !e.hasBudget && e.actual > 0 };
+        return { ...e, pct, diff: e.lim - e.actual, isOver: e.hasBudget && e.actual > e.lim, isDone: e.hasBudget && e.lim > 0 && e.actual === e.lim, isWarn: e.hasBudget && pct >= 80 && e.actual < e.lim, noBudget: !e.hasBudget && e.actual > 0 };
       }).sort((a, b) => (b.noBudget - a.noBudget) || (b.pct - a.pct) || (b.actual - a.actual));
 
       const totalPlan = entries.reduce((s, e) => s + e.lim, 0);
@@ -9643,7 +9643,7 @@
       const grid = document.getElementById('budget-categories-grid');
       const cardsHtml = filtered.map(e => {
         const barPct = Math.max(0, Math.min(100, e.pct));
-        const barColor = e.isOver ? 'var(--semantic-danger)' : e.isWarn ? '#D4A12A' : 'var(--semantic-success)';
+        const barColor = e.isOver ? 'var(--semantic-danger)' : (e.isWarn || e.isDone) ? '#D4A12A' : 'var(--semantic-success)';
         const borderCol = e.isOver ? 'rgba(180, 76, 69, 0.42)' : 'var(--border-soft)';
         const [catEmoji, catBg] = getCategoryIcon(e.cat);
         return `
@@ -9680,7 +9680,7 @@
               <span style="color: ${e.isOver || e.noBudget ? 'var(--semantic-danger)' : 'var(--semantic-success)'};">
                 ${e.noBudget ? 'Belum ada pagu untuk kategori ini' : e.isOver ? `Lewat ${formatRp(Math.abs(e.diff), true)}` : `Tersisa ${formatRp(e.diff, true)}`}
               </span>
-              ${e.noBudget ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Tanpa pagu</span>` : e.isOver ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Overbudget</span>` : e.isWarn ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--semantic-warning-bg); color:var(--semantic-warning-text);">Hampir habis</span>` : ''}
+              ${e.noBudget ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Tanpa pagu</span>` : e.isOver ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Overbudget</span>` : e.isDone ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Habis / Tercapai</span>` : e.isWarn ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--semantic-warning-bg); color:var(--semantic-warning-text);">Hampir habis</span>` : ''}
             </div>
           </div>
         `;
@@ -32821,9 +32821,9 @@ window.duikuEnhanceAccountSelects=scan;
  #view-kalender *{transition:none!important;animation:none!important}
 }
 </style>
-<!-- DUIKU v26.28.0 CHAT CATAT START -->
+<!-- DUIKU v26.28.1 CHAT CATAT START -->
 <script>
-/* DUIKU' v26.28.0 — Chat Catat.
+/* DUIKU' v26.28.1 — Chat Catat.
    Symbol chat kecil di sudut kiri kartu Catat Cepat membuka halaman chat
    khusus. User mengetik satu baris berisi beberapa transaksi; DUIKU
    memecahnya, membaca nominal (2rb/2k = Rp2.000), menebak kategori dari
@@ -34302,7 +34302,7 @@ window.duikuEnhanceAccountSelects=scan;
   }, true);
 
   window.DUIKU_CHAT_CATAT = {
-    version: '26.28.0',
+    version: '26.28.1',
     openChat: openChat,
     closeChat: closeChat,
     parseMessage: parseMessage,
@@ -34313,7 +34313,7 @@ window.duikuEnhanceAccountSelects=scan;
   };
 })();
 </script>
-<!-- DUIKU v26.28.0 CHAT CATAT END -->
+<!-- DUIKU v26.28.1 CHAT CATAT END -->
 </body>
 
 </html>
