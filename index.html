@@ -754,7 +754,9 @@
     .duiku-atm-card #toggle-privacy-btn:hover{background:rgba(255,255,255,.14)}
     .duiku-atm-card #toggle-privacy-btn svg{width:21px;height:21px}
     .duiku-atm-card #home-net-balance{font-size:48px;font-weight:800;letter-spacing:-.025em;line-height:.98;
-      margin-top:2px;padding-right:44px;white-space:nowrap;font-variant-numeric:tabular-nums}
+      margin-top:2px;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums;
+      /* v26.31.5: zona aman total — auto-fit di zonanya, tidak masuk jalur pop-up */
+      max-width:calc(100% - 202px)}
     .duiku-atm-card .atm-deltarow{margin-top:7px}
     .duiku-atm-card #home-delta-badge{font-size:12px;padding:4px 11px;line-height:1.3}
     .duiku-atm-card .atm-divider{height:1px;margin:14px 0 12px;
@@ -783,12 +785,12 @@
     .duiku-atm-card .atm-bd-toggle.sel{background:#35d0ba;color:#06303a;border-color:rgba(255,255,255,.85)}
     .duiku-atm-card .atm-bd-toggle svg{width:16px;height:16px}
     /* pop-up glossy minimalis */
-    .duiku-atm-card .atm-bd-popup{position:absolute;right:52px;top:50%;z-index:25;width:auto;max-width:168px;
+    .duiku-atm-card .atm-bd-popup{position:absolute;right:52px;top:50%;z-index:25;width:150px;max-width:150px;
       transform:translate(8px,-50%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;
       background:linear-gradient(145deg,#0a3550,#062336);
       border:1px solid rgba(125,211,200,.75);border-radius:11px;padding:7px 11px 8px;color:#fff;
       box-shadow:0 14px 30px rgba(2,22,38,.55);
-      transition:opacity .24s ease,transform .28s cubic-bezier(.22,1,.36,1),top .38s cubic-bezier(.4,0,.2,1),visibility .24s}
+      transition:opacity .24s ease,transform .28s cubic-bezier(.22,1,.36,1),top .38s cubic-bezier(.4,0,.2,1),width .38s cubic-bezier(.4,0,.2,1),visibility .24s}
     .duiku-atm-card .atm-bd-popup>*{transition:opacity .14s ease}
     .duiku-atm-card .atm-bd-popup.bd-fading>*{opacity:0}
     .duiku-atm-card .atm-bd-popup.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%) scale(1)}
@@ -805,7 +807,7 @@
       section.duiku-atm-card{height:240px;padding:16px 20px 14px;border-radius:24px}
       .duiku-atm-card .atm-chip-svg{width:33px;height:24px}
       .duiku-atm-card .atm-labelrow{margin-top:8px;font-size:14.5px}
-      .duiku-atm-card #home-net-balance{font-size:clamp(27px,9vw,35px)}
+      .duiku-atm-card #home-net-balance{font-size:clamp(27px,9vw,35px);max-width:calc(100% - 136px)}
       .duiku-atm-card .atm-deltarow{margin-top:5px}
       .duiku-atm-card #home-delta-badge{font-size:11.5px;padding:3px 10px}
       .duiku-atm-card .duiku-atm-level-pill{font-size:11px}
@@ -817,8 +819,9 @@
       .duiku-atm-card .atm-flow-amt{font-size:16.5px;margin-top:3px}
       .duiku-atm-card .atm-flow-cell:first-child{padding-right:11px}
       .duiku-atm-card .atm-flow-cell:last-child{padding-left:11px}
-      /* HP: pop-up kecil bertumpuk nama di atas jumlah, maks 104px, tanpa persen */
-      .duiku-atm-card .atm-bd-popup{width:auto;max-width:104px;right:52px;
+      /* HP: pop-up kecil bertumpuk nama di atas jumlah, lebar tetap 92px di
+         jalur aman kanan, tanpa persen (v26.31.5) */
+      .duiku-atm-card .atm-bd-popup{width:92px;max-width:92px;right:52px;
         display:block;padding:6px 9px;border-radius:9px}
       .duiku-atm-card .pop-label{font-size:8.5px;letter-spacing:.07em;line-height:1.1}
       .duiku-atm-card .pop-value{font-size:12px;line-height:1.15;margin-top:1px}
@@ -4252,14 +4255,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.31.4</span>
+              <span>Core Ledger v26.31.5</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.31.4 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.31.5 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5369,7 +5372,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.31.4 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.31.5 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5396,7 +5399,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.31.4</span>
+          <span>Core Ledger v26.31.5</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -8974,11 +8977,11 @@
         while (el.scrollWidth > el.clientWidth + 1 && size > min) { size -= 1; el.style.fontSize = size + 'px'; }
       };
       window.__duikuE1Fit = () => {
-        _fitAmt(document.getElementById('home-net-balance'), 19);
+        _fitAmt(document.getElementById('home-net-balance'), 16);
         _fitAmt(document.getElementById('home-flow-income'), 11);
         _fitAmt(document.getElementById('home-flow-expense'), 11);
         const pv = document.querySelector('#home-liquid-detail .pop-value');
-        if (pv && pv.closest('.atm-bd-popup').classList.contains('show')) _fitAmt(pv, 9.5);
+        if (pv && pv.closest('.atm-bd-popup').classList.contains('show')) _fitAmt(pv, 7.5);
         if (window.__duikuE1Seg && window.__duikuE1PlaceBd) window.__duikuE1PlaceBd();
       };
       requestAnimationFrame(() => window.__duikuE1Fit && window.__duikuE1Fit());
@@ -9041,35 +9044,45 @@
             const btnY = br.top - cr.top + br.height / 2;
             const half = (_popup.offsetHeight || 30) / 2;
             const top = Math.max(half + 6, Math.min(cr.height - half - 6, btnY));
-            /* v26.31.4: lebar dibatasi supaya tidak menimpa icon mata dan
-               chip "Bulan ini ..." — tepi kiri pop-up berhenti 8px sebelum
-               elemen terlindung yang sejajar vertikal dengannya. */
-            const _cap = window.innerWidth <= 767 ? 104 : 168;
+            /* v26.31.5: pop-up dikunci di jalur aman kanan — lebar tetap
+               92px HP / 150px desktop, dan dibatasi lagi bila perlu supaya
+               tepi kirinya berhenti sebelum total saldo, icon mata, dan
+               chip "Bulan ini ..." yang sejajar vertikal dengannya. */
+            const _cap = window.innerWidth <= 767 ? 92 : 150;
             let _limit = _cap;
             const _popTop0 = cr.top + top - half, _popBottom0 = _popTop0 + half * 2;
+            const _guard = (r, gap) => {
+              if (r.top < _popBottom0 && r.bottom > _popTop0) {
+                _limit = Math.min(_limit, (cr.width - 52) - (r.right - cr.left) - gap);
+              }
+            };
             ['toggle-privacy-btn', 'home-delta-badge'].forEach(id => {
               const el = document.getElementById(id);
-              if (!el) return;
-              const r = el.getBoundingClientRect();
-              if (r.top < _popBottom0 && r.bottom > _popTop0) {
-                _limit = Math.min(_limit, (cr.width - 52) - (r.right - cr.left) - 8);
-              }
+              if (el) _guard(el.getBoundingClientRect(), 8);
             });
-            _popup.style.maxWidth = Math.max(72, Math.floor(_limit)) + 'px';
+            const _balGuard = document.getElementById('home-net-balance');
+            if (_balGuard) {
+              const _rg = document.createRange(); _rg.selectNodeContents(_balGuard);
+              _guard(_rg.getBoundingClientRect(), 12);
+            }
+            const _w = Math.max(64, Math.floor(_limit));
+            _popup.style.width = _w + 'px';
+            _popup.style.maxWidth = _w + 'px';
             _popup.style.top = top + 'px';
             _popup.style.setProperty('--bd-arrow-top', (btnY - top + half) + 'px');
-            /* Angka saldo tetap utuh: bila pop-up sejajar baris saldo dan
-               nominalnya panjang, kecilkan halus secukupnya agar tidak tertimpa.
-               _fitAmt mengembalikan ukuran normal dulu tiap panggilan. */
+            /* Angka saldo tetap utuh di zonanya (v26.31.5): auto-fit zonanya
+               dulu; penjaga terakhir mengecilkan halus bila teks total masih
+               melewati garis aman 12px sebelum pop-up. _fitAmt mengembalikan
+               ukuran normal dulu tiap panggilan. */
             const _bal = document.getElementById('home-net-balance');
             if (_bal) {
-              _fitAmt(_bal, 19);
+              _fitAmt(_bal, 16);
               const _popLeft = cr.left + _popup.offsetLeft;
               const _popTop = cr.top + top - half, _popBottom = _popTop + (_popup.offsetHeight || 30);
               const _range = document.createRange(); _range.selectNodeContents(_bal);
               let _br2 = _range.getBoundingClientRect();
               let _size = parseFloat(getComputedStyle(_bal).fontSize) || 35;
-              while (_br2.top < _popBottom && _br2.bottom > _popTop && _br2.right > _popLeft - 8 && _size > 19) {
+              while (_br2.top < _popBottom && _br2.bottom > _popTop && _br2.right > _popLeft - 12 && _size > 16) {
                 _size -= 1; _bal.style.fontSize = _size + 'px';
                 _br2 = _range.getBoundingClientRect();
               }
