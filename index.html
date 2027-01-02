@@ -4250,14 +4250,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.30.0</span>
+              <span>Core Ledger v26.31.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.30.0 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.31.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5367,7 +5367,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.30.0 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.31.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5394,7 +5394,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.30.0</span>
+          <span>Core Ledger v26.31.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -18952,6 +18952,7 @@
       { icon: 'key-round', name: 'Ganti Password', goto: 'pengaturan', apa: 'Mengganti password akunmu sendiri setelah masuk, lewat Pengaturan → Ganti Password. Password saat ini diperiksa dulu, lalu Supabase mengganti passwordnya otomatis di server; password lama langsung tidak berlaku. Ada pilihan sekalian mengeluarkan sesi di perangkat lain.', kapan: 'Segera setelah akunmu dibuatkan orang lain, atau kapan pun kamu merasa passwordmu perlu diperbarui.', tips: 'Konfirmasinya geser di HP/tablet atau tekan-tahan di desktop supaya tidak kepencet. Lupa password saat ini? Keluar akun lalu pakai Lupa password di layar masuk, link reset dikirim ke emailmu.' },
       { icon: 'coffee', name: 'Traktir Kopi Kreatornya', goto: 'pengaturan', apa: 'Cara mendukung kreator DUIKU’ dengan mentraktir kopi lewat QRIS yang tampil di dalam aplikasi, di Pengaturan → Traktir Kopi Kreatornya. Nominalnya bebas, seikhlasnya.', kapan: 'Kapan pun DUIKU’ terasa membantumu dan kamu berkenan mendukung pengembangannya.', tips: 'Tidak ada kewajiban apa pun dan tidak membuka fitur berbayar; DUIKU’ tetap gratis. Pindai kodenya dengan aplikasi bank atau e-wallet apa pun.' },
       { icon: 'message-circle', name: 'Chat Catat', goto: 'beranda', apa: 'Mencatat transaksi seperti chat: ketik satu baris, misalnya cilok 5rb tunai, bensin 50rb bca, lalu DUIKU’ memecahnya jadi beberapa transaksi. Nominal 2rb dan 2k sama-sama dibaca Rp2.000, kategori dan rekening ditebak dari yang sudah ada dan kebiasaanmu.', kapan: 'Saat mencatat beberapa pengeluaran sekaligus biar cepat, lewat symbol chat kecil di sudut kiri kartu Catat Cepat di Beranda.', tips: 'Tanggal mengikuti jam pesan dikirim; ketik kemarin atau 2 jan untuk tanggal lain. Selalu periksa hasil bacaan, ubah lewat Ubah dulu bila perlu, baru Simpan semua. Salah simpan? Ada tombol Urungkan. Foto struk dan suara juga bisa dari halaman chat-nya.' },
+      { icon: 'sparkles', name: 'Tanya DUIKU', goto: 'beranda', apa: 'Di halaman chat yang sama kamu bisa bertanya soal uangmu, misalnya saldo aku berapa, konsumsi bulan ini berapa, anggaran sisa berapa, atau tujuan sampai mana. Jawabannya dihitung dari datamu sendiri dengan mesin Laporan yang sama, lengkap dengan rentang periodenya.', kapan: 'Kapan pun kamu ingin cek cepat tanpa membuka menu satu-satu, lewat symbol chat kecil di sudut kiri kartu Catat Cepat di Beranda.', tips: 'Bertanya hanya membaca, tidak menyimpan atau mengubah data. Chip contohnya personal dari kategori, tujuan, dan rekeningmu. Mode privasi ikut menyamarkan jawaban.' },
       { icon: 'settings', name: 'Pengaturan & Profil', goto: 'pengaturan', apa: 'Tempat mengisi nama panggilan untuk sapaan (kosong = disapa Kamu), ganti avatar, tema terang/gelap, serta backup & restore data.', kapan: 'Saat pertama kali kenalan atau mau amankan file cadangan.', tips: 'Simpan file backup JSON-mu di folder cloud pribadi biar hati tenang.' }
     ];
 
@@ -33685,8 +33686,9 @@ window.duikuEnhanceAccountSelects=scan;
     if (msgsEl.children.length) return;
     addBubble('bot',
       'Halo! Ketik transaksimu seperti chat, misalnya <b>cilok 5rb tunai, bensin 50rb bca</b>. ' +
-      'Nominal <b>2rb</b> dan <b>2k</b> sama-sama dibaca Rp2.000. Tanggal mengikuti jam pesan dikirim, ' +
-      'atau ketik <b>kemarin</b> / <b>2 jan</b>. Sebelum tersimpan, kamu periksa dulu ya.');
+      'Nominal <b>2rb</b> dan <b>2k</b> sama-sama dibaca Rp2.000, dan sebelum tersimpan kamu periksa dulu. ' +
+      'Kamu juga bisa <b>bertanya</b>, misalnya <b>saldo aku berapa?</b> atau <b>konsumsi bulan ini berapa?</b> ' +
+      'Saat bertanya aku hanya membaca datamu, tidak menyimpan atau mengubah apa pun.');
   }
   function openChat() {
     buildPage();
@@ -33763,6 +33765,7 @@ window.duikuEnhanceAccountSelects=scan;
     if (!clean) return;
     var sent = jakartaNow();
     addBubble('me', escHtml(clean), sent.time);
+    var recordNow = function () {
     var items = parseMessage(clean, sent);
     draft = {
       id: 'chat-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
@@ -33770,6 +33773,11 @@ window.duikuEnhanceAccountSelects=scan;
     };
     pushHistory({ id: draft.id, at: sent.iso + ' ' + sent.time, text: clean, status: 'draft', count: items.length });
     renderDraftBubble();
+    };
+    /* Tanya DUIKU v26.31.0: pertanyaan dijawab read-only; ambigu
+       (nominal + kata tanya) ditanya balik; selain itu catat seperti biasa. */
+    if (window.DUIKU_TANYA && window.DUIKU_TANYA.handle(clean, sent, recordNow)) return;
+    recordNow();
   }
   function sendCurrent() {
     var text = inputEl.value;
@@ -34476,7 +34484,7 @@ window.duikuEnhanceAccountSelects=scan;
   }, true);
 
   window.DUIKU_CHAT_CATAT = {
-    version: '26.30.0',
+    version: '26.31.0',
     openChat: openChat,
     closeChat: closeChat,
     parseMessage: parseMessage,
@@ -35036,6 +35044,979 @@ window.duikuEnhanceAccountSelects=scan;
 })();
 </script>
 <!-- DUIKU v26.30.0 LAPORAN PDF END -->
+
+<!-- DUIKU v26.31.0 TANYA DUIKU START -->
+<style>
+  .cc-row.bot .cc-bubble.tq-bubble{border-color:rgba(53,102,155,.35);background:linear-gradient(180deg,rgba(53,102,155,.07),var(--surface-soft))}
+  .tq-tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-primary);background:rgba(53,102,155,.12);border-radius:999px;padding:3px 9px;margin-bottom:7px}
+  .tq-big{font-size:26px;font-weight:900;line-height:1.15;letter-spacing:-.01em;margin:2px 0}
+  .tq-sub{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:2px}
+  .tq-rows{display:flex;flex-direction:column;gap:6px;margin:9px 0 2px}
+  .tq-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 10px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border-soft);font-size:13px;font-weight:700}
+  .tq-row b{font-weight:900;white-space:nowrap}
+  .tq-row .tq-meta{display:block;font-size:11.5px;font-weight:650;color:var(--text-muted);margin-top:1px}
+  .tq-bar{height:9px;border-radius:99px;background:var(--border-soft);overflow:hidden;margin:8px 0 4px}
+  .tq-bar i{display:block;height:100%;border-radius:99px;background:var(--brand-primary);transition:width .5s ease}
+  .tq-bar i.warn{background:#D4A12A}.tq-bar i.over{background:var(--semantic-danger,#b44c45)}
+  .tq-chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .tq-chip{min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid rgba(53,102,155,.4);background:var(--surface-solid);color:var(--brand-primary);font:inherit;font-size:12.5px;font-weight:850;cursor:pointer;transition:transform .14s}
+  .tq-chip:active{transform:scale(.95)}
+  .tq-note{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px;line-height:1.5}
+  .tq-think{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:var(--text-muted)}
+  .tq-think i{width:7px;height:7px;border-radius:99px;background:var(--brand-primary);animation:tqPulse 1s infinite}
+  .tq-think i:nth-child(2){animation-delay:.15s}.tq-think i:nth-child(3){animation-delay:.3s}
+  @keyframes tqPulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  @media(prefers-reduced-motion:reduce){.tq-think i,.tq-bar i,.tq-chip{animation:none;transition:none}}
+</style>
+<script>
+/* DUIKU' v26.31.0 — Tanya DUIKU (di dalam Chat Catat).
+   Ketik transaksi = catat (konfirmasi dulu, alur lama tidak berubah).
+   Ketik pertanyaan = dijawab dari data user sendiri, HANYA MEMBACA:
+   tidak menyimpan, mengubah, atau menghapus apa pun. Angka memakai mesin
+   yang sama dengan Laporan (getMonthSummary, getMonthExpenseByCategory,
+   computeAccountBalances, computeWealthSummary) supaya tidak beda angka.
+   Chip contoh personal, rentang periode selalu ditulis, ambigu ditanya
+   balik dengan chip klarifikasi, tidak paham diberi jalan keluar, mode
+   privasi menyamarkan jawaban. Bukan nasihat investasi/pinjol, bukan
+   vonis boros, bukan janji tanggal tercapai. */
+(function () {
+  'use strict';
+  if (window.__duikuTanyaV2631) return;
+  window.__duikuTanyaV2631 = true;
+
+  function esc(s) {
+    if (typeof window.esc === 'function') return window.esc(s);
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function rp(n) { return typeof formatRp === 'function' ? formatRp(n, true) : 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+  function intRp(v) { return typeof toIntRp === 'function' ? toIntRp(v) : Math.round(Number(v) || 0); }
+  var MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var MONTHS_S = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+  function isoLabel(iso) {
+    var a = String(iso || '').split('-').map(Number);
+    return a.length === 3 ? a[2] + ' ' + MONTHS_S[a[1] - 1] + ' ' + a[0] : String(iso || '-');
+  }
+  function shiftISO(iso, days) {
+    var a = iso.split('-').map(Number);
+    var d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + days));
+    var z = function (n) { return String(n).padStart(2, '0'); };
+    return d.getUTCFullYear() + '-' + z(d.getUTCMonth() + 1) + '-' + z(d.getUTCDate());
+  }
+  function todayISO() {
+    return (typeof getJakartaParts === 'function') ? getJakartaParts().iso : new Date().toISOString().slice(0, 10);
+  }
+  function curYm() {
+    return (typeof currentPeriodYm === 'function') ? currentPeriodYm() : todayISO().slice(0, 7);
+  }
+  function shiftYm(ym, d) { return (typeof shiftMonth === 'function') ? shiftMonth(ym, d) : ym; }
+  function ymLabel(ym) {
+    var a = String(ym).split('-').map(Number);
+    return MONTHS[a[1] - 1] + ' ' + a[0];
+  }
+  function periodRangeLabel(ym) {
+    return (typeof formatPeriodRange === 'function') ? formatPeriodRange(ym) : ymLabel(ym);
+  }
+
+  /* ---------- normalisasi bahasa chat ---------- */
+  var SLANG = {
+    bln: 'bulan', brp: 'berapa', sampe: 'sampai', nggak: 'tidak', ngga: 'tidak',
+    gak: 'tidak', ga: 'tidak', udah: 'sudah', udh: 'sudah', blm: 'belum',
+    tgl: 'tanggal', duit: 'uang', aja: 'saja', gimana: 'bagaimana', gmn: 'bagaimana',
+    pengen: 'ingin', kepo: 'ingin tahu', rek: 'rekening', cat: 'kategori'
+  };
+  function norm(text) {
+    var t = ' ' + String(text || '').toLowerCase().replace(/[?!.,;:()"]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    Object.keys(SLANG).forEach(function (k) {
+      t = t.replace(new RegExp(' ' + k + ' ', 'g'), ' ' + SLANG[k] + ' ');
+    });
+    return t.trim();
+  }
+  function has(t, words) {
+    return words.some(function (w) { return (' ' + t + ' ').indexOf(' ' + w + ' ') !== -1 || t.indexOf(w) !== -1; });
+  }
+  function lev(a, b) {
+    var m = a.length, n = b.length, dp = [], i, j;
+    for (i = 0; i <= m; i++) dp.push([i]);
+    for (j = 0; j <= n; j++) dp[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    return dp[m][n];
+  }
+  /* kata kunci dengan toleransi typo ringan: salfo->saldo, angaran->anggaran */
+  function kw(t, word) {
+    if ((' ' + t + ' ').indexOf(' ' + word + ' ') !== -1) return true;
+    if (word.length < 5) return false;
+    return t.split(' ').some(function (w) { return w.length >= 4 && lev(w, word) <= (word.length > 7 ? 2 : 1); });
+  }
+
+  /* ---------- data existing (mesin Laporan) ---------- */
+  function txs() { return Array.isArray(state.transactions) ? state.transactions : []; }
+  function normTx(raw) { return (typeof normalizeTx === 'function') ? normalizeTx(raw) : raw; }
+  function expAmt(t) { return intRp(t.nominal) + intRp(t.biaya_admin); }
+  function incAmt(t) { return Math.max(0, intRp(t.nominal) - intRp(t.biaya_admin)); }
+  function accounts() {
+    return (typeof duikuActiveAccounts === 'function')
+      ? duikuActiveAccounts()
+      : (state.accounts || []).filter(function (a) { return !a.archived; });
+  }
+  function balances() { return (typeof computeAccountBalances === 'function') ? computeAccountBalances() : {}; }
+  function wealth() { return (typeof computeWealthSummary === 'function') ? computeWealthSummary() : { totalKas: 0, totalUtang: 0, totalPiutang: 0, netWorth: 0 }; }
+  function categories(tipe) {
+    var raw = state.categories && Array.isArray(state.categories[tipe]) ? state.categories[tipe] : [];
+    return raw.map(function (c) { return String(c || '').trim(); }).filter(Boolean);
+  }
+  function subcats(tipe, cat) {
+    return (typeof duikuSubcategoriesFor === 'function') ? duikuSubcategoriesFor(tipe, cat) : [];
+  }
+  function goals() { return (state.goals || []).filter(function (g) { return g.status === 'active'; }); }
+  function debts() { return Array.isArray(state.debts) ? state.debts : []; }
+  function debtLeft(d) {
+    if (typeof getDebtRemaining === 'function') return getDebtRemaining(d);
+    return Math.max(0, intRp(d.saldo_awal) - intRp(d.dibayar));
+  }
+
+  /* ---------- periode ---------- */
+  function periodOf(t) {
+    var today = todayISO(), ym = curYm();
+    if (has(t, ['3 bulan terakhir', 'tiga bulan terakhir'])) {
+      return { key: '3bln', label: '3 periode terakhir', range: periodRangeLabel(shiftYm(ym, -2)) + ' s.d. ' + periodRangeLabel(ym).split(' – ')[1], yms: [shiftYm(ym, -2), shiftYm(ym, -1), ym] };
+    }
+    if (has(t, ['tahun ini'])) {
+      var y = today.slice(0, 4);
+      return { key: 'tahun', label: 'Tahun ' + y, range: '1 Jan ' + y + ' – 31 Des ' + y, prefix: y };
+    }
+    if (has(t, ['bulan lalu', 'periode lalu', 'bulan kemarin'])) {
+      var py = shiftYm(ym, -1);
+      return { key: 'lalu', label: 'Periode lalu · ' + ymLabel(py), range: periodRangeLabel(py), ym: py };
+    }
+    if (has(t, ['minggu ini', 'seminggu', '7 hari'])) {
+      var from = shiftISO(today, -6);
+      return { key: 'minggu', label: '7 hari terakhir', range: isoLabel(from) + ' – ' + isoLabel(today), from: from, to: today };
+    }
+    if (has(t, ['kemarin'])) {
+      var k = shiftISO(today, -1);
+      return { key: 'kemarin', label: 'Kemarin', range: isoLabel(k), from: k, to: k };
+    }
+    if (has(t, ['hari ini'])) {
+      return { key: 'hari', label: 'Hari ini', range: isoLabel(today), from: today, to: today };
+    }
+    return { key: 'ini', label: 'Periode ini · ' + ymLabel(ym), range: periodRangeLabel(ym), ym: ym };
+  }
+  function periodTxs(p) {
+    if (p.ym && typeof getMonthSummary === 'function') return getMonthSummary(p.ym).list.slice();
+    if (p.yms && typeof getMonthSummary === 'function') {
+      var out = [];
+      p.yms.forEach(function (ym) { out = out.concat(getMonthSummary(ym).list); });
+      return out;
+    }
+    return txs().map(normTx).filter(function (tx) {
+      var d = String(tx.tanggal || '');
+      if (p.prefix) return d.indexOf(p.prefix) === 0;
+      return d >= p.from && d <= p.to;
+    });
+  }
+  function periodSummary(p) {
+    if (p.ym && typeof getMonthSummary === 'function') return getMonthSummary(p.ym);
+    var list = periodTxs(p), income = 0, expense = 0;
+    list.forEach(function (tx) {
+      if (tx.tipe === 'pendapatan') income += incAmt(tx);
+      if (tx.tipe === 'pengeluaran') expense += expAmt(tx);
+      if (tx.tipe === 'pindah_kas') expense += intRp(tx.biaya_admin);
+    });
+    return { income: income, expense: expense, net: income - expense, list: list };
+  }
+
+  /* ---------- pencocokan nama ---------- */
+  function matchNames(t, names) {
+    var hits = [];
+    names.forEach(function (name) {
+      var n = norm(name);
+      if (n && (' ' + t + ' ').indexOf(' ' + n + ' ') !== -1) hits.push(name);
+    });
+    if (hits.length) return hits;
+    /* typo ringan pada kata pertama nama */
+    names.forEach(function (name) {
+      var first = norm(name).split(' ')[0];
+      if (first.length >= 5 && t.split(' ').some(function (w) { return w.length >= 4 && lev(w, first) <= 1; })) hits.push(name);
+    });
+    return hits;
+  }
+  function matchCategory(t) {
+    var out = [];
+    ['pengeluaran', 'pendapatan'].forEach(function (tipe) {
+      matchNames(t, categories(tipe)).forEach(function (cat) { out.push({ tipe: tipe, cat: cat, sub: '' }); });
+      categories(tipe).forEach(function (cat) {
+        matchNames(t, subcats(tipe, cat)).forEach(function (sub) { out.push({ tipe: tipe, cat: cat, sub: sub }); });
+      });
+    });
+    /* subkategori lebih spesifik menang atas kategorinya */
+    var subs = out.filter(function (x) { return x.sub; });
+    return subs.length ? subs : out;
+  }
+  function matchAccount(t) {
+    var names = accounts().map(function (a) { return a.nama; });
+    var hits = matchNames(t, names);
+    if (!hits.length) {
+      var byInst = accounts().filter(function (a) {
+        var inst = norm(a.institution || '');
+        return inst && inst.length >= 3 && (' ' + t + ' ').indexOf(' ' + inst + ' ') !== -1;
+      });
+      hits = byInst.map(function (a) { return a.nama; });
+    }
+    return accounts().filter(function (a) { return hits.indexOf(a.nama) !== -1; });
+  }
+  function matchGoal(t) {
+    return goals().filter(function (g) { return matchNames(t, [g.nama]).length > 0; });
+  }
+  function parseNominal(t) {
+    var m = t.match(/(\d+(?:[.,]\d+)?)\s*(rb|ribu|k|jt|juta|miliar|milyar)\b/);
+    if (m) {
+      var v = parseFloat(m[1].replace(',', '.'));
+      var mult = { rb: 1e3, ribu: 1e3, k: 1e3, jt: 1e6, juta: 1e6, miliar: 1e9, milyar: 1e9 }[m[2]];
+      return Math.round(v * mult);
+    }
+    var plain = t.match(/\b(\d{4,})\b/);
+    return plain ? parseInt(plain[1], 10) : 0;
+  }
+
+  /* ---------- potongan tampilan jawaban ---------- */
+  var ctx = null; /* konteks follow-up: {kind, cat, tipe, sub, goalId, accountId} */
+  function chip(q, label) {
+    return '<button type="button" class="tq-chip" data-tq-q="' + esc(q) + '">' + esc(label || q) + '</button>';
+  }
+  function chips(list) {
+    return list.length ? '<div class="tq-chiprow">' + list.join('') + '</div>' : '';
+  }
+  function head(title, p) {
+    return '<span class="tq-tag">✦ Tanya DUIKU · hanya membaca</span>' +
+      '<div style="font-weight:900">' + esc(title) + '</div>' +
+      (p ? '<div class="tq-sub">' + esc(p.label) + ' · ' + esc(p.range) + '</div>' : '');
+  }
+  function row(name, val, meta) {
+    return '<div class="tq-row"><span>' + esc(name) + (meta ? '<span class="tq-meta">' + esc(meta) + '</span>' : '') +
+      '</span><b>' + esc(val) + '</b></div>';
+  }
+  function bar(pct, cls) {
+    var w = Math.max(0, Math.min(100, pct));
+    return '<div class="tq-bar" aria-hidden="true"><i class="' + (cls || '') + '" style="width:' + w.toFixed(1) + '%"></i></div>';
+  }
+  function personalChips() {
+    var out = [], ym = curYm();
+    try {
+      var spent = (typeof getMonthExpenseByCategory === 'function') ? getMonthExpenseByCategory(ym) : {};
+      var top = Object.entries(spent).sort(function (a, b) { return b[1] - a[1]; })[0];
+      if (top) out.push(top[0].toLowerCase() + ' bulan ini berapa?');
+    } catch (e) {}
+    var g = goals()[0];
+    if (g) out.push('tujuan ' + g.nama.toLowerCase() + ' sampai mana?');
+    var bank = accounts().filter(function (a) { return a.jenis === 'Bank'; })[0] || accounts()[0];
+    if (bank) out.push('saldo ' + bank.nama.toLowerCase() + ' berapa?');
+    out.push('saldo aku berapa?');
+    return out.slice(0, 4);
+  }
+  function fallbackChips() {
+    return chips(personalChips().map(function (q) { return chip(q); }));
+  }
+
+  /* ---------- jawaban per maksud ---------- */
+  function ansSaldo(t) {
+    var ws = wealth(), bal = balances();
+    var accHits = matchAccount(t);
+    if (has(t, ['bersih setelah utang', 'setelah utang', 'saldo bersih'])) {
+      ctx = { kind: 'saldo' };
+      return head('Saldo bersih setelah utang') +
+        '<div class="tq-big">' + esc(rp(ws.totalKas - ws.totalUtang)) + '</div>' +
+        '<div class="tq-rows">' + row('Saldo Kas & Bank', rp(ws.totalKas)) +
+        row('Total utang (termasuk kartu kredit)', '− ' + rp(ws.totalUtang)) + '</div>' +
+        '<div class="tq-note">Ini beda dari kekayaan bersih, yang juga menghitung aset, investasi, dan piutang.</div>' +
+        chips([chip('kekayaan bersihku berapa?'), chip('utangku berapa?')]);
+    }
+    if (has(t, ['kekayaan', 'net worth', 'total aset'])) {
+      ctx = { kind: 'saldo' };
+      return head('Kekayaan bersih') +
+        '<div class="tq-big">' + esc(rp(ws.netWorth)) + '</div>' +
+        '<div class="tq-rows">' + row('Kas & Bank', rp(ws.totalKas)) +
+        row('Aset & investasi', rp((ws.totalAsetInvestasi || 0) + (ws.totalAsetBarang || 0))) +
+        row('Piutang', rp(ws.totalPiutang)) + row('Utang', '− ' + rp(ws.totalUtang)) + '</div>' +
+        chips([chip('saldo aku berapa?'), chip('saldo per rekening')]);
+    }
+    if (accHits.length > 1) {
+      return head('Rekening yang mana?') +
+        '<div class="tq-note">Ada beberapa rekening yang mirip namanya. Ketuk yang kamu maksud ya.</div>' +
+        chips(accHits.map(function (a) { return chip('saldo ' + a.nama.toLowerCase() + ' berapa?', a.nama); }));
+    }
+    if (accHits.length === 1) {
+      var a = accHits[0], b = intRp(bal[a.id]);
+      ctx = { kind: 'saldo-akun', accountId: a.id };
+      var isCard = a.jenis === 'Kartu Kredit' || a.purpose === 'kredit';
+      return head('Saldo ' + a.nama) +
+        '<div class="tq-big">' + esc(rp(isCard && b < 0 ? Math.abs(b) : b)) + '</div>' +
+        '<div class="tq-sub">' + esc(isCard ? (b < 0 ? 'Tagihan kartu kredit yang belum dibayar' : 'Kartu kredit, tidak ada tagihan') : (a.jenis + (a.institution ? ' · ' + a.institution : ''))) + '</div>' +
+        chips([chip('saldo per rekening'), chip('saldo aku berapa?')]);
+    }
+    if (has(t, ['per rekening', 'tiap rekening', 'semua rekening', 'rincian saldo'])) {
+      ctx = { kind: 'saldo' };
+      var rows = accounts().map(function (a) {
+        var b = intRp(bal[a.id]);
+        var isCard = a.jenis === 'Kartu Kredit' || a.purpose === 'kredit';
+        return row(a.nama, isCard && b < 0 ? 'tagihan ' + rp(Math.abs(b)) : rp(b), a.jenis);
+      }).join('');
+      return head('Saldo per rekening') + '<div class="tq-rows">' + rows + '</div>' +
+        row('Total Kas & Bank', rp(ws.totalKas)) +
+        chips([chip('saldo bersih setelah utang'), chip('kekayaan bersihku berapa?')]);
+    }
+    ctx = { kind: 'saldo' };
+    return head('Saldo Kas & Bank kamu') +
+      '<div class="tq-big">' + esc(rp(ws.totalKas)) + '</div>' +
+      '<div class="tq-sub">Tunai, bank, dan e-wallet yang tercatat. Aset, investasi, dan utang tidak ikut di angka ini.</div>' +
+      chips([chip('saldo per rekening'), chip('saldo bersih setelah utang'), chip('kekayaan bersihku berapa?')]);
+  }
+
+  function ansKategori(t, hit, p) {
+    var list = periodTxs(p).filter(function (tx) {
+      if (tx.tipe !== hit.tipe) return false;
+      if ((tx.kategori || 'Lainnya') !== hit.cat) return false;
+      if (hit.sub && String(tx.subkategori || '') !== hit.sub) return false;
+      return true;
+    });
+    var total = list.reduce(function (s, tx) { return s + (hit.tipe === 'pendapatan' ? incAmt(tx) : expAmt(tx)); }, 0);
+    var name = hit.sub ? hit.cat + ' › ' + hit.sub : hit.cat;
+    ctx = { kind: 'kategori', cat: hit.cat, sub: hit.sub, tipe: hit.tipe };
+    if (!list.length) {
+      return head(name, p) +
+        '<div class="tq-note">Belum ada catatan ' + esc(name.toLowerCase()) + ' pada periode ini. Bukan berarti tidak ada pengeluaran, hanya belum tercatat di DUIKU’.</div>' +
+        chips([chip(name.toLowerCase() + ' bulan lalu berapa?', 'Bulan lalu?')]);
+    }
+    var avg = Math.round(total / list.length);
+    var top = list.slice().sort(function (a, b) { return expAmt(b) - expAmt(a); }).slice(0, 3);
+    return head((hit.tipe === 'pendapatan' ? 'Pemasukan ' : 'Pengeluaran ') + name, p) +
+      '<div class="tq-big">' + esc(rp(total)) + '</div>' +
+      '<div class="tq-sub">' + list.length + ' transaksi · rata-rata ' + esc(rp(avg)) + ' per transaksi</div>' +
+      '<div class="tq-rows">' + top.map(function (tx) {
+        return row(tx.catatan || tx.kategori, rp(hit.tipe === 'pendapatan' ? incAmt(tx) : expAmt(tx)), isoLabel(tx.tanggal) + ' · ' + (tx.rekening_asal || ''));
+      }).join('') + '</div>' +
+      chips([chip(name.toLowerCase() + ' bulan lalu berapa?', 'Bulan lalu?'),
+             chip('anggaran ' + hit.cat.toLowerCase() + ' sisa berapa?', 'Anggarannya?')]);
+  }
+
+  function ansCariTransaksi(t, p) {
+    var stop = ['berapa','cari','carikan','lihat','tampilkan','transaksi','beli','bulan','ini','lalu','kemarin','hari','minggu','tahun','total','pengeluaran','pemasukan','aku','saya','yang','di','ke','dari','untuk','ada','tidak','sudah','belum','terakhir'];
+    var words = t.split(' ').filter(function (w) { return w.length >= 3 && stop.indexOf(w) === -1; });
+    if (!words.length) return null;
+    var list = periodTxs(p).filter(function (tx) {
+      var hay = norm([tx.catatan, tx.kategori, tx.subkategori].join(' '));
+      return words.some(function (w) { return hay.indexOf(w) !== -1; });
+    }).sort(function (a, b) { return String(b.tanggal).localeCompare(String(a.tanggal)); });
+    if (!list.length) return null;
+    var total = list.reduce(function (s, tx) {
+      return s + (tx.tipe === 'pendapatan' ? incAmt(tx) : tx.tipe === 'pengeluaran' ? expAmt(tx) : intRp(tx.nominal));
+    }, 0);
+    ctx = { kind: 'cari', words: words };
+    return head('Transaksi “' + words.join(' ') + '”', p) +
+      '<div class="tq-big">' + esc(rp(total)) + '</div>' +
+      '<div class="tq-sub">' + list.length + ' transaksi cocok · rata-rata ' + esc(rp(Math.round(total / list.length))) + '</div>' +
+      '<div class="tq-rows">' + list.slice(0, 5).map(function (tx) {
+        return row(tx.catatan || tx.kategori, (tx.tipe === 'pendapatan' ? '+ ' : '− ') + rp(tx.tipe === 'pendapatan' ? incAmt(tx) : expAmt(tx)),
+          isoLabel(tx.tanggal) + ' · ' + (tx.kategori || '') + ' · ' + (tx.rekening_asal || ''));
+      }).join('') + '</div>' +
+      '<div class="tq-note">Dicari dari nama, kategori, dan subkategori transaksi yang tercatat.</div>';
+  }
+
+  function ansAnggaran(t, p) {
+    var ym = p.ym || curYm();
+    var map = (state.monthlyBudgets && state.monthlyBudgets[ym]) || {};
+    var spent = (typeof getMonthExpenseByCategory === 'function') ? getMonthExpenseByCategory(ym) : {};
+    var hits = matchCategory(t).filter(function (h) { return h.tipe === 'pengeluaran'; });
+    var range = { label: 'Anggaran · ' + ymLabel(ym), range: periodRangeLabel(ym) };
+    function statusOf(lim, actual) {
+      if (!lim) return 'Tanpa pagu';
+      if (actual > lim) return 'Lewat batas';
+      if (actual === lim) return 'Habis / Tercapai';
+      if (actual / lim >= 0.8) return 'Hampir habis';
+      return 'Aman';
+    }
+    if (hits.length === 1) {
+      var cat = hits[0].cat, lim = intRp(map[cat]), actual = intRp(spent[cat]);
+      ctx = { kind: 'anggaran', cat: cat };
+      if (!lim) {
+        return head('Anggaran ' + cat, range) +
+          '<div class="tq-note">Kategori ini belum punya pagu anggaran pada periode ini. Terpakai sejauh ini <b>' + esc(rp(actual)) + '</b>. Pagu bisa diatur di menu Anggaran.</div>' +
+          chips([chip(cat.toLowerCase() + ' bulan ini berapa?')]);
+      }
+      var pct = actual / lim * 100, sisa = lim - actual;
+      var today = todayISO();
+      var endIso = (typeof periodRange === 'function') ? periodRange(ym).end : today;
+      var daysLeft = Math.max(0, Math.round((Date.parse(endIso) - Date.parse(today)) / 86400000) + 1);
+      var perDay = daysLeft > 0 && sisa > 0 ? Math.floor(sisa / daysLeft) : 0;
+      return head('Anggaran ' + cat, range) +
+        '<div class="tq-big">' + esc(rp(Math.abs(sisa))) + '</div>' +
+        '<div class="tq-sub">' + (sisa >= 0 ? 'sisa pagu' : 'melebihi pagu') + ' · ' + esc(statusOf(lim, actual)) + ' · ' + pct.toFixed(1).replace('.', ',') + '% terpakai</div>' +
+        bar(pct, actual > lim ? 'over' : pct >= 80 ? 'warn' : '') +
+        '<div class="tq-rows">' + row('Terpakai', rp(actual)) + row('Pagu', rp(lim)) +
+        (perDay ? row('Aman per hari', rp(perDay), 'sisa ' + daysLeft + ' hari periode ini') : '') + '</div>' +
+        chips([chip(cat.toLowerCase() + ' bulan ini berapa?', 'Rincian pengeluaran'), chip('anggaran bulan ini sisa berapa?', 'Semua anggaran')]);
+    }
+    var cats = Object.keys(map);
+    if (!cats.length) {
+      return head('Anggaran', range) +
+        '<div class="tq-note">Belum ada pagu anggaran pada periode ini. Atur dulu di menu Anggaran ya, nanti aku bisa bacakan sisanya.</div>';
+    }
+    var totalLim = 0, totalActual = 0;
+    var rows = cats.map(function (cat) {
+      var lim = intRp(map[cat]), actual = intRp(spent[cat]);
+      totalLim += lim; totalActual += actual;
+      return { cat: cat, lim: lim, actual: actual, pct: lim ? actual / lim * 100 : 0 };
+    }).sort(function (a, b) { return b.pct - a.pct; });
+    ctx = { kind: 'anggaran' };
+    return head('Sisa anggaran periode ini', range) +
+      '<div class="tq-big">' + esc(rp(Math.abs(totalLim - totalActual))) + '</div>' +
+      '<div class="tq-sub">' + (totalLim - totalActual >= 0 ? 'sisa dari pagu ' : 'melebihi pagu ') + esc(rp(totalLim)) + ' · terpakai ' + esc(rp(totalActual)) + '</div>' +
+      '<div class="tq-rows">' + rows.slice(0, 6).map(function (r) {
+        return row(r.cat, rp(Math.max(0, r.lim - r.actual)) + ' sisa', r.pct.toFixed(0) + '% · ' + statusOf(r.lim, r.actual));
+      }).join('') + '</div>';
+  }
+
+  function ansTujuan(t) {
+    var hits = matchGoal(t);
+    var list = hits.length ? hits : goals();
+    if (!list.length) {
+      return head('Tujuan keuangan') +
+        '<div class="tq-note">Belum ada tujuan aktif yang tercatat. Buat dulu di menu Tujuan Keuangan ya.</div>';
+    }
+    if (hits.length > 1) {
+      return head('Tujuan yang mana?') + chips(hits.map(function (g) {
+        return chip('tujuan ' + g.nama.toLowerCase() + ' sampai mana?', g.nama);
+      }));
+    }
+    if (list.length === 1 || hits.length === 1) {
+      var g = list[0];
+      var target = intRp(g.target_nominal), got = intRp(g.dana_terkumpul);
+      var pct = target > 0 ? got / target * 100 : 0;
+      ctx = { kind: 'tujuan', goalId: g.id };
+      var nominal = parseNominal(t);
+      var sim = '';
+      if (nominal > 0 && has(t, ['nabung', 'setor', 'sebulan', 'per bulan']) && target > got) {
+        var months = Math.ceil((target - got) / nominal);
+        sim = '<div class="tq-note">Kalau setoran ' + esc(rp(nominal)) + ' per bulan jalan terus, sisa target tertutup dalam kira-kira <b>' + months + ' bulan</b>. Ini perkiraan dari angka sekarang, bukan janji tanggal tercapai ya.</div>';
+      }
+      return head('Tujuan ' + g.nama) +
+        '<div class="tq-big">' + esc(rp(got)) + '</div>' +
+        '<div class="tq-sub">' + pct.toFixed(1).replace('.', ',') + '% dari target ' + esc(rp(target)) + '</div>' +
+        bar(pct) +
+        '<div class="tq-rows">' + row('Kurang', rp(Math.max(0, target - got))) +
+        (g.target_date ? row('Tenggat yang kamu tetapkan', isoLabel(g.target_date)) : '') + '</div>' + sim +
+        chips([chip('tujuan mana yang paling dekat tercapai?'), chip('saldo aku berapa?')]);
+    }
+    var sorted = list.slice().sort(function (a, b) {
+      return (intRp(b.dana_terkumpul) / Math.max(1, intRp(b.target_nominal))) -
+             (intRp(a.dana_terkumpul) / Math.max(1, intRp(a.target_nominal)));
+    });
+    ctx = { kind: 'tujuan' };
+    return head('Tujuan keuanganmu') + '<div class="tq-rows">' + sorted.map(function (g) {
+      var pct = intRp(g.target_nominal) > 0 ? intRp(g.dana_terkumpul) / intRp(g.target_nominal) * 100 : 0;
+      return row(g.nama, pct.toFixed(0) + '%', rp(g.dana_terkumpul) + ' dari ' + rp(g.target_nominal) + ' · kurang ' + rp(Math.max(0, intRp(g.target_nominal) - intRp(g.dana_terkumpul))));
+    }).join('') + '</div>' +
+    chips(sorted.slice(0, 2).map(function (g) { return chip('tujuan ' + g.nama.toLowerCase() + ' sampai mana?', g.nama); }));
+  }
+
+  function ansUtangPiutang(t) {
+    var wantPiutang = has(t, ['piutang', 'belum bayar', 'yang berutang', 'pinjam uangku', 'tagih']);
+    var wantCard = has(t, ['kartu kredit']);
+    var bal = balances();
+    if (wantCard) {
+      var cards = accounts().filter(function (a) { return a.jenis === 'Kartu Kredit' || a.purpose === 'kredit'; });
+      var cardDebts = debts().filter(function (d) { return /kartu kredit/i.test(String(d.jenis || '')) && debtLeft(d) > 0; });
+      ctx = { kind: 'utang' };
+      if (!cards.length && !cardDebts.length) {
+        return head('Kartu kredit') + '<div class="tq-note">Belum ada kartu kredit yang tercatat.</div>';
+      }
+      var rows = cards.map(function (a) {
+        var b = intRp(bal[a.id]);
+        return row(a.nama, b < 0 ? rp(Math.abs(b)) : rp(0), b < 0 ? 'tagihan belum dibayar' : 'tidak ada tagihan');
+      }).concat(cardDebts.map(function (d) {
+        return row(d.pihak || 'Kartu Kredit', rp(debtLeft(d)), d.jatuh_tempo ? 'jatuh tempo ' + isoLabel(d.jatuh_tempo) : 'tercatat di Utang & Piutang');
+      })).join('');
+      return head('Tagihan kartu kredit') + '<div class="tq-rows">' + rows + '</div>' +
+        chips([chip('utangku berapa?'), chip('saldo bersih setelah utang')]);
+    }
+    var list = debts().filter(function (d) {
+      return wantPiutang ? d.jenis === 'Piutang' : d.jenis !== 'Piutang';
+    }).filter(function (d) { return debtLeft(d) > 0 && d.status_override !== 'uncollectible'; })
+      .sort(function (a, b) { return String(a.jatuh_tempo || '9999').localeCompare(String(b.jatuh_tempo || '9999')); });
+    ctx = { kind: wantPiutang ? 'piutang' : 'utang' };
+    if (!list.length) {
+      return head(wantPiutang ? 'Piutang' : 'Utang') +
+        '<div class="tq-note">' + (wantPiutang
+          ? 'Tidak ada piutang yang belum lunas di catatanmu.'
+          : 'Tidak ada utang yang belum lunas di catatanmu. Kartu kredit, kalau ada, bisa ditanyakan terpisah.') + '</div>' +
+        chips([chip(wantPiutang ? 'utangku berapa?' : 'siapa yang belum bayar?')]);
+    }
+    var total = list.reduce(function (s, d) { return s + debtLeft(d); }, 0);
+    var nearest = list.filter(function (d) { return d.jatuh_tempo; })[0];
+    return head(wantPiutang ? 'Piutang belum lunas' : 'Utang belum lunas') +
+      '<div class="tq-big">' + esc(rp(total)) + '</div>' +
+      (nearest ? '<div class="tq-sub">Jatuh tempo terdekat: ' + esc(nearest.pihak || '-') + ' · ' + esc(isoLabel(nearest.jatuh_tempo)) + '</div>' : '') +
+      '<div class="tq-rows">' + list.slice(0, 6).map(function (d) {
+        return row(d.pihak || d.jenis || '-', rp(debtLeft(d)),
+          (d.jenis || '') + (d.jatuh_tempo ? ' · jatuh tempo ' + isoLabel(d.jatuh_tempo) : ''));
+      }).join('') + '</div>' +
+      chips([chip(wantPiutang ? 'utangku berapa?' : 'siapa yang belum bayar?'), chip('saldo bersih setelah utang')]);
+  }
+
+  function ansPemasukan(t, p) {
+    var s = periodSummary(p);
+    ctx = { kind: 'pemasukan' };
+    if (has(t, ['gaji']) && has(t, ['sudah masuk', 'masuk belum', 'sudah tercatat'])) {
+      var gaji = s.list.filter(function (tx) {
+        return tx.tipe === 'pendapatan' && norm([tx.kategori, tx.catatan].join(' ')).indexOf('gaji') !== -1;
+      });
+      if (!gaji.length) {
+        return head('Gaji', p) +
+          '<div class="tq-note">Gaji periode ini <b>belum tercatat</b> di DUIKU’. Aku hanya bisa membaca yang sudah kamu catat, jadi belum tentu gajinya belum masuk ya.</div>' +
+          chips([chip('pemasukan bulan ini berapa?')]);
+      }
+      var gTotal = gaji.reduce(function (sum, tx) { return sum + incAmt(tx); }, 0);
+      return head('Gaji sudah tercatat', p) +
+        '<div class="tq-big">' + esc(rp(gTotal)) + '</div>' +
+        '<div class="tq-rows">' + gaji.map(function (tx) {
+          return row(tx.catatan || 'Gaji', rp(incAmt(tx)), isoLabel(tx.tanggal) + ' · ' + (tx.rekening_asal || ''));
+        }).join('') + '</div>';
+    }
+    if (p.key === '3bln') {
+      var rows = p.yms.map(function (ym) {
+        var ms = getMonthSummary(ym);
+        return { ym: ym, income: ms.income, expense: ms.expense };
+      });
+      var avgInc = Math.round(rows.reduce(function (a, r) { return a + r.income; }, 0) / rows.length);
+      return head('Pemasukan 3 periode terakhir', p) +
+        '<div class="tq-big">' + esc(rp(avgInc)) + '</div>' +
+        '<div class="tq-sub">rata-rata pemasukan per periode</div>' +
+        '<div class="tq-rows">' + rows.map(function (r) {
+          return row(ymLabel(r.ym), rp(r.income), 'pengeluaran ' + rp(r.expense));
+        }).join('') + '</div>';
+    }
+    var byCat = {};
+    s.list.forEach(function (tx) {
+      if (tx.tipe === 'pendapatan') byCat[tx.kategori || 'Lainnya'] = (byCat[tx.kategori || 'Lainnya'] || 0) + incAmt(tx);
+    });
+    var cats = Object.entries(byCat).sort(function (a, b) { return b[1] - a[1]; });
+    if (!s.income) {
+      return head('Pemasukan', p) +
+        '<div class="tq-note">Belum ada pemasukan yang tercatat pada periode ini.</div>' +
+        chips([chip('pemasukan bulan lalu berapa?', 'Bulan lalu?')]);
+    }
+    return head('Pemasukan', p) +
+      '<div class="tq-big">' + esc(rp(s.income)) + '</div>' +
+      '<div class="tq-rows">' + cats.slice(0, 5).map(function (e) { return row(e[0], rp(e[1])); }).join('') + '</div>' +
+      (cats.length ? '<div class="tq-note">Sumber terbesar: <b>' + esc(cats[0][0]) + '</b>.</div>' : '') +
+      chips([chip('pemasukan bulan lalu berapa?', 'Bulan lalu?'), chip('pengeluaran bulan ini berapa?')]);
+  }
+
+  function ansPengeluaran(t, p) {
+    var s = periodSummary(p);
+    ctx = { kind: 'pengeluaran' };
+    if (has(t, ['terbesar', 'paling besar', 'paling banyak'])) {
+      var byCat = {};
+      s.list.forEach(function (tx) {
+        if (tx.tipe === 'pengeluaran') byCat[tx.kategori || 'Lainnya'] = (byCat[tx.kategori || 'Lainnya'] || 0) + expAmt(tx);
+      });
+      var cats = Object.entries(byCat).sort(function (a, b) { return b[1] - a[1]; });
+      var bigTx = s.list.filter(function (tx) { return tx.tipe === 'pengeluaran'; })
+        .sort(function (a, b) { return expAmt(b) - expAmt(a); })[0];
+      if (!cats.length) {
+        return head('Pengeluaran terbesar', p) + '<div class="tq-note">Belum ada pengeluaran tercatat pada periode ini.</div>';
+      }
+      return head('Pengeluaran terbesar', p) +
+        '<div class="tq-rows">' +
+        row('Kategori terbesar · ' + cats[0][0], rp(cats[0][1])) +
+        (bigTx ? row('Transaksi terbesar · ' + (bigTx.catatan || bigTx.kategori), rp(expAmt(bigTx)), isoLabel(bigTx.tanggal)) : '') +
+        '</div>' +
+        '<div class="tq-rows">' + cats.slice(0, 5).map(function (e) { return row(e[0], rp(e[1])); }).join('') + '</div>';
+    }
+    if (!s.expense) {
+      return head('Pengeluaran', p) + '<div class="tq-note">Belum ada pengeluaran yang tercatat pada periode ini.</div>' +
+        chips([chip('pengeluaran bulan lalu berapa?', 'Bulan lalu?')]);
+    }
+    var byCat2 = {};
+    s.list.forEach(function (tx) {
+      if (tx.tipe === 'pengeluaran') byCat2[tx.kategori || 'Lainnya'] = (byCat2[tx.kategori || 'Lainnya'] || 0) + expAmt(tx);
+    });
+    var cats2 = Object.entries(byCat2).sort(function (a, b) { return b[1] - a[1]; });
+    var max = cats2.length ? cats2[0][1] : 1;
+    return head('Pengeluaran', p) +
+      '<div class="tq-big">' + esc(rp(s.expense)) + '</div>' +
+      '<div class="tq-rows">' + cats2.slice(0, 5).map(function (e) {
+        return '<div class="tq-row"><span style="flex:1;min-width:0">' + esc(e[0]) +
+          '<span class="tq-bar" style="margin:6px 0 0"><i style="width:' + Math.max(3, e[1] / max * 100).toFixed(1) + '%"></i></span></span><b>' + esc(rp(e[1])) + '</b></div>';
+      }).join('') + '</div>' +
+      chips([chip('pengeluaran bulan lalu berapa?', 'Bulan lalu?'),
+             chip('pengeluaran bulan ini vs bulan lalu', 'Bandingkan'),
+             chip('pengeluaran terbesar bulan ini apa?', 'Terbesar')]);
+  }
+
+  function ansBanding(p) {
+    var ym = p.ym || curYm(), py = shiftYm(ym, -1);
+    var cur = getMonthSummary(ym), prev = getMonthSummary(py);
+    var curCat = getMonthExpenseByCategory(ym), prevCat = getMonthExpenseByCategory(py);
+    var diffs = {};
+    Object.keys(curCat).concat(Object.keys(prevCat)).forEach(function (c) {
+      diffs[c] = intRp(curCat[c]) - intRp(prevCat[c]);
+    });
+    var up = Object.entries(diffs).sort(function (a, b) { return b[1] - a[1]; })[0];
+    var down = Object.entries(diffs).sort(function (a, b) { return a[1] - b[1]; })[0];
+    var dExp = cur.expense - prev.expense, dInc = cur.income - prev.income;
+    ctx = { kind: 'banding' };
+    return head('Periode ini vs periode lalu', { label: ymLabel(ym) + ' vs ' + ymLabel(py), range: periodRangeLabel(ym) }) +
+      '<div class="tq-rows">' +
+      row('Pengeluaran', rp(cur.expense), 'periode lalu ' + rp(prev.expense) + ' · ' + (dExp >= 0 ? 'naik ' : 'turun ') + rp(Math.abs(dExp))) +
+      row('Pemasukan', rp(cur.income), 'periode lalu ' + rp(prev.income) + ' · ' + (dInc >= 0 ? 'naik ' : 'turun ') + rp(Math.abs(dInc))) +
+      row('Selisih masuk − keluar', (cur.net < 0 ? '− ' : '+ ') + rp(Math.abs(cur.net)), 'periode lalu ' + (prev.net < 0 ? '− ' : '+ ') + rp(Math.abs(prev.net))) +
+      '</div>' +
+      (up && up[1] > 0 ? '<div class="tq-note">Kenaikan kategori terbesar: <b>' + esc(up[0]) + '</b> (+' + esc(rp(up[1])) + ').' +
+        (down && down[1] < 0 ? ' Penurunan terbesar: <b>' + esc(down[0]) + '</b> (−' + esc(rp(Math.abs(down[1]))) + ').' : '') + '</div>' : '') +
+      chips([chip('pengeluaran terbesar bulan ini apa?'), chip('anggaran bulan ini sisa berapa?')]);
+  }
+
+  function ansFakta(t, p) {
+    /* boros / kenapa cepat habis / cukup sampai tanggal / boleh beli:
+       fakta hangat, tanpa vonis dan tanpa izin mutlak. */
+    var s = periodSummary(p), ws = wealth();
+    ctx = { kind: 'fakta' };
+    if (has(t, ['boleh beli', 'boleh tidak beli', 'aman beli'])) {
+      var nominal = parseNominal(t);
+      if (nominal > 0) {
+        return head('Dampaknya kalau jadi beli') +
+          '<div class="tq-rows">' + row('Harga yang kamu sebut', rp(nominal)) +
+          row('Saldo Kas & Bank sekarang', rp(ws.totalKas)) +
+          row('Saldo setelahnya (perkiraan)', rp(ws.totalKas - nominal)) + '</div>' +
+          '<div class="tq-note">Aku tidak bisa memutuskan boleh atau tidaknya. Angka di atas biar kamu bisa menimbang sendiri, termasuk anggaran dan tujuan yang sedang kamu jaga.</div>' +
+          chips([chip('anggaran bulan ini sisa berapa?'), chip('tujuan mana yang paling dekat tercapai?')]);
+      }
+    }
+    if (has(t, ['cukup sampai', 'cukup tidak sampai', 'bertahan sampai'])) {
+      var mDate = t.match(/tanggal (\d{1,2})/);
+      var today = todayISO();
+      var days = mDate ? Math.max(0, Number(mDate[1]) - Number(today.slice(8, 10))) : 0;
+      var ym = curYm();
+      var range = (typeof periodRange === 'function') ? periodRange(ym) : { start: today, end: today };
+      var elapsed = Math.max(1, Math.round((Date.parse(today) - Date.parse(range.start)) / 86400000) + 1);
+      var perDay = s.expense > 0 ? Math.round(s.expense / elapsed) : 0;
+      var need = perDay * Math.max(1, days);
+      return head('Perkiraan sampai tanggal ' + (mDate ? mDate[1] : '-'), p) +
+        '<div class="tq-rows">' + row('Saldo Kas & Bank', rp(ws.totalKas)) +
+        row('Rata-rata keluar per hari periode ini', rp(perDay)) +
+        (days ? row('Perkiraan kebutuhan ' + days + ' hari', rp(need)) : '') + '</div>' +
+        '<div class="tq-note">Ini <b>perkiraan</b> dari laju pengeluaran tercatat, bukan kepastian. Pengeluaran besar yang belum tercatat bisa mengubahnya.</div>';
+    }
+    var byCat = {};
+    s.list.forEach(function (tx) {
+      if (tx.tipe === 'pengeluaran') byCat[tx.kategori || 'Lainnya'] = (byCat[tx.kategori || 'Lainnya'] || 0) + expAmt(tx);
+    });
+    var cats = Object.entries(byCat).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3);
+    return head('Kita lihat faktanya saja ya', p) +
+      '<div class="tq-rows">' + row('Pemasukan', rp(s.income)) + row('Pengeluaran', rp(s.expense)) +
+      row('Selisih', (s.net < 0 ? '− ' : '+ ') + rp(Math.abs(s.net))) + '</div>' +
+      (cats.length ? '<div class="tq-rows">' + cats.map(function (e) { return row(e[0], rp(e[1])); }).join('') + '</div>' : '') +
+      '<div class="tq-note">Aku tidak akan memberi vonis boros atau hemat. Dari angka ini kamu bisa lihat sendiri polanya, pelan-pelan saja.</div>' +
+      chips([chip('pengeluaran bulan ini vs bulan lalu', 'Bandingkan bulan lalu'), chip('anggaran bulan ini sisa berapa?')]);
+  }
+
+  function ansBantuan() {
+    return head('Aku bisa bantu bacakan datamu') +
+      '<div class="tq-note">Ketik transaksi untuk mencatat, misalnya <b>kopi 18rb tunai</b>. Ketik pertanyaan untuk bertanya, misalnya <b>kopi bulan ini berapa?</b> Saat bertanya aku <b>hanya membaca</b>, tidak menyimpan atau mengubah apa pun.</div>' +
+      '<div class="tq-rows">' +
+      row('Saldo', '“saldo aku berapa?”') + row('Kategori', '“konsumsi bulan ini berapa?”') +
+      row('Anggaran', '“anggaran konsumsi sisa berapa?”') + row('Tujuan', '“tujuan liburan sampai mana?”') +
+      row('Utang & piutang', '“siapa yang belum bayar?”') + row('Perbandingan', '“pengeluaran vs bulan lalu”') +
+      '</div>' + fallbackChips();
+  }
+
+  /* ---------- pengklasifikasi tanya vs catat ---------- */
+  function isQuestion(raw) {
+    var t = norm(raw);
+    if (!t) return false;
+    if (String(raw).indexOf('?') !== -1) return true;
+    if (kw(t, 'berapa') || kw(t, 'anggaran') || kw(t, 'saldo')) return true;
+    if (has(t, ['apa saja', 'kapan', 'siapa', 'bagaimana', 'kenapa', 'terbesar', 'paling',
+      'sisa uang', 'uangku tinggal', 'uang saya tinggal', 'sudah masuk', 'masuk belum',
+      'minus tidak', 'cukup tidak', 'cukup sampai', 'boleh beli', 'boros', 'cepat habis',
+      'belum bayar', 'jatuh tempo', 'sampai mana', 'kurang berapa', 'cara pakai',
+      'bisa apa', 'vs bulan', 'dibanding', 'per rekening', 'kekayaan', 'hapus transaksi',
+      'investasi apa', 'pinjol', 'pensiun', 'hari ini dapat', 'dapat berapa',
+      'keluar berapa', 'total pengeluaran', 'total pemasukan', 'lihat transaksi', 'cari transaksi'])) return true;
+    if (has(t, ['tujuan', 'utang', 'piutang', 'tagihan']) && !parseNominal(t)) return true;
+    if (has(t, ['bulan ini', 'bulan lalu', 'minggu ini', 'tahun ini']) && !parseNominal(t)) return true;
+    /* nama kategori/rekening/tujuan saja tanpa nominal = tanya */
+    if (!parseNominal(t) && (matchCategory(t).length || matchAccount(t).length || matchGoal(t).length)) return true;
+    if (ctx && has(t, ['bulan lalu', 'kurang berapa lagi', 'per rekening'])) return true;
+    /* kata benda pendek tanpa nominal ("kopi", "parkir") = tanya totalnya,
+       bukan catatan setengah jadi */
+    if (!parseNominal(t) && t.split(' ').length <= 3 && !has(t, ['beli', 'bayar', 'catat', 'transfer'])) return true;
+    return false;
+  }
+
+  function answer(raw) {
+    var t = norm(raw);
+    var p = periodOf(t);
+
+    /* batas aman dulu */
+    if (has(t, ['pinjol', 'pinjaman online']) || (has(t, ['investasi apa', 'saham apa', 'reksa dana apa', 'kripto apa', 'produk investasi']) && has(t, ['bagus', 'aman', 'pilih', 'rekomendasi']))) {
+      return head('Yang ini di luar tugasku') +
+        '<div class="tq-note">Aku tidak memberi saran produk investasi, pinjol, atau kredit. Yang bisa kulakukan: membacakan data keuanganmu sendiri, misalnya saldo, anggaran, dan tujuan yang sedang kamu kumpulkan.</div>' +
+        fallbackChips();
+    }
+    if (has(t, ['kapan pensiun', 'bisa pensiun', 'umur pensiun'])) {
+      return head('Soal pensiun') +
+        '<div class="tq-note">Aku tidak bisa menjanjikan tanggal atau umur pensiun. Kalau mau, kita lihat dulu tujuan dan tabungan yang sudah terkumpul sebagai bahan pertimbanganmu.</div>' +
+        chips([chip('tujuan mana yang paling dekat tercapai?'), chip('kekayaan bersihku berapa?')]);
+    }
+    if (has(t, ['hapus', 'ubah transaksi', 'edit transaksi', 'ganti transaksi']) && has(t, ['transaksi', 'catatan'])) {
+      return head('Tanya DUIKU hanya membaca') +
+        '<div class="tq-note">Mengubah atau menghapus transaksi tidak lewat chat ini, biar tidak ada data yang hilang tanpa sengaja. Buka menu <b>Transaksi</b>, cari catatannya, lalu ubah atau hapus dari sana ya.</div>' +
+        fallbackChips();
+    }
+    if (has(t, ['cara pakai', 'cara pakainya', 'bisa apa', 'kamu bisa', 'bantuan', 'tolong jelaskan']) || t === 'halo' || t === 'hai') {
+      return ansBantuan();
+    }
+
+    /* follow-up tanpa subjek memakai konteks sebelumnya */
+    if (ctx && (t === 'bulan lalu' || t === 'periode lalu' || t === 'bulan kemarin')) {
+      if (ctx.kind === 'kategori') return ansKategori(t, { tipe: ctx.tipe, cat: ctx.cat, sub: ctx.sub }, periodOf('bulan lalu'));
+      if (ctx.kind === 'pengeluaran') return ansPengeluaran(t, periodOf('bulan lalu'));
+      if (ctx.kind === 'pemasukan') return ansPemasukan(t, periodOf('bulan lalu'));
+    }
+    if (ctx && has(t, ['kurang berapa lagi', 'sisa berapa lagi']) && ctx.kind === 'tujuan' && ctx.goalId) {
+      var g0 = goals().filter(function (g) { return String(g.id) === String(ctx.goalId); })[0];
+      if (g0) return ansTujuan('tujuan ' + norm(g0.nama) + ' sampai mana');
+    }
+
+    if (kw(t, 'saldo') || has(t, ['sisa uang', 'uangku tinggal', 'uang saya tinggal', 'uangku berapa', 'kekayaan', 'net worth'])) {
+      return ansSaldo(t);
+    }
+    if (kw(t, 'anggaran') || has(t, ['pagu'])) return ansAnggaran(t, p);
+    if (has(t, ['kartu kredit', 'utang', 'piutang', 'belum bayar', 'jatuh tempo', 'tagihan'])) return ansUtangPiutang(t);
+    if (has(t, ['tujuan', 'tabungan']) || matchGoal(t).length) {
+      var goalHits = matchGoal(t);
+      var accHits2 = matchAccount(t);
+      if (has(t, ['nabung', 'tabungan']) && goalHits.length && accHits2.length && !has(t, ['tujuan'])) {
+        return head('Maksudmu yang mana?') +
+          '<div class="tq-note">“Nabung” bisa berarti tujuan atau rekening tabungan. Ketuk yang kamu maksud ya.</div>' +
+          chips([chip('tujuan ' + goalHits[0].nama.toLowerCase() + ' sampai mana?', 'Tujuan ' + goalHits[0].nama),
+                 chip('saldo ' + accHits2[0].nama.toLowerCase() + ' berapa?', 'Rekening ' + accHits2[0].nama)]);
+      }
+      return ansTujuan(t);
+    }
+    if (has(t, ['vs bulan', 'dibanding', 'perbandingan', 'bandingkan', 'paling naik', 'yang naik'])) return ansBanding({ ym: curYm() });
+    if (has(t, ['boros', 'cepat habis', 'cukup sampai', 'cukup tidak', 'boleh beli', 'aman beli'])) return ansFakta(t, p);
+    if (has(t, ['transfer']) && kw(t, 'berapa')) {
+      var tr = periodTxs(p).filter(function (tx) { return tx.tipe === 'pindah_kas'; });
+      var trTotal = tr.reduce(function (s, tx) { return s + intRp(tx.nominal); }, 0);
+      ctx = { kind: 'transfer' };
+      return head('Transfer antar rekening', p) +
+        '<div class="tq-big">' + esc(rp(trTotal)) + '</div>' +
+        '<div class="tq-sub">' + tr.length + ' transfer · tidak dihitung sebagai pengeluaran</div>' +
+        chips([chip('pengeluaran bulan ini berapa?')]);
+    }
+    if (has(t, ['minus'])) {
+      var sm = periodSummary(p);
+      ctx = { kind: 'fakta' };
+      return head(sm.net < 0 ? 'Periode ini minus' : 'Periode ini tidak minus', p) +
+        '<div class="tq-rows">' + row('Pemasukan', rp(sm.income)) + row('Pengeluaran', rp(sm.expense)) +
+        row('Selisih', (sm.net < 0 ? '− ' : '+ ') + rp(Math.abs(sm.net))) + '</div>';
+    }
+    var catHits = matchCategory(t);
+    if (catHits.length > 1) {
+      return head('Maksudmu yang mana?') +
+        '<div class="tq-note">Ada beberapa kategori yang cocok. Ketuk satu ya, biar angkanya tidak salah tafsir.</div>' +
+        chips(catHits.slice(0, 4).map(function (h) {
+          var name = h.sub ? h.cat + ' ' + h.sub : h.cat;
+          return chip(name.toLowerCase() + ' bulan ini berapa?', name + ' (' + h.tipe + ')');
+        }));
+    }
+    if (catHits.length === 1 && !has(t, ['gaji sudah', 'sudah masuk'])) {
+      /* kategori pemasukan yang ditanya totalnya tetap lewat sini */
+      return ansKategori(t, catHits[0], p);
+    }
+    if (has(t, ['pemasukan', 'penghasilan', 'gaji', 'dapat berapa', 'hari ini dapat', 'pendapatan'])) return ansPemasukan(t, p);
+    if (has(t, ['pengeluaran', 'keluar berapa', 'belanja berapa', 'terbesar'])) return ansPengeluaran(t, p);
+    var cari = ansCariTransaksi(t, p);
+    if (cari) return cari;
+
+    return head('Aku belum paham pertanyaan itu') +
+      '<div class="tq-note">Tidak apa-apa, datamu tidak berubah. Coba tanya dengan kata yang lebih sederhana, atau ketuk contoh ini:</div>' +
+      fallbackChips();
+  }
+
+  /* ---------- tempel ke halaman Chat Catat ---------- */
+  function msgsEl() { return document.getElementById('cc-msgs'); }
+  function addRow(html, cls) {
+    var msgs = msgsEl();
+    if (!msgs) return null;
+    var row = document.createElement('div');
+    row.className = 'cc-row bot';
+    row.innerHTML = '<div class="cc-bubble ' + (cls || '') + '">' + html + '</div>';
+    msgs.appendChild(row);
+    requestAnimationFrame(function () { msgs.scrollTop = msgs.scrollHeight; });
+    return row;
+  }
+  function handle(raw, sent, recordNow) {
+    var t = norm(raw);
+    var nominal = parseNominal(t);
+    var questionWord = kw(t, 'berapa') || String(raw).indexOf('?') !== -1;
+    /* ambigu catat vs tanya: ada nominal DAN kata tanya */
+    if (nominal > 0 && questionWord && !has(t, ['boleh beli', 'nabung', 'setor'])) {
+      var row = addRow(head('Mau dicatat atau ditanyakan?') +
+        '<div class="tq-note">Kalimatmu ada nominalnya, jadi bisa berarti dua hal. Ketuk salah satu ya.</div>' +
+        chips([chip('__catat__', 'Catat transaksi ini'), chip('__tanya__', 'Lihat totalnya')]), 'tq-bubble');
+      if (row) row.querySelectorAll('[data-tq-q]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.getAttribute('data-tq-q') === '__catat__') { if (recordNow) recordNow(); }
+          else {
+            var clean = raw.replace(/\bberapa\b/gi, '').replace(/\?/g, '').trim();
+            ask(clean);
+          }
+        });
+      });
+      return true;
+    }
+    if (!isQuestion(raw)) return false;
+    ask(raw);
+    return true;
+  }
+  function ask(raw) {
+    var row = addRow('<span class="tq-think">DUIKU membaca datamu <i></i><i></i><i></i></span>', 'tq-bubble');
+    setTimeout(function () {
+      var html;
+      try { html = answer(raw); }
+      catch (e) {
+        html = head('Maaf, ada yang tersangkut') +
+          '<div class="tq-note">Datamu aman dan tidak berubah. Coba tanya lagi dengan kata lain ya.</div>' + fallbackChips();
+      }
+      if (row) {
+        row.querySelector('.cc-bubble').innerHTML = html;
+        bindChips(row);
+      }
+      var msgs = msgsEl();
+      if (msgs) requestAnimationFrame(function () { msgs.scrollTop = msgs.scrollHeight; });
+    }, 320);
+  }
+  function bindChips(scope) {
+    (scope || document).querySelectorAll('[data-tq-q]').forEach(function (btn) {
+      if (btn.__tqBound) return;
+      btn.__tqBound = true;
+      btn.addEventListener('click', function () {
+        var q = btn.getAttribute('data-tq-q');
+        if (!q || q.indexOf('__') === 0) return;
+        var msgs = msgsEl();
+        if (msgs) {
+          var me = document.createElement('div');
+          me.className = 'cc-row me';
+          me.innerHTML = '<div class="cc-bubble">' + esc(q) + '</div>';
+          msgs.appendChild(me);
+        }
+        ask(q);
+      });
+    });
+  }
+
+  /* chip personal + saran saat mengetik + tombol privasi/bersihkan */
+  function enhance() {
+    var page = document.getElementById('chat-catat-page');
+    if (!page || page.__tqEnhanced) return;
+    page.__tqEnhanced = true;
+    var sub = page.querySelector('.cc-head p');
+    if (sub) sub.textContent = 'Catat, atau tanya soal uangmu';
+    var input = document.getElementById('cc-input');
+    if (input) {
+      input.setAttribute('placeholder', 'kopi 18rb tunai… atau: saldo aku berapa?');
+      input.setAttribute('aria-label', 'Ketik transaksi atau pertanyaan');
+    }
+    var headEl = page.querySelector('.cc-head');
+    var histBtn = document.getElementById('cc-history-btn');
+    if (headEl && histBtn) {
+      var eye = document.createElement('button');
+      eye.type = 'button'; eye.className = 'cc-icon-btn'; eye.id = 'cc-privacy-btn';
+      eye.setAttribute('aria-label', 'Mode privasi nominal');
+      eye.title = 'Mode privasi';
+      eye.innerHTML = '<i data-lucide="' + (state.privacyHidden ? 'eye-off' : 'eye') + '"></i>';
+      eye.addEventListener('click', function () {
+        state.privacyHidden = !state.privacyHidden;
+        if (typeof saveState === 'function') { try { saveState(); } catch (e) {} }
+        eye.innerHTML = '<i data-lucide="' + (state.privacyHidden ? 'eye-off' : 'eye') + '"></i>';
+        if (window.lucide) lucide.createIcons({ nodes: [eye] });
+        if (state.privacyHidden) {
+          var msgs = msgsEl();
+          if (msgs) {
+            msgs.innerHTML = '';
+            ctx = null;
+            addRow('<span class="tq-tag">✦ Mode privasi aktif</span><div class="tq-note" style="margin-top:0">Percakapan dibersihkan dan nominal jawaban disamarkan. Ketuk mata lagi untuk menampilkan nominal.</div>', 'tq-bubble');
+          }
+        }
+      });
+      var trash = document.createElement('button');
+      trash.type = 'button'; trash.className = 'cc-icon-btn'; trash.id = 'cc-clear-btn';
+      trash.setAttribute('aria-label', 'Bersihkan percakapan');
+      trash.title = 'Bersihkan percakapan';
+      trash.innerHTML = '<i data-lucide="trash-2"></i>';
+      trash.addEventListener('click', function () {
+        var msgs = msgsEl();
+        if (msgs) msgs.innerHTML = '';
+        ctx = null;
+        addRow('Percakapan dibersihkan. Ketik transaksi untuk mencatat, atau tanya misalnya <b>saldo aku berapa?</b>', 'tq-bubble');
+      });
+      headEl.insertBefore(eye, histBtn);
+      headEl.insertBefore(trash, histBtn);
+      if (window.lucide) lucide.createIcons({ nodes: [headEl] });
+    }
+    var chipsEl = document.getElementById('cc-chips');
+    function renderChips(list) {
+      if (!chipsEl) return;
+      chipsEl.innerHTML = list.map(function (c) {
+        return '<button type="button" class="cc-chip" data-cc-chip="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join('');
+    }
+    function defaultChips() {
+      renderChips(['cilok 5rb tunai', 'kopi 18k, parkir 5rb'].concat(personalChips()));
+    }
+    defaultChips();
+    if (input) {
+      input.addEventListener('input', function () {
+        var v = norm(input.value);
+        if (v.length < 2) { defaultChips(); return; }
+        var sug = [];
+        categories('pengeluaran').concat(categories('pendapatan')).forEach(function (c) {
+          if (norm(c).indexOf(v) !== -1) sug.push(c.toLowerCase() + ' bulan ini berapa?');
+        });
+        accounts().forEach(function (a) {
+          if (norm(a.nama).indexOf(v) !== -1) sug.push('saldo ' + a.nama.toLowerCase() + ' berapa?');
+        });
+        goals().forEach(function (g) {
+          if (norm(g.nama).indexOf(v) !== -1) sug.push('tujuan ' + g.nama.toLowerCase() + ' sampai mana?');
+        });
+        if (sug.length) renderChips(sug.slice(0, 5));
+      });
+    }
+    bindChips(page);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(enhance).observe(document.body, { childList: true, subtree: false });
+  }
+  enhance();
+
+  window.DUIKU_TANYA = {
+    version: '26.31.0',
+    handle: handle,
+    ask: ask,
+    isQuestion: isQuestion,
+    personalChips: personalChips,
+    _answerForTest: answer,
+    _resetContextForTest: function () { ctx = null; }
+  };
+})();
+</script>
+<!-- DUIKU v26.31.0 TANYA DUIKU END -->
 
 </body>
 
