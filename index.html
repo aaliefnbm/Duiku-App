@@ -783,22 +783,23 @@
     .duiku-atm-card .atm-bd-toggle.sel{background:#35d0ba;color:#06303a;border-color:rgba(255,255,255,.85)}
     .duiku-atm-card .atm-bd-toggle svg{width:16px;height:16px}
     /* pop-up glossy minimalis */
-    .duiku-atm-card .atm-bd-popup{position:absolute;right:50px;top:50%;z-index:25;width:138px;
-      transform:translate(8px,-50%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;
+    .duiku-atm-card .atm-bd-popup{position:absolute;left:50%;right:auto;top:calc(50% + 36px);z-index:25;width:auto;max-width:calc(100% - 104px);
+      display:flex;align-items:baseline;justify-content:center;gap:7px;border-radius:999px;
+      transform:translate(-50%,calc(-50% + 6px)) scale(.96);opacity:0;visibility:hidden;pointer-events:none;text-align:center;
       background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.08) 42%,rgba(5,35,55,.72));
-      border:1px solid rgba(255,255,255,.5);border-radius:11px;padding:7px 10px 8px;color:#fff;
+      border:1px solid rgba(255,255,255,.5);padding:6px 14px 7px;color:#fff;
       box-shadow:0 18px 38px rgba(2,22,38,.38),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -18px 28px rgba(255,255,255,.06);
       backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
-      transition:opacity .24s ease,transform .28s cubic-bezier(.22,1,.36,1),top .28s cubic-bezier(.22,1,.36,1),visibility .24s}
-    .duiku-atm-card .atm-bd-popup.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%) scale(1)}
-    .duiku-atm-card .atm-bd-popup::after{content:"";position:absolute;right:-5px;top:var(--bd-arrow-top,50%);width:9px;height:9px;transition:top .28s cubic-bezier(.22,1,.36,1);
-      transform:translateY(-50%) rotate(45deg);
-      background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(10,70,90,.72));
-      border-top:1px solid rgba(255,255,255,.5);border-right:1px solid rgba(255,255,255,.5)}
+      transition:opacity .24s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .24s}
+    .duiku-atm-card .atm-bd-popup.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+    .duiku-atm-card .atm-bd-popup::after{content:none}
+    /* saat rincian tampil di tengah, chip bersih periode memudar agar tidak tertimpa */
+    .duiku-atm-card #home-delta-badge{transition:opacity .2s ease}
+    .duiku-atm-card:has(.atm-bd-popup.show) #home-delta-badge{opacity:0;visibility:hidden}
     .duiku-atm-card .pop-label{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9f5ec}
-    .duiku-atm-card .pop-value{font-size:14.5px;font-weight:800;line-height:1.12;margin-top:2px;letter-spacing:-.015em;
+    .duiku-atm-card .pop-value{font-size:14.5px;font-weight:800;line-height:1.12;margin-top:0;letter-spacing:-.015em;
       font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.22)}
-    .duiku-atm-card .pop-pct{font-size:9.5px;color:#dff8f2;margin-top:1px}
+    .duiku-atm-card .pop-pct{font-size:9.5px;color:#dff8f2;margin-top:0;white-space:nowrap}
     @media (max-width:767px){
       section.duiku-atm-card{height:240px;padding:16px 20px 14px;border-radius:24px}
       .duiku-atm-card .atm-chip-svg{width:33px;height:24px}
@@ -816,12 +817,11 @@
       .duiku-atm-card .atm-flow-cell:first-child{padding-right:11px}
       .duiku-atm-card .atm-flow-cell:last-child{padding-left:11px}
       /* HP: pop-up sangat kecil, satu baris nama+jumlah, tanpa persen */
-      .duiku-atm-card .atm-bd-popup{width:auto;max-width:calc(100% - 58px);right:48px;
-        display:flex;align-items:baseline;gap:6px;padding:5px 9px;border-radius:9px}
+      .duiku-atm-card .atm-bd-popup{width:auto;max-width:calc(100% - 104px);left:50%;right:auto;top:calc(50% + 34px);
+        display:flex;align-items:baseline;justify-content:center;gap:6px;padding:5px 11px;border-radius:999px}
       .duiku-atm-card .pop-label{font-size:8.5px;letter-spacing:.07em;line-height:1.1;flex:none}
       .duiku-atm-card .pop-value{font-size:12px;line-height:1.15;margin-top:0}
       .duiku-atm-card .pop-pct{display:none}
-      .duiku-atm-card .atm-bd-popup::after{width:7px;height:7px;right:-4px}
       /* kartu Masuk/Keluar terpisah di Beranda HP dihilangkan; desktop tetap */
       .home-flow-cards{display:none!important}
     }
@@ -4250,14 +4250,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.31.2</span>
+              <span>Core Ledger v26.31.1</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.31.2 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.31.1 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5367,7 +5367,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.31.2 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.31.1 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5394,7 +5394,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.31.2</span>
+          <span>Core Ledger v26.31.1</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -9019,20 +9019,6 @@
           _popup.querySelector('.pop-label').textContent = label;
           _popup.querySelector('.pop-value').textContent = state.privacyHidden ? 'Rp •••••••' : formatRp(val);
           _popup.querySelector('.pop-pct').textContent = pct + '% dari saldo';
-          /* v26.31.2: rincian mengikuti tombol yang disentuh, bukan stay tengah. */
-          const _placeBd = () => {
-            const btn = liqEl.querySelector('.atm-bd-toggle.sel');
-            const card = _popup.closest('.duiku-atm-card');
-            if (!btn || !card) return;
-            const cr = card.getBoundingClientRect(), br = btn.getBoundingClientRect();
-            const btnY = br.top - cr.top + br.height / 2;
-            const half = (_popup.offsetHeight || 30) / 2;
-            const top = Math.max(half + 6, Math.min(cr.height - half - 6, btnY));
-            _popup.style.top = top + 'px';
-            _popup.style.setProperty('--bd-arrow-top', (btnY - top + half) + 'px');
-          };
-          window.__duikuE1PlaceBd = _placeBd;
-          _placeBd();
           _popup.classList.add('show');
           _popup.setAttribute('aria-hidden', 'false');
           requestAnimationFrame(() => window.__duikuE1Fit && window.__duikuE1Fit());
@@ -9064,7 +9050,6 @@
           });
           window.addEventListener('resize', () => {
             if (window.__duikuE1Fit) requestAnimationFrame(window.__duikuE1Fit);
-            if (window.__duikuE1Seg && window.__duikuE1PlaceBd) requestAnimationFrame(window.__duikuE1PlaceBd);
           }, { passive: true });
         }
       }
