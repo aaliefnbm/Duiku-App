@@ -3968,6 +3968,96 @@
   <meta name="theme-color" content="#EAEEF3" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
   <script src="./supabase-config.js"></script>
+
+<style id="duiku-anggaran-v2629-css">
+/* ===== v26.29.0 Anggaran interaktif & minimalis ===== */
+.duiku-anggaran-layout{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.duiku-anggaran-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.duiku-budget-hero{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#0d7484,#0a5c69);box-shadow:var(--shadow-card)}
+.duiku-budget-hero .lbl{font-size:11px;font-weight:900;letter-spacing:.12em;color:#aadce4;text-transform:uppercase}
+.duiku-budget-hero .big{font-size:clamp(24px,6.4vw,34px);font-weight:900;line-height:1.15;margin:4px 0 2px;white-space:nowrap;letter-spacing:-.01em}
+.duiku-budget-hero .sub{font-size:12.5px;font-weight:700;color:#cde8ee}
+.duiku-budget-hero .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:12px 0 9px}
+.duiku-budget-hero .bar i{display:block;height:100%;border-radius:99px;background:#f2a93b;transition:width .6s var(--ease-spring)}
+.duiku-budget-hero .rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.duiku-budget-hero .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:#fff}
+.duiku-budget-hero .pace{font-size:11.5px;font-weight:700;color:#aadce4}
+.duiku-budget-hero .kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:700;color:#cde8ee;padding:5px 0 0}
+.duiku-budget-hero .kv b{color:#fff;white-space:nowrap}
+.duiku-budget-hero .warn{margin-top:10px;background:rgba(180,76,69,.28);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px 12px;font-size:12px;font-weight:700;color:#fff}
+.duiku-budget-side{margin-top:14px;border:1px solid var(--border-soft);background:var(--surface-solid);border-radius:20px;padding:16px}
+.duiku-budget-side h3{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--text-primary)}
+.duiku-budget-att{width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 4px;border:0;border-bottom:1px dashed var(--border-soft);background:transparent;cursor:pointer;text-align:left;color:var(--text-primary);font-size:13.5px;font-weight:800}
+.duiku-budget-att:last-of-type{border-bottom:0}
+.duiku-budget-att .dot{flex:none;width:10px;height:10px;border-radius:50%}
+.duiku-budget-att .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.duiku-budget-att .meta{flex:none;font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.duiku-budget-legend{margin-top:14px;background:var(--surface-soft);border-radius:20px;padding:16px}
+.duiku-budget-legend h3{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--text-primary)}
+.duiku-budget-legend .lr{display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--text-primary);padding:4px 0}
+.duiku-budget-legend .lr b{flex:none;min-width:64px}
+.duiku-budget-insight{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--semantic-warning-bg);color:var(--semantic-warning-text);border-radius:16px;padding:10px 12px;font-size:13.5px;font-weight:800}
+.duiku-budget-insight button{border:0;background:rgba(255,255,255,.45);color:inherit;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer;min-height:32px}
+.duiku-budget-insight .go{margin-left:auto;font-size:12.5px}
+.duiku-budget-controls{display:flex;gap:8px}
+.duiku-budget-search{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--border-soft);border-radius:999px;background:var(--surface-solid);color:var(--text-primary);padding:10px 16px;font-size:16px;font-weight:600}
+.duiku-budget-sort{flex:none;min-height:44px;border:1.5px solid var(--border-soft);border-radius:999px;background:var(--surface-solid);color:var(--brand-primary);padding:0 12px;font-size:13px;font-weight:800;cursor:pointer;max-width:42vw}
+#budget-filter-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#budget-filter-tabs::-webkit-scrollbar{display:none}
+#budget-filter-tabs button{flex:none;min-height:38px}
+.duiku-budget-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.duiku-budget-card{min-width:0;border:1px solid var(--border-soft);background:var(--surface-solid);border-radius:18px;padding:14px;transition:border-color .2s}
+.duiku-budget-card.is-open{border:2px solid var(--brand-primary);padding:13px}
+.duiku-budget-card.is-over{border-left:3.5px solid var(--semantic-danger)}
+.duiku-budget-head{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;cursor:pointer;text-align:left;padding:0;color:var(--text-primary);min-height:44px}
+.duiku-budget-head .ic{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.duiku-budget-head .mid{flex:1;min-width:0}
+.duiku-budget-head .nm{display:block;font-size:15px;font-weight:900;overflow-wrap:break-word}
+.duiku-budget-head .am{display:block;font-size:12.5px;font-weight:700;color:var(--text-muted);margin-top:1px}
+.duiku-budget-head .pc{flex:none;font-size:15px;font-weight:900;white-space:nowrap}
+.duiku-budget-head .chev{flex:none;color:var(--text-muted);font-size:18px;font-weight:900;transition:transform .25s}
+.duiku-budget-card.is-open .chev{transform:rotate(90deg)}
+.duiku-budget-chip{flex:none;font-size:11px;font-weight:900;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.duiku-budget-chip.warn{background:var(--semantic-warning-bg);color:var(--semantic-warning-text)}
+.duiku-budget-chip.done{background:var(--semantic-warning-bg);color:var(--semantic-warning-text)}
+.duiku-budget-chip.over,.duiku-budget-chip.nopagu{background:rgba(180,76,69,.13);color:var(--semantic-danger)}
+.duiku-budget-bar{height:6px;border-radius:99px;background:var(--surface-hover);overflow:hidden;margin:11px 0 0 49px}
+.duiku-budget-bar i{display:block;height:100%;border-radius:99px;transition:width .6s var(--ease-spring)}
+.duiku-budget-detail{margin:12px 0 2px 49px}
+.duiku-budget-detail .s{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--text-primary);margin-top:9px}
+.duiku-budget-detail .s span:first-child{min-width:0;overflow-wrap:anywhere}
+.duiku-budget-detail .s b{white-space:nowrap}
+.duiku-budget-detail .minibar{height:5px;border-radius:99px;background:var(--surface-hover);overflow:hidden;margin:4px 0 0}
+.duiku-budget-detail .minibar i{display:block;height:100%;border-radius:99px;background:var(--brand-primary)}
+.duiku-budget-detail .lasttx{margin-top:12px;background:var(--surface-soft);border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--text-primary)}
+.duiku-budget-detail .lasttx small{display:block;color:var(--text-muted);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.duiku-budget-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.duiku-budget-acts button{flex:1;min-width:120px;min-height:44px;border:0;border-radius:16px;background:var(--surface-soft);color:var(--brand-primary);font-size:13.5px;font-weight:900;cursor:pointer;padding:10px}
+.duiku-budget-acts button.danger{flex:none;min-width:0;background:rgba(180,76,69,.09);color:var(--semantic-danger)}
+.duiku-budget-add{border:1.5px dashed var(--border-soft);background:var(--surface-soft);color:var(--brand-primary);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;min-height:96px;font-weight:900;font-size:14px}
+.duiku-budget-empty{border:1px solid var(--border-soft);background:var(--surface-solid);border-radius:18px;padding:26px;text-align:center;font-size:13.5px;font-weight:700;color:var(--text-muted)}
+/* Chip status di bawah bar (semua ukuran): tidak menjepit nama/nominal
+   di kartu grid desktop yang sempit. */
+.duiku-budget-head .duiku-budget-chip{display:none}
+.duiku-budget-card .duiku-budget-chip-m{display:inline-flex;margin:9px 0 0 49px}
+@media(max-width:640px){
+  .duiku-budget-detail{margin-left:0}
+  .duiku-budget-bar{margin-left:49px}
+}
+@media(min-width:1024px){
+  .duiku-anggaran-layout{grid-template-columns:340px minmax(0,1fr);gap:18px}
+  .duiku-budget-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .duiku-budget-head{gap:8px}
+  .duiku-budget-head .ic{width:34px;height:34px;font-size:16px}
+  .duiku-budget-bar{margin-left:42px}
+  .duiku-budget-detail{margin-left:42px}
+  .duiku-budget-chip{font-size:10.5px;padding:3px 8px}
+  .duiku-budget-card .duiku-budget-chip-m{margin-left:42px}
+  .duiku-budget-empty,.duiku-budget-add{grid-column:1/-1}
+}
+@media(max-width:1023px){.duiku-budget-side,.duiku-budget-legend{display:none}}
+@media(prefers-reduced-motion:reduce){.duiku-budget-hero .bar i,.duiku-budget-bar i,.duiku-budget-head .chev{transition:none}}
+</style>
 </head>
 <body class="antialiased">
 
@@ -4130,14 +4220,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.28.1</span>
+              <span>Core Ledger v26.29.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.28.1 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.29.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -4589,9 +4679,9 @@
 
       <!-- ================= VIEW 3: ANGGARAN (MANDIRI PER BULAN) ================= -->
       <main id="view-anggaran" class="hidden view-enter flex flex-col gap-4">
-        <!-- Total Budgeting Hero Card (Gauge + Metrics) -->
+        <!-- v26.29.0 Anggaran interaktif & minimalis -->
         <section class="garden-card p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <h2 class="font-display font-black text-xl">Budgeting Mandiri</h2>
@@ -4611,28 +4701,33 @@
               </button>
             </div>
           </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <!-- Left: Sleek Semi-Circular Gauge + Pace Marker -->
-            <div id="budget-gauge-wrap" class="lg:col-span-6 flex flex-col items-center justify-center py-2"></div>
-
-            <!-- Right: 4 Compact Metric Rows -->
-            <div id="budget-summary-metrics" class="lg:col-span-6 flex flex-col gap-2.5"></div>
-          </div>
         </section>
 
-        <!-- Category Budget Filter Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div id="budget-filter-tabs" class="inline-flex flex-wrap gap-1.5">
-            <button type="button" data-budget-filter="all" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Semua</button>
-            <button type="button" data-budget-filter="warn" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Hampir Habis</button>
-            <button type="button" data-budget-filter="over" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Lewat Batas</button>
+        <div class="duiku-anggaran-layout">
+          <div id="budget-summary-wrap"></div>
+          <div class="duiku-anggaran-main">
+            <div id="budget-insight"></div>
+            <div class="duiku-budget-controls">
+              <input id="budget-search" class="duiku-budget-search" type="search" placeholder="⌕ Cari kategori…" aria-label="Cari kategori anggaran" autocomplete="off">
+              <select id="budget-sort" class="duiku-budget-sort" aria-label="Urutan kategori anggaran">
+                <option value="pct">⇅ % tertinggi</option>
+                <option value="sisa">Sisa terkecil</option>
+                <option value="az">A–Z</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div id="budget-filter-tabs">
+                <button type="button" data-budget-filter="all" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Semua</button>
+                <button type="button" data-budget-filter="warn" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Hampir habis</button>
+                <button type="button" data-budget-filter="done" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Habis / Tercapai</button>
+                <button type="button" data-budget-filter="over" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Lewat batas</button>
+                <button type="button" data-budget-filter="safe" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all">Aman</button>
+              </div>
+              <span id="budget-cat-count" class="text-xs font-bold" style="color: var(--text-muted);">0 kategori</span>
+            </div>
+            <section id="budget-categories-grid" class="duiku-budget-grid"></section>
           </div>
-          <span id="budget-cat-count" class="text-xs font-bold" style="color: var(--text-muted);">0 kategori</span>
         </div>
-
-        <!-- 3-Column Category Budget Grid -->
-        <section id="budget-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></section>
       </main>
 
       <!-- ================= VIEW 4: TUJUAN ================= -->
@@ -5246,7 +5341,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.28.1 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.29.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5273,7 +5368,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.28.1</span>
+          <span>Core Ledger v26.29.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -8184,6 +8279,7 @@
              handler-nya sendiri dan dipertahankan cache. Tab per halaman
              hanya mengunci halamannya sendiri. */
           view === 'laporan' ? (st.smartHubTab + '|' + st.forecastDays) : '',
+          view === 'transaksi' ? (st.txRoom || '') + '|' + ((typeof duikuTxFilterForRoom === 'function' && duikuTxFilterForRoom(st.txRoom)) ? Array.from(duikuTxFilterForRoom(st.txRoom)).sort().join(',') : '') : '',
           view === 'tujuan' ? [
             (typeof _goalTab !== 'undefined' ? _goalTab : ''),
             (typeof _goalStatusFilter !== 'undefined' ? _goalStatusFilter : ''),
@@ -9489,6 +9585,11 @@
       return map;
     }
 
+    /* v26.29.0 Anggaran interaktif & minimalis: state UI lokal */
+    let _budgetSearch = '';
+    let _budgetSort = 'pct';
+    let _budgetOpenCat = null;
+
     function renderAnggaran() {
       const isYr = state.periodMode === 'yearly';
       const periodPrefix = getActivePeriodPrefix();
@@ -9516,190 +9617,203 @@
       ].map(e => {
         const pct = e.lim > 0 ? (e.actual / e.lim) * 100 : (e.actual > 0 ? 100 : 0);
         return { ...e, pct, diff: e.lim - e.actual, isOver: e.hasBudget && e.actual > e.lim, isDone: e.hasBudget && e.lim > 0 && e.actual === e.lim, isWarn: e.hasBudget && pct >= 80 && e.actual < e.lim, noBudget: !e.hasBudget && e.actual > 0 };
-      }).sort((a, b) => (b.noBudget - a.noBudget) || (b.pct - a.pct) || (b.actual - a.actual));
+      });
 
-      const totalPlan = entries.reduce((s, e) => s + e.lim, 0);
-      const totalActual = entries.reduce((s, e) => s + e.actual, 0);
-      const totalBudgetedActual = entries.filter(e => e.hasBudget).reduce((s, e) => s + e.actual, 0);
+      const totalPlan = entries.reduce((sum, e) => sum + e.lim, 0);
+      const totalActual = entries.reduce((sum, e) => sum + e.actual, 0);
+      const totalBudgetedActual = entries.filter(e => e.hasBudget).reduce((sum, e) => sum + e.actual, 0);
       const totalNoBudgetActual = totalActual - totalBudgetedActual;
       const totalSisa = totalPlan - totalActual;
       const totalPct = totalPlan > 0 ? (totalActual / totalPlan) * 100 : 0;
-      const clampedArcPct = Math.max(0, Math.min(100, totalPct));
 
-      // Determine time-pace marker for monthly view
       let paceRatio = null;
       let paceText = '';
       let remainingDays = 0;
+      let elapsedDays = 0;
+      let daysInPeriod = 0;
       const now = new Date();
       const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       if (!isYr) {
         const [y, m] = state.selectedMonth.split('-').map(Number);
-        const daysInMonth = new Date(y, m, 0).getDate();
+        daysInPeriod = new Date(y, m, 0).getDate();
         if (state.selectedMonth === curYM) {
-          const day = Math.min(daysInMonth, now.getDate());
-          paceRatio = day / daysInMonth;
-          remainingDays = Math.max(1, daysInMonth - day + 1);
-          paceText = `Laju hari ini: ${Math.round(paceRatio * 100)}% (Hari ${day} dari ${daysInMonth})`;
+          elapsedDays = Math.min(daysInPeriod, now.getDate());
+          paceRatio = elapsedDays / daysInPeriod;
+          remainingDays = Math.max(1, daysInPeriod - elapsedDays + 1);
+          paceText = `Laju hari ini: ${Math.round(paceRatio * 100)}% (Hari ${elapsedDays} dari ${daysInPeriod}) · sisa ${remainingDays} hari`;
         } else if (state.selectedMonth < curYM) {
-          paceRatio = 1;
-          remainingDays = 0;
-          paceText = `Periode telah selesai (${daysInMonth} hari)`;
+          paceRatio = 1; elapsedDays = daysInPeriod; remainingDays = 0;
+          paceText = `Periode telah selesai (${daysInPeriod} hari)`;
         } else {
-          paceRatio = 0;
-          remainingDays = daysInMonth;
-          paceText = `Periode mendatang (${daysInMonth} hari)`;
+          paceRatio = 0; elapsedDays = 0; remainingDays = daysInPeriod;
+          paceText = `Periode mendatang (${daysInPeriod} hari)`;
         }
       } else {
         const monthsWithBudget = Object.keys(state.monthlyBudgets || {}).filter(k => k.startsWith(getActiveYear() + '-') && Object.keys(state.monthlyBudgets[k] || {}).length > 0).length;
         paceText = `${monthsWithBudget} bulan tercatat di ${getActiveYear()}`;
       }
 
-      // Calm semantic gauge color
-      const gaugeColor = totalPct >= 100 ? 'var(--semantic-danger)' : totalPct >= 80 ? '#D4A12A' : 'var(--semantic-success)';
+      const safePerDay = (!isYr && remainingDays > 0) ? Math.floor(Math.max(0, totalSisa) / remainingDays) : 0;
+      /* Proyeksi hanya setelah seminggu berjalan; ekstrapolasi hari
+         pertama menghasilkan angka yang tidak masuk akal. */
+      const projection = (!isYr && elapsedDays >= 7 && daysInPeriod > 0)
+        ? Math.round((totalActual / elapsedDays) * daysInPeriod) : null;
 
-      // Sleek semi-circular SVG gauge (cx=140, cy=135, r=104)
-      const cx = 140, cy = 138, r = 104;
-      const arcLen = Math.PI * r;
-      const dashOffset = arcLen * (1 - clampedArcPct / 100);
+      const nWarn = entries.filter(e => e.isWarn).length;
+      const nDone = entries.filter(e => e.isDone).length;
+      const nOver = entries.filter(e => e.isOver || e.noBudget).length;
+      const attention = entries.filter(e => e.isOver || e.noBudget || e.isDone || e.isWarn)
+        .sort((a, b) => (b.noBudget - a.noBudget) || (b.pct - a.pct) || (b.actual - a.actual));
 
-      let paceMarkerSvg = '';
-      if (paceRatio !== null && paceRatio > 0 && paceRatio < 1) {
-        const theta = Math.PI * (1 - paceRatio);
-        const px = cx + r * Math.cos(theta);
-        const py = cy - r * Math.sin(theta);
-        paceMarkerSvg = `
-          <g aria-label="Penanda laju hari">
-            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="var(--surface-solid)" stroke="var(--text-primary)" stroke-width="2.5"></circle>
-            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.2" fill="var(--text-primary)"></circle>
-          </g>
+      /* ---- Ringkasan satu kartu + kolom kiri desktop ---- */
+      const summaryWrap = document.getElementById('budget-summary-wrap');
+      if (summaryWrap) {
+        summaryWrap.innerHTML = `
+          <div class="duiku-budget-hero">
+            <div class="rowline">
+              <span class="lbl">${totalSisa < 0 ? 'Melebihi rencana' : 'Sisa anggaran'} · ${esc(periodLabel)}</span>
+              <span class="sub" style="font-weight:900;color:#ffd6aa">${totalPct.toFixed(1).replace('.', ',')}% terpakai</span>
+            </div>
+            <div class="big">${totalSisa < 0 ? 'Lewat ' : ''}${formatRp(Math.abs(totalSisa), true)}</div>
+            <div class="bar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, totalPct)).toFixed(1)}%"></i></div>
+            <div class="sub">Terpakai ${formatRp(totalActual, true)} dari ${formatRp(totalPlan, true)}</div>
+            <div class="rowline" style="margin-top:11px">
+              <span class="pill">${isYr ? `Rata-rata ${formatRp(Math.round(totalActual / 12), true)} / bulan` : (remainingDays > 0 ? `Aman ${formatRp(safePerDay, true)} / hari` : 'Periode selesai')}</span>
+              <span class="pace">${esc(paceText)}</span>
+            </div>
+            ${projection !== null ? `<div class="kv"><span>Proyeksi akhir periode</span><b>${formatRp(projection, true)}</b></div>
+            <div class="kv"><span>${projection <= totalPlan ? 'Di bawah batas' : 'Di atas batas'}</span><b>± ${formatRp(Math.abs(totalPlan - projection), true)}</b></div>` : ''}
+            ${totalNoBudgetActual > 0 ? `<div class="warn">Termasuk ${formatRp(totalNoBudgetActual, true)} pengeluaran kategori tanpa pagu. Total realisasi anggaran sama dengan total pengeluaran berkategori; biaya admin transfer dicatat terpisah di Laporan.</div>` : ''}
+          </div>
+          ${attention.length ? `<div class="duiku-budget-side">
+            <h3>Perlu perhatian</h3>
+            ${attention.map(e => `<button type="button" class="duiku-budget-att" data-budget-open="${esc(e.cat)}">
+              <span class="dot" style="background:${e.isOver || e.noBudget ? 'var(--semantic-danger)' : '#D4A12A'}"></span>
+              <span class="nm">${esc(e.cat)}</span>
+              <span class="meta">${e.noBudget ? 'Tanpa pagu · ' + formatRp(e.actual, true) : e.isOver ? e.pct.toFixed(0) + '% · lebih ' + formatRp(Math.abs(e.diff), true) : e.isDone ? '100% · Habis / Tercapai' : e.pct.toFixed(0) + '% · sisa ' + formatRp(e.diff, true)}</span>
+            </button>`).join('')}
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px">Ketuk baris untuk membuka kategorinya</div>
+          </div>` : ''}
+          <div class="duiku-budget-legend">
+            <h3>Status yang jujur</h3>
+            <div class="lr"><b style="color:var(--semantic-success)">&lt; 80%</b><span>tanpa chip, cukup bar</span></div>
+            <div class="lr"><b style="color:var(--semantic-warning-text)">80–99%</b><span>Hampir habis</span></div>
+            <div class="lr"><b style="color:var(--semantic-warning-text)">= 100%</b><span>Habis / Tercapai</span></div>
+            <div class="lr"><b style="color:var(--semantic-danger)">&gt; 100%</b><span>Lewat batas + nominal lebihnya</span></div>
+          </div>
         `;
       }
 
-      document.getElementById('budget-gauge-wrap').innerHTML = `
-        <div class="relative w-full max-w-[320px] flex flex-col items-center">
-          <svg viewBox="0 0 280 165" class="w-full h-auto overflow-visible" role="img" aria-label="Realisasi Budgeting ${totalPct.toFixed(1)}%">
-            <!-- Track -->
-            <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="var(--surface-hover)" stroke-width="15" stroke-linecap="round"></path>
-            <!-- Active Fill -->
-            <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${gaugeColor}" stroke-width="15" stroke-linecap="round"
-                  stroke-dasharray="${arcLen.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
-                  style="transition: stroke-dashoffset 0.7s var(--ease-spring), stroke 0.25s ease;"></path>
-            ${paceMarkerSvg}
-          </svg>
-          <div class="-mt-[74px] text-center pointer-events-none">
-            <div class="text-[10.5px] font-extrabold tracking-widest uppercase" style="color: var(--text-secondary);">REALISASI</div>
-            <div class="font-display font-black text-2xl sm:text-[26px] tabular-nums leading-tight mt-0.5" style="color: var(--text-primary);">${formatRp(totalActual, true)}</div>
-            <div class="text-[11.5px] font-bold mt-1" style="color: var(--text-secondary);">
-              <span style="color: ${gaugeColor}; font-weight: 800;">${totalPct.toFixed(1)}%</span> dari rencana ${formatRp(totalPlan, true)}
-            </div>
-          </div>
-          <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border" style="background: var(--surface-soft); border-color: var(--border-soft); color: var(--text-secondary);">
-            <span class="w-2 h-2 rounded-full" style="background: ${paceRatio !== null && totalPct > paceRatio * 100 && totalPlan > 0 ? 'var(--semantic-danger)' : 'var(--semantic-success)'};"></span>
-            <span>${esc(paceText)}</span>
-          </div>
-        </div>
-      `;
+      /* ---- Strip perhatian (semua ukuran, bisa diketuk per status) ---- */
+      const insight = document.getElementById('budget-insight');
+      if (insight) {
+        insight.innerHTML = (nWarn || nDone || nOver) ? `
+          <div class="duiku-budget-insight" role="group" aria-label="Kategori yang perlu perhatian">
+            <span aria-hidden="true">⚠</span>
+            ${nWarn ? `<button type="button" data-budget-filter="warn">${nWarn} hampir habis</button>` : ''}
+            ${nDone ? `<button type="button" data-budget-filter="done">${nDone} habis</button>` : ''}
+            ${nOver ? `<button type="button" data-budget-filter="over">${nOver} lewat batas</button>` : ''}
+            <span class="go">Ketuk untuk menyaring ›</span>
+          </div>` : '';
+      }
 
-      const safePerDay = (!isYr && remainingDays > 0) ? Math.floor(Math.max(0, totalSisa) / remainingDays) : 0;
-      const fourthLabel = isYr ? 'Rata-rata Aktual / Bulan' : 'Aman / Hari';
-      const fourthVal = isYr ? formatRp(Math.round(totalActual / 12), true) : (remainingDays > 0 ? `${formatRp(safePerDay, true)} / hari` : 'Periode selesai');
+      /* ---- Cari + urutan (pertahankan fokus saat mengetik) ---- */
+      const searchEl = document.getElementById('budget-search');
+      if (searchEl && searchEl.value !== _budgetSearch) searchEl.value = _budgetSearch;
+      const sortEl = document.getElementById('budget-sort');
+      if (sortEl && sortEl.value !== _budgetSort) sortEl.value = _budgetSort;
 
-      document.getElementById('budget-summary-metrics').innerHTML = `
-        <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
-          <span class="text-xs font-bold" style="color: var(--text-secondary);">${isYr ? 'Rencana Tahunan' : 'Rencana Bulanan'}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: var(--text-primary);">${formatRp(totalPlan, true)}</span>
-        </div>
-        <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
-          <span class="text-xs font-bold" style="color: var(--text-secondary);">${isYr ? 'Aktual Tahunan' : 'Aktual Terpakai'}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: ${totalPct >= 100 ? 'var(--semantic-danger)' : 'var(--brand-primary)'};">${formatRp(totalActual, true)}</span>
-        </div>
-        <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: ${totalSisa < 0 ? 'rgba(180,76,69,0.09)' : 'var(--surface-soft)'}; border-color: ${totalSisa < 0 ? 'rgba(180,76,69,0.35)' : 'var(--border-soft)'};">
-          <span class="text-xs font-bold" style="color: ${totalSisa < 0 ? 'var(--semantic-danger)' : 'var(--text-secondary)'};">${totalSisa < 0 ? 'Melebihi Rencana' : 'Sisa Anggaran'}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: ${totalSisa < 0 ? 'var(--semantic-danger)' : 'var(--semantic-success)'};">${totalSisa < 0 ? 'Lewat ' : ''}${formatRp(Math.abs(totalSisa), true)}</span>
-        </div>
-        <div class="rounded-2xl border px-4 py-3 flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
-          <span class="text-xs font-bold flex items-center gap-1.5" style="color: var(--text-secondary);"><i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> ${fourthLabel}</span>
-          <span class="font-display font-black text-base sm:text-lg tabular-nums" style="color: var(--text-primary);">${fourthVal}</span>
-        </div>
-        ${totalNoBudgetActual > 0 ? `<div class="rounded-2xl border px-4 py-3 text-xs font-bold sm:col-span-2" style="background:rgba(180,76,69,0.08);border-color:rgba(180,76,69,0.30);color:var(--semantic-danger);">Termasuk ${formatRp(totalNoBudgetActual, true)} pengeluaran kategori tanpa pagu. Total realisasi anggaran sama dengan total pengeluaran berkategori; biaya admin transfer dicatat terpisah di Laporan.</div>` : ''}
-      `;
-
-      // Filter chips styling
       const filter = state.budgetFilter || 'all';
       document.querySelectorAll('[data-budget-filter]').forEach(btn => {
+        if (!btn.closest('#budget-filter-tabs')) return;
         const active = btn.dataset.budgetFilter === filter;
         btn.style.background = active ? 'var(--brand-primary)' : 'var(--surface-solid)';
         btn.style.color = active ? 'var(--brand-on-primary)' : 'var(--text-secondary)';
         btn.style.border = active ? '1px solid transparent' : '1px solid var(--border-soft)';
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
-      const filtered = entries.filter(e => {
-        if (filter === 'warn') return e.isWarn;
-        if (filter === 'over') return e.isOver || e.noBudget;
+      const q = _budgetSearch.trim().toLowerCase();
+      let filtered = entries.filter(e => {
+        if (filter === 'warn' && !e.isWarn) return false;
+        if (filter === 'done' && !e.isDone) return false;
+        if (filter === 'over' && !(e.isOver || e.noBudget)) return false;
+        if (filter === 'safe' && !(e.hasBudget && !e.isWarn && !e.isDone && !e.isOver)) return false;
+        if (q && !e.cat.toLowerCase().includes(q)) return false;
         return true;
       });
-      document.getElementById('budget-cat-count').textContent = `${filtered.length} dari ${entries.length} kategori`;
+      if (_budgetSort === 'sisa') filtered.sort((a, b) => (a.diff - b.diff) || (b.pct - a.pct));
+      else if (_budgetSort === 'az') filtered.sort((a, b) => a.cat.localeCompare(b.cat, 'id'));
+      else filtered.sort((a, b) => (b.noBudget - a.noBudget) || (b.pct - a.pct) || (b.actual - a.actual));
 
-      const grid = document.getElementById('budget-categories-grid');
+      document.getElementById('budget-cat-count').textContent =
+        `${filtered.length} dari ${entries.length} kategori · yang perlu perhatian di atas`;
+
+      const periodTxList = (typeof periodTxs === 'function') ? periodTxs() : (state.transactions || []);
       const cardsHtml = filtered.map(e => {
         const barPct = Math.max(0, Math.min(100, e.pct));
-        const barColor = e.isOver ? 'var(--semantic-danger)' : (e.isWarn || e.isDone) ? '#D4A12A' : 'var(--semantic-success)';
-        const borderCol = e.isOver ? 'rgba(180, 76, 69, 0.42)' : 'var(--border-soft)';
+        const barColor = e.isOver || e.noBudget ? 'var(--semantic-danger)' : (e.isWarn || e.isDone) ? '#D4A12A' : 'var(--semantic-success)';
         const [catEmoji, catBg] = getCategoryIcon(e.cat);
+        const isOpen = _budgetOpenCat === e.cat;
+        const chip = e.noBudget
+          ? `<span class="duiku-budget-chip nopagu">Tanpa pagu</span>`
+          : e.isOver ? `<span class="duiku-budget-chip over">Lewat batas</span>`
+          : e.isDone ? `<span class="duiku-budget-chip done">✓ Habis / Tercapai</span>`
+          : e.isWarn ? `<span class="duiku-budget-chip warn">Hampir habis</span>` : '';
+        const chipMobile = chip ? chip.replace('duiku-budget-chip', 'duiku-budget-chip duiku-budget-chip-m') : '';
+        let detailHtml = '';
+        if (isOpen) {
+          const bd = (typeof duikuSubcategoryBreakdown === 'function')
+            ? duikuSubcategoryBreakdown(periodTxList, 'pengeluaran', e.cat).filter(x => x.total > 0) : [];
+          const bdTotal = bd.reduce((sum, x) => sum + x.total, 0);
+          const lastTx = periodTxList.map(t => normalizeTx(t))
+            .filter(t => t.tipe === 'pengeluaran' && (t.kategori || 'Lainnya') === e.cat)
+            .sort((a, b) => String(b.tanggal + (b.waktu || '')).localeCompare(String(a.tanggal + (a.waktu || ''))))[0];
+          detailHtml = `
+          <div class="duiku-budget-detail duiku-budget-subbreak">
+            ${bd.length ? bd.map(x => {
+              const p = bdTotal > 0 ? (x.total / bdTotal) * 100 : 0;
+              return `<div class="s"><span>${esc(x.sub)}</span><b>${formatRp(x.total, true)} <span style="color:var(--text-muted);font-size:11.5px">${p.toFixed(1).replace('.', ',')}%</span></b></div>
+                <div class="minibar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, p)).toFixed(1)}%"></i></div>`;
+            }).join('') : `<div class="s"><span style="color:var(--text-muted)">Belum ada rincian subkategori di periode ini</span></div>`}
+            <div class="s"><span>${e.noBudget ? 'Belum ada pagu untuk kategori ini' : e.isOver ? 'Lebih dari pagu' : 'Tersisa'}</span><b style="color:${e.isOver || e.noBudget ? 'var(--semantic-danger)' : 'var(--semantic-success)'}">${e.noBudget ? formatRp(e.actual, true) : formatRp(Math.abs(e.diff), true)}</b></div>
+            ${lastTx ? `<div class="lasttx"><small>Transaksi terakhir</small>${esc(lastTx.catatan || lastTx.subkategori || e.cat)} · ${formatRp(lastTx.nominal + lastTx.biaya_admin, true)} · ${esc(lastTx.tanggal || '')}</div>` : ''}
+            <div class="duiku-budget-acts">
+              ${!isYr ? `<button type="button" data-edit-budget="${esc(e.cat)}">${e.hasBudget ? 'Ubah anggaran' : 'Atur pagu'}</button>` : ''}
+              <button type="button" data-budget-tx="${esc(e.cat)}">Lihat transaksi</button>
+              ${!isYr && e.hasBudget ? `<button type="button" class="danger" data-del-budget="${esc(e.cat)}" title="Hapus budget ${esc(e.cat)}">Hapus</button>` : ''}
+            </div>
+          </div>`;
+        }
         return `
-          <div class="garden-card garden-card-hover p-4 flex flex-col gap-2.5" style="border-color: ${borderCol}; ${e.isOver ? 'border-left: 3.5px solid var(--semantic-danger);' : ''}">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-9 h-9 rounded-xl inline-flex items-center justify-center text-lg shrink-0 duiku-cat-emoji-box" style="background: ${e.isOver ? 'rgba(180,76,69,0.14)' : catBg};">
-                  ${catEmoji}
-                </span>
-                <div class="min-w-0">
-                  <div class="font-extrabold text-sm truncate" style="color: var(--text-primary);">${esc(e.cat)}</div>
-                  <div class="text-[11px] font-semibold tabular-nums mt-0.5" style="color: var(--text-secondary);">
-                    ${formatRp(e.actual, true)} <span style="opacity:0.65;">${e.hasBudget ? '/ ' + formatRp(e.lim, true) : '• tanpa pagu'}</span>
-                  </div>
-                </div>
-              </div>
-              ${!isYr ? `
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" data-edit-budget="${esc(e.cat)}" class="w-7 h-7 rounded-lg inline-flex items-center justify-center cursor-pointer transition-colors" style="color: var(--text-secondary); background: var(--surface-soft);" title="Edit budget ${esc(e.cat)}">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-                ${e.hasBudget ? `<button type="button" data-del-budget="${esc(e.cat)}" class="w-7 h-7 rounded-lg inline-flex items-center justify-center cursor-pointer transition-colors" style="color: var(--semantic-danger); background: rgba(180,76,69,0.08);" title="Hapus budget ${esc(e.cat)}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
-              </div>` : ''}
-            </div>
-
-            <div class="flex items-center gap-2.5 mt-0.5">
-              <div class="flex-1 h-2 rounded-full overflow-hidden" style="background: var(--surface-hover);">
-                <div class="h-full rounded-full" style="width:${barPct.toFixed(1)}%; background:${barColor}; transition: width 0.6s var(--ease-spring);"></div>
-              </div>
-              <span class="text-xs font-black tabular-nums shrink-0" style="color: ${e.isOver || e.noBudget ? 'var(--semantic-danger)' : 'var(--text-secondary)'};">${e.hasBudget ? e.pct.toFixed(1) + '%' : 'Tanpa pagu'}</span>
-            </div>
-
-            <div class="flex items-center justify-between text-[11.5px] font-bold">
-              <span style="color: ${e.isOver || e.noBudget ? 'var(--semantic-danger)' : 'var(--semantic-success)'};">
-                ${e.noBudget ? 'Belum ada pagu untuk kategori ini' : e.isOver ? `Lewat ${formatRp(Math.abs(e.diff), true)}` : `Tersisa ${formatRp(e.diff, true)}`}
+          <article class="duiku-budget-card${isOpen ? ' is-open' : ''}${e.isOver || e.noBudget ? ' is-over' : ''}" data-budget-card="${esc(e.cat)}">
+            <button type="button" class="duiku-budget-head" data-budget-toggle="${esc(e.cat)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="ic" style="background:${e.isOver || e.noBudget ? 'rgba(180,76,69,0.14)' : catBg}">${catEmoji}</span>
+              <span class="mid">
+                <span class="nm">${esc(e.cat)}</span>
+                <span class="am">${formatRp(e.actual, true)}${e.hasBudget ? ' / ' + formatRp(e.lim, true) : ' • tanpa pagu'}</span>
               </span>
-              ${e.noBudget ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Tanpa pagu</span>` : e.isOver ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Overbudget</span>` : e.isDone ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(180,76,69,0.12); color:var(--semantic-danger);">Habis / Tercapai</span>` : e.isWarn ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--semantic-warning-bg); color:var(--semantic-warning-text);">Hampir habis</span>` : ''}
-            </div>
-          </div>
-        `;
+              ${chip}
+              <span class="pc" style="color:${e.isOver || e.noBudget ? 'var(--semantic-danger)' : (e.isWarn || e.isDone) ? 'var(--semantic-warning-text)' : 'var(--brand-primary)'}">${e.hasBudget ? e.pct.toFixed(1).replace('.', ',') + '%' : '—'}</span>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="duiku-budget-bar" aria-hidden="true"><i style="width:${barPct.toFixed(1)}%;background:${barColor}"></i></div>
+            ${chipMobile}
+            ${detailHtml}
+          </article>`;
       }).join('');
 
       const addCardHtml = !isYr ? `
-        <button type="button" id="budget-add-card-btn" class="garden-card garden-card-hover p-6 flex flex-col items-center justify-center gap-2 cursor-pointer min-h-[136px]" style="border: 1.5px dashed var(--border-soft); background: var(--surface-soft); color: var(--brand-primary);">
-          <span class="w-10 h-10 rounded-2xl inline-flex items-center justify-center" style="background: var(--bg-surface-soft);">
-            <i data-lucide="plus" class="w-5 h-5"></i>
-          </span>
-          <span class="font-display font-black text-sm">Tambah Budgeting Kategori</span>
-          <span class="text-[11px] font-semibold" style="color: var(--text-muted);">Khusus ${formatMonthLabel(state.selectedMonth)}</span>
-        </button>
-      ` : '';
+        <button type="button" id="budget-add-card-btn" class="duiku-budget-add">
+          <span style="font-size:22px;line-height:1">＋</span>
+          <span>Tambah Budgeting Kategori</span>
+          <span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Khusus ${formatMonthLabel(state.selectedMonth)}</span>
+        </button>` : '';
 
-      const emptyHtml = !filtered.length && !addCardHtml
-        ? `<div class="col-span-full garden-card p-8 text-center text-sm font-semibold" style="color: var(--text-muted);">Tidak ada kategori anggaran yang cocok dengan filter ini.</div>`
-        : '';
+      const emptyHtml = !filtered.length
+        ? `<div class="duiku-budget-empty">Tidak ada kategori anggaran yang cocok dengan filter${q ? ' dan pencarian' : ''} ini.</div>` : '';
 
+      const grid = document.getElementById('budget-categories-grid');
       grid.innerHTML = cardsHtml + emptyHtml + addCardHtml;
       if (window.lucide) lucide.createIcons();
     }
@@ -14448,6 +14562,22 @@
     document.getElementById('report-month-prev').addEventListener('click', () => shiftSelMonth(-1));
     document.getElementById('report-month-next').addEventListener('click', () => shiftSelMonth(1));
 
+    document.addEventListener('input', e => {
+      if (e.target && e.target.id === 'budget-search') {
+        _budgetSearch = e.target.value || '';
+        const pos = e.target.selectionStart;
+        renderAnggaran();
+        const el = document.getElementById('budget-search');
+        if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+      }
+    });
+    document.addEventListener('change', e => {
+      if (e.target && e.target.id === 'budget-sort') {
+        _budgetSort = e.target.value || 'pct';
+        renderAnggaran();
+      }
+    });
+
     document.addEventListener('click', e => {
       const fBtn = e.target.closest('[data-budget-filter]');
       if (fBtn) {
@@ -14481,6 +14611,34 @@
       const editB = e.target.closest('[data-edit-budget]');
       if (editB) {
         openBudgetEditModal(editB.dataset.editBudget);
+        return;
+      }
+      const budgetToggle = e.target.closest('[data-budget-toggle]');
+      if (budgetToggle) {
+        const cat = budgetToggle.dataset.budgetToggle;
+        _budgetOpenCat = (_budgetOpenCat === cat) ? null : cat;
+        renderAnggaran();
+        return;
+      }
+      const budgetOpen = e.target.closest('[data-budget-open]');
+      if (budgetOpen) {
+        _budgetOpenCat = budgetOpen.dataset.budgetOpen;
+        _budgetSearch = '';
+        state.budgetFilter = 'all';
+        saveState();
+        renderAnggaran();
+        const card = document.querySelector(`[data-budget-card="${CSS.escape(_budgetOpenCat)}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const budgetTx = e.target.closest('[data-budget-tx]');
+      if (budgetTx) {
+        const cat = budgetTx.dataset.budgetTx;
+        const sel = (typeof duikuTxFilterForRoom === 'function') ? duikuTxFilterForRoom('pengeluaran') : null;
+        if (sel) { sel.clear(); sel.add(cat + '|*'); }
+        state.txRoom = 'pengeluaran';
+        switchView('transaksi');
+        if (typeof renderTransaksi === 'function') renderTransaksi();
         return;
       }
       const delB = e.target.closest('[data-del-budget]');
@@ -18754,7 +18912,7 @@
       { icon: 'landmark', name: 'Rekening & Kantong', goto: 'rekening', apa: 'Daftar lengkap tempat penyimpanan uangmu (bank, e-wallet, uang tunai).', kapan: 'Saat awal pakai, nambah rekening baru, atau mau cocokin saldo asli.', tips: 'Klik kartunya buat lihat kwitansi mutasi, dan pilih dari 13 desain kartu biar makin personal!' },
       { icon: 'gem', name: 'Investasi & Aset', goto: 'aset', apa: 'Tempat pantau saham, reksadana, emas, atau barang berharga milikmu.', kapan: 'Saat kamu beli/jual investasi atau mau update harga pasar terbaru.', tips: 'Harga pasar diperbarui manual ya (bukan real-time), jadi kamu tetap pegang kendali penuh.' },
       { icon: 'hand-coins', name: 'Utang & Piutang', goto: 'utang', apa: 'Pusat pencatatan pinjaman: baik yang kamu pinjam (Utang) maupun yang dipinjam teman (Piutang).', kapan: 'Saat ada pinjaman baru, bayar cicilan, atau ada teman yang mulai nyicil balik.', tips: 'Utang lama atau kewajiban keluarga yang kamu tanggung bisa dicatat dengan pilihan Tidak memilih rekening: tidak ada uang masuk, sisa dan cicilannya tetap terpantau sampai lunas. Ada simulasi Snowball & Avalanche juga!' },
-      { icon: 'pie-chart', name: 'Anggaran', goto: 'anggaran', apa: 'Pengatur jatah belanja bulanan per kategori.', kapan: 'Awal bulan (buat pasang rencana) dan tengah bulan (buat cek masih aman atau nggak).', tips: 'Fokus dulu ke 3–4 kategori pengeluaran terbesar biar nggak ribet.' },
+      { icon: 'pie-chart', name: 'Anggaran', goto: 'anggaran', apa: 'Pengatur jatah belanja bulanan per kategori.', kapan: 'Awal bulan (buat pasang rencana) dan tengah bulan (buat cek masih aman atau nggak).', tips: 'Fokus dulu ke 3–4 kategori pengeluaran terbesar biar nggak ribet. Ketuk kartu kategori untuk rincian subkategori, transaksi terakhir, dan ubah/hapus pagu; strip perhatian, pencarian, urutan, dan filter status membantu menemukan yang mepet. Tepat 100% tampil Habis / Tercapai.' },
       { icon: 'target', name: 'Tujuan Keuangan', goto: 'tujuan', apa: 'Celengan target buat impianmu lengkap dengan alokasi dana (earmarked), milestone 25%–100%, dan simulasi.', kapan: 'Saat bikin target baru atau nyisihin uang buat impian tertentu.', tips: 'Pakai Simulasi What-If di tab Rencana Setoran buat nebak kapan targetmu bakal tercapai!' },
       { icon: 'layout-grid', name: 'Kategori', goto: 'kategori', apa: 'Daftar label biar catatan pemasukan & pengeluaranmu rapi.', kapan: 'Kalau kamu mau nambah atau ubah nama kategori sesuai kebutuhanmu.', tips: 'Nggak usah terlalu banyak kategori — yang ringkas lebih gampang dievaluasi.' },
       { icon: 'bar-chart-3', name: 'Laporan', goto: 'laporan', apa: 'Rekap otomatis Laba & Rugi serta Arus Kas biar kamu tahu uangmu larinya ke mana.', kapan: 'Akhir minggu atau akhir bulan buat refleksi santai.', tips: 'Bandingkan pemasukan dan pengeluaran — selisih positif itu ruang buat nabung!' },
@@ -34302,7 +34460,7 @@ window.duikuEnhanceAccountSelects=scan;
   }, true);
 
   window.DUIKU_CHAT_CATAT = {
-    version: '26.28.1',
+    version: '26.29.0',
     openChat: openChat,
     closeChat: closeChat,
     parseMessage: parseMessage,
