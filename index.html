@@ -3756,7 +3756,7 @@
       color: #D4F53C !important;
     }
     @media (max-width: 767px) {
-      /* v26.29.2 header HP: di bawah status bar/notch iPhone, target sentuh 48px.
+      /* v26.30.0 header HP: di bawah status bar/notch iPhone, target sentuh 48px.
          Android safe-area 0 sehingga jarak atas tetap 12px seperti sebelumnya. */
       #app-shell {
         padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
@@ -4250,14 +4250,14 @@
           <div class="sidebar-hide-collapsed">
             <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
               <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-              <span>Core Ledger v26.29.2</span>
+              <span>Core Ledger v26.30.0</span>
             </div>
             <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="sidebar-db-label">Lokal • Siap Supabase</div>
             <button type="button" data-goto="pengaturan" class="mt-2 inline-flex items-center gap-1 font-extrabold text-[11px] hover:underline cursor-pointer" style="color: var(--primary);">
               Status Database <i data-lucide="database" class="w-3 h-3"></i>
             </button>
           </div>
-          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.29.2 • Lokal • Siap Supabase">
+          <button type="button" data-goto="pengaturan" class="sidebar-db-mini relative items-center justify-center w-9 h-9 rounded-xl cursor-pointer transition-colors" style="color: var(--brand-primary);" title="Core Ledger v26.30.0 • Lokal • Siap Supabase">
             <i data-lucide="database" class="w-4 h-4"></i>
             <span class="absolute top-1 right-1 w-2 h-2 rounded-full" style="background: var(--semantic-success);"></span>
           </button>
@@ -5367,7 +5367,7 @@
 
       <!-- Footer -->
       <footer class="text-center text-xs font-semibold py-2" style="color: var(--text-muted);">
-        <span>DUIKU’ v26.29.2 • Core Ledger Verified</span>
+        <span>DUIKU’ v26.30.0 • Core Ledger Verified</span>
         <span class="mx-2">|</span>
         <span>Plan Better. Live Better.</span>
       </footer>
@@ -5394,7 +5394,7 @@
       <div class="mt-4 rounded-2xl p-3 border text-xs" style="background: var(--surface-soft); border-color: var(--border-soft);">
         <div class="flex items-center gap-2 font-extrabold" style="color: var(--text-main);">
           <span class="w-2 h-2 rounded-full" style="background: var(--brand-primary);"></span>
-          <span>Core Ledger v26.29.2</span>
+          <span>Core Ledger v26.30.0</span>
         </div>
         <div class="mt-1 truncate font-semibold" style="color: var(--text-muted);" id="mobile-drawer-db-label">Siap Supabase</div>
       </div>
@@ -18942,6 +18942,7 @@
       { icon: 'target', name: 'Tujuan Keuangan', goto: 'tujuan', apa: 'Celengan target buat impianmu lengkap dengan alokasi dana (earmarked), milestone 25%–100%, dan simulasi.', kapan: 'Saat bikin target baru atau nyisihin uang buat impian tertentu.', tips: 'Pakai Simulasi What-If di tab Rencana Setoran buat nebak kapan targetmu bakal tercapai!' },
       { icon: 'layout-grid', name: 'Kategori', goto: 'kategori', apa: 'Daftar label biar catatan pemasukan & pengeluaranmu rapi.', kapan: 'Kalau kamu mau nambah atau ubah nama kategori sesuai kebutuhanmu.', tips: 'Nggak usah terlalu banyak kategori — yang ringkas lebih gampang dievaluasi.' },
       { icon: 'bar-chart-3', name: 'Laporan', goto: 'laporan', apa: 'Rekap otomatis Laba & Rugi serta Arus Kas biar kamu tahu uangmu larinya ke mana.', kapan: 'Akhir minggu atau akhir bulan buat refleksi santai.', tips: 'Bandingkan pemasukan dan pengeluaran — selisih positif itu ruang buat nabung!' },
+      { icon: 'file-down', name: 'Laporan PDF', goto: 'laporan', apa: 'Laporan keuangan 2 halaman A4 yang bisa diunduh: ringkasan, grafik, saldo per akun dan kategori, rincian transaksi, serta anggaran vs realisasi.', kapan: 'Akhir bulan atau akhir tahun, lewat symbol PDF kecil di samping judul menu Laporan.', tips: 'Pilih Bulanan atau Tahunan, periksa pratinjau halaman 1 dan 2, lalu ketuk Unduh Laporan PDF. Angkanya dari mesin Laporan yang sama.' },
       { icon: 'trophy', name: 'Level & Kekayaan', goto: 'laporan', reportTab: 'level', apa: 'Skor kesehatan keuangan dan level perjalanan finansialmu biar nggak bosan.', kapan: 'Kapan pun kamu butuh sedikit semangat atau mau cek pencapaian baru.', tips: 'Jadikan penyemangat, bukan beban — progres kecil tiap bulan tetap keren.' },
       { icon: 'scale', name: 'Kekayaan Bersih', goto: 'net-worth', apa: 'Potret besar kekayaanmu: Total Aset dikurangi Total Utang.', kapan: 'Sebulan sekali cukup banget buat lihat tren pertumbuhanmu.', tips: 'Jangan panik kalau bulan tertentu turun sedikit — yang penting arah jangka panjangnya.' },
       { icon: 'calendar-days', name: 'Kalender Finansial', goto: 'kalender', apa: 'Tampilan kalender berisi tanggal gajian, tagihan, cicilan, dan tenggat tujuan.', kapan: 'Kalau kamu mau antisipasi pengeluaran penting minggu depan.', tips: 'Pengingat di kalender nggak otomatis motong saldo sebelum kamu benar-benar mencatatnya.' },
@@ -34475,7 +34476,7 @@ window.duikuEnhanceAccountSelects=scan;
   }, true);
 
   window.DUIKU_CHAT_CATAT = {
-    version: '26.29.2',
+    version: '26.30.0',
     openChat: openChat,
     closeChat: closeChat,
     parseMessage: parseMessage,
@@ -34487,6 +34488,555 @@ window.duikuEnhanceAccountSelects=scan;
 })();
 </script>
 <!-- DUIKU v26.28.1 CHAT CATAT END -->
+<!-- DUIKU v26.30.0 LAPORAN PDF START -->
+<style>
+  .duiku-pdf-sym{position:relative;flex:0 0 auto;width:48px;height:54px;border:0;background:transparent;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .duiku-pdf-sym .face{width:44px;height:44px;border-radius:50%;background:#E4572E;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(228,87,46,.35);transition:transform .18s ease}
+  .duiku-pdf-sym:active .face{transform:scale(.94)}
+  .duiku-pdf-sym svg{width:21px;height:21px}
+  .duiku-pdf-sym small{font-size:9px;font-weight:900;letter-spacing:.08em;color:#E4572E;line-height:1}
+  .lp-head .duiku-pdf-sym{margin-left:2px}
+  .duiku-pdf-overlay{position:fixed;inset:0;z-index:10020;background:rgba(8,18,32,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+  .duiku-pdf-overlay[hidden]{display:none!important}
+  .duiku-pdf-sheet{width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:var(--surface-solid,#fff);color:var(--text-main,#17263a);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 50px rgba(0,0,0,.28);animation:duikuPdfUp .28s ease}
+  @keyframes duikuPdfUp{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
+  .duiku-pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .duiku-pdf-head h3{font-size:19px;font-weight:900;margin:0}
+  .duiku-pdf-head p{font-size:12px;font-weight:650;color:var(--text-muted,#64748b);margin:2px 0 0}
+  .duiku-pdf-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--border-soft,#e2e8f0);background:var(--surface-soft,#f1f5f9);color:inherit;font-size:18px;cursor:pointer;flex:0 0 auto}
+  .duiku-pdf-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-soft,#eef2f7);margin:14px 0 10px}
+  .duiku-pdf-seg button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--text-muted,#64748b);font-weight:850;font-size:13px;cursor:pointer}
+  .duiku-pdf-seg button.on{background:var(--brand-primary,#35669b);color:#fff;box-shadow:0 4px 12px rgba(53,102,155,.3)}
+  .duiku-pdf-net{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 2px 10px}
+  .duiku-pdf-net span{font-size:12.5px;font-weight:750;color:var(--text-muted,#64748b)}
+  .duiku-pdf-net b{font-size:19px;font-variant-numeric:tabular-nums}
+  .duiku-pdf-pages{display:grid;grid-template-columns:1fr;gap:12px}
+  .duiku-pdf-page{background:#fff;color:#17263a;border:1px solid #dbe5ef;border-radius:14px;padding:14px;box-shadow:0 8px 24px rgba(15,35,60,.10);min-height:300px}
+  .duiku-pdf-page h4{margin:0;font-size:15px;font-weight:900;color:#14507e}
+  .duiku-pdf-page .sub{font-size:10.5px;color:#64748b;font-weight:650;margin:2px 0 10px}
+  .duiku-pdf-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e8eff6;font-size:12px}
+  .duiku-pdf-row span{color:#52657a;font-weight:650}.duiku-pdf-row b{font-variant-numeric:tabular-nums;text-align:right}
+  .duiku-pdf-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .duiku-pdf-mini section{background:#f4f8fc;border-radius:10px;padding:9px;min-height:86px}
+  .duiku-pdf-mini h5{margin:0 0 7px;font-size:10.5px;color:#14507e}
+  .duiku-pdf-bars{display:flex;align-items:flex-end;gap:5px;height:48px}
+  .duiku-pdf-bars i{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+  .duiku-pdf-bars em{display:block;flex:1;border-radius:3px 3px 0 0;background:#2e9e6b;min-height:2px}
+  .duiku-pdf-bars em.out{background:#e4572e}
+  .duiku-pdf-donut{width:58px;height:58px;border-radius:50%;margin:2px auto;position:relative}
+  .duiku-pdf-donut:after{content:"";position:absolute;inset:15px;background:#f4f8fc;border-radius:50%}
+  .duiku-pdf-note{font-size:11px;line-height:1.55;color:var(--text-muted,#64748b);font-weight:620;margin:10px 2px 0}
+  .duiku-pdf-dl{width:100%;min-height:52px;border:0;border-radius:16px;background:#E4572E;color:#fff;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px;box-shadow:0 10px 22px rgba(228,87,46,.3)}
+  .duiku-pdf-dl:active{transform:scale(.99)}
+  @media(min-width:768px){
+    .duiku-pdf-overlay{align-items:center;padding:24px}
+    .duiku-pdf-sheet{max-width:920px;border-radius:26px;max-height:92dvh}
+    .duiku-pdf-pages{grid-template-columns:1fr 1fr}
+    .duiku-pdf-page-toggle{display:none!important}
+  }
+  @media(max-width:767px){.duiku-pdf-page.is-hidden{display:none}}
+  @media(prefers-reduced-motion:reduce){.duiku-pdf-sheet{animation:none}.duiku-pdf-sym .face{transition:none}}
+</style>
+<script>
+(function(){
+  if(window.__duikuLaporanPdfInstalled)return;
+  window.__duikuLaporanPdfInstalled=true;
+  var mode=(typeof state==='object'&&state&&state.periodMode==='yearly')?'yearly':'monthly';
+  var pageNo=1;
+  var overlay=null;
+  var COLORS=['#14507E','#E4572E','#2E9E6B','#F2A93B','#7C6E9C','#4E8E8A','#C27E63','#69788C'];
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function rp(n){return formatRp(Math.round(Number(n)||0));}
+  function signedRp(n){n=Math.round(Number(n)||0);return (n>0?'+':n<0?'−':'')+rp(Math.abs(n));}
+  function pct(n){return (Number(n)||0).toFixed(1).replace('.',',')+'%';}
+  function dateLabel(iso){
+    var mon=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+    return Number(iso.slice(8,10))+' '+mon[Number(iso.slice(5,7))-1]+' '+iso.slice(0,4);
+  }
+  function budgetMapFor(prefix,isYear){
+    if(!isYear)return Object.assign({},(state.monthlyBudgets&&state.monthlyBudgets[prefix])||{});
+    var agg={};
+    Object.keys(state.monthlyBudgets||{}).forEach(function(ym){
+      if(ym.indexOf(prefix+'-')!==0)return;
+      var obj=state.monthlyBudgets[ym]||{};
+      Object.keys(obj).forEach(function(cat){agg[cat]=(agg[cat]||0)+toIntRp(obj[cat]);});
+    });
+    return agg;
+  }
+  function buildData(requestedMode){
+    var isYear=(requestedMode||mode)==='yearly';
+    var ym=state.selectedMonth||currentMonthISO;
+    var prefix=isYear?String(ym).slice(0,4):ym;
+    var range=isYear?{start:prefix+'-01-01',end:prefix+'-12-31'}:periodRange(ym);
+    var label=isYear?('Tahun '+prefix):formatMonthLabel(ym);
+    var summary=getMonthSummary(prefix);
+    var accounts=(state.accounts||[]).filter(function(a){return !a.archived;});
+    var txs=(state.transactions||[]).map(normalizeTx).filter(function(t){return /^\d{4}-\d{2}-\d{2}$/.test(String(t.tanggal||''));})
+      .sort(function(a,b){return String(a.tanggal).localeCompare(String(b.tanggal))||String(a.waktu||'').localeCompare(String(b.waktu||''));});
+    var accountRows=accounts.map(function(acc){
+      var opening=toIntRp(acc.saldo_awal),closing=opening;
+      txs.forEach(function(t){
+        var d=duikuTxDeltaForAccount(t,acc,acc.nama);
+        if(!d.applies)return;
+        if(t.tanggal<range.start)opening+=d.delta;
+        if(t.tanggal<=range.end)closing+=d.delta;
+      });
+      return {name:acc.nama||'Rekening',kind:acc.jenis||acc.institution||'',opening:opening,closing:closing};
+    }).sort(function(a,b){return Math.abs(b.closing)-Math.abs(a.closing);});
+    var openingTotal=accountRows.reduce(function(s,a){return s+a.opening;},0);
+    var closingTotal=accountRows.reduce(function(s,a){return s+a.closing;},0);
+    var periodTxs=txs.filter(function(t){return t.tanggal>=range.start&&t.tanggal<=range.end;});
+    var savings=0;
+    periodTxs.forEach(function(t){
+      if(t.tipe!=='pindah_kas')return;
+      accounts.forEach(function(acc){
+        if(acc.purpose!=='tujuan'&&acc.purpose!=='dana_darurat')return;
+        var d=duikuTxDeltaForAccount(t,acc,acc.nama);
+        if(d.applies)savings+=d.delta;
+      });
+    });
+    var spent=Object.assign({},getMonthExpenseByCategory(prefix));
+    var transferFees=periodTxs.filter(function(t){return t.tipe==='pindah_kas'&&t.biaya_admin>0;})
+      .reduce(function(s,t){return s+t.biaya_admin;},0);
+    if(transferFees>0)spent['Biaya Transfer']=(spent['Biaya Transfer']||0)+transferFees;
+    var categories=Object.keys(spent).map(function(cat){return{name:cat,total:toIntRp(spent[cat])};})
+      .filter(function(x){return x.total>0;}).sort(function(a,b){return b.total-a.total;});
+    var chartMonths=[];
+    if(isYear){
+      for(var m=1;m<=12;m++){
+        var key=prefix+'-'+String(m).padStart(2,'0'),s=getMonthSummary(key);
+        chartMonths.push({label:formatMonthLabel(key,true),income:s.opIncome,expense:s.opExpense});
+      }
+    }else{
+      for(var i=5;i>=0;i--){
+        var k2=shiftMonth(ym,-i),s2=getMonthSummary(k2);
+        chartMonths.push({label:formatMonthLabel(k2,true),income:s2.opIncome,expense:s2.opExpense});
+      }
+    }
+    var running=[],cum=openingTotal,idx=0;
+    var points=[];
+    if(isYear){
+      for(var mm=1;mm<=12;mm++)points.push(prefix+'-'+String(mm).padStart(2,'0')+'-'+String(new Date(Number(prefix),mm,0).getDate()).padStart(2,'0'));
+    }else{
+      var startD=new Date(range.start+'T00:00:00Z'),endD=new Date(range.end+'T00:00:00Z');
+      var days=Math.round((endD-startD)/86400000);
+      var step=Math.max(1,Math.ceil((days+1)/31));
+      for(var dd=0;dd<=days;dd+=step)points.push(new Date(startD.getTime()+dd*86400000).toISOString().slice(0,10));
+      if(points[points.length-1]!==range.end)points.push(range.end);
+    }
+    points.forEach(function(point){
+      while(idx<periodTxs.length&&periodTxs[idx].tanggal<=point){
+        var t=periodTxs[idx++];
+        accounts.forEach(function(acc){
+          var d=duikuTxDeltaForAccount(t,acc,acc.nama);
+          if(d.applies)cum+=d.delta;
+        });
+      }
+      running.push({date:point,value:cum});
+    });
+    var budgets=budgetMapFor(prefix,isYear);
+    var budgetSpent=getMonthExpenseByCategory(prefix);
+    var budgetRows=Object.keys(budgets).map(function(cat){
+      var lim=toIntRp(budgets[cat]),actual=toIntRp(budgetSpent[cat]||0);
+      return{name:cat,limit:lim,actual:actual,pct:lim>0?actual/lim*100:(actual>0?100:0),diff:lim-actual};
+    }).filter(function(x){return x.limit>0||x.actual>0;})
+      .sort(function(a,b){return b.pct-a.pct||b.actual-a.actual;});
+    return {
+      mode:isYear?'yearly':'monthly',prefix:prefix,label:label,range:range,
+      rangeLabel:dateLabel(range.start)+' – '+dateLabel(range.end),
+      income:summary.opIncome,expense:summary.opExpense,net:summary.net,
+      cashIn:summary.cashIn,cashOut:summary.cashOut,
+      openingTotal:openingTotal,closingTotal:closingTotal,
+      otherMutation:closingTotal-openingTotal-summary.net,
+      savings:savings,savingRatio:summary.opIncome>0?savings/summary.opIncome*100:0,
+      accounts:accountRows,categories:categories,chartMonths:chartMonths,running:running,
+      transactions:periodTxs.slice().reverse(),budgets:budgetRows
+    };
+  }
+  function topWithOther(rows,limit,valueKey,nameKey){
+    if(rows.length<=limit)return rows.slice();
+    var top=rows.slice(0,limit-1),rest=rows.slice(limit-1);
+    var other={};other[nameKey]='Lainnya ('+rest.length+')';
+    other[valueKey]=rest.reduce(function(s,x){return s+(Number(x[valueKey])||0);},0);
+    if(valueKey==='closing'){other.opening=rest.reduce(function(s,x){return s+x.opening;},0);other.kind='Gabungan';}
+    top.push(other);return top;
+  }
+  function donutGradient(cats,total){
+    if(!total)return '#e2e8f0';
+    var at=0,parts=[];
+    cats.forEach(function(c,i){
+      var next=at+c.total/total*100;
+      parts.push(COLORS[i%COLORS.length]+' '+at+'% '+next+'%');at=next;
+    });
+    return 'conic-gradient('+parts.join(',')+')';
+  }
+  function previewHtml(d){
+    var mask=!!state.privacyHidden;
+    var m=function(n){return mask?'Rp••••••':rp(n);};
+    var ms=function(n){return mask?'Rp••••••':signedRp(n);};
+    var cats=topWithOther(d.categories,6,'total','name');
+    var maxBar=Math.max.apply(null,[1].concat(d.chartMonths.map(function(x){return Math.max(x.income,x.expense);})));
+    var bars=d.chartMonths.map(function(x){
+      return '<i title="'+esc(x.label)+'"><em style="height:'+Math.max(3,x.income/maxBar*100)+'%"></em><em class="out" style="height:'+Math.max(3,x.expense/maxBar*100)+'%"></em></i>';
+    }).join('');
+    var p1='<article class="duiku-pdf-page" data-pdf-page="1"><h4>DUIKU’ · Laporan Keuangan</h4><div class="sub">'+esc(d.label)+' · '+esc(d.rangeLabel)+'</div>'
+      +'<div class="duiku-pdf-row"><span>Saldo awal</span><b>'+m(d.openingTotal)+'</b></div>'
+      +'<div class="duiku-pdf-row"><span>Pemasukan</span><b style="color:#2e7d32">'+ms(d.income)+'</b></div>'
+      +'<div class="duiku-pdf-row"><span>Pengeluaran</span><b style="color:#c2410c">'+ms(-d.expense)+'</b></div>'
+      +'<div class="duiku-pdf-row"><span>Arus kas bersih</span><b>'+ms(d.net)+'</b></div>'
+      +'<div class="duiku-pdf-row"><span>Saldo akhir</span><b>'+m(d.closingTotal)+'</b></div>'
+      +'<div class="duiku-pdf-mini"><section><h5>Pemasukan vs Pengeluaran</h5><div class="duiku-pdf-bars">'+bars+'</div></section>'
+      +'<section><h5>Pengeluaran per Kategori</h5><div class="duiku-pdf-donut" style="background:'+donutGradient(cats,d.expense)+'"></div></section></div>'
+      +topWithOther(d.accounts,5,'closing','name').map(function(a){
+        return '<div class="duiku-pdf-row"><span>'+esc(a.name)+'</span><b>'+m(a.closing)+'</b></div>';
+      }).join('')
+      +'<div class="sub" style="margin-top:8px">Halaman 1 dari 2 · ringkasan, grafik, saldo berjalan, akun & kategori</div></article>';
+    var budgetTotal=d.budgets.reduce(function(s,x){return s+x.limit;},0);
+    var budgetActual=d.budgets.reduce(function(s,x){return s+x.actual;},0);
+    var p2='<article class="duiku-pdf-page" data-pdf-page="2"><h4>Rincian & Anggaran</h4><div class="sub">'+esc(d.label)+' · '+d.transactions.length+' transaksi</div>'
+      +d.transactions.slice(0,7).map(function(t){
+        var dir=duikuTxDirection(t),amt=t.nominal+(t.tipe==='pengeluaran'?t.biaya_admin:0);
+        var shown=t.tipe==='pindah_kas'?rp(amt):signedRp(dir==='in'?amt:-amt);
+        return '<div class="duiku-pdf-row"><span>'+esc(dateLabel(t.tanggal))+' · '+esc(t.catatan||t.kategori||t.tipe)+'</span><b>'+(mask?'Rp••••••':shown)+'</b></div>';
+      }).join('')
+      +'<div class="duiku-pdf-row" style="margin-top:8px"><span>Anggaran vs realisasi</span><b>'+(budgetTotal>0?pct(budgetActual/budgetTotal*100):'—')+'</b></div>'
+      +d.budgets.slice(0,5).map(function(b){
+        return '<div class="duiku-pdf-row"><span>'+esc(b.name)+'</span><b>'+pct(b.pct)+'</b></div>';
+      }).join('')
+      +'<div class="sub" style="margin-top:8px">Halaman 2 dari 2 · transaksi, anggaran vs realisasi, catatan kaki</div></article>';
+    return p1+p2;
+  }
+  function renderSheet(){
+    if(!overlay)return;
+    var d=buildData(mode);
+    overlay.querySelector('[data-pdf-period]').textContent=d.label+' · '+d.rangeLabel;
+    overlay.querySelector('[data-pdf-net]').textContent=state.privacyHidden?'Rp••••••':signedRp(d.net);
+    overlay.querySelector('[data-pdf-net]').style.color=d.net<0?'#c2410c':'#2e7d32';
+    overlay.querySelector('.duiku-pdf-pages').innerHTML=previewHtml(d);
+    overlay.querySelectorAll('[data-pdf-mode]').forEach(function(b){b.classList.toggle('on',b.dataset.pdfMode===mode);});
+    overlay.querySelectorAll('[data-pdf-toggle]').forEach(function(b){b.classList.toggle('on',Number(b.dataset.pdfToggle)===pageNo);});
+    overlay.querySelectorAll('[data-pdf-page]').forEach(function(p){p.classList.toggle('is-hidden',Number(p.dataset.pdfPage)!==pageNo);});
+  }
+  function ensureOverlay(){
+    if(overlay)return overlay;
+    overlay=document.createElement('div');
+    overlay.className='duiku-pdf-overlay';overlay.hidden=true;
+    overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Laporan PDF');
+    overlay.innerHTML='<div class="duiku-pdf-sheet">'
+      +'<div class="duiku-pdf-head"><div><h3>▤ Laporan PDF</h3><p data-pdf-period></p></div>'
+      +'<button type="button" class="duiku-pdf-x" data-pdf-close aria-label="Tutup">✕</button></div>'
+      +'<div class="duiku-pdf-seg" role="tablist" aria-label="Periode laporan">'
+      +'<button type="button" data-pdf-mode="monthly">Bulanan</button><button type="button" data-pdf-mode="yearly">Tahunan</button></div>'
+      +'<div class="duiku-pdf-net"><span>Arus kas bersih periode ini</span><b data-pdf-net></b></div>'
+      +'<div class="duiku-pdf-seg duiku-pdf-page-toggle" aria-label="Halaman pratinjau">'
+      +'<button type="button" data-pdf-toggle="1">Halaman 1</button><button type="button" data-pdf-toggle="2">Halaman 2</button></div>'
+      +'<div class="duiku-pdf-pages"></div>'
+      +'<p class="duiku-pdf-note">PDF 2 halaman A4 dibuat dari mesin hitung Laporan yang sama. Pratinjau mengikuti mode privasi; berkas PDF berisi nominal sebenarnya.</p>'
+      +'<button type="button" class="duiku-pdf-dl" data-pdf-download>⬇ Unduh Laporan PDF</button></div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click',function(e){
+      if(e.target===overlay||e.target.closest('[data-pdf-close]')){closeSheet();return;}
+      var mb=e.target.closest('[data-pdf-mode]');
+      if(mb){mode=mb.dataset.pdfMode;renderSheet();return;}
+      var tb=e.target.closest('[data-pdf-toggle]');
+      if(tb){pageNo=Number(tb.dataset.pdfToggle);renderSheet();return;}
+      if(e.target.closest('[data-pdf-download]'))downloadPdf();
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay&&!overlay.hidden)closeSheet();});
+    return overlay;
+  }
+  function openSheet(){
+    mode=(state.periodMode==='yearly')?'yearly':'monthly';pageNo=1;
+    ensureOverlay();renderSheet();overlay.hidden=false;
+    document.body.style.overflow='hidden';
+    var x=overlay.querySelector('[data-pdf-close]');if(x)x.focus();
+  }
+  function closeSheet(){
+    if(!overlay)return;overlay.hidden=true;document.body.style.overflow='';
+  }
+  /* ---------- PDF writer (A4, 2 halaman, tanpa library tambahan) ---------- */
+  function pdfText(v){
+    return String(v==null?'':v).replace(/[’‘]/g,"'").replace(/[“”]/g,'"')
+      .replace(/—|–/g,'-').replace(/•/g,'-').replace(/×/g,'x').replace(/≥/g,'>=')
+      .replace(/≤/g,'<=').replace(/−/g,'-').replace(/[^\x20-\x7E\xA0-\xFF]/g,'')
+      .replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  }
+  function hexRgb(hex){
+    var n=parseInt(hex.slice(1),16);
+    return [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];
+  }
+  function Page(){
+    this.ops=[];
+  }
+  Page.prototype.color=function(hex,stroke){
+    var c=hexRgb(hex);this.ops.push(c.map(function(x){return x.toFixed(3);}).join(' ')+(stroke?' RG':' rg'));
+  };
+  Page.prototype.rect=function(x,y,w,h,hex){
+    this.color(hex);this.ops.push(x.toFixed(1)+' '+(842-y-h).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+' re f');
+  };
+  Page.prototype.line=function(x1,y1,x2,y2,hex,width){
+    this.color(hex,true);this.ops.push((width||0.7)+' w '+x1.toFixed(1)+' '+(842-y1).toFixed(1)+' m '+x2.toFixed(1)+' '+(842-y2).toFixed(1)+' l S');
+  };
+  Page.prototype.poly=function(points,hex,close,stroke,width){
+    if(points.length<2)return;
+    this.color(hex,stroke);
+    var s=(width||1)+' w '+points.map(function(p,i){return p[0].toFixed(1)+' '+(842-p[1]).toFixed(1)+(i?' l':' m');}).join(' ');
+    if(close)s+=' h';
+    s+=stroke?' S':' f';this.ops.push(s);
+  };
+  Page.prototype.text=function(x,y,str,size,bold,hex,align){
+    str=String(str==null?'':str);
+    var w=str.length*size*(bold?0.56:0.52);
+    if(align==='right')x-=w;else if(align==='center')x-=w/2;
+    this.color(hex||'#17263A');
+    this.ops.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+x.toFixed(1)+' '+(842-y).toFixed(1)+' Td ('+pdfText(str)+') Tj ET');
+  };
+  Page.prototype.trunc=function(str,max){
+    str=String(str==null?'':str);return str.length>max?str.slice(0,max-3)+'...':str;
+  };
+  function pdfHeader(p,d,pageLabel){
+    p.rect(0,0,595,58,'#0F4C75');
+    p.text(42,34,"DUIKU'",20,true,'#FFFFFF');
+    p.text(42,50,'Plan Better. Live Better.',8,false,'#BFE3F2');
+    p.text(553,32,'Laporan Keuangan',15,true,'#FFFFFF','right');
+    p.text(553,48,d.label+' · '+d.rangeLabel,8.5,false,'#BFE3F2','right');
+    p.text(42,822,'Dibuat otomatis dari data DUIKU’ · '+pageLabel,7.5,false,'#7A8CA3');
+    p.text(553,822,pageLabel,7.5,true,'#7A8CA3','right');
+  }
+  function tableHead(p,x,y,widths,labels){
+    var total=widths.reduce(function(s,w){return s+w;},0);
+    p.rect(x,y,total,18,'#14507E');
+    var cx=x;
+    labels.forEach(function(label,i){
+      p.text(cx+(i===labels.length-1?widths[i]-7:7),y+12.5,label,8,true,'#FFFFFF',i===labels.length-1?'right':null);
+      cx+=widths[i];
+    });
+    return y+18;
+  }
+  function buildPdfBlob(d){
+    var p1=new Page(),p2=new Page();
+    pdfHeader(p1,d,'Halaman 1 dari 2');
+    var y=76;
+    p1.text(42,y,'Ringkasan',13,true,'#14507E');y+=8;
+    y=tableHead(p1,42,y,[330,181],['Keterangan','Nominal']);
+    var rows=[
+      ['Total saldo awal periode',rp(d.openingTotal),'#17263A'],
+      ['Total pemasukan','+'+rp(d.income),'#2E7D32'],
+      ['Total pengeluaran','-'+rp(d.expense),'#C2410C'],
+      ['Arus kas bersih',signedRp(d.net),d.net<0?'#C2410C':'#2E7D32'],
+      ['Mutasi lain (transfer/investasi/utang)',signedRp(d.otherMutation),'#52657A'],
+      ['Total saldo akhir periode',rp(d.closingTotal),'#17263A'],
+      ['Tabungan periode ini (ke kantong tujuan/darurat)',rp(d.savings),'#17263A'],
+      ['Rasio tabungan dari pemasukan',pct(d.savingRatio),'#17263A']
+    ];
+    rows.forEach(function(r,i){
+      if(i%2===0)p1.rect(42,y,511,17,'#EFF6FC');
+      p1.text(49,y+11.5,r[0],8.5,i===5,'#33475F');
+      p1.text(546,y+12,r[1],8.5,true,r[2],'right');y+=17;
+    });
+    y+=14;
+    p1.text(42,y,'Ringkasan Grafik',13,true,'#14507E');y+=10;
+    var chartY=y,chartH=136;
+    p1.rect(42,chartY,250,chartH,'#F4F8FC');p1.rect(303,chartY,250,chartH,'#F4F8FC');
+    p1.text(54,chartY+16,'Pemasukan vs Pengeluaran',9,true,'#14507E');
+    p1.text(315,chartY+16,'Pengeluaran per Kategori',9,true,'#14507E');
+    var maxBar=Math.max.apply(null,[1].concat(d.chartMonths.map(function(x){return Math.max(x.income,x.expense);})));
+    var slot=218/d.chartMonths.length;
+    d.chartMonths.forEach(function(x,i){
+      var bx=58+i*slot,bw=Math.max(3,slot/2-3),base=chartY+112;
+      var ih=x.income/maxBar*78,eh=x.expense/maxBar*78;
+      p1.rect(bx,base-ih,bw,ih,'#2E9E6B');p1.rect(bx+bw+2,base-eh,bw,eh,'#E4572E');
+      p1.text(bx+slot/2-2,chartY+126,x.label,6.5,false,'#64748B','center');
+    });
+    var cats=topWithOther(d.categories,6,'total','name');
+    if(d.expense>0&&cats.length){
+      var cx=365,cy=chartY+76,r=44,inner=25,start=-Math.PI/2;
+      cats.forEach(function(c,i){
+        var sweep=c.total/d.expense*Math.PI*2,steps=Math.max(2,Math.ceil(sweep/0.12)),pts=[];
+        for(var s=0;s<=steps;s++){var a=start+sweep*s/steps;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}
+        for(var s2=steps;s2>=0;s2--){var a2=start+sweep*s2/steps;pts.push([cx+Math.cos(a2)*inner,cy+Math.sin(a2)*inner]);}
+        p1.poly(pts,COLORS[i%COLORS.length],true,false);
+        start+=sweep;
+        var ly=chartY+42+i*15;
+        p1.rect(420,ly-7,7,7,COLORS[i%COLORS.length]);
+        p1.text(431,ly,p1.trunc(c.name,16)+' '+pct(c.total/d.expense*100),7.5,false,'#33475F');
+      });
+      p1.text(cx,cy-2,'Keluar',7,true,'#64748B','center');
+      p1.text(cx,cy+9,formatShortRp(d.expense),8,true,'#17263A','center');
+    }else p1.text(428,chartY+68,'Belum ada pengeluaran',9,false,'#64748B','center');
+    y=chartY+chartH+16;
+    p1.text(42,y,'Saldo Berjalan',11,true,'#14507E');y+=8;
+    var runY=y,runH=84;
+    p1.rect(42,runY,511,runH,'#F4F8FC');
+    if(d.running.length){
+      var vals=d.running.map(function(x){return x.value;});
+      var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+      if(max===min){max+=1;min-=1;}
+      var pts=d.running.map(function(x,i){
+        return [54+i*(487/Math.max(1,d.running.length-1)),runY+12+(max-x.value)/(max-min)*(runH-28)];
+      });
+      p1.poly(pts.concat([[541,runY+runH-6],[54,runY+runH-6]]),'#CFE6F5',true,false);
+      p1.poly(pts,'#14507E',false,true,1.6);
+      p1.text(54,runY+runH+12,dateLabel(d.range.start)+' · '+rp(d.openingTotal),7.5,false,'#64748B');
+      p1.text(541,runY+runH+12,dateLabel(d.range.end)+' · '+rp(d.closingTotal),7.5,false,'#64748B','right');
+    }
+    y=runY+runH+28;
+    p1.text(42,y,'Saldo per Akun',11,true,'#14507E');
+    p1.text(303,y,'Pengeluaran per Kategori',11,true,'#14507E');y+=8;
+    var ay=tableHead(p1,42,y,[92,68,90],['Akun','Saldo Awal','Saldo Akhir']);
+    topWithOther(d.accounts,7,'closing','name').forEach(function(a,i){
+      if(i%2===0)p1.rect(42,ay,250,15,'#EFF6FC');
+      p1.text(48,ay+10.5,p1.trunc(a.name,17),7.5,false,'#33475F');
+      p1.text(196,ay+10.5,formatShortRp(a.opening),7.5,false,'#52657A','right');
+      p1.text(286,ay+10.5,rp(a.closing),7.5,true,'#17263A','right');ay+=15;
+    });
+    var cy2=tableHead(p1,303,y,[150,100],['Kategori','Total']);
+    topWithOther(d.categories,7,'total','name').forEach(function(c,i){
+      if(i%2===0)p1.rect(303,cy2,250,15,'#EFF6FC');
+      p1.text(309,cy2+10.5,p1.trunc(c.name,24),7.5,false,'#33475F');
+      p1.text(547,cy2+10.5,rp(c.total),7.5,true,'#17263A','right');cy2+=15;
+    });
+    if(!d.categories.length)p1.text(309,cy2+12,'Belum ada pengeluaran',8,false,'#64748B');
+
+    pdfHeader(p2,d,'Halaman 2 dari 2');
+    var y2=76;
+    p2.text(42,y2,'Rincian Transaksi Periode',13,true,'#14507E');
+    p2.text(553,y2,'Menampilkan '+Math.min(24,d.transactions.length)+' dari '+d.transactions.length,8,false,'#64748B','right');y2+=8;
+    y2=tableHead(p2,42,y2,[72,190,105,144],['Tanggal','Keterangan','Kategori','Nominal']);
+    if(!d.transactions.length){
+      p2.text(42,y2+20,'Belum ada transaksi pada periode ini.',9,false,'#64748B');y2+=34;
+    }
+    d.transactions.slice(0,24).forEach(function(t,i){
+      if(i%2===0)p2.rect(42,y2,511,15,'#EFF6FC');
+      var dir=duikuTxDirection(t);
+      var amt=t.nominal+(t.tipe==='pengeluaran'?t.biaya_admin:0);
+      var shown=t.tipe==='pindah_kas'?rp(amt):signedRp(dir==='in'?amt:-amt);
+      var acc=t.rekening_asal||t.rekening_tujuan||'';
+      p2.text(48,y2+10.5,dateLabel(t.tanggal),7.5,false,'#52657A');
+      p2.text(120,y2+10.5,p2.trunc(t.catatan||t.kategori||t.tipe,34),7.5,false,'#33475F');
+      p2.text(310,y2+10.5,p2.trunc((t.kategori||t.tipe)+(acc?' · '+acc:''),22),7.5,false,'#52657A');
+      p2.text(547,y2+10.5,shown,7.5,true,t.tipe==='pindah_kas'?'#52657A':(dir==='in'?'#2E7D32':'#C2410C'),'right');
+      y2+=15;
+    });
+    y2+=16;
+    p2.text(42,y2,'Anggaran vs Realisasi',13,true,'#14507E');y2+=8;
+    y2=tableHead(p2,42,y2,[128,96,96,70,76,45],['Kategori','Anggaran','Realisasi','Terpakai','Sisa','Status']);
+    if(!d.budgets.length){
+      p2.text(42,y2+20,'Belum ada pagu anggaran pada periode ini.',9,false,'#64748B');y2+=34;
+    }
+    d.budgets.slice(0,10).forEach(function(b,i){
+      if(i%2===0)p2.rect(42,y2,511,16,'#EFF6FC');
+      var status=b.actual>b.limit?'Lewat batas':(b.limit>0&&b.actual===b.limit?'Habis / Tercapai':(b.pct>=80?'Hampir habis':'Aman'));
+      p2.text(48,y2+11.5,p2.trunc(b.name,21),8,false,'#33475F');
+      p2.text(260,y2+11.5,rp(b.limit),8,false,'#52657A','right');
+      p2.text(356,y2+11.5,rp(b.actual),8,true,'#17263A','right');
+      p2.rect(364,y2+5,30,5,'#E2E8F0');
+      p2.rect(364,y2+5,30*Math.min(1,b.pct/100),5,b.actual>b.limit?'#C2410C':(b.pct>=80?'#F2A93B':'#2E9E6B'));
+      p2.text(430,y2+11.5,pct(b.pct),7.5,true,'#33475F','right');
+      p2.text(502,y2+11.5,signedRp(b.diff),8,false,b.diff<0?'#C2410C':'#2E7D32','right');
+      p2.text(547,y2+11.5,status==='Habis / Tercapai'?'Habis':(status==='Lewat batas'?'Lewat':(status==='Hampir habis'?'Hampir':'Aman')),7,true,b.actual>b.limit?'#C2410C':(b.pct>=80?'#B45309':'#2E7D32'),'right');
+      y2+=16;
+    });
+    var bt=d.budgets.reduce(function(s,x){return s+x.limit;},0);
+    var ba=d.budgets.reduce(function(s,x){return s+x.actual;},0);
+    if(d.budgets.length){
+      p2.rect(42,y2,511,18,'#E8F1F8');
+      p2.text(48,y2+12.5,'Total anggaran',8.5,true,'#14507E');
+      p2.text(260,y2+12.5,rp(bt),8.5,true,'#14507E','right');
+      p2.text(356,y2+12.5,rp(ba),8.5,true,'#14507E','right');
+      p2.text(430,y2+12.5,bt>0?pct(ba/bt*100):'-',8,true,'#14507E','right');
+      p2.text(502,y2+12.5,signedRp(bt-ba),8.5,true,'#14507E','right');
+      y2+=18;
+    }
+    y2+=18;
+    p2.text(42,y2,'Catatan Kaki',11,true,'#14507E');y2+=16;
+    [
+      '1. Pemasukan dan pengeluaran memakai definisi operasional Laporan DUIKU’; pokok pindah kas tidak dihitung, fee transfer masuk pengeluaran.',
+      '2. Saldo awal dan saldo akhir mengikuti seluruh akun aktif pada rentang periode laporan.',
+      '3. Mutasi lain menampung transfer, investasi, utang/piutang, dan perubahan saldo di luar pemasukan/pengeluaran operasional.',
+      '4. Anggaran memakai pagu periode yang sama; tepat 100% berarti Habis / Tercapai.',
+      '5. Laporan dibuat otomatis dari data tercatat saat berkas diunduh.'
+    ].forEach(function(note){
+      var words=note.split(' '),line='';
+      words.forEach(function(w){
+        if((line+' '+w).length>112){p2.text(42,y2,line,8,false,'#52657A');y2+=12;line=w;}
+        else line=line?line+' '+w:w;
+      });
+      if(line){p2.text(42,y2,line,8,false,'#52657A');y2+=14;}
+    });
+
+    var streams=[p1.ops.join('\n'),p2.ops.join('\n')];
+    var objects=[
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>',
+      '<< /Length '+streams[0].length+' >>\nstream\n'+streams[0]+'\nendstream',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>',
+      '<< /Length '+streams[1].length+' >>\nstream\n'+streams[1]+'\nendstream',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+    ];
+    var out='%PDF-1.4\n',offsets=[0];
+    objects.forEach(function(obj,i){
+      offsets.push(out.length);
+      out+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';
+    });
+    var xref=out.length;
+    out+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+    for(var i=1;i<offsets.length;i++)out+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+    out+='trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+    var bytes=new Uint8Array(out.length);
+    for(var j=0;j<out.length;j++)bytes[j]=out.charCodeAt(j)&255;
+    return new Blob([bytes],{type:'application/pdf'});
+  }
+  function downloadPdf(){
+    try{
+      var d=buildData(mode),blob=buildPdfBlob(d);
+      var name='DUIKU-Laporan-'+(d.mode==='yearly'?'Tahunan':'Bulanan')+'-'+d.prefix+'.pdf';
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      if(typeof showToast==='function')showToast('Laporan PDF diunduh','success');
+    }catch(e){
+      if(typeof showToast==='function')showToast('PDF belum bisa dibuat, coba lagi ya','error');
+    }
+  }
+  function symbolButton(){
+    var b=document.createElement('button');
+    b.type='button';b.className='duiku-pdf-sym';b.title='Laporan PDF';
+    b.setAttribute('aria-label','Buka Laporan PDF');
+    b.innerHTML='<span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg></span><small>PDF</small>';
+    return b;
+  }
+  var injecting=false;
+  function mountSymbol(){
+    if(injecting)return;injecting=true;
+    try{
+      var phoneHead=document.querySelector('#laporan-phone-root .lp-head');
+      if(phoneHead&&!phoneHead.querySelector('.duiku-pdf-sym')){
+        var eye=phoneHead.querySelector('.lp-eye');
+        phoneHead.insertBefore(symbolButton(),eye||null);
+      }
+      var desktopTitle=document.querySelector('#view-laporan .lp-desktop-main > div:first-child > div:first-child');
+      if(desktopTitle&&!desktopTitle.querySelector('.duiku-pdf-sym')){
+        desktopTitle.style.display='flex';desktopTitle.style.alignItems='center';desktopTitle.style.gap='10px';
+        var wrap=document.createElement('div');wrap.style.minWidth='0';
+        while(desktopTitle.firstChild)wrap.appendChild(desktopTitle.firstChild);
+        desktopTitle.appendChild(wrap);desktopTitle.appendChild(symbolButton());
+      }
+    }finally{injecting=false;}
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.duiku-pdf-sym')){e.preventDefault();openSheet();}
+  });
+  mountSymbol();
+  var view=document.getElementById('view-laporan');
+  if(view&&window.MutationObserver)new MutationObserver(mountSymbol).observe(view,{childList:true,subtree:true});
+  window.DUIKU_LAPORAN_PDF={version:'26.30.0',open:openSheet,close:closeSheet,buildData:buildData,makePdfBlob:function(m){return buildPdfBlob(buildData(m||mode));}};
+})();
+</script>
+<!-- DUIKU v26.30.0 LAPORAN PDF END -->
+
 </body>
 
 </html>
